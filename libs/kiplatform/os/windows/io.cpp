@@ -31,6 +31,7 @@
 #include <string>
 #include <vector>
 #include <windows.h>
+#include <aclapi.h>
 #include <shlwapi.h>
 #include <winternl.h>
 
@@ -139,6 +140,101 @@ bool KIPLATFORM::IO::DuplicatePermissions( const wxString &aSrc, const wxString 
     return GetFileSecurityW( aSrc.wc_str(), secInfo, pSD, dwSize, &dwSize )
            && SetFileSecurityW( aDest.wc_str(), secInfo, pSD );
 }
+
+
+static bool deniesFileExecution( PACL aDacl )
+{
+    // Only a denial ahead of any grants is sufficient. Avoid rewriting the DACL on cache hits.
+    for( DWORD i = 0; i < aDacl->AceCount; ++i )
+    {
+        void* entry = nullptr;
+
+        if( !GetAce( aDacl, i, &entry ) )
+            return false;
+
+        auto* ace = static_cast<ACCESS_DENIED_ACE*>( entry );
+
+        if( ace->Header.AceType != ACCESS_DENIED_ACE_TYPE )
+            break;
+
+        if( !( ace->Header.AceFlags & INHERIT_ONLY_ACE ) && ( ace->Mask & FILE_EXECUTE )
+            && IsWellKnownSid( &ace->SidStart, WinWorldSid ) )
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+
+static bool denyFileExecution( HANDLE aFile, PACL aDacl )
+{
+    SID              everyone = { SID_REVISION, 1, SECURITY_WORLD_SID_AUTHORITY, { SECURITY_WORLD_RID } };
+    EXPLICIT_ACCESSW deny = {};
+
+    deny.grfAccessPermissions = FILE_EXECUTE;
+    deny.grfAccessMode = DENY_ACCESS;
+    BuildTrusteeWithSidW( &deny.Trustee, &everyone );
+
+    PACL updated = nullptr;
+
+    if( SetEntriesInAclW( 1, &deny, aDacl, &updated ) != ERROR_SUCCESS )
+        return false;
+
+    DWORD result = SetSecurityInfo( aFile, SE_FILE_OBJECT, DACL_SECURITY_INFORMATION,
+                                    nullptr, nullptr, updated, nullptr );
+    LocalFree( updated );
+    return result == ERROR_SUCCESS;
+}
+
+
+bool KIPLATFORM::IO::DisableFileExecution( const wxString& aPath )
+{
+    HANDLE file = CreateFileW( aPath.wc_str(), READ_CONTROL | WRITE_DAC | FILE_READ_ATTRIBUTES,
+                               FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING,
+                               FILE_FLAG_OPEN_REPARSE_POINT, nullptr );
+
+    if( file == INVALID_HANDLE_VALUE )
+        return false;
+
+    BY_HANDLE_FILE_INFORMATION info;
+
+    if( !GetFileInformationByHandle( file, &info ) || info.nNumberOfLinks != 1
+        || ( info.dwFileAttributes & ( FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_DIRECTORY ) ) )
+    {
+        CloseHandle( file );
+        return false;
+    }
+
+    // Some filesystems report a successful ACL update without storing the change.
+    // Read back the same file's DACL after at most one attempt to update it.
+    bool denied = false;
+
+    for( int attempt = 0; attempt < 2; ++attempt )
+    {
+        PSECURITY_DESCRIPTOR descriptor = nullptr;
+        PACL                 dacl = nullptr;
+
+        if( GetSecurityInfo( file, SE_FILE_OBJECT, DACL_SECURITY_INFORMATION, nullptr, nullptr,
+                             &dacl, nullptr, &descriptor ) != ERROR_SUCCESS )
+        {
+            break;
+        }
+
+        // Replacing a null DACL with a deny-only ACL would also deny reads.
+        denied = dacl && deniesFileExecution( dacl );
+        bool updated = dacl && !denied && attempt == 0 && denyFileExecution( file, dacl );
+        LocalFree( descriptor );
+
+        if( !updated )
+            break;
+    }
+
+    CloseHandle( file );
+    return denied;
+}
+
 
 bool KIPLATFORM::IO::MakeWriteable( const wxString& aFilePath )
 {

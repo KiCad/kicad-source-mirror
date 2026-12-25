@@ -64,6 +64,28 @@ wxString KIPLATFORM::IO::MakeSiblingTempPath( const wxString& aTargetPath )
 
 #if !defined( _WIN32 )
 
+bool KIPLATFORM::IO::DisableFileExecution( const wxString& aPath )
+{
+    int fd = open( aPath.fn_str(), O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC );
+
+    if( fd < 0 )
+        return false;
+
+    constexpr mode_t executeBits = S_IXUSR | S_IXGRP | S_IXOTH;
+    struct stat      info;
+    bool             ok = fstat( fd, &info ) == 0 && S_ISREG( info.st_mode ) && info.st_nlink == 1;
+
+    if( ok && ( info.st_mode & executeBits ) )
+    {
+        ok = fchmod( fd, info.st_mode & ~executeBits ) == 0 && fstat( fd, &info ) == 0
+             && !( info.st_mode & executeBits );
+    }
+
+    close( fd );
+    return ok;
+}
+
+
 FILE* KIPLATFORM::IO::OpenUniqueSiblingTempFile( const wxString& aTargetPath, const wxString& aMode,
                                                  wxString* aTempPathOut, wxString* aError )
 {

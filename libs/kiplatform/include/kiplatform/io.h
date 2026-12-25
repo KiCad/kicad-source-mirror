@@ -194,6 +194,15 @@ namespace IO
     bool MakeWriteable( const wxString& aFilePath );
 
     /**
+     * Deny direct execution of a regular file while preserving read and write access.
+     * This does not prevent an interpreter from reading a script as data.
+     *
+     * @return True if execution is disabled. Refuse symlinks and multiply linked files
+     *         to avoid changing permissions on another file through a cache entry.
+     */
+    bool DisableFileExecution( const wxString& aPath );
+
+    /**
     * Helper function to determine the status of the 'Hidden' file attribute.
     * @return true if the file attribut is set.
     */
