@@ -461,6 +461,10 @@ void RENDER_3D_OPENGL::backfillPostMachine()
             [&]( const SFVEC2F center, const float holeOuterR, const float plugR, unsigned int nrSegments,
                 const float plugZTop, const float plugZBot, const EDA_ANGLE topAngle, const EDA_ANGLE botAngle )
             {
+                // Without machining the plug is a bare shell that Z-fights with the barrel
+                if( plugR <= holeOuterR )
+                    return;
+
                 // If we have an angle on both ends we need two plugs.
                 if( topAngle != ANGLE_0 && botAngle != ANGLE_0 )
                 {
