@@ -26,9 +26,11 @@
 #include <memory>
 #include <set>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 #include <fmt/format.h>
+#include <magic_enum.hpp>
 
 #include <api/api_enums.h>
 #include <api/api_handler_board.h>
@@ -38,9 +40,15 @@
 #include <board_design_settings.h>
 #include <board_item.h>
 #include <board_item_container.h>
+#include <drc/drc_rtree.h>
 #include <footprint.h>
 #include <geometry/shape.h>
 #include <layer_ids.h>
+#include <pad.h>
+#include <pcb_field.h>
+#include <pcb_table.h>
+#include <pcb_track.h>
+#include <zone.h>
 
 using namespace kiapi::common::commands;
 
@@ -53,7 +61,7 @@ static void setQueryError( ItemCollisionResult& aResult, ItemStatusCode aCode, c
 
 
 static bool unpackCollisionLayers( const google::protobuf::RepeatedField<int>& aLayers, std::vector<PCB_LAYER_ID>& aOut,
-                                   std::string& aError )
+                                   std::string* aError = nullptr )
 {
     std::set<PCB_LAYER_ID> seen;
 
@@ -61,7 +69,9 @@ static bool unpackCollisionLayers( const google::protobuf::RepeatedField<int>& a
     {
         if( !board::types::BoardLayer_IsValid( rawLayer ) )
         {
-            aError = fmt::format( "Unknown board layer {}", rawLayer );
+            if( aError )
+                *aError = fmt::format( "Unknown board layer {}", rawLayer );
+
             return false;
         }
 
@@ -70,7 +80,9 @@ static bool unpackCollisionLayers( const google::protobuf::RepeatedField<int>& a
 
         if( layer < 0 || layer >= PCB_LAYER_ID_COUNT )
         {
-            aError = fmt::format( "Invalid board layer {}", rawLayer );
+            if( aError )
+                *aError = fmt::format( "Invalid board layer {}", rawLayer );
+
             return false;
         }
 
@@ -80,7 +92,9 @@ static bool unpackCollisionLayers( const google::protobuf::RepeatedField<int>& a
 
     if( aOut.empty() )
     {
-        aError = "Collision query must specify at least one board layer";
+        if( aError )
+            *aError = "Collision query must specify at least one board layer";
+
         return false;
     }
 
@@ -97,6 +111,81 @@ static bool isSelfOrDescendant( const BOARD_ITEM* aTarget, const BOARD_ITEM* aSo
     }
 
     return false;
+}
+
+
+static void addCollisionTarget( BOARD_ITEM* aItem, std::unordered_set<BOARD_ITEM*>& aVisited,
+                                std::vector<BOARD_ITEM*>& aTargets )
+{
+    if( aItem && aVisited.insert( aItem ).second )
+        aTargets.push_back( aItem );
+}
+
+
+static void addDrawingCollisionTargets( BOARD_ITEM* aItem, std::unordered_set<BOARD_ITEM*>& aVisited,
+                                        std::vector<BOARD_ITEM*>& aTargets )
+{
+    switch( aItem->Type() )
+    {
+    case PCB_SHAPE_T:
+    case PCB_TEXT_T:
+    case PCB_TEXTBOX_T:
+    case PCB_TARGET_T:
+    case PCB_BARCODE_T:
+        addCollisionTarget( aItem, aVisited, aTargets );
+        break;
+
+    default:
+        if( BaseType( aItem->Type() ) == PCB_DIMENSION_T )
+        {
+            addCollisionTarget( aItem, aVisited, aTargets );
+        }
+        else if( BaseType( aItem->Type() ) == PCB_TABLE_T )
+        {
+            for( PCB_TABLECELL* cell : static_cast<PCB_TABLE*>( aItem )->GetCells() )
+                addCollisionTarget( cell, aVisited, aTargets );
+        }
+        else
+        {
+            wxLogTrace( traceApi, wxString::Format( "warning: unhandled type %s in addDrawingCollisionTargets",
+                                                    magic_enum::enum_name( aItem->Type() ) ) );
+        }
+
+        break;
+    }
+}
+
+
+static std::vector<BOARD_ITEM*> collectCollisionTargets( const BOARD* aBoard )
+{
+    std::vector<BOARD_ITEM*>        targets;
+    std::unordered_set<BOARD_ITEM*> visited;
+
+    for( PCB_TRACK* track : aBoard->Tracks() )
+        addCollisionTarget( track, visited, targets );
+
+    for( BOARD_ITEM* drawing : aBoard->Drawings() )
+        addDrawingCollisionTargets( drawing, visited, targets );
+
+    for( ZONE* zone : aBoard->Zones() )
+        addCollisionTarget( zone, visited, targets );
+
+    for( FOOTPRINT* footprint : aBoard->Footprints() )
+    {
+        for( PCB_FIELD* field : footprint->GetFields() )
+            addCollisionTarget( field, visited, targets );
+
+        for( PAD* pad : footprint->Pads() )
+            addCollisionTarget( pad, visited, targets );
+
+        for( BOARD_ITEM* graphic : footprint->GraphicalItems() )
+            addDrawingCollisionTargets( graphic, visited, targets );
+
+        for( ZONE* zone : footprint->Zones() )
+            addCollisionTarget( zone, visited, targets );
+    }
+
+    return targets;
 }
 
 
@@ -213,6 +302,38 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
         }
     };
 
+    std::set<PCB_LAYER_ID> treeLayers;
+
+    for( const ItemCollisionQuery& query : aCtx.Request.queries() )
+    {
+        if( !query.against().empty() )
+            continue;
+
+        std::vector<PCB_LAYER_ID> layers;
+
+        if( !unpackCollisionLayers( query.layers(), layers ) )
+            continue;
+
+        for( PCB_LAYER_ID layer : layers )
+            treeLayers.insert( layer );
+    }
+
+    DRC_RTREE rtree;
+
+    if( !treeLayers.empty() )
+    {
+        for( BOARD_ITEM* item : collectCollisionTargets( board() ) )
+        {
+            for( PCB_LAYER_ID layer : treeLayers )
+            {
+                if( item->GetLayerSet().Contains( layer ) )
+                    rtree.Insert( item, layer, NULL_CONSTRAINT, 0, false, FLASHING::DEFAULT, false );
+            }
+        }
+
+        rtree.Build();
+    }
+
     for( const ItemCollisionQuery& query : aCtx.Request.queries() )
     {
         ItemCollisionResult* result = response.add_results();
@@ -229,7 +350,7 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
         std::vector<PCB_LAYER_ID> layers;
         std::string               layerError;
 
-        if( !unpackCollisionLayers( query.layers(), layers, layerError ) )
+        if( !unpackCollisionLayers( query.layers(), layers, &layerError ) )
         {
             setQueryError( *result, ItemStatusCode::ISC_INVALID_DATA, layerError );
             continue;
@@ -242,10 +363,77 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
         if( !source )
             continue;
 
+        const int effectiveClearance = std::max( 0, UnpackDistance( query.clearance() ) - drcEpsilon );
+
         if( query.against().empty() )
         {
-            // TODO handle whole-board queries
-            setQueryError( *result, ItemStatusCode::ISC_INVALID_DATA, "todo" );
+            struct WHOLE_HIT
+            {
+                size_t       layerOrder;
+                std::string  targetUuid;
+                PCB_LAYER_ID layer;
+                BOARD_ITEM*  target;
+                int          actualDistance;
+                VECTOR2I     position;
+            };
+
+            std::vector<WHOLE_HIT> hits;
+
+            for( size_t layerOrder = 0; layerOrder < layers.size(); ++layerOrder )
+            {
+                PCB_LAYER_ID layer = layers[layerOrder];
+
+                std::shared_ptr<SHAPE> sourceShape =
+                        source->GetEffectiveShape( layer, FLASHING::DEFAULT, NULL_CONSTRAINT );
+
+                if( !sourceShape || sourceShape->IsNull() )
+                    continue;
+
+                auto filter = [&]( const BOARD_ITEM* aTarget ) -> bool
+                {
+                    return !( sourceIsExisting && isSelfOrDescendant( aTarget, source ) );
+                };
+
+                auto visitor = [&]( BOARD_ITEM* aTarget, int aActual, const VECTOR2I& aPos ) -> bool
+                {
+                    hits.push_back( WHOLE_HIT{ .layerOrder = layerOrder,
+                                               .targetUuid = aTarget->m_Uuid.AsStdString(),
+                                               .layer = layer,
+                                               .target = aTarget,
+                                               .actualDistance = aActual,
+                                               .position = aPos } );
+                    return true;
+                };
+
+                std::ignore = rtree.QueryCollidingWithDetails( sourceShape->BBox(), sourceShape.get(), layer,
+                                                               effectiveClearance, filter, visitor );
+            }
+
+            std::ranges::sort( hits,
+                               []( const WHOLE_HIT& aLhs, const WHOLE_HIT& aRhs )
+                               {
+                                   if( aLhs.layerOrder != aRhs.layerOrder )
+                                       return aLhs.layerOrder < aRhs.layerOrder;
+
+                                   return aLhs.targetUuid < aRhs.targetUuid;
+                               } );
+
+            for( const WHOLE_HIT& hit : hits )
+            {
+                ItemCollision* collision = result->add_collisions();
+                collision->mutable_other_item()->set_value( hit.targetUuid );
+
+                FOOTPRINT* parent = hit.target->GetParentFootprint();
+
+                if( parent && parent != hit.target )
+                    collision->mutable_other_parent()->set_value( parent->m_Uuid.AsStdString() );
+
+                collision->set_layer( ToProtoEnum<PCB_LAYER_ID, board::types::BoardLayer>( hit.layer ) );
+                PackDistance( *collision->mutable_actual_distance(), hit.actualDistance );
+                PackVector2( *collision->mutable_position(), hit.position );
+            }
+
+            result->mutable_status()->set_code( ItemStatusCode::ISC_OK );
             continue;
         }
 
@@ -271,8 +459,6 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
                            fmt::format( "target item {} does not exist", missingTarget ) );
             continue;
         }
-
-        const int effectiveClearance = std::max( 0, UnpackDistance( query.clearance() ) - drcEpsilon );
 
         for( PCB_LAYER_ID layer : layers )
         {

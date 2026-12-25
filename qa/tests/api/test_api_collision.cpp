@@ -37,6 +37,8 @@
 
 #include <board.h>
 #include <footprint.h>
+#include <geometry/shape_poly_set.h>
+#include <pad.h>
 #include <pcb_shape.h>
 #include <pcb_track.h>
 #include <settings/settings_manager.h>
@@ -46,6 +48,8 @@ static const std::string TRACK_A_UUID = "10000000-0000-0000-0000-000000000001";
 static const std::string TRACK_B_UUID = "10000000-0000-0000-0000-000000000002";
 static const std::string TRACK_C_UUID = "10000000-0000-0000-0000-000000000003";
 static const std::string FOOTPRINT_UUID = "20000000-0000-0000-0000-000000000001";
+static const std::string PAD_1_UUID = "30000000-0000-0000-0000-000000000001";
+static const std::string PAD_2_UUID = "30000000-0000-0000-0000-000000000002";
 static const std::string MISSING_UUID = "deadbeef-0000-0000-0000-000000000000";
 
 
@@ -145,12 +149,40 @@ static kiapi::board::types::Track makeTrackProto( const VECTOR2I& aStart, const 
 }
 
 
-static FOOTPRINT* addFootprintWithCourtyard( BOARD* aBoard, const std::string& aUuid, const VECTOR2I& aStart,
-                                             const VECTOR2I& aEnd )
+static kiapi::board::commands::ItemCollisionQuery* addProposedQuery(
+        kiapi::board::commands::CheckItemCollisions& aCommand,
+        const kiapi::board::types::Track& aTrack, int64_t aClearanceNm,
+        std::initializer_list<kiapi::board::types::BoardLayer> aLayers,
+        const std::vector<std::string>& aAgainst = {} )
+{
+    kiapi::board::commands::ItemCollisionQuery* query = aCommand.add_queries();
+    BOOST_REQUIRE( query->mutable_item()->mutable_proposed()->PackFrom( aTrack ) );
+    query->mutable_clearance()->set_value_nm( aClearanceNm );
+
+    for( kiapi::board::types::BoardLayer layer : aLayers )
+        query->add_layers( layer );
+
+    for( const std::string& target : aAgainst )
+        query->add_against()->set_value( target );
+
+    return query;
+}
+
+
+static FOOTPRINT* addFootprint( BOARD* aBoard, const std::string& aUuid )
 {
     FOOTPRINT* footprint = new FOOTPRINT( aBoard );
     footprint->SetUuidDirect( KIID( aUuid ) );
     footprint->SetPosition( VECTOR2I( 0, 0 ) );
+    aBoard->Add( footprint );
+    return footprint;
+}
+
+
+static FOOTPRINT* addFootprintWithCourtyard( BOARD* aBoard, const std::string& aUuid,
+                                             const VECTOR2I& aStart, const VECTOR2I& aEnd )
+{
+    FOOTPRINT* footprint = addFootprint( aBoard, aUuid );
 
     PCB_SHAPE* courtyard = new PCB_SHAPE( footprint, SHAPE_T::RECTANGLE );
     courtyard->SetLayer( F_CrtYd );
@@ -158,8 +190,50 @@ static FOOTPRINT* addFootprintWithCourtyard( BOARD* aBoard, const std::string& a
     courtyard->SetEnd( aEnd );
     footprint->Add( courtyard );
 
-    aBoard->Add( footprint );
     return footprint;
+}
+
+
+static PAD* addPad( FOOTPRINT* aFootprint, const std::string& aUuid, const VECTOR2I& aPos,
+                    const VECTOR2I& aSize, PAD_ATTRIB aAttribute, const LSET& aLayers,
+                    const VECTOR2I& aDrill = VECTOR2I( 0, 0 ) )
+{
+    PAD* pad = new PAD( aFootprint );
+    pad->SetUuidDirect( KIID( aUuid ) );
+    pad->SetPadstackMode( PADSTACK::MODE::NORMAL );
+    pad->SetAttribute( aAttribute );
+    pad->SetShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::CIRCLE );
+    pad->SetSize( PADSTACK::ALL_LAYERS, aSize );
+    pad->SetDrillSize( aDrill );
+    pad->SetLayerSet( aLayers );
+    pad->SetPosition( aPos );
+    aFootprint->Add( pad );
+    return pad;
+}
+
+
+static PAD* addCustomPad( FOOTPRINT* aFootprint, const std::string& aUuid, const VECTOR2I& aPos )
+{
+    PAD* pad = new PAD( aFootprint );
+    pad->SetUuidDirect( KIID( aUuid ) );
+    pad->SetPadstackMode( PADSTACK::MODE::NORMAL );
+    pad->SetAttribute( PAD_ATTRIB::SMD );
+    pad->SetLayerSet( LSET( { F_Cu } ) );
+    pad->SetAnchorPadShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::CIRCLE );
+    pad->SetShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::CUSTOM );
+    pad->SetSize( PADSTACK::ALL_LAYERS, VECTOR2I( mm( 0.4 ), mm( 0.4 ) ) );
+    pad->SetPosition( aPos );
+
+    SHAPE_POLY_SET primitive;
+    primitive.NewOutline();
+    primitive.Append( -mm( 0.2 ), -mm( 0.6 ) );
+    primitive.Append(  mm( 0.2 ), -mm( 0.6 ) );
+    primitive.Append(  mm( 0.2 ), -mm( 0.4 ) );
+    primitive.Append( -mm( 0.2 ), -mm( 0.4 ) );
+    pad->AddPrimitivePoly( PADSTACK::ALL_LAYERS, primitive, 0, true );
+
+    aFootprint->Add( pad );
+    return pad;
 }
 
 
@@ -416,9 +490,255 @@ BOOST_FIXTURE_TEST_CASE( EmptyBatchReturnsEmptyResponse, API_COLLISION_FIXTURE )
 
     API_HANDLER_PCB handler( m_context );
 
-    kiapi::board::commands::CheckItemCollisions    command = makeCollisionCommand();
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
     kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
     BOOST_CHECK_EQUAL( response.results_size(), 0 );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( WholeBoardReportsLeafItemAndFootprintParent, API_COLLISION_FIXTURE )
+{
+    BOARD*     board = createBoard();
+    FOOTPRINT* footprint = addFootprint( board, FOOTPRINT_UUID );
+    addPad( footprint, PAD_1_UUID, VECTOR2I( 0, 0 ), VECTOR2I( mm( 2 ), mm( 2 ) ), PAD_ATTRIB::SMD, LSET( { F_Cu } ) );
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::types::Track proposed =
+            makeTrackProto( VECTOR2I( -mm( 2 ), 0 ), VECTOR2I( mm( 2 ), 0 ), mm( 0.2 ), kiapi::board::types::BL_F_Cu );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+    addProposedQuery( command, proposed, 0, { kiapi::board::types::BL_F_Cu } );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_REQUIRE_EQUAL( response.results( 0 ).collisions_size(), 1 );
+
+    const kiapi::board::commands::ItemCollision& collision = response.results( 0 ).collisions( 0 );
+    BOOST_CHECK_EQUAL( collision.other_item().value(), PAD_1_UUID );
+    BOOST_CHECK_EQUAL( collision.other_parent().value(), FOOTPRINT_UUID );
+    BOOST_CHECK_EQUAL( collision.layer(), kiapi::board::types::BL_F_Cu );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( WholeBoardSkipsSourceAndDescendants, API_COLLISION_FIXTURE )
+{
+    BOARD*     board = createBoard();
+    FOOTPRINT* footprint =
+            addFootprintWithCourtyard( board, FOOTPRINT_UUID, VECTOR2I( 0, 0 ), VECTOR2I( mm( 4 ), mm( 4 ) ) );
+    addPad( footprint, PAD_1_UUID, VECTOR2I( 0, 0 ), VECTOR2I( mm( 2 ), mm( 2 ) ), PAD_ATTRIB::SMD, LSET( { F_Cu } ) );
+    addTrack( board, TRACK_B_UUID, VECTOR2I( -mm( 1 ), 0 ), VECTOR2I( mm( 5 ), 0 ), mm( 0.2 ), F_Cu );
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+    addExistingQuery(
+            command, FOOTPRINT_UUID, 0,
+            { kiapi::board::types::BL_F_Cu, kiapi::board::types::BL_F_CrtYd, kiapi::board::types::BL_F_SilkS } );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_REQUIRE_EQUAL( response.results( 0 ).collisions_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).collisions( 0 ).other_item().value(), TRACK_B_UUID );
+    BOOST_CHECK_EQUAL( response.results( 0 ).collisions( 0 ).layer(), kiapi::board::types::BL_F_Cu );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( WholeBoardFiltersTargetsByLayer, API_COLLISION_FIXTURE )
+{
+    BOARD* board = createBoard();
+    addFootprintWithCourtyard( board, FOOTPRINT_UUID, VECTOR2I( 0, 0 ), VECTOR2I( mm( 4 ), mm( 4 ) ) );
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::types::Track proposed = makeTrackProto( VECTOR2I( mm( 2 ), -mm( 1 ) ), VECTOR2I( mm( 2 ), mm( 5 ) ),
+                                                          mm( 0.2 ), kiapi::board::types::BL_F_Cu );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+    addProposedQuery( command, proposed, 0, { kiapi::board::types::BL_F_Cu } );
+    addProposedQuery( command, proposed, 0, { kiapi::board::types::BL_F_CrtYd }, { FOOTPRINT_UUID } );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 2 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_CHECK_EQUAL( response.results( 0 ).collisions_size(), 0 );
+    BOOST_CHECK_EQUAL( response.results( 1 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_REQUIRE_EQUAL( response.results( 1 ).collisions_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 1 ).collisions( 0 ).other_item().value(), FOOTPRINT_UUID );
+    BOOST_CHECK_EQUAL( response.results( 1 ).collisions( 0 ).layer(), kiapi::board::types::BL_F_CrtYd );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( ProposedCandidatesAreIndependent, API_COLLISION_FIXTURE )
+{
+    BOARD* board = createBoard();
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::types::Track proposed =
+            makeTrackProto( VECTOR2I( 0, 0 ), VECTOR2I( mm( 10 ), 0 ), mm( 0.2 ), kiapi::board::types::BL_F_Cu );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+    addProposedQuery( command, proposed, 0, { kiapi::board::types::BL_F_Cu } );
+    addProposedQuery( command, proposed, 0, { kiapi::board::types::BL_F_Cu } );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 2 );
+
+    for( int i = 0; i < 2; ++i )
+    {
+        BOOST_CHECK_EQUAL( response.results( i ).status().code(), kiapi::common::commands::ISC_OK );
+        BOOST_CHECK_EQUAL( response.results( i ).collisions_size(), 0 );
+    }
+
+    BOOST_CHECK( board->Tracks().empty() );
+    BOOST_CHECK( board->Footprints().empty() );
+    BOOST_CHECK( board->Drawings().empty() );
+    BOOST_CHECK( board->Zones().empty() );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( MultiLayerResultsAreUniqueAndSorted, API_COLLISION_FIXTURE )
+{
+    BOARD*     board = createBoard();
+    FOOTPRINT* footprint = addFootprint( board, FOOTPRINT_UUID );
+    addPad( footprint, PAD_1_UUID, VECTOR2I( mm( 2 ), 0 ), VECTOR2I( mm( 2 ), mm( 2 ) ), PAD_ATTRIB::PTH,
+            LSET( { F_Cu, B_Cu } ), VECTOR2I( mm( 0.5 ), mm( 0.5 ) ) );
+    addPad( footprint, PAD_2_UUID, VECTOR2I( mm( 6 ), 0 ), VECTOR2I( mm( 2 ), mm( 2 ) ), PAD_ATTRIB::PTH,
+            LSET( { F_Cu, B_Cu } ), VECTOR2I( mm( 0.5 ), mm( 0.5 ) ) );
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::types::Track proposed =
+            makeTrackProto( VECTOR2I( 0, 0 ), VECTOR2I( mm( 10 ), 0 ), mm( 0.2 ), kiapi::board::types::BL_F_Cu );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+    addProposedQuery( command, proposed, 0,
+                      { kiapi::board::types::BL_B_Cu, kiapi::board::types::BL_F_Cu, kiapi::board::types::BL_B_Cu } );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_REQUIRE_EQUAL( response.results( 0 ).collisions_size(), 4 );
+
+    const auto& collisions = response.results( 0 ).collisions();
+    BOOST_CHECK_EQUAL( collisions.Get( 0 ).layer(), kiapi::board::types::BL_B_Cu );
+    BOOST_CHECK_EQUAL( collisions.Get( 0 ).other_item().value(), PAD_1_UUID );
+    BOOST_CHECK_EQUAL( collisions.Get( 1 ).layer(), kiapi::board::types::BL_B_Cu );
+    BOOST_CHECK_EQUAL( collisions.Get( 1 ).other_item().value(), PAD_2_UUID );
+    BOOST_CHECK_EQUAL( collisions.Get( 2 ).layer(), kiapi::board::types::BL_F_Cu );
+    BOOST_CHECK_EQUAL( collisions.Get( 2 ).other_item().value(), PAD_1_UUID );
+    BOOST_CHECK_EQUAL( collisions.Get( 3 ).layer(), kiapi::board::types::BL_F_Cu );
+    BOOST_CHECK_EQUAL( collisions.Get( 3 ).other_item().value(), PAD_2_UUID );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( CompoundTargetReportsMinimumActualDistance, API_COLLISION_FIXTURE )
+{
+    BOARD*     board = createBoard();
+    FOOTPRINT* footprint = addFootprint( board, FOOTPRINT_UUID );
+    addCustomPad( footprint, PAD_1_UUID, VECTOR2I( mm( 2 ), mm( 1 ) ) );
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::types::Track proposed =
+            makeTrackProto( VECTOR2I( 0, 0 ), VECTOR2I( mm( 4 ), 0 ), mm( 0.2 ), kiapi::board::types::BL_F_Cu );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+    addProposedQuery( command, proposed, mm( 1 ), { kiapi::board::types::BL_F_Cu } );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_REQUIRE_EQUAL( response.results( 0 ).collisions_size(), 1 );
+
+    const kiapi::board::commands::ItemCollision& collision = response.results( 0 ).collisions( 0 );
+    BOOST_CHECK_EQUAL( collision.other_item().value(), PAD_1_UUID );
+    BOOST_CHECK_EQUAL( collision.actual_distance().value_nm(), mm( 0.3 ) );
+    BOOST_CHECK( collision.has_position() );
+    BOOST_CHECK_GE( collision.position().x_nm(), mm( 1.8 ) );
+    BOOST_CHECK_LE( collision.position().x_nm(), mm( 2.2 ) );
+    BOOST_CHECK( collision.position().y_nm() == mm( 0.1 ) || collision.position().y_nm() == mm( 0.4 ) );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( HundredCandidateBatch, API_COLLISION_FIXTURE )
+{
+    BOARD* board = createBoard();
+    addTrack( board, TRACK_A_UUID, VECTOR2I( 0, 0 ), VECTOR2I( mm( 10 ), 0 ), mm( 0.2 ), F_Cu );
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+
+    for( int i = 0; i < 100; ++i )
+    {
+        const int64_t x = mm( 1.0 + ( i / 2 ) * 0.1 );
+
+        kiapi::board::types::Track proposed;
+
+        if( i % 2 == 0 )
+        {
+            proposed = makeTrackProto( VECTOR2I( x, -mm( 1 ) ), VECTOR2I( x, mm( 1 ) ), mm( 0.2 ),
+                                       kiapi::board::types::BL_F_Cu );
+        }
+        else
+        {
+            proposed = makeTrackProto( VECTOR2I( x, mm( 5 ) ), VECTOR2I( x, mm( 7 ) ), mm( 0.2 ),
+                                       kiapi::board::types::BL_F_Cu );
+        }
+
+        addProposedQuery( command, proposed, 0, { kiapi::board::types::BL_F_Cu } );
+    }
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 100 );
+
+    for( int i = 0; i < 100; ++i )
+    {
+        BOOST_CHECK_EQUAL( response.results( i ).status().code(), kiapi::common::commands::ISC_OK );
+
+        if( i % 2 == 0 )
+        {
+            BOOST_REQUIRE_EQUAL( response.results( i ).collisions_size(), 1 );
+            BOOST_CHECK_EQUAL( response.results( i ).collisions( 0 ).other_item().value(), TRACK_A_UUID );
+        }
+        else
+        {
+            BOOST_CHECK_EQUAL( response.results( i ).collisions_size(), 0 );
+        }
+    }
+
+    BOOST_CHECK_EQUAL( board->Tracks().size(), 1 );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( ZeroClearanceWholeBoardIntersection, API_COLLISION_FIXTURE )
+{
+    BOARD* board = createBoard();
+    addTrack( board, TRACK_A_UUID, VECTOR2I( 0, 0 ), VECTOR2I( mm( 10 ), 0 ), mm( 0.2 ), F_Cu );
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+
+    kiapi::board::types::Track crossing = makeTrackProto( VECTOR2I( mm( 5 ), -mm( 1 ) ), VECTOR2I( mm( 5 ), mm( 1 ) ),
+                                                          mm( 0.2 ), kiapi::board::types::BL_F_Cu );
+    addProposedQuery( command, crossing, 0, { kiapi::board::types::BL_F_Cu } );
+
+    kiapi::board::types::Track disjoint = makeTrackProto( VECTOR2I( 0, mm( 1 ) ), VECTOR2I( mm( 10 ), mm( 1 ) ),
+                                                          mm( 0.2 ), kiapi::board::types::BL_F_Cu );
+    addProposedQuery( command, disjoint, 0, { kiapi::board::types::BL_F_Cu } );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 2 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_REQUIRE_EQUAL( response.results( 0 ).collisions_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).collisions( 0 ).other_item().value(), TRACK_A_UUID );
+    BOOST_CHECK_EQUAL( response.results( 1 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_CHECK_EQUAL( response.results( 1 ).collisions_size(), 0 );
 }
 
 

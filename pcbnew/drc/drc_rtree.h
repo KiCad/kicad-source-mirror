@@ -92,9 +92,11 @@ public:
      * Items are staged into per-layer builders; call Build() to finalize.
      */
     void Insert( BOARD_ITEM* aItem, PCB_LAYER_ID aLayer, DRC_CONSTRAINT_T aConstraintType,
-                 int aWorstClearance = 0, bool aAtomicTables = false, FLASHING aFlash = FLASHING::DEFAULT )
+                 int aWorstClearance = 0, bool aAtomicTables = false, FLASHING aFlash = FLASHING::DEFAULT,
+                 bool aIncludeHoles = true )
     {
-        Insert( aItem, aLayer, aLayer, aConstraintType, aWorstClearance, aAtomicTables, aFlash );
+        Insert( aItem, aLayer, aLayer, aConstraintType, aWorstClearance, aAtomicTables, aFlash,
+                aIncludeHoles );
     }
 
     /**
@@ -103,7 +105,7 @@ public:
      */
     void Insert( BOARD_ITEM* aItem, PCB_LAYER_ID aRefLayer, PCB_LAYER_ID aTargetLayer,
                  DRC_CONSTRAINT_T aConstraintType, int aWorstClearance, bool aAtomicTables = false,
-                 FLASHING aFlash = FLASHING::DEFAULT )
+                 FLASHING aFlash = FLASHING::DEFAULT, bool aIncludeHoles = true )
     {
         wxCHECK( aTargetLayer != UNDEFINED_LAYER, /* void */ );
         wxCHECK_MSG( !m_tree.count( aTargetLayer ), /* void */, wxT( "Insert after Build() is silently wrong" ) );
@@ -145,7 +147,7 @@ public:
             m_count++;
         }
 
-        if( aItem->Type() == PCB_PAD_T && aItem->HasHole() )
+        if( aIncludeHoles && aItem->Type() == PCB_PAD_T && aItem->HasHole() )
         {
             std::shared_ptr<SHAPE_SEGMENT> hole = aItem->GetEffectiveHoleShape();
             BOX2I                          bbox = hole->BBox();
@@ -379,6 +381,93 @@ public:
 
         if( auto it = m_tree.find( aTargetLayer ); it != m_tree.end() )
             it->second.Search( min, max, visit );
+
+        return count;
+    }
+
+    /**
+     * Find colliding targets on a layer and return one minimum-distance hit per target.
+     *
+     * Compound and subshape entries belonging to the same parent item are collapsed into one
+     * result carrying the smallest actual distance and its corresponding position.  The filter
+     * is invoked at most once per target, and the visitor is invoked once per unique colliding
+     * target after the search completes.
+     *
+     * @return the number of unique colliding targets.
+     */
+    int QueryCollidingWithDetails( const BOX2I& aRefBBox, const SHAPE* aRefShape, PCB_LAYER_ID aTargetLayer,
+                                   int aClearance, std::function<bool( BOARD_ITEM* )> aFilter,
+                                   std::function<bool( BOARD_ITEM*, int, const VECTOR2I& )> aVisitor ) const
+    {
+        wxCHECK( aRefShape, 0 );
+
+        BOX2I box = aRefBBox;
+        box.Inflate( aClearance );
+
+        int min[2] = { box.GetX(), box.GetY() };
+        int max[2] = { box.GetRight(), box.GetBottom() };
+
+        struct TARGET_HIT
+        {
+            int      distance;
+            VECTOR2I position;
+        };
+
+        std::vector<BOARD_ITEM*>                    targetOrder;
+        std::unordered_map<BOARD_ITEM*, TARGET_HIT> hits;
+        std::unordered_map<BOARD_ITEM*, bool>       filterResults;
+
+        auto visit = [&]( ITEM_WITH_SHAPE* aItem ) -> bool
+        {
+            auto [filterIt, filterInserted] = filterResults.emplace( aItem->parent, false );
+
+            if( filterInserted )
+                filterIt->second = aFilter && !aFilter( aItem->parent );
+
+            if( filterIt->second )
+                return true;
+
+            wxCHECK( aItem->shape, false );
+
+            int      actual = 0;
+            VECTOR2I position;
+
+            if( !aRefShape->Collide( aItem->shape, aClearance, &actual, &position ) )
+                return true;
+
+            actual = std::max( 0, actual );
+
+            auto [hitIt, hitInserted] =
+                    hits.emplace( aItem->parent, TARGET_HIT{ .distance = actual, .position = position } );
+
+            if( hitInserted )
+            {
+                targetOrder.push_back( aItem->parent );
+            }
+            else if( actual < hitIt->second.distance )
+            {
+                hitIt->second.distance = actual;
+                hitIt->second.position = position;
+            }
+
+            return true;
+        };
+
+        if( auto it = m_tree.find( aTargetLayer ); it != m_tree.end() )
+            it->second.Search( min, max, visit );
+
+        const int count = static_cast<int>( targetOrder.size() );
+
+        if( aVisitor )
+        {
+            for( BOARD_ITEM* target : targetOrder )
+            {
+                const TARGET_HIT& hit = hits.at( target );
+
+                if( !aVisitor( target, hit.distance, hit.position ) )
+                    break;
+            }
+        }
 
         return count;
     }
