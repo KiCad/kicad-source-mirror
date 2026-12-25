@@ -46,7 +46,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-19 23:51+0000\n"
+"PO-Revision-Date: 2026-12-26 03:51+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/v10/zh_Hans/>\n"
@@ -2740,7 +2740,7 @@ msgstr "保留当前文件原样，并丢弃自动保存的版本。"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:38
 msgid "Keep Both"
-msgstr "保留两者"
+msgstr "两者都保留"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:39
 msgid ""
@@ -20859,12 +20859,9 @@ msgid "Show Field Name"
 msgstr "显示字段名称"
 
 #: eeschema/sch_footprint_field_reconciler.cpp:85
-#, fuzzy, c-format
+#, c-format
 msgid "Re-linked %d imported footprint assignment(s) to library '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已将 %d 个导入的封装分配重新关联到库 '%s'。"
 
 #: eeschema/sch_group.cpp:349 pcbnew/pcb_group.cpp:429
 #, c-format
@@ -28281,12 +28278,8 @@ msgid "Excl. Board"
 msgstr "不在电路板中绘制"
 
 #: eeschema/widgets/search_handlers.cpp:169
-#, fuzzy
 msgid "Excl. Pos Files"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "从坐标文件中移除"
 
 #: eeschema/widgets/search_handlers.cpp:481
 msgid "Hierarchical"
@@ -46063,9 +46056,8 @@ msgid "Sort via sizes by increasing diameter, then hole"
 msgstr ""
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:138
-#, fuzzy
 msgid "Delete the selected via sizes"
-msgstr "删除所选项"
+msgstr "删除所选的过孔尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:152
 msgid "Differential Pairs"
@@ -46307,9 +46299,8 @@ msgid "Thermal spoke width cannot be smaller than the minimum width."
 msgstr "散热引线宽度不能小于最小宽度。"
 
 #: pcbnew/dialogs/panel_zone_properties.cpp:480
-#, fuzzy
 msgid "All zone layers already overridden."
-msgstr "所有填充区板层均已覆写。"
+msgstr "已覆写所有填充区层的设置。"
 
 #: pcbnew/dialogs/panel_zone_properties.cpp:503
 msgid "<no net> will result in an isolated copper island."
@@ -47309,12 +47300,9 @@ msgid "(%s min annular width %s; actual %s)"
 msgstr "(%s 最小孔环宽度 %s; 实际 %s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:346
-#, fuzzy, c-format
+#, c-format
 msgid "(%s min annular width %s; actual %s on %s)"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "(%1$s 最小孔环宽度 %2$s; %4$s 上实际 %3$s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:356
 #, c-format
@@ -49460,12 +49448,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/footprint_import_reconciler.cpp:346
-#, fuzzy, c-format
+#, c-format
 msgid "Could not publish imported footprint cache to '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法将导入的封装缓存发布到 '%s'。"
 
 #: pcbnew/footprint_import_reconciler.cpp:369
 msgid "Cannot register imported footprint cache: no project library table."
@@ -51305,12 +51290,8 @@ msgid "Arrow Length"
 msgstr "箭头长度"
 
 #: pcbnew/pcb_dimension.cpp:1980
-#, fuzzy
 msgid "Extension Line Offset"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "尺寸界线偏移"
 
 #: pcbnew/pcb_dimension.cpp:1988
 msgid "Text Position"
@@ -51698,14 +51679,13 @@ msgid "Loading rules..."
 msgstr "正在加载规则..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3246
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Altium rule '%s' applies to netclass '%s', which this board does not define. "
 "Its constraint is not imported."
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+"Altium 规则 '%s' 适用于网络类 '%s', 但此电路板未定义该网络类。未导入此规则的"
+"约束。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3264
 msgid "Loading board regions..."
@@ -58421,12 +58401,8 @@ msgid "Apply design block layout to %d group(s)"
 msgstr "将设计图块布局应用到 %d 个分组"
 
 #: pcbnew/tools/pcb_control.cpp:1822
-#, fuzzy
 msgid "Copied copper has no net assigned. Assign nets to connect it."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "复制的铜箔未分配网络。请为其分配网络以便其可被连接。"
 
 #: pcbnew/tools/pcb_control.cpp:1834
 #, c-format
