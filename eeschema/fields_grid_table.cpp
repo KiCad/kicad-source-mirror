@@ -58,6 +58,12 @@ enum
 
 wxString BuildFootprintChooserSymbolNetlist( const LIB_SYMBOL* aSymbol )
 {
+    return BuildFootprintChooserSymbolNetlist( aSymbol, aSymbol ? aSymbol->GetFPFilters() : wxArrayString() );
+}
+
+
+wxString BuildFootprintChooserSymbolNetlist( const LIB_SYMBOL* aSymbol, const wxArrayString& aFPFilters )
+{
     /*
      * Symbol netlist format:
      *   pinNumber pinName <tab> pinNumber pinName...
@@ -94,13 +100,8 @@ wxString BuildFootprintChooserSymbolNetlist( const LIB_SYMBOL* aSymbol )
 
     netlist << wxS( "\r" );
 
-    if( aSymbol )
-    {
-        wxArrayString fpFilters = aSymbol->GetFPFilters();
-
-        if( !fpFilters.IsEmpty() )
-            netlist << EscapeString( wxJoin( fpFilters, ' ' ), CTX_LINE );
-    }
+    if( !aFPFilters.IsEmpty() )
+        netlist << EscapeString( wxJoin( aFPFilters, ' ' ), CTX_LINE );
 
     netlist << wxS( "\r" );
 
@@ -164,14 +165,13 @@ std::vector<SCH_FIELD> GetSheetFieldsForEditing( const SCH_SHEET& aSheet )
 }
 
 
-FIELDS_GRID_TABLE::FIELDS_GRID_TABLE( DIALOG_SHIM* aDialog, SCH_BASE_FRAME* aFrame, WX_GRID* aGrid,
-                                      LIB_SYMBOL* aSymbol, std::vector<EMBEDDED_FILES*>& aFilesStack ) :
+FIELDS_GRID_TABLE::FIELDS_GRID_TABLE( DIALOG_SHIM* aDialog, SCH_BASE_FRAME* aFrame, WX_GRID* aGrid, LIB_SYMBOL* aSymbol,
+                                      std::vector<EMBEDDED_FILES*>& aFilesStack ) :
         m_frame( aFrame ),
         m_dialog( aDialog ),
         m_parentType( LIB_SYMBOL_T ),
         m_part( aSymbol ),
         m_filesStack( aFilesStack ),
-        m_symbolNetlist( BuildFootprintChooserSymbolNetlist( aSymbol ) ),
         m_fieldNameValidator( FIELD_T::USER ),
         m_referenceValidator( FIELD_T::REFERENCE ),
         m_valueValidator( FIELD_T::VALUE ),
@@ -183,15 +183,13 @@ FIELDS_GRID_TABLE::FIELDS_GRID_TABLE( DIALOG_SHIM* aDialog, SCH_BASE_FRAME* aFra
 }
 
 
-FIELDS_GRID_TABLE::FIELDS_GRID_TABLE( DIALOG_SHIM* aDialog, SCH_EDIT_FRAME* aFrame, WX_GRID* aGrid,
-                                      SCH_SYMBOL* aSymbol, LIB_SYMBOL* aPart,
-                                      std::vector<EMBEDDED_FILES*>& aFilesStack ) :
+FIELDS_GRID_TABLE::FIELDS_GRID_TABLE( DIALOG_SHIM* aDialog, SCH_EDIT_FRAME* aFrame, WX_GRID* aGrid, SCH_SYMBOL* aSymbol,
+                                      LIB_SYMBOL* aPart, std::vector<EMBEDDED_FILES*>& aFilesStack ) :
         m_frame( aFrame ),
         m_dialog( aDialog ),
         m_parentType( SCH_SYMBOL_T ),
         m_part( aPart ),
         m_filesStack( aFilesStack ),
-        m_symbolNetlist( BuildFootprintChooserSymbolNetlist( aSymbol->GetLibSymbolRef().get() ) ),
         m_fieldNameValidator( FIELD_T::USER ),
         m_referenceValidator( FIELD_T::REFERENCE ),
         m_valueValidator( FIELD_T::VALUE ),
@@ -305,7 +303,10 @@ void FIELDS_GRID_TABLE::initGrid( WX_GRID* aGrid )
             m_dialog,
             [this]( int )
             {
-                return m_symbolNetlist;
+                if( m_fpFilterProvider )
+                    return BuildFootprintChooserSymbolNetlist( m_part, m_fpFilterProvider() );
+
+                return BuildFootprintChooserSymbolNetlist( m_part );
             } );
     fpIdEditor->SetValidator( m_nonUrlValidator );
     m_footprintAttr->SetEditor( fpIdEditor );

@@ -35,6 +35,7 @@ class SCH_SHEET;
 
 
 wxString BuildFootprintChooserSymbolNetlist( const LIB_SYMBOL* aSymbol );
+wxString BuildFootprintChooserSymbolNetlist( const LIB_SYMBOL* aSymbol, const wxArrayString& aFPFilters );
 wxString BuildFootprintChooserSymbolNetlist( const std::vector<LIB_SYMBOL*>& aSymbols );
 
 
@@ -133,6 +134,13 @@ public:
 
     wxString ResolveUriTextVars( int aRow, const wxString& aUri );
 
+    /// Supply the filters the footprint chooser opens with, for a dialog that edits them
+    /// before they reach the symbol.
+    void SetFootprintFilterProvider( std::function<wxArrayString()> aProvider )
+    {
+        m_fpFilterProvider = std::move( aProvider );
+    }
+
     /**
      * Append a row for an ancestor field the symbol does not define.
      */
@@ -179,13 +187,13 @@ protected:
     SCH_FIELD& getField( int aRow );
 
 private:
-    SCH_BASE_FRAME*               m_frame;
-    DIALOG_SHIM*                  m_dialog;
-    KICAD_T                       m_parentType;
-    LIB_SYMBOL*                   m_part;
-    std::vector<EMBEDDED_FILES*>& m_filesStack;
-    wxString                      m_symbolNetlist;
-    wxString                      m_curdir;
+    SCH_BASE_FRAME*                m_frame;
+    DIALOG_SHIM*                   m_dialog;
+    KICAD_T                        m_parentType;
+    LIB_SYMBOL*                    m_part;
+    std::vector<EMBEDDED_FILES*>&  m_filesStack;
+    std::function<wxArrayString()> m_fpFilterProvider;
+    wxString                       m_curdir;
 
     FIELD_VALIDATOR   m_fieldNameValidator;
     FIELD_VALIDATOR   m_referenceValidator;
