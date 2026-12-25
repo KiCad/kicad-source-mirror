@@ -1590,6 +1590,10 @@ void SCH_MOVE_TOOL::startMoveOperation( SCH_SELECTION& aSelection, SCH_COMMIT* a
         {
             // User does not want to warp the mouse
             m_cursor = getViewControls()->GetCursorPosition( true );
+
+            // A group mirrors about its handle, which must not be left where it was selected
+            if( aSelection.HasType( SCH_GROUP_T ) )
+                aSelection.SetReferencePoint( m_cursor );
         }
     }
 

@@ -326,10 +326,16 @@ void SCH_TABLE::MirrorVertically( int aCenter )
 
 void SCH_TABLE::Rotate( const VECTOR2I& aCenter, bool aRotateCCW )
 {
+    VECTOR2I center = GetCenter();
+    RotatePoint( center, aCenter, aRotateCCW ? ANGLE_90 : ANGLE_270 );
+
     for( SCH_TABLECELL* cell : m_cells )
         cell->Rotate( aCenter, aRotateCCW );
 
     Normalize();
+
+    // Normalizing lays the cells out again from the first one, which shifts the table
+    Move( center - GetCenter() );
 }
 
 

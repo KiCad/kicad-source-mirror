@@ -997,6 +997,32 @@ const std::vector<KICAD_T> SCH_EDIT_TOOL::SwappableItems = {
 };
 
 
+/// The selection with each group replaced by its members
+static SCH_SELECTION ungroupedSelection( const SCH_SELECTION& aSelection )
+{
+    SCH_SELECTION items;
+
+    for( EDA_ITEM* item : aSelection )
+    {
+        if( item->Type() != SCH_GROUP_T )
+        {
+            items.Add( item );
+            continue;
+        }
+
+        static_cast<SCH_GROUP*>( item )->RunOnChildren(
+                [&]( SCH_ITEM* aChild )
+                {
+                    if( aChild->Type() != SCH_GROUP_T )
+                        items.Add( aChild );
+                },
+                RECURSE_MODE::RECURSE );
+    }
+
+    return items;
+}
+
+
 int SCH_EDIT_TOOL::Rotate( const TOOL_EVENT& aEvent )
 {
     bool           clockwise = ( aEvent.Matches( SCH_ACTIONS::rotateCW.MakeEvent() ) );
@@ -1055,7 +1081,10 @@ int SCH_EDIT_TOOL::Rotate( const TOOL_EVENT& aEvent )
     if( head && head->IsMoving() )
         moving = true;
 
-    if( principalItemCount == 1 )
+    // A group has no anchor of its own, so it rotates like the items it holds
+    bool singleItem = principalItemCount == 1 && head->Type() != SCH_GROUP_T;
+
+    if( singleItem )
     {
         if( moving && selection.HasReferencePoint() )
             rotPoint = selection.GetReferencePoint();
@@ -1156,19 +1185,6 @@ int SCH_EDIT_TOOL::Rotate( const TOOL_EVENT& aEvent )
 
             break;
 
-        case SCH_GROUP_T:
-        {
-            // Rotate the group on itself. Groups do not have an anchor point.
-            SCH_GROUP* group = static_cast<SCH_GROUP*>( head );
-            rotPoint = m_frame->GetNearestHalfGridPosition( group->GetPosition() );
-
-            group->Rotate( rotPoint, !clockwise );
-
-            group->Move( rotPoint - m_frame->GetNearestHalfGridPosition( group->GetPosition() ) );
-
-            break;
-        }
-
         case SCH_TABLE_T:
         {
             // Rotate the table on itself. Tables do not have an anchor point.
@@ -1213,7 +1229,7 @@ int SCH_EDIT_TOOL::Rotate( const TOOL_EVENT& aEvent )
         if( moving && selection.HasReferencePoint() )
             rotPoint = selection.GetReferencePoint();
         else
-            rotPoint = m_frame->GetNearestHalfGridPosition( selection.GetCenter() );
+            rotPoint = m_frame->GetNearestHalfGridPosition( ungroupedSelection( selection ).GetCenter() );
     }
 
     for( EDA_ITEM* edaItem : selection )
@@ -1222,7 +1238,7 @@ int SCH_EDIT_TOOL::Rotate( const TOOL_EVENT& aEvent )
 
         // We've already rotated the user selected item if there was only one.  We're just
         // here to rotate the ends of wires that were attached to it.
-        if( principalItemCount == 1 && !item->HasFlag( SELECTED_BY_DRAG ) )
+        if( singleItem && !item->HasFlag( SELECTED_BY_DRAG ) )
             continue;
 
         if( !moving )
@@ -1267,16 +1283,6 @@ int SCH_EDIT_TOOL::Rotate( const TOOL_EVENT& aEvent )
                 // Now that we're moving a field, they're no longer autoplaced.
                 static_cast<SCH_ITEM*>( field->GetParent() )->SetFieldsAutoplaced( AUTOPLACE_NONE );
             }
-        }
-        else if( item->Type() == SCH_TABLE_T )
-        {
-            SCH_TABLE* table = static_cast<SCH_TABLE*>( item );
-            VECTOR2I   beforeCenter = table->GetCenter();
-
-            table->Rotate( rotPoint, !clockwise );
-            RotatePoint( beforeCenter, rotPoint, clockwise ? -ANGLE_90 : ANGLE_90 );
-
-            table->Move( beforeCenter - table->GetCenter() );
         }
         else if( item->Type() == SCH_SHEET_T )
         {
@@ -1374,7 +1380,7 @@ int SCH_EDIT_TOOL::Mirror( const TOOL_EVENT& aEvent )
     if( !commit )
         commit = &localCommit;
 
-    if( selection.GetSize() == 1 )
+    if( selection.GetSize() == 1 && item->Type() != SCH_GROUP_T )
     {
         if( !moving )
             commit->Modify( item, screen, RECURSE_MODE::RECURSE );
@@ -1478,9 +1484,15 @@ int SCH_EDIT_TOOL::Mirror( const TOOL_EVENT& aEvent )
         connections = item->IsConnectable();
         m_frame->UpdateItem( item, false, true );
     }
-    else if( selection.GetSize() > 1 )
+    else
     {
-        VECTOR2I mirrorPoint = m_frame->GetNearestHalfGridPosition( selection.GetCenter() );
+        VECTOR2I mirrorPoint;
+
+        // A grabbed group stays on the cursor
+        if( moving && selection.HasReferencePoint() && selection.HasType( SCH_GROUP_T ) )
+            mirrorPoint = selection.GetReferencePoint();
+        else
+            mirrorPoint = m_frame->GetNearestHalfGridPosition( ungroupedSelection( selection ).GetCenter() );
 
         for( EDA_ITEM* edaItem : selection )
         {
