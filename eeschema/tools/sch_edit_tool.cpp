@@ -24,6 +24,7 @@
 #include <kiway.h>
 #include <tool/action_manager.h>
 #include <tool/picker_tool.h>
+#include <tools/ee_grid_helper.h>
 #include <tools/sch_edit_tool.h>
 #include <tools/sch_inspection_tool.h>
 #include <tools/sch_line_wire_bus_tool.h>
@@ -1023,6 +1024,45 @@ static SCH_SELECTION ungroupedSelection( const SCH_SELECTION& aSelection )
 }
 
 
+/// Half step point near aCenter which keeps the items on grid when mirrored about it,
+/// or when turned about it in the direction of aTurnClockwise
+static VECTOR2I gridCenter( TOOL_MANAGER* aToolMgr, const SCH_SELECTION& aItems, const VECTOR2I& aCenter,
+                            std::optional<bool> aTurnClockwise = std::nullopt )
+{
+    SCH_SELECTION connectable;
+
+    for( EDA_ITEM* item : aItems )
+    {
+        if( static_cast<SCH_ITEM*>( item )->IsConnectable() )
+            connectable.Add( item );
+    }
+
+    // A coarser text or graphic grid must not take connections off theirs
+    EE_GRID_HELPER       grid( aToolMgr );
+    const SCH_SELECTION& gridItems = connectable.Empty() ? aItems : connectable;
+    VECTOR2D             halfGrid = grid.GetGridSize( grid.GetSelectionGrid( gridItems ) ) / 2.0;
+    VECTOR2I             origin = grid.GetOrigin();
+
+    // Ties to even round the same way after a quarter turn, so repeated turns do not walk
+    int x = static_cast<int>( std::nearbyint( ( aCenter.x - origin.x ) / halfGrid.x ) );
+    int y = static_cast<int>( std::nearbyint( ( aCenter.y - origin.y ) / halfGrid.y ) );
+
+    // A turn about the midpoint of a grid edge leaves items half a step off
+    if( aTurnClockwise && ( x + y ) % 2 != 0 )
+    {
+        // The side alternates so that turning again or turning back does not walk the items
+        int step = x % 2 == 0 ? 1 : -1;
+
+        if( *aTurnClockwise )
+            y += step;
+        else
+            x += step;
+    }
+
+    return origin + KiROUND( x * halfGrid.x, y * halfGrid.y );
+}
+
+
 int SCH_EDIT_TOOL::Rotate( const TOOL_EVENT& aEvent )
 {
     bool           clockwise = ( aEvent.Matches( SCH_ACTIONS::rotateCW.MakeEvent() ) );
@@ -1212,7 +1252,7 @@ int SCH_EDIT_TOOL::Rotate( const TOOL_EVENT& aEvent )
 
             noConnects = sheet->GetNoConnects();
 
-            rotPoint = m_frame->GetNearestHalfGridPosition( sheet->GetRotationCenter() );
+            rotPoint = gridCenter( m_toolMgr, selection, sheet->GetRotationCenter(), clockwise );
             sheet->Rotate( rotPoint, !clockwise );
 
             break;
@@ -1226,10 +1266,13 @@ int SCH_EDIT_TOOL::Rotate( const TOOL_EVENT& aEvent )
     }
     else
     {
+        SCH_SELECTION members = ungroupedSelection( selection );
+
         if( moving && selection.HasReferencePoint() )
             rotPoint = selection.GetReferencePoint();
         else
-            rotPoint = m_frame->GetNearestHalfGridPosition( ungroupedSelection( selection ).GetCenter() );
+            rotPoint = gridCenter( m_toolMgr, members, members.GetCenter(), clockwise );
+
     }
 
     for( EDA_ITEM* edaItem : selection )
@@ -1460,7 +1503,7 @@ int SCH_EDIT_TOOL::Mirror( const TOOL_EVENT& aEvent )
             noConnects = sheet->GetNoConnects();
 
             // Mirror the sheet on itself. Sheets do not have a anchor point.
-            VECTOR2I mirrorPoint = m_frame->GetNearestHalfGridPosition( sheet->GetBoundingBox().Centre() );
+            VECTOR2I mirrorPoint = gridCenter( m_toolMgr, selection, sheet->GetBoundingBox().Centre() );
 
             if( vertical )
                 sheet->MirrorVertically( mirrorPoint.y );
@@ -1486,13 +1529,14 @@ int SCH_EDIT_TOOL::Mirror( const TOOL_EVENT& aEvent )
     }
     else
     {
-        VECTOR2I mirrorPoint;
+        SCH_SELECTION members = ungroupedSelection( selection );
+        VECTOR2I      mirrorPoint;
 
         // A grabbed group stays on the cursor
         if( moving && selection.HasReferencePoint() && selection.HasType( SCH_GROUP_T ) )
             mirrorPoint = selection.GetReferencePoint();
         else
-            mirrorPoint = m_frame->GetNearestHalfGridPosition( ungroupedSelection( selection ).GetCenter() );
+            mirrorPoint = gridCenter( m_toolMgr, members, members.GetCenter() );
 
         for( EDA_ITEM* edaItem : selection )
         {
