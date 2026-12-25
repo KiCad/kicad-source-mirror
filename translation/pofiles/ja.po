@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-23 22:42+0000\n"
+"PO-Revision-Date: 2026-12-25 03:11+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -21708,7 +21708,7 @@ msgstr ""
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4088
 #, c-format
 msgid "Hierarchical source '%s' not found, creating empty sheet."
-msgstr "階層シート '%s' が見つからないため、空のシートが作成されます。"
+msgstr "階層ソース '%s' が見つからないため、空の用紙が作成されます。"
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4100
 #, c-format
