@@ -40,6 +40,7 @@
 #include <paths.h>
 #include <picosha2.h>
 #include <wildcards_and_files_ext.h>
+#include <kiplatform/io.h>
 
 
 bool EMBEDDED_FILES::EMBEDDED_FILE::Validate()
@@ -652,7 +653,7 @@ void EMBEDDED_FILES_PARSER::ParseEmbedded( EMBEDDED_FILES* aFiles )
 }
 
 
-wxFileName EMBEDDED_FILES::GetTemporaryFileName( const wxString& aName ) const
+wxFileName EMBEDDED_FILES::GetTemporaryFileName( const wxString& aName, bool aAllowExecute ) const
 {
     wxFileName cacheFile;
 
@@ -702,6 +703,9 @@ wxFileName EMBEDDED_FILES::GetTemporaryFileName( const wxString& aName ) const
     }
 
     out.Write( it->second->decompressedData.data(), it->second->decompressedData.size() );
+
+    if( !aAllowExecute )
+        KIPLATFORM::IO::DisableFileExecution( cacheFile.GetFullPath() );
 
     return cacheFile;
 }

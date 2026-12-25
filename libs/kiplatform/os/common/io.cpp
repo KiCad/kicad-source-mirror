@@ -33,6 +33,7 @@
 
 #if defined( _WIN32 )
 #include <process.h>
+#include <shlwapi.h>
 #else
 #include <climits>
 #include <cstdlib>
@@ -719,4 +720,38 @@ KIPLATFORM::IO::FILE_LOCK& KIPLATFORM::IO::FILE_LOCK::operator=( FILE_LOCK&& aOt
     aOther.m_state = STATE::NONE;
 
     return *this;
+}
+
+
+bool KIPLATFORM::IO::IsExtensionDangerous( const wxString& aExt )
+{
+    static const wxString dangerousExtensions[] = {
+        "exe", "com", "dll", "run", "out", "elf", "so",
+        "py", "pyw", "pyz", "pyzw",
+        "jar", "jnlp",
+        "sh", "bash", "zsh", "ksh", "csh", "bat", "cmd",
+        "pl", "rb", "php", "lua",
+        "js", "jse", "mjs", "cjs", "ts",
+        "ps1", "psm1", "ps1xml", "psd1", "ps2", "ps2xml", "psc1", "psc2",
+        "vbs", "vbe", "wsf", "wsh",
+        "scr", "ocx", "cpl", "sys", "drv", "efi", "lnk", "url", "scf", "inf", "reg", "msc", "hta", "chm",
+        "desktop", "appimage", "deb", "rpm", "snap", "flatpakref"
+    };
+
+    wxString ext = aExt.Lower();
+
+    for( const wxString& candidate : dangerousExtensions )
+    {
+        if( ext == candidate )
+            return true;
+    }
+
+#ifdef _WIN32
+    wxString fullExt = '.' + ext;
+
+    if( ::AssocIsDangerous( fullExt.wc_str() ) != FALSE )
+        return true;
+#endif
+
+    return false;
 }

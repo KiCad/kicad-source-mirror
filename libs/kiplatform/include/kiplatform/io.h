@@ -17,8 +17,7 @@
 * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-#ifndef KIPLATFORM_IO_H_
-#define KIPLATFORM_IO_H_
+#pragma once
 
 #include <stdio.h>
 #include <cstddef>
@@ -419,7 +418,13 @@ namespace IO
      */
     bool AtomicWriteFile( const wxString& aTargetPath, const void* aData, size_t aSize, wxString* aError,
                           const std::function<bool()>& aCommit );
+
+    /**
+     * @return true if the extension has a high probability of being dangerous (ie: an 'exe'
+     *         or something).
+     */
+    bool IsExtensionDangerous( const wxString& aExt );
+
 } // namespace IO
 } // namespace KIPLATFORM
 
-#endif // KIPLATFORM_IO_H_

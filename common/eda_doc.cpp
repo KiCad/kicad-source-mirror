@@ -21,6 +21,7 @@
 #include <pgm_base.h>
 #include <common.h>
 #include <confirm.h>
+#include <kiplatform/io.h>
 #include <eda_doc.h>
 #include <embedded_files.h>
 #include <gestfich.h>
@@ -100,10 +101,10 @@ bool GetAssociatedDocument( wxWindow* aParent, const wxString& aDocName, PROJECT
 
                 // It's a "stack" stored in a std::vector.  Search from the back.
                 int        ii = (int) aFilesStack.size() - 1;
-                wxFileName temp_file = aFilesStack[ii--]->GetTemporaryFileName( docname );
+                wxFileName temp_file = aFilesStack[ii--]->GetTemporaryFileName( docname, true );
 
                 while( !temp_file.IsOk() && ii >= 0 )
-                    temp_file = aFilesStack[ii--]->GetTemporaryFileName( docname );
+                    temp_file = aFilesStack[ii--]->GetTemporaryFileName( docname, true );
 
                 if( !temp_file.IsOk() )
                 {
@@ -114,6 +115,7 @@ bool GetAssociatedDocument( wxWindow* aParent, const wxString& aDocName, PROJECT
 
                 wxLogTrace( wxT( "KICAD_EMBED" ), wxT( "Opening embedded file '%s' as '%s'" ), docname,
                             temp_file.GetFullPath() );
+
                 docname = temp_file.GetFullPath();
             }
         }
@@ -125,16 +127,21 @@ bool GetAssociatedDocument( wxWindow* aParent, const wxString& aDocName, PROJECT
     docname.Replace( WIN_STRING_DIR_SEP, UNIX_STRING_DIR_SEP );
 #endif
 
-    /* Compute the full file name */
+    // Compute the full file name
     if( wxIsAbsolutePath( docname ) || aPaths == nullptr )
+    {
         fullfilename = docname;
-    /* If the file exists, this is a trivial case: return the filename "as this".  the name can
-     * be an absolute path, or a relative path like ./filename or ../<filename>.
-     */
+    }
     else if( wxFileName::FileExists( docname ) )
+    {
+        // If the file exists, this is a trivial case: return it as-is.  The name can be an absolute path
+        // or a relative path such as ../<filename>.
         fullfilename = docname;
+    }
     else
+    {
         fullfilename = aPaths->FindValidPath( docname );
+    }
 
     wxString extension;
 
@@ -144,9 +151,8 @@ bool GetAssociatedDocument( wxWindow* aParent, const wxString& aDocName, PROJECT
 
     if( wxIsWild( fullfilename ) )
     {
-        fullfilename = wxFileSelector( _( "Documentation File" ), wxPathOnly( fullfilename ),
-                                       fullfilename, extension, wxFileSelectorDefaultWildcardStr,
-                                       wxFD_OPEN, aParent );
+        fullfilename = wxFileSelector( _( "Documentation File" ), wxPathOnly( fullfilename ), fullfilename,
+                                       extension, wxFileSelectorDefaultWildcardStr, wxFD_OPEN, aParent );
 
         if( fullfilename.IsEmpty() )
             return false;
@@ -170,6 +176,17 @@ bool GetAssociatedDocument( wxWindow* aParent, const wxString& aDocName, PROJECT
     {
         success = OpenPDF( fullfilename );
         return success;
+    }
+
+    if( KIPLATFORM::IO::IsExtensionDangerous( file_ext ) )
+    {
+        // Most of these will be executables, scripts, etc., for which "Run..." is reasonably generic.
+
+        if( !IsOK( aParent, wxString::Format( _( "Run '%s'?" ), currentFileName.GetFullName() ) ) )
+        {
+            KIPLATFORM::IO::DisableFileExecution( currentFileName.GetFullPath() );
+            return false;
+        }
     }
 
     /* Try to launch some browser (useful under linux) */

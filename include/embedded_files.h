@@ -268,9 +268,7 @@ public:
         return m_files;
     }
 
-    wxFileName GetTemporaryFileName( const wxString& aName ) const;
-
-    wxFileName GetTemporaryFileName( EMBEDDED_FILE* aFile ) const;
+    wxFileName GetTemporaryFileName( const wxString& aName, bool aAllowExecute = false ) const;
 
     void ClearEmbeddedFiles( bool aDeleteFiles = true )
     {
