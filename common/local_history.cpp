@@ -1796,14 +1796,17 @@ bool LOCAL_HISTORY::CommitDuplicateOfLastSave( const wxString& aProjectPath, con
     // Parent will be current HEAD (to keep linear history)
     git_oid headOid;
     git_commit* headCommit = nullptr;
-    int parents = 0;
-    const git_commit* parentArray[1];
-    if( git_reference_name_to_id( &headOid, repo, "HEAD" ) == 0 &&
-        git_commit_lookup( &headCommit, repo, &headOid ) == 0 )
+
+    // A last save tag exists, so an unresolved HEAD is damage and not a first commit
+    if( git_reference_name_to_id( &headOid, repo, "HEAD" ) != 0
+        || git_commit_lookup( &headCommit, repo, &headOid ) != 0 )
     {
-        parentArray[0] = headCommit;
-        parents = 1;
+        reportCommitResult( aProjectPath, SNAPSHOT_COMMIT_RESULT::Error,
+                            _( "The history repository has lost its current snapshot." ) );
+        return false;
     }
+
+    const git_commit* parentArray[1] = { headCommit };
 
     git_signature* sigRaw = nullptr;
     git_signature_now( &sigRaw, "KiCad", "noreply@kicad.org" );
@@ -1812,8 +1815,8 @@ bool LOCAL_HISTORY::CommitDuplicateOfLastSave( const wxString& aProjectPath, con
     wxString msg = aMessage.IsEmpty() ? wxS("Discard unsaved ") + aFileType : aMessage;
     git_oid newCommitOid;
     int rc = git_commit_create( &newCommitOid, repo, "HEAD", sig.get(), sig.get(), nullptr,
-                                msg.mb_str().data(), lastTree, parents, parents ? parentArray : nullptr );
-    if( headCommit ) git_commit_free( headCommit );
+                                msg.mb_str().data(), lastTree, 1, parentArray );
+    git_commit_free( headCommit );
     if( rc != 0 )
         return false;
 

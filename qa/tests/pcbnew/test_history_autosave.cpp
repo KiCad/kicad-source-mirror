@@ -1300,6 +1300,7 @@ BOOST_AUTO_TEST_CASE( LostBranchIsNotRestarted )
     BOOST_REQUIRE( wxRemoveFile( branch ) );
 
     BOOST_CHECK( !history.CommitFullProjectSnapshot( projectPath, wxS( "Close" ) ) );
+    BOOST_CHECK( !history.CommitDuplicateOfLastSave( projectPath, wxS( "project" ), wxS( "Discard" ) ) );
     BOOST_REQUIRE( wxRemoveFile( gitDir + wxS( "refs/tags/Save_project_1" ) ) );
     BOOST_REQUIRE( wxRemoveFile( gitDir + wxS( "refs/tags/Last_Save_project" ) ) );
     BOOST_CHECK( !history.CommitFullProjectSnapshot( projectPath, wxS( "Close" ) ) );
