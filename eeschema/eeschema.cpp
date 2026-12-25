@@ -1126,7 +1126,17 @@ void IFACE::SaveFileAs( const wxString& aProjectBasePath, const wxString& aProje
 
 int IFACE::HandleJob( JOB* aJob, REPORTER* aReporter, PROGRESS_REPORTER* aProgressReporter )
 {
-    return m_jobHandler->RunJob( aJob, aReporter, aProgressReporter );
+    const bool headlessOpen = static_cast<bool>( m_openContext );
+
+    if( headlessOpen )
+        m_jobHandler->SetOpenSchematic( m_openContext->GetSchematic() );
+
+    int exitCode = m_jobHandler->RunJob( aJob, aReporter, aProgressReporter );
+
+    if( headlessOpen )
+        m_jobHandler->SetOpenSchematic( nullptr );
+
+    return exitCode;
 }
 
 

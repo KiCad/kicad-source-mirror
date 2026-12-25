@@ -94,6 +94,12 @@ public:
     void ClearCachedSchematic();
 
     /**
+     * Run subsequent jobs against an already-open schematic instead of loading one from disk.
+     * Used by the headless API server so jobs see the open document's in-memory state.
+     */
+    void SetOpenSchematic( SCHEMATIC* aSchematic );
+
+    /**
      * Configure the SCH_RENDER_SETTINGS object with the correct data to be used with plotting.
      *
      * It's sort of a kludge due to the plotter depending on this object normally managed by
@@ -119,6 +125,8 @@ private:
 
     SCHEMATIC* m_cliSchematic;
     bool       m_cliSchematicRootValidated = false;
+
+    SCHEMATIC* m_openSchematic = nullptr;
 };
 
 #endif

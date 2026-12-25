@@ -1016,7 +1016,17 @@ void IFACE::SaveFileAs( const wxString& aProjectBasePath, const wxString& aSrcPr
 
 int IFACE::HandleJob( JOB* aJob, REPORTER* aReporter, PROGRESS_REPORTER* aProgressReporter )
 {
-    return m_jobHandler->RunJob( aJob, aReporter, aProgressReporter );
+    const bool headlessOpen = static_cast<bool>( m_openContext );
+
+    if( headlessOpen )
+        m_jobHandler->SetOpenBoard( m_openContext->GetBoard(), m_openContext->GetToolManager() );
+
+    int exitCode = m_jobHandler->RunJob( aJob, aReporter, aProgressReporter );
+
+    if( headlessOpen )
+        m_jobHandler->SetOpenBoard( nullptr, nullptr );
+
+    return exitCode;
 }
 
 

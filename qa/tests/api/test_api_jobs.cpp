@@ -22,6 +22,7 @@
 #include <sstream>
 #include <string>
 
+#include <wx/filefn.h>
 #include <wx/filename.h>
 
 #include <boost/test/unit_test.hpp>
@@ -36,6 +37,8 @@
 #include <api/schematic/schematic_jobs.pb.h>
 
 #include <api/board/board_commands.pb.h>
+#include <api/common/commands/editor_commands.pb.h>
+#include <api/schematic/schematic_types.pb.h>
 
 #include <wx/file.h>
 
@@ -206,6 +209,121 @@ BOOST_FIXTURE_TEST_CASE( ExportBoardSvg, API_SERVER_E2E_FIXTURE )
 
     // F.Cu of this board is dense; a near-empty plot means the layer selection was dropped
     BOOST_CHECK_GT( countOccurrences( svg, "<path" ), 100u );
+}
+
+
+static std::string stripSvgTitle( const std::string& aSvg )
+{
+    const size_t start = aSvg.find( "<title>" );
+    const size_t end = aSvg.find( "</title>" );
+
+    if( start == std::string::npos || end == std::string::npos || end < start )
+        return aSvg;
+
+    return aSvg.substr( 0, start ) + aSvg.substr( end + 8 );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( ExportBoardSeesBoardChanges, API_SERVER_E2E_FIXTURE )
+{
+    BOOST_REQUIRE_MESSAGE( Start(), LastError() );
+
+    wxString testDataDir = wxString::FromUTF8( KI_TEST::GetTestDataRootDir() ) + wxS( "cli/basic_test/" );
+
+    KI_TEST::SCOPED_TEMP_DIR tempDir( "api_job_refresh" );
+    wxFileName               workBoard( tempDir.ChildPathStr( "job_refresh.kicad_pcb" ) );
+    wxFileName               workProject( tempDir.ChildPathStr( "job_refresh.kicad_pro" ) );
+
+    BOOST_REQUIRE( wxCopyFile( wxFileName( testDataDir, wxS( "basic_test.kicad_pcb" ) ).GetFullPath(),
+                               workBoard.GetFullPath(), true ) );
+    BOOST_REQUIRE( wxCopyFile( wxFileName( testDataDir, wxS( "basic_test.kicad_pro" ) ).GetFullPath(),
+                               workProject.GetFullPath(), true ) );
+
+    kiapi::common::types::DocumentSpecifier document;
+
+    BOOST_REQUIRE_MESSAGE( Client().OpenDocument( workBoard.GetFullPath(), &document ),
+                           "OpenDocument failed: " + Client().LastError() );
+
+    wxFileName outputPath( tempDir.ChildPathStr( "plot.svg" ) );
+
+    auto exportSvg = [&]() -> std::string
+    {
+        kiapi::board::jobs::RunBoardJobExportSvg request;
+        *request.mutable_job_settings()->mutable_document() = document;
+        request.mutable_job_settings()->set_output_path( outputPath.GetFullPath().ToUTF8().data() );
+
+        request.mutable_plot_settings()->add_layers( kiapi::board::types::BL_F_Cu );
+        request.mutable_plot_settings()->set_black_and_white( true );
+        request.mutable_plot_settings()->set_plot_drawing_sheet( false );
+        request.set_page_mode( kiapi::board::jobs::BJPM_EACH_LAYER_OWN_FILE );
+        request.set_precision( 4 );
+
+        kiapi::common::types::RunJobResponse response;
+        BOOST_REQUIRE_MESSAGE( Client().RunJob( request, &response ), "RunJob failed: " + Client().LastError() );
+        BOOST_REQUIRE_MESSAGE( response.status() == kiapi::common::types::JS_SUCCESS,
+                               "Job failed: " + wxString::FromUTF8( response.message() ) );
+        BOOST_REQUIRE_MESSAGE( response.output_path_size() > 0, "Job returned no output paths" );
+
+        wxString generatedPath = wxString::FromUTF8( response.output_path( 0 ) );
+        BOOST_REQUIRE_MESSAGE( wxFileName::FileExists( generatedPath ),
+                               "Generated SVG does not exist: " + generatedPath );
+
+        return stripSvgTitle( KI_TEST::LoadStringData( generatedPath ) );
+    };
+
+    const std::string baseline = exportSvg();
+
+    // Modify an F.Cu trace through the API without saving to disk
+    kiapi::common::commands::GetItems getTraces;
+    *getTraces.mutable_header()->mutable_document() = document;
+    getTraces.add_types( kiapi::common::types::KOT_PCB_TRACE );
+
+    kiapi::common::ApiResponse response;
+    BOOST_REQUIRE_MESSAGE( Client().SendCommand( getTraces, &response ), "GetItems failed: " + Client().LastError() );
+    BOOST_REQUIRE_EQUAL( response.status().status(), kiapi::common::AS_OK );
+
+    kiapi::common::commands::GetItemsResponse traceItems;
+    BOOST_REQUIRE_MESSAGE( response.message().UnpackTo( &traceItems ), "Failed to unpack GetItemsResponse" );
+
+    kiapi::board::types::Track track;
+    bool                       foundTrack = false;
+
+    for( const google::protobuf::Any& item : traceItems.items() )
+    {
+        kiapi::board::types::Track candidate;
+
+        if( item.UnpackTo( &candidate ) && candidate.layer() == kiapi::board::types::BL_F_Cu )
+        {
+            track = candidate;
+            foundTrack = true;
+            break;
+        }
+    }
+
+    BOOST_REQUIRE_MESSAGE( foundTrack, "Test board has no F.Cu trace" );
+
+    track.mutable_width()->set_value_nm( track.width().value_nm() + 500000 );
+
+    kiapi::common::commands::UpdateItems update;
+    *update.mutable_header()->mutable_document() = document;
+    BOOST_REQUIRE( update.add_items()->PackFrom( track ) );
+
+    response.Clear();
+    BOOST_REQUIRE_MESSAGE( Client().SendCommand( update, &response ), "UpdateItems failed: " + Client().LastError() );
+    BOOST_REQUIRE_EQUAL( response.status().status(), kiapi::common::AS_OK );
+
+    kiapi::common::commands::UpdateItemsResponse updateResponse;
+    BOOST_REQUIRE_MESSAGE( response.message().UnpackTo( &updateResponse ), "Failed to unpack UpdateItemsResponse" );
+    BOOST_REQUIRE_EQUAL( updateResponse.updated_items_size(), 1 );
+    BOOST_CHECK_EQUAL( updateResponse.updated_items( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+
+    const std::string afterEdit = exportSvg();
+    BOOST_CHECK_MESSAGE( afterEdit != baseline, "Board job exported stale board content after an in-memory edit" );
+
+    BOOST_REQUIRE_MESSAGE( Client().SaveDocument( document ), "SaveDocument failed: " + Client().LastError() );
+
+    const std::string afterSave = exportSvg();
+    BOOST_CHECK_MESSAGE( afterSave != baseline, "Board job exported stale board content after the board was saved" );
 }
 
 
@@ -705,6 +823,123 @@ BOOST_FIXTURE_TEST_CASE( ExportSchematicBom, API_SERVER_E2E_FIXTURE )
 
     generatedStream.close();
     goldenStream.close();
+}
+
+
+BOOST_FIXTURE_TEST_CASE( ExportSchematicSeesSchematicChanges, API_SERVER_E2E_FIXTURE )
+{
+    BOOST_REQUIRE_MESSAGE( Start(), LastError() );
+
+    wxString testDataDir = wxString::FromUTF8( KI_TEST::GetTestDataRootDir() ) + wxS( "cli/basic_test/" );
+
+    KI_TEST::SCOPED_TEMP_DIR tempDir( "api_job_sch_refresh" );
+    wxFileName               workSch( tempDir.ChildPathStr( "job_refresh.kicad_sch" ) );
+    wxFileName               workProject( tempDir.ChildPathStr( "job_refresh.kicad_pro" ) );
+
+    BOOST_REQUIRE( wxCopyFile( wxFileName( testDataDir, wxS( "basic_test.kicad_sch" ) ).GetFullPath(),
+                               workSch.GetFullPath(), true ) );
+    BOOST_REQUIRE( wxCopyFile( wxFileName( testDataDir, wxS( "basic_test.kicad_pro" ) ).GetFullPath(),
+                               workProject.GetFullPath(), true ) );
+
+    kiapi::common::types::DocumentSpecifier document;
+
+    BOOST_REQUIRE_MESSAGE(
+            Client().OpenDocument( workSch.GetFullPath(), kiapi::common::types::DOCTYPE_SCHEMATIC, &document ),
+            "OpenDocument failed: " + Client().LastError() );
+
+    wxFileName outputPath( tempDir.ChildPathStr( "netlist.cadstar" ) );
+
+    auto exportNetlist = [&]() -> std::string
+    {
+        kiapi::schematic::jobs::RunSchematicJobExportNetlist request;
+        *request.mutable_job_settings()->mutable_document() = document;
+        request.mutable_job_settings()->set_output_path( outputPath.GetFullPath().ToUTF8().data() );
+        request.set_format( kiapi::schematic::jobs::SNF_CADSTAR );
+
+        kiapi::common::types::RunJobResponse response;
+        BOOST_REQUIRE_MESSAGE( Client().RunJob( request, &response ), "RunJob failed: " + Client().LastError() );
+        BOOST_REQUIRE_MESSAGE( response.status() == kiapi::common::types::JS_SUCCESS,
+                               "Job failed: " + wxString::FromUTF8( response.message() ) );
+        BOOST_REQUIRE_MESSAGE( response.output_path_size() > 0, "Job returned no output paths" );
+
+        wxString generatedPath = wxString::FromUTF8( response.output_path( 0 ) );
+        BOOST_REQUIRE_MESSAGE( wxFileName::FileExists( generatedPath ),
+                               "Generated netlist does not exist: " + generatedPath );
+
+        const std::string text = KI_TEST::LoadStringData( generatedPath );
+        size_t            bodyStart = 0;
+
+        // Skip the .HEA/.TIM/.APP header lines: .TIM changes between runs
+        for( int i = 0; i < 3; ++i )
+        {
+            bodyStart = text.find( '\n', bodyStart );
+
+            if( bodyStart == std::string::npos )
+                break;
+            ++bodyStart;
+        }
+
+        return bodyStart == std::string::npos ? text : text.substr( bodyStart );
+    };
+
+    const std::string baseline = exportNetlist();
+
+    // Modify a symbol value through the API without saving to disk
+    kiapi::common::commands::GetItems getSymbols;
+    *getSymbols.mutable_header()->mutable_document() = document;
+    getSymbols.add_types( kiapi::common::types::KOT_SCH_SYMBOL );
+
+    kiapi::common::ApiResponse response;
+    BOOST_REQUIRE_MESSAGE( Client().SendCommand( getSymbols, &response ), "GetItems failed: " + Client().LastError() );
+    BOOST_REQUIRE_EQUAL( response.status().status(), kiapi::common::AS_OK );
+
+    kiapi::common::commands::GetItemsResponse symbolItems;
+    BOOST_REQUIRE_MESSAGE( response.message().UnpackTo( &symbolItems ), "Failed to unpack GetItemsResponse" );
+
+    kiapi::schematic::types::SchematicSymbolInstance symbol;
+    bool                                             foundSymbol = false;
+
+    for( const google::protobuf::Any& item : symbolItems.items() )
+    {
+        kiapi::schematic::types::SchematicSymbolInstance candidate;
+
+        if( !item.UnpackTo( &candidate ) )
+            continue;
+
+        const std::string& reference = candidate.reference_field().text().text();
+
+        if( !reference.empty() && reference[0] != '#' )
+        {
+            symbol = candidate;
+            foundSymbol = true;
+            break;
+        }
+    }
+
+    BOOST_REQUIRE_MESSAGE( foundSymbol, "Test schematic has no non-power symbols" );
+
+    symbol.mutable_value_field()->mutable_text()->set_text( "CHANGED_VALUE" );
+
+    kiapi::common::commands::UpdateItems update;
+    *update.mutable_header()->mutable_document() = document;
+    BOOST_REQUIRE( update.add_items()->PackFrom( symbol ) );
+
+    response.Clear();
+    BOOST_REQUIRE_MESSAGE( Client().SendCommand( update, &response ), "UpdateItems failed: " + Client().LastError() );
+    BOOST_REQUIRE_EQUAL( response.status().status(), kiapi::common::AS_OK );
+
+    kiapi::common::commands::UpdateItemsResponse updateResponse;
+    BOOST_REQUIRE_MESSAGE( response.message().UnpackTo( &updateResponse ), "Failed to unpack UpdateItemsResponse" );
+    BOOST_REQUIRE_EQUAL( updateResponse.updated_items_size(), 1 );
+    BOOST_CHECK_EQUAL( updateResponse.updated_items( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+
+    const std::string afterEdit = exportNetlist();
+    BOOST_CHECK_MESSAGE( afterEdit != baseline, "Schematic job exported stale content after an in-memory edit" );
+
+    BOOST_REQUIRE_MESSAGE( Client().SaveDocument( document ), "SaveDocument failed: " + Client().LastError() );
+
+    const std::string afterSave = exportNetlist();
+    BOOST_CHECK_MESSAGE( afterSave != baseline, "Schematic job exported stale content after the schematic was saved" );
 }
 
 

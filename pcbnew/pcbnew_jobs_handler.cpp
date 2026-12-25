@@ -176,7 +176,9 @@
 PCBNEW_JOBS_HANDLER::PCBNEW_JOBS_HANDLER( KIWAY* aKiway ) :
         JOB_DISPATCHER( aKiway ),
         m_cliBoard( nullptr ),
-        m_toolManager( nullptr )
+        m_toolManager( nullptr ),
+        m_openBoard( nullptr ),
+        m_openToolManager( nullptr )
 {
     Register( "bom", std::bind( &PCBNEW_JOBS_HANDLER::JobExportBom, this, std::placeholders::_1 ),
               [aKiway]( JOB* job, wxWindow* aParent ) -> bool
@@ -585,11 +587,23 @@ void PCBNEW_JOBS_HANDLER::ClearCachedBoard()
 {
     m_cliBoard.reset();
     m_toolManager.reset();
+    m_openBoard = nullptr;
+    m_openToolManager = nullptr;
+}
+
+
+void PCBNEW_JOBS_HANDLER::SetOpenBoard( BOARD* aBoard, TOOL_MANAGER* aToolManager )
+{
+    m_openBoard = aBoard;
+    m_openToolManager = aToolManager;
 }
 
 
 TOOL_MANAGER* PCBNEW_JOBS_HANDLER::getToolManager( BOARD* aBrd )
 {
+    if( aBrd && aBrd == m_openBoard && m_openToolManager )
+        return m_openToolManager;
+
     TOOL_MANAGER* toolManager = nullptr;
     if( Pgm().IsGUI() )
     {
@@ -616,6 +630,9 @@ TOOL_MANAGER* PCBNEW_JOBS_HANDLER::getToolManager( BOARD* aBrd )
 
 BOARD* PCBNEW_JOBS_HANDLER::getBoard( const wxString& aPath )
 {
+    if( m_openBoard )
+        return m_openBoard;
+
     BOARD*            brd = nullptr;
     SETTINGS_MANAGER& settingsManager = Pgm().GetSettingsManager();
     wxString loadError;

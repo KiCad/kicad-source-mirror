@@ -113,6 +113,12 @@ public:
      */
     void ClearCachedBoard();
 
+    /**
+     * Run subsequent jobs against an already-open board instead of loading one from disk.
+     * Used by the headless API server so jobs see the open document's in-memory state.
+     */
+    void SetOpenBoard( BOARD* aBoard, TOOL_MANAGER* aToolManager );
+
 private:
     BOARD* getBoard( const wxString& aPath = wxEmptyString );
     bool fillAllZones( TOOL_MANAGER* aToolManager );
@@ -139,6 +145,9 @@ private:
 
     std::unique_ptr<BOARD> m_cliBoard;
     std::unique_ptr<TOOL_MANAGER> m_toolManager;
+
+    BOARD*        m_openBoard = nullptr;
+    TOOL_MANAGER* m_openToolManager = nullptr;
 };
 
 #endif

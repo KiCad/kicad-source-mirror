@@ -232,11 +232,21 @@ void EESCHEMA_JOBS_HANDLER::ClearCachedSchematic()
     delete m_cliSchematic;
     m_cliSchematic = nullptr;
     m_cliSchematicRootValidated = false;
+    m_openSchematic = nullptr;
+}
+
+
+void EESCHEMA_JOBS_HANDLER::SetOpenSchematic( SCHEMATIC* aSchematic )
+{
+    m_openSchematic = aSchematic;
 }
 
 
 SCHEMATIC* EESCHEMA_JOBS_HANDLER::getSchematic( const wxString& aPath, bool aRequireRoot )
 {
+    if( m_openSchematic )
+        return m_openSchematic;
+
     SCHEMATIC* sch = nullptr;
 
     if( !Pgm().IsGUI() && Pgm().GetSettingsManager().IsProjectOpenNotDummy() )
