@@ -1214,7 +1214,17 @@ HANDLER_RESULT<PadShapeAsPolygonResponse> API_HANDLER_BOARD::handleGetPadShapeAs
                                       pad->GetMaxError(), ERROR_INSIDE );
 
         types::PolygonWithHoles* polyMsg = response.mutable_polygons()->Add();
-        PackPolyLine( *polyMsg->mutable_outline(), poly.COutline( 0 ) );
+
+        if( poly.OutlineCount() > 0 )
+        {
+            const SHAPE_POLY_SET::POLYGON& outline = poly.Polygon( 0 );
+            PackPolyLine( *polyMsg->mutable_outline(), outline.front() );
+
+            for( size_t hole = 1; hole < outline.size(); ++hole )
+                PackPolyLine( *polyMsg->mutable_holes()->Add(), outline[hole] );
+        }
+
+        PackPolySet( *response.add_shapes(), poly );
     }
 
     return response;

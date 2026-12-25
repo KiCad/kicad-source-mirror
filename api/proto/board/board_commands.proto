@@ -398,8 +398,13 @@ message PadShapeAsPolygonResponse
   // The pads that were processed
   repeated kiapi.common.types.KIID pads = 1;
 
-  // The polygon representation of each pad
+  // The polygon representation of each pad.  Only the first outline of the shape is included; use
+  // shapes to retrieve the complete shape.
   repeated kiapi.common.types.PolygonWithHoles polygons = 2;
+
+  // The complete polygon representation of each pad, including all outlines and holes.
+  // Since: 11.0
+  repeated kiapi.common.types.PolySet shapes = 3;
 }
 
 // Tests if the given set of items with padstacks (pads or vias) has content on the given set of layers.
