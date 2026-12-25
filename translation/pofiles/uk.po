@@ -10,14 +10,14 @@
 # Максим Горпиніч <gorpinicmaksim2005ukr@protonmail.com>, 2026.
 # Aleksandr Kuzemko <kuzemkoa@gmail.com>, 2026.
 # Kuzemko Alexsandr <kuzma30@users.noreply.hosted.weblate.org>, 2026.
+# Ivan Chuba <xtrvweb@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-11-10 02:51+0000\n"
-"Last-Translator: Kuzemko Alexsandr "
-"<kuzma30@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-26 04:20+0000\n"
+"Last-Translator: Ivan Chuba <xtrvweb@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/kicad/master-"
 "source/uk/>\n"
 "Language: uk\n"
@@ -26,7 +26,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:54
 #: common/dialogs/panel_embedded_files.cpp:380
@@ -1048,9 +1048,8 @@ msgstr ""
 "спливному вікні."
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:260
-#, fuzzy
 msgid "Reset layer spacing to the default"
-msgstr "Скинути всі параметри на цій сторінці до типових"
+msgstr "Скинути інтервал між шарами до типових значень"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:289
 #: pcbnew/widgets/appearance_controls.cpp:2007
@@ -1191,9 +1190,8 @@ msgid "Select viewport:"
 msgstr "Виберіть вид:"
 
 #: 3d-viewer/dialogs/appearance_controls_3D_base.cpp:41
-#, fuzzy
 msgid "Layer spacing ratio:"
-msgstr "Діапазон шарів"
+msgstr "Відношення відстані між шарами:"
 
 #: 3d-viewer/dialogs/appearance_controls_3D_base.cpp:63
 #: pcbnew/widgets/appearance_controls_base.cpp:161
@@ -1927,19 +1925,16 @@ msgid "exited with code %d"
 msgstr "завершився з кодом %d"
 
 #: common/api/api_plugin_manager.cpp:470
-#, fuzzy
 msgid "Ready"
-msgstr "Лише для читання"
+msgstr "Готовий"
 
 #: common/api/api_plugin_manager.cpp:473
-#, fuzzy
 msgid "Installing..."
-msgstr "Очікується встановлення"
+msgstr "Встановлення..."
 
 #: common/api/api_plugin_manager.cpp:480
-#, fuzzy
 msgid "Error: plugin is not available"
-msgstr "Рушій DRC недоступний."
+msgstr "Помилка: плагін недоступний"
 
 #: common/api/api_plugin_manager.cpp:482
 #: common/http_lib/http_lib_connection.cpp:115
