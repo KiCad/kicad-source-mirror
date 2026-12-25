@@ -99,11 +99,6 @@ bool PANEL_SETUP_FORMATTING::TransferDataToWindow()
 {
     SCHEMATIC_SETTINGS& settings = m_frame->Schematic().Settings();
 
-    m_textSize.SetUnits( EDA_UNITS::MILS );
-    m_lineWidth.SetUnits( EDA_UNITS::MILS );
-    m_pinSymbolSize.SetUnits( EDA_UNITS::MILS );
-    m_connectionGridSize.SetUnits( EDA_UNITS::MILS );
-
     m_radioFormatStandard->Enable( settings.m_IntersheetRefsShow );
     m_radioFormatAbbreviated->Enable( settings.m_IntersheetRefsShow );
     m_prefixLabel->Enable( settings.m_IntersheetRefsShow );
