@@ -58,6 +58,8 @@ public:
     // must not be taken from whichever member the loader sees first.
     bool LayerFollowsMembers() const override { return false; }
 
+    bool RequiresMembers() const override { return true; }
+
     wxString GetItemDescription( UNITS_PROVIDER* aUnitsProvider, bool aFull ) const override
     {
         return _( "Microvia Stack" );
