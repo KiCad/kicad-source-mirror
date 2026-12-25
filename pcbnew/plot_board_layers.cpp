@@ -820,10 +820,11 @@ void PlotStandardLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
         else
             color = aPlotParams.ColorSettings()->GetColor( LAYER_VIAS + static_cast<int>( via->GetViaType() ) );
 
-        // Change UNSPECIFIED or WHITE to LIGHTGRAY because the white items are not seen on a
-        // white paper or screen
-        if( color == COLOR4D::UNSPECIFIED || color == WHITE )
+        // White is the drivers' knockout color in B&W mode, so a white via would plot invisible.
+        if( color == COLOR4D::UNSPECIFIED || ( aPlotParams.GetBlackAndWhite() && color == WHITE ) )
+        {
             color = LIGHTGRAY;
+        }
 
         aPlotter->SetColor( color );
         aPlotter->FlashPadCircle( via->GetStart(), diameter, getMetadata() );

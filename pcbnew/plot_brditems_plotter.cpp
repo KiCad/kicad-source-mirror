@@ -73,8 +73,8 @@ COLOR4D BRDITEMS_PLOTTER::getColor( int aLayer ) const
 {
     COLOR4D color = ColorSettings()->GetColor( aLayer );
 
-    // A hack to avoid plotting a white item in white color on white paper
-    if( color == COLOR4D::WHITE )
+    // White is the drivers' knockout color in B&W mode, so a white layer would plot invisible.
+    if( GetBlackAndWhite() && color == COLOR4D::WHITE )
         color = COLOR4D( LIGHTGRAY );
 
     return color;
@@ -286,9 +286,8 @@ void BRDITEMS_PLOTTER::PlotPad( const PAD* aPad, PCB_LAYER_ID aLayer, const COLO
         metadata.SetNetAttribType( GBR_NETLIST_METADATA::GBR_NETINFO_CMP );
     }
 
-    // Set plot color (change WHITE to LIGHTGRAY because
-    // the white items are not seen on a white paper or screen
-    m_plotter->SetColor( aColor != WHITE ? aColor : LIGHTGRAY );
+    // White is the drivers' knockout color in B&W mode, so a white pad would plot invisible.
+    m_plotter->SetColor( GetBlackAndWhite() && aColor == WHITE ? COLOR4D( LIGHTGRAY ) : aColor );
 
     if( aSketchMode )
     {
@@ -571,11 +570,7 @@ void BRDITEMS_PLOTTER::PlotDimension( const PCB_DIMENSION_BASE* aDim ) const
     if( !m_layerMask[aDim->GetLayer()] )
         return;
 
-    COLOR4D color = ColorSettings()->GetColor( aDim->GetLayer() );
-
-    // Set plot color (change WHITE to LIGHTGRAY because
-    // the white items are not seen on a white paper or screen
-    m_plotter->SetColor( color != WHITE ? color : LIGHTGRAY);
+    m_plotter->SetColor( getColor( aDim->GetLayer() ) );
 
     PlotText( aDim, aDim->GetLayer(), false, aDim->GetFontMetrics() );
 

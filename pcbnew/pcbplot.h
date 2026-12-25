@@ -128,9 +128,9 @@ public:
     void PlotChartSymbols( const PCB_DRILL_CHART* aChart ) const;
 
     /**
-     * White color is special because it cannot be seen on a white paper in B&W mode. It is
-     * plotted as white but other colors are plotted in BLACK so the returned color is LIGHTGRAY
-     * when the layer color is WHITE.
+     * In B&W mode the plot drivers emit WHITE literally, which is how holes are knocked out of
+     * pads, and turn every other color into BLACK. A layer whose color is WHITE would therefore
+     * be invisible, so LIGHTGRAY is returned for it. Color plots keep the theme color.
      *
      * @param aLayer is the layer id.
      * @return the layer color.
