@@ -36,6 +36,8 @@
 #include <AIS_ViewController.hxx>
 #include <NCollection_Vec2.hxx>
 #include <OSD.hxx>
+#include <V3d_AmbientLight.hxx>
+#include <V3d_DirectionalLight.hxx>
 #include <V3d_Viewer.hxx>
 
 extern HINSTANCE g_hInst;
@@ -405,8 +407,17 @@ HRESULT KICAD_3D_PREVIEW_HANDLER::InitializeOpenCascadeComponents()
     Handle( Aspect_DisplayConnection ) aDisplayConnection = new Aspect_DisplayConnection();
     Handle( OpenGl_GraphicDriver ) aGraphicDriver = new OpenGl_GraphicDriver( aDisplayConnection );
     Handle( V3d_Viewer ) aViewer = new V3d_Viewer( aGraphicDriver );
-    aViewer->SetDefaultLights();
+
+    // The default headlight shades every face of a box alike in the isometric view, so light from off the camera axis
+    // Levels go in the colors because the rasterizer ignores SetIntensity()
+    const Quantity_Color fillColor( 0.35, 0.35, 0.35, Quantity_TOC_RGB );
+    const Quantity_Color ambientColor( 0.45, 0.45, 0.45, Quantity_TOC_RGB );
+
+    aViewer->AddLight( new V3d_DirectionalLight( gp_Dir( 0.6, -0.5, -1.0 ), Quantity_NOC_WHITE, true ) );
+    aViewer->AddLight( new V3d_DirectionalLight( gp_Dir( -0.8, 0.4, -0.4 ), fillColor, true ) );
+    aViewer->AddLight( new V3d_AmbientLight( ambientColor ) );
     aViewer->SetLightOn();
+
     m_view = aViewer->CreateView();
     m_context = new AIS_InteractiveContext( aViewer );
 
