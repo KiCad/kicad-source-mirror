@@ -28,6 +28,7 @@
 #include <boost/test/unit_test.hpp>
 
 #include <api/api_handler_pcb.h>
+#include <api/api_pcb_utils.h>
 #include <api/board/board_commands.pb.h>
 #include <api/board/board_types.pb.h>
 #include <api/common/commands/editor_commands.pb.h>
@@ -38,7 +39,10 @@
 #include <board.h>
 #include <footprint.h>
 #include <geometry/shape_poly_set.h>
+#include <netinfo.h>
 #include <pad.h>
+#include <pcb_field.h>
+#include <pcb_group.h>
 #include <pcb_shape.h>
 #include <pcb_track.h>
 #include <settings/settings_manager.h>
@@ -50,6 +54,7 @@ static const std::string TRACK_C_UUID = "10000000-0000-0000-0000-000000000003";
 static const std::string FOOTPRINT_UUID = "20000000-0000-0000-0000-000000000001";
 static const std::string PAD_1_UUID = "30000000-0000-0000-0000-000000000001";
 static const std::string PAD_2_UUID = "30000000-0000-0000-0000-000000000002";
+static const std::string GROUP_UUID = "40000000-0000-0000-0000-000000000001";
 static const std::string MISSING_UUID = "deadbeef-0000-0000-0000-000000000000";
 
 
@@ -149,14 +154,36 @@ static kiapi::board::types::Track makeTrackProto( const VECTOR2I& aStart, const 
 }
 
 
-static kiapi::board::commands::ItemCollisionQuery* addProposedQuery(
-        kiapi::board::commands::CheckItemCollisions& aCommand,
-        const kiapi::board::types::Track& aTrack, int64_t aClearanceNm,
-        std::initializer_list<kiapi::board::types::BoardLayer> aLayers,
-        const std::vector<std::string>& aAgainst = {} )
+static kiapi::board::commands::ItemCollisionQuery*
+addProposedQuery( kiapi::board::commands::CheckItemCollisions& aCommand, const kiapi::board::types::Track& aTrack,
+                  int64_t aClearanceNm, std::initializer_list<kiapi::board::types::BoardLayer> aLayers,
+                  const std::vector<std::string>& aAgainst = {} )
 {
     kiapi::board::commands::ItemCollisionQuery* query = aCommand.add_queries();
     BOOST_REQUIRE( query->mutable_item()->mutable_proposed()->PackFrom( aTrack ) );
+    query->mutable_clearance()->set_value_nm( aClearanceNm );
+
+    for( kiapi::board::types::BoardLayer layer : aLayers )
+        query->add_layers( layer );
+
+    for( const std::string& target : aAgainst )
+        query->add_against()->set_value( target );
+
+    return query;
+}
+
+
+static kiapi::board::commands::ItemCollisionQuery*
+addProposedQuery( kiapi::board::commands::CheckItemCollisions& aCommand, const google::protobuf::Any& aProposed,
+                  int64_t aClearanceNm, std::initializer_list<kiapi::board::types::BoardLayer> aLayers,
+                  const std::vector<std::string>& aAgainst = {}, const std::string& aContainer = {} )
+{
+    kiapi::board::commands::ItemCollisionQuery* query = aCommand.add_queries();
+    query->mutable_item()->mutable_proposed()->CopyFrom( aProposed );
+
+    if( !aContainer.empty() )
+        query->mutable_item()->mutable_container()->set_value( aContainer );
+
     query->mutable_clearance()->set_value_nm( aClearanceNm );
 
     for( kiapi::board::types::BoardLayer layer : aLayers )
@@ -741,6 +768,154 @@ BOOST_FIXTURE_TEST_CASE( ProposedItemWithNewNetDoesNotMutateBoard, API_COLLISION
     BOOST_CHECK_EQUAL( board->GetNetInfo().GetNetCount(), netCount );
     BOOST_CHECK( board->FindNet( wxS( "PROPOSED_NET" ) ) == nullptr );
 }
+
+
+BOOST_FIXTURE_TEST_CASE( EmptyExplicitTargetUuidReturnsNonexistent, API_COLLISION_FIXTURE )
+{
+    BOARD* board = createBoard();
+    addTrack( board, TRACK_A_UUID, VECTOR2I( 0, 0 ), VECTOR2I( mm( 10 ), 0 ), mm( 0.2 ), F_Cu );
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+    addExistingQuery( command, TRACK_A_UUID, 0, { kiapi::board::types::BL_F_Cu }, std::vector<std::string>{ "" } );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_NONEXISTENT );
+    BOOST_CHECK_EQUAL( response.results( 0 ).collisions_size(), 0 );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( RejectsNonGeometricSourcesAndTargets, API_COLLISION_FIXTURE )
+{
+    BOARD* board = createBoard();
+    addTrack( board, TRACK_A_UUID, VECTOR2I( 0, 0 ), VECTOR2I( mm( 10 ), 0 ), mm( 0.2 ), F_Cu );
+
+    PCB_GROUP* group = new PCB_GROUP( board );
+    group->SetUuidDirect( KIID( GROUP_UUID ) );
+    board->Add( group );
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+    addExistingQuery( command, GROUP_UUID, 0, { kiapi::board::types::BL_F_Cu }, { TRACK_A_UUID } );
+    addExistingQuery( command, TRACK_A_UUID, 0, { kiapi::board::types::BL_F_Cu }, { GROUP_UUID } );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 2 );
+
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_INVALID_TYPE );
+    BOOST_CHECK_EQUAL( response.results( 0 ).collisions_size(), 0 );
+    BOOST_CHECK_EQUAL( response.results( 1 ).status().code(), kiapi::common::commands::ISC_INVALID_TYPE );
+    BOOST_CHECK_EQUAL( response.results( 1 ).collisions_size(), 0 );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( InvisibleFieldIsNotExplicitTarget, API_COLLISION_FIXTURE )
+{
+    BOARD*     board = createBoard();
+    FOOTPRINT* footprint = addFootprint( board, FOOTPRINT_UUID );
+    footprint->SetReference( "REF" );
+    footprint->Reference().SetPosition( VECTOR2I( 0, 0 ) );
+    footprint->Reference().SetVisible( true );
+    const std::string fieldUuid = footprint->Reference().m_Uuid.AsStdString();
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::types::Track proposed =
+            makeTrackProto( VECTOR2I( -mm( 1 ), 0 ), VECTOR2I( mm( 1 ), 0 ), mm( 0.2 ), kiapi::board::types::BL_F_Cu );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+    addProposedQuery( command, proposed, mm( 20 ), { kiapi::board::types::BL_F_Cu }, { fieldUuid } );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_REQUIRE_EQUAL( response.results( 0 ).collisions_size(), 1 );
+
+    footprint->Reference().SetVisible( false );
+
+    command = makeCollisionCommand();
+    addProposedQuery( command, proposed, mm( 20 ), { kiapi::board::types::BL_F_Cu }, { fieldUuid } );
+
+    response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_CHECK_EQUAL( response.results( 0 ).collisions_size(), 0 );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( ProposedFootprintIsTestedWithoutMutation, API_COLLISION_FIXTURE )
+{
+    BOARD* board = createBoard();
+    addTrack( board, TRACK_A_UUID, VECTOR2I( 0, 0 ), VECTOR2I( mm( 10 ), 0 ), mm( 0.2 ), F_Cu );
+    const unsigned netCount = board->GetNetInfo().GetNetCount();
+
+    std::unique_ptr<FOOTPRINT> proposal( new FOOTPRINT( board ) );
+    proposal->SetUuidDirect( KIID( FOOTPRINT_UUID ) );
+    proposal->SetPosition( VECTOR2I( 0, 0 ) );
+    addPad( proposal.get(), PAD_1_UUID, VECTOR2I( mm( 5 ), 0 ), VECTOR2I( mm( 2 ), mm( 2 ) ), PAD_ATTRIB::SMD,
+            LSET( { F_Cu } ) );
+
+    google::protobuf::Any anyFootprint;
+    SerializeApiItem( *proposal, anyFootprint, {} );
+    proposal.reset();
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+    addProposedQuery( command, anyFootprint, 0, { kiapi::board::types::BL_F_Cu } );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_REQUIRE_EQUAL( response.results( 0 ).collisions_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).collisions( 0 ).other_item().value(), TRACK_A_UUID );
+
+    BOOST_CHECK( board->Footprints().empty() );
+    BOOST_CHECK_EQUAL( board->Tracks().size(), 1 );
+    BOOST_CHECK_EQUAL( board->GetNetInfo().GetNetCount(), netCount );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( ProposedPadUsesExistingFootprintContainer, API_COLLISION_FIXTURE )
+{
+    BOARD*     board = createBoard();
+    FOOTPRINT* footprint = addFootprint( board, FOOTPRINT_UUID );
+    footprint->SetPosition( VECTOR2I( mm( 2 ), 0 ) );
+    addPad( footprint, PAD_1_UUID, VECTOR2I( 0, 0 ), VECTOR2I( mm( 0.4 ), mm( 0.4 ) ), PAD_ATTRIB::SMD,
+            LSET( { F_Cu } ) );
+    addTrack( board, TRACK_A_UUID, VECTOR2I( mm( 7 ), -mm( 1 ) ), VECTOR2I( mm( 7 ), mm( 1 ) ), mm( 0.2 ), F_Cu );
+    const unsigned netCount = board->GetNetInfo().GetNetCount();
+
+    std::unique_ptr<PAD> proposal( new PAD( footprint ) );
+    proposal->SetUuidDirect( KIID( PAD_2_UUID ) );
+    proposal->SetPadstackMode( PADSTACK::MODE::NORMAL );
+    proposal->SetAttribute( PAD_ATTRIB::SMD );
+    proposal->SetShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::CIRCLE );
+    proposal->SetSize( PADSTACK::ALL_LAYERS, VECTOR2I( mm( 2 ), mm( 2 ) ) );
+    proposal->SetLayerSet( LSET( { F_Cu } ) );
+    proposal->SetPosition( VECTOR2I( mm( 7 ), 0 ) );
+
+    google::protobuf::Any anyPad;
+    SerializeApiItem( *proposal, anyPad, {} );
+    proposal.reset();
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+    addProposedQuery( command, anyPad, 0, { kiapi::board::types::BL_F_Cu }, { TRACK_A_UUID }, FOOTPRINT_UUID );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_REQUIRE_EQUAL( response.results( 0 ).collisions_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).collisions( 0 ).other_item().value(), TRACK_A_UUID );
+
+    BOOST_CHECK_EQUAL( footprint->Pads().size(), 1 );
+    BOOST_CHECK_EQUAL( board->Tracks().size(), 1 );
+    BOOST_CHECK_EQUAL( board->GetNetInfo().GetNetCount(), netCount );
 }
 
 

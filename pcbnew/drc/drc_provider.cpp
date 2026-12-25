@@ -153,10 +153,45 @@ bool DRC_PROVIDER::reportPhase( const wxString& aMessage )
 }
 
 
+bool DRC_PROVIDER::IsGeometryItem( const BOARD_ITEM* aItem )
+{
+    if( !aItem )
+        return false;
+
+    switch( aItem->Type() )
+    {
+    case PCB_TRACE_T:
+    case PCB_ARC_T:
+    case PCB_VIA_T:
+    case PCB_PAD_T:
+    case PCB_SHAPE_T:
+    case PCB_TEXT_T:
+    case PCB_TEXTBOX_T:
+    case PCB_FIELD_T:
+    case PCB_TARGET_T:
+    case PCB_BARCODE_T:
+    case PCB_ZONE_T:
+    case PCB_TABLECELL_T:
+        return true;
+
+    default:
+        return BaseType( aItem->Type() ) == PCB_DIMENSION_T
+               || BaseType( aItem->Type() ) == PCB_TABLE_T;
+    }
+}
+
+
 int DRC_PROVIDER::forEachGeometryItem( const std::vector<KICAD_T>& aTypes, const LSET& aLayers,
                                        const std::function<bool( BOARD_ITEM*)>& aFunc )
 {
-    BOARD *brd = m_drcEngine->GetBoard();
+    return ForEachGeometryItem( m_drcEngine->GetBoard(), aTypes, aLayers, aFunc );
+}
+
+
+int DRC_PROVIDER::ForEachGeometryItem( BOARD* aBoard, const std::vector<KICAD_T>& aTypes, const LSET& aLayers,
+                                       const std::function<bool( BOARD_ITEM*)>& aFunc )
+{
+    BOARD *brd = aBoard;
     std::bitset<MAX_STRUCT_TYPE_ID> typeMask;
     int n = 0;
 

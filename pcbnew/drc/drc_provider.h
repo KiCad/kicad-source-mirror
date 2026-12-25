@@ -126,6 +126,19 @@ public:
 
     virtual const wxString GetName() const;
 
+    /**
+     * Returns true if \a aItem is a board geometry item handled by DRC providers.
+     */
+    static bool IsGeometryItem( const BOARD_ITEM* aItem );
+
+    /**
+     * Visits geometry items on \a aBoard whose types are in \a aTypes and which lie on at least
+     * one layer in \a aLayers.  An empty \a aTypes visits all geometry item types.
+     */
+    static int ForEachGeometryItem( BOARD* aBoard, const std::vector<KICAD_T>& aTypes,
+                                    const LSET& aLayers,
+                                    const std::function<bool(BOARD_ITEM*)>& aFunc );
+
 protected:
     int forEachGeometryItem( const std::vector<KICAD_T>& aTypes, const LSET& aLayers,
                              const std::function<bool(BOARD_ITEM*)>& aFunc );

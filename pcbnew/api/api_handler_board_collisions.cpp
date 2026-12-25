@@ -24,13 +24,13 @@
 #include <algorithm>
 #include <limits>
 #include <memory>
+#include <optional>
 #include <set>
 #include <string>
 #include <unordered_set>
 #include <vector>
 
 #include <fmt/format.h>
-#include <magic_enum.hpp>
 
 #include <api/api_enums.h>
 #include <api/api_handler_board.h>
@@ -40,6 +40,7 @@
 #include <board_design_settings.h>
 #include <board_item.h>
 #include <board_item_container.h>
+#include <drc/drc_provider.h>
 #include <drc/drc_rtree.h>
 #include <footprint.h>
 #include <geometry/shape.h>
@@ -114,78 +115,23 @@ static bool isSelfOrDescendant( const BOARD_ITEM* aTarget, const BOARD_ITEM* aSo
 }
 
 
-static void addCollisionTarget( BOARD_ITEM* aItem, std::unordered_set<BOARD_ITEM*>& aVisited,
-                                std::vector<BOARD_ITEM*>& aTargets )
+static bool isCollisionTestableItem( const BOARD_ITEM* aItem )
 {
-    if( aItem && aVisited.insert( aItem ).second )
-        aTargets.push_back( aItem );
+    if( !aItem )
+        return false;
+
+    // Footprints are containers, so whole-board traversal indexes their children,
+    // but a footprint can still be tested as an explicit source or target.
+    return DRC_PROVIDER::IsGeometryItem( aItem ) || aItem->Type() == PCB_FOOTPRINT_T;
 }
 
 
-static void addDrawingCollisionTargets( BOARD_ITEM* aItem, std::unordered_set<BOARD_ITEM*>& aVisited,
-                                        std::vector<BOARD_ITEM*>& aTargets )
+static bool isVisibleField( const BOARD_ITEM* aItem )
 {
-    switch( aItem->Type() )
-    {
-    case PCB_SHAPE_T:
-    case PCB_TEXT_T:
-    case PCB_TEXTBOX_T:
-    case PCB_TARGET_T:
-    case PCB_BARCODE_T:
-        addCollisionTarget( aItem, aVisited, aTargets );
-        break;
+    if( aItem->Type() != PCB_FIELD_T )
+        return true;
 
-    default:
-        if( BaseType( aItem->Type() ) == PCB_DIMENSION_T )
-        {
-            addCollisionTarget( aItem, aVisited, aTargets );
-        }
-        else if( BaseType( aItem->Type() ) == PCB_TABLE_T )
-        {
-            for( PCB_TABLECELL* cell : static_cast<PCB_TABLE*>( aItem )->GetCells() )
-                addCollisionTarget( cell, aVisited, aTargets );
-        }
-        else
-        {
-            wxLogTrace( traceApi, wxString::Format( "warning: unhandled type %s in addDrawingCollisionTargets",
-                                                    magic_enum::enum_name( aItem->Type() ) ) );
-        }
-
-        break;
-    }
-}
-
-
-static std::vector<BOARD_ITEM*> collectCollisionTargets( const BOARD* aBoard )
-{
-    std::vector<BOARD_ITEM*>        targets;
-    std::unordered_set<BOARD_ITEM*> visited;
-
-    for( PCB_TRACK* track : aBoard->Tracks() )
-        addCollisionTarget( track, visited, targets );
-
-    for( BOARD_ITEM* drawing : aBoard->Drawings() )
-        addDrawingCollisionTargets( drawing, visited, targets );
-
-    for( ZONE* zone : aBoard->Zones() )
-        addCollisionTarget( zone, visited, targets );
-
-    for( FOOTPRINT* footprint : aBoard->Footprints() )
-    {
-        for( PCB_FIELD* field : footprint->GetFields() )
-            addCollisionTarget( field, visited, targets );
-
-        for( PAD* pad : footprint->Pads() )
-            addCollisionTarget( pad, visited, targets );
-
-        for( BOARD_ITEM* graphic : footprint->GraphicalItems() )
-            addDrawingCollisionTargets( graphic, visited, targets );
-
-        for( ZONE* zone : footprint->Zones() )
-            addCollisionTarget( zone, visited, targets );
-    }
-
-    return targets;
+    return static_cast<const PCB_FIELD*>( aItem )->IsVisible();
 }
 
 
@@ -213,6 +159,14 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
             {
                 aStatus.set_code( ItemStatusCode::ISC_NONEXISTENT );
                 aStatus.set_error_message( fmt::format( "Source item {} does not exist", aItem.existing().value() ) );
+                return nullptr;
+            }
+
+            if( !isCollisionTestableItem( *optSource ) )
+            {
+                aStatus.set_code( ItemStatusCode::ISC_INVALID_TYPE );
+                aStatus.set_error_message(
+                        fmt::format( "Source item {} is not a geometric item", aItem.existing().value() ) );
                 return nullptr;
             }
 
@@ -292,6 +246,15 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
                 return nullptr;
             }
 
+            if( !isCollisionTestableItem( aStorage.get() ) )
+            {
+                aStorage.reset();
+                aStatus.set_code( ItemStatusCode::ISC_INVALID_TYPE );
+                aStatus.set_error_message(
+                        fmt::format( "Proposed item of type {} cannot be tested for collisions", anyItem.type_url() ) );
+                return nullptr;
+            }
+
             return aStorage.get();
         }
 
@@ -303,6 +266,7 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
     };
 
     std::set<PCB_LAYER_ID> treeLayers;
+    LSET                   treeLayerSet;
 
     for( const ItemCollisionQuery& query : aCtx.Request.queries() )
     {
@@ -315,14 +279,36 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
             continue;
 
         for( PCB_LAYER_ID layer : layers )
+        {
             treeLayers.insert( layer );
+            treeLayerSet.set( layer );
+        }
     }
 
     DRC_RTREE rtree;
 
     if( !treeLayers.empty() )
     {
-        for( BOARD_ITEM* item : collectCollisionTargets( board() ) )
+        std::vector<BOARD_ITEM*>        targets;
+        std::unordered_set<BOARD_ITEM*> visited;
+
+        DRC_PROVIDER::ForEachGeometryItem( board(), {}, treeLayerSet,
+                                           [&]( BOARD_ITEM* aItem ) -> bool
+                                           {
+                                               // Containers are indexed by child; their children are visited individually.
+                                               if( aItem->Type() == PCB_FOOTPRINT_T
+                                                   || BaseType( aItem->Type() ) == PCB_TABLE_T )
+                                               {
+                                                   return true;
+                                               }
+
+                                               if( visited.insert( aItem ).second )
+                                                   targets.push_back( aItem );
+
+                                               return true;
+                                           } );
+
+        for( BOARD_ITEM* item : targets )
         {
             for( PCB_LAYER_ID layer : treeLayers )
             {
@@ -438,7 +424,8 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
         }
 
         std::vector<BOARD_ITEM*> targets;
-        std::string              missingTarget;
+        std::optional<std::string> missingTarget;
+        std::optional<std::string> invalidTarget;
 
         for( const types::KIID& targetId : query.against() )
         {
@@ -450,13 +437,26 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
                 break;
             }
 
+            if( !isCollisionTestableItem( *optTarget ) )
+            {
+                invalidTarget = targetId.value();
+                break;
+            }
+
             targets.push_back( *optTarget );
         }
 
-        if( !missingTarget.empty() )
+        if( missingTarget )
         {
             setQueryError( *result, ItemStatusCode::ISC_NONEXISTENT,
-                           fmt::format( "target item {} does not exist", missingTarget ) );
+                           fmt::format( "target item {} does not exist", *missingTarget ) );
+            continue;
+        }
+
+        if( invalidTarget )
+        {
+            setQueryError( *result, ItemStatusCode::ISC_INVALID_TYPE,
+                           fmt::format( "target item {} is not a geometric item", *invalidTarget ) );
             continue;
         }
 
@@ -470,6 +470,9 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
             for( BOARD_ITEM* target : targets )
             {
                 if( sourceIsExisting && isSelfOrDescendant( target, source ) )
+                    continue;
+
+                if( !isVisibleField( target ) )
                     continue;
 
                 std::shared_ptr<SHAPE> targetShape =
