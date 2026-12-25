@@ -210,7 +210,8 @@ std::optional<TOOLBAR_CONFIGURATION> PCB_EDIT_TOOLBAR_SETTINGS::DefaultToolbarCo
         config.AppendGroup( TOOLBAR_GROUP_CONFIG( _( "Selection modes" ) )
                             .AddAction( ACTIONS::selectSetRect )
                             .AddAction( ACTIONS::selectSetLasso ) )
-              .AppendAction( PCB_ACTIONS::localRatsnestTool );
+              .AppendAction( PCB_ACTIONS::localRatsnestTool )
+              .AppendAction( PCB_ACTIONS::showDiffPhaseSkew );
 
         config.AppendSeparator()
               .AppendAction( PCB_ACTIONS::placeFootprint )
@@ -236,7 +237,6 @@ std::optional<TOOLBAR_CONFIGURATION> PCB_EDIT_TOOLBAR_SETTINGS::DefaultToolbarCo
                             .AddAction( PCB_ACTIONS::tuneSingleTrack )
                             .AddAction( PCB_ACTIONS::tuneDiffPair )
                             .AddAction( PCB_ACTIONS::tuneSkew ) )
-              .AppendAction( PCB_ACTIONS::showDiffPhaseSkew )
               .AppendGroup( TOOLBAR_GROUP_CONFIG( _( "Via tools" ) )
                             .AddAction( PCB_ACTIONS::drawVia )
                             .AddAction( PCB_ACTIONS::placeViaStack )

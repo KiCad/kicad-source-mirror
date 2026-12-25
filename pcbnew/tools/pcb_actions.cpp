@@ -2113,7 +2113,7 @@ TOOL_ACTION PCB_ACTIONS::drcRuleEditor( TOOL_ACTION_ARGS()
 TOOL_ACTION PCB_ACTIONS::localRatsnestTool( TOOL_ACTION_ARGS()
         .Name( "pcbnew.Control.localRatsnestTool" )
         .Scope( AS_GLOBAL )
-        .FriendlyName( _( "Local Ratsnest" ) )
+        .FriendlyName( _( "Local Ratsnest Visualizer" ) )
         .Tooltip( _( "Toggle ratsnest display of selected item(s)" ) )
         .ToolbarState( TOOLBAR_STATE::TOGGLE )
         .Icon( BITMAPS::tool_ratsnest )
@@ -3414,22 +3414,22 @@ TOOL_ACTION PCB_ACTIONS::ddPlaceReferenceImage( TOOL_ACTION_ARGS()
 TOOL_ACTION PCB_ACTIONS::showWizards( TOOL_ACTION_ARGS()
         .Name( "pcbnew.FpWizard.showWizards" )
         .Scope( AS_GLOBAL )
-        .FriendlyName( _( "Show wizards selector" ) )
-        .Tooltip( _( "Select wizard script to run" ) )
+        .FriendlyName( _( "Show Footprint Wizards" ) )
+        .Tooltip( _( "Select footprint wizard script to run" ) )
         .Icon( BITMAPS::module_wizard ) );
 
 TOOL_ACTION PCB_ACTIONS::resetWizardPrms( TOOL_ACTION_ARGS()
         .Name( "pcbnew.FpWizard.resetWizardPrms" )
         .Scope( AS_GLOBAL )
-        .FriendlyName( _( "Reset wizard parameters" ) )
-        .Tooltip( _( "Reset wizard parameters to default" ) )
+        .FriendlyName( _( "Reset Wizard Parameters" ) )
+        .Tooltip( _( "Reset footprint wizard parameters to their defaults" ) )
         .Icon( BITMAPS::reload ) );
 
 TOOL_ACTION PCB_ACTIONS::exportFpToEditor( TOOL_ACTION_ARGS()
         .Name( "pcbnew.FpWizard.exportFpToEditor" )
         .Scope( AS_GLOBAL )
-        .FriendlyName( _( "Export footprint to editor" ) )
-        .Tooltip( _( "Export footprint to editor" ) )
+        .FriendlyName( _( "Export Footprint to Editor" ) )
+        .Tooltip( _( "Export footprint to footprint editor" ) )
         .Icon( BITMAPS::export_footprint_names ) );
 
 TOOL_ACTION PCB_ACTIONS::showDiffPhaseSkew( TOOL_ACTION_ARGS()
@@ -3437,7 +3437,7 @@ TOOL_ACTION PCB_ACTIONS::showDiffPhaseSkew( TOOL_ACTION_ARGS()
         .Scope( AS_GLOBAL )
         .Flags( AF_ACTIVATE )
         .ToolbarState( TOOLBAR_STATE::TOGGLE )
-        .FriendlyName( _( "Show relative skew of diff pair tracks" ) )
+        .FriendlyName( _( "Differential Phase Visualizer" ) )
         .Tooltip( _( "Show relative skew of diff pair tracks" ) )
         .Icon( BITMAPS::tune_diff_pair_skew_legend ) );
 
@@ -3453,8 +3453,7 @@ TOOL_ACTION PCB_ACTIONS::placeSubGrid( TOOL_ACTION_ARGS()
 
 const TOOL_EVENT& PCB_EVENTS::SnappingModeChangedByKeyEvent()
 {
-    static TOOL_EVENT event = TOOL_EVENT( TC_MESSAGE, TA_ACTION,
-                                          "common.Interactive.snappingModeChangedByKey" );
+    static TOOL_EVENT event = TOOL_EVENT( TC_MESSAGE, TA_ACTION, "common.Interactive.snappingModeChangedByKey" );
 
     return event;
 }
@@ -3462,8 +3461,7 @@ const TOOL_EVENT& PCB_EVENTS::SnappingModeChangedByKeyEvent()
 
 const TOOL_EVENT& PCB_EVENTS::LayerPairPresetChangedByKeyEvent()
 {
-    static TOOL_EVENT event = TOOL_EVENT( TC_MESSAGE, TA_ACTION,
-                                          "pcbnew.Control.layerPairPresetChangedByKey" );
+    static TOOL_EVENT event = TOOL_EVENT( TC_MESSAGE, TA_ACTION, "pcbnew.Control.layerPairPresetChangedByKey" );
 
     return event;
 }
