@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-25 03:11+0000\n"
+"PO-Revision-Date: 2026-12-26 03:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -40072,7 +40072,7 @@ msgstr "3D モデル"
 #: pcbnew/dialogs/panel_setup_mask_and_paste.cpp:46
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:150
 msgid "Solder paste clearance:"
-msgstr "ハンダ ペーストのクリアランス比:"
+msgstr "ハンダ ペーストのクリアランス:"
 
 #: pcbnew/dialogs/dialog_footprint_properties.cpp:139
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:309
