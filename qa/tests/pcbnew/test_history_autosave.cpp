@@ -1273,4 +1273,37 @@ BOOST_AUTO_TEST_CASE( MissingBlobDoesNotStopTheNextSnapshot )
 }
 
 
+// A lost branch ref must not restart the history and orphan the tagged snapshots
+BOOST_AUTO_TEST_CASE( LostBranchIsNotRestarted )
+{
+    LIBGIT2_SCOPE              libgit2;
+    SCOPED_PGM_BACKUP_SETTINGS backupSettings;
+    SNAPSHOT_PROJECT           project( wxS( "history_branchless" ), wxS( "branchless.kicad_pro" ) );
+
+    const wxString projectPath = project.Project().GetProjectPath();
+    LOCAL_HISTORY  history;
+
+    BOOST_REQUIRE( history.CommitFullProjectSnapshot( projectPath, wxS( "Initial" ) ) );
+    BOOST_REQUIRE( history.TagSave( projectPath, wxS( "project" ) ) );
+
+    git_repository* repo = nullptr;
+    git_reference*  head = nullptr;
+    const wxString  gitDir = projectPath + wxS( ".history/.git/" );
+
+    BOOST_REQUIRE_EQUAL( git_repository_open( &repo, gitDir.utf8_str() ), 0 );
+    BOOST_REQUIRE_EQUAL( git_reference_lookup( &head, repo, "HEAD" ), 0 );
+
+    const wxString branch = gitDir + wxString::FromUTF8( git_reference_symbolic_target( head ) );
+    git_reference_free( head );
+    git_repository_free( repo );
+
+    BOOST_REQUIRE( wxRemoveFile( branch ) );
+
+    BOOST_CHECK( !history.CommitFullProjectSnapshot( projectPath, wxS( "Close" ) ) );
+    BOOST_REQUIRE( wxRemoveFile( gitDir + wxS( "refs/tags/Save_project_1" ) ) );
+    BOOST_REQUIRE( wxRemoveFile( gitDir + wxS( "refs/tags/Last_Save_project" ) ) );
+    BOOST_CHECK( !history.CommitFullProjectSnapshot( projectPath, wxS( "Close" ) ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
