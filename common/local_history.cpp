@@ -114,7 +114,15 @@ static bool readFileContent( const wxString& aPath, std::string& aContent )
     if( !file )
         return false;
 
-    aContent.assign( std::istreambuf_iterator<char>( file ), std::istreambuf_iterator<char>() );
+    // libstdc++ throws from the iterator on a failed read, which would strand the background save
+    try
+    {
+        aContent.assign( std::istreambuf_iterator<char>( file ), std::istreambuf_iterator<char>() );
+    }
+    catch( const std::ios_base::failure& )
+    {
+        return false;
+    }
 
     return !file.bad();
 }
@@ -1090,8 +1098,11 @@ SNAPSHOT_COMMIT_RESULT LOCAL_HISTORY::commitInBackground( const wxString& aProje
 
     if( git_reference_name_to_id( &parent_id, repo, "HEAD" ) == 0 )
     {
-        if( git_commit_lookup( &parent, repo, &parent_id ) == 0 )
-            parents = 1;
+        // Committing without it would silently cut off every earlier snapshot
+        if( git_commit_lookup( &parent, repo, &parent_id ) != 0 )
+            return SNAPSHOT_COMMIT_RESULT::Error;
+
+        parents = 1;
     }
 
     wxString          msg = aTitle.IsEmpty() ? wxString( "Autosave" ) : aTitle;
@@ -1218,13 +1229,16 @@ static SNAPSHOT_COMMIT_RESULT commitSnapshotWithLock( git_repository* repo, git_
 {
     std::vector<std::string> filesArrStr;
 
+    // PROJECT::GetProjectPath() ends in a separator and CommitSnapshot()'s root does not
+    const wxString root = wxFileName::DirName( aProjectPath ).GetPathWithSep();
+
     for( const wxString& file : aFiles )
     {
         wxFileName src( file );
         wxString   relPath;
 
-        if( src.GetFullPath().StartsWith( aProjectPath + wxFILE_SEP_PATH ) )
-            relPath = src.GetFullPath().Mid( aProjectPath.length() + 1 );
+        if( src.GetFullPath().StartsWith( root ) )
+            relPath = src.GetFullPath().Mid( root.length() );
         else
             relPath = src.GetFullName(); // Fallback (should not normally happen)
 
@@ -1287,7 +1301,9 @@ static SNAPSHOT_COMMIT_RESULT commitSnapshotWithLock( git_repository* repo, git_
 
     if( git_reference_name_to_id( &parent_id, repo, "HEAD" ) == 0 )
     {
-        git_commit_lookup( &rawParent, repo, &parent_id );
+        if( git_commit_lookup( &rawParent, repo, &parent_id ) != 0 )
+            return SNAPSHOT_COMMIT_RESULT::Error;
+
         parents = 1;
     }
 
@@ -1328,7 +1344,11 @@ static SNAPSHOT_COMMIT_RESULT commitSnapshotWithLock( git_repository* repo, git_
         std::unique_ptr<git_patch, decltype( &git_patch_free )> patch( rawPatch,
                                                                        &git_patch_free );
         size_t context = 0, adds = 0, dels = 0;
-        git_patch_line_stats( &context, &adds, &dels, patch.get() );
+
+        // No patch can be made against a lost blob and libgit2 does not accept a null one
+        if( patch )
+            git_patch_line_stats( &context, &adds, &dels, patch.get() );
+
         size_t updated = std::min( adds, dels );
         adds -= updated;
         dels -= updated;
@@ -1667,7 +1687,13 @@ bool LOCAL_HISTORY::HeadNewerThanLastSave( const wxString& aProjectPath )
     }
 
     git_commit* head_commit = nullptr;
-    git_commit_lookup( &head_commit, repo, &head_oid );
+
+    if( git_commit_lookup( &head_commit, repo, &head_oid ) != 0 )
+    {
+        git_repository_free( repo );
+        return false;
+    }
+
     git_time_t head_time = git_commit_time( head_commit );
 
     git_strarray tags;
