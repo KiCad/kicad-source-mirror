@@ -90,6 +90,7 @@
 #include "kicad_manager_frame.h"
 
 #include "project_tree_pane.h"
+#include <project/project_file.h>
 #include <widgets/kistatusbar.h>
 
 #include <kiplatform/io.h>
@@ -511,8 +512,10 @@ wxTreeItemId PROJECT_TREE_PANE::addItemToProjectTree( const wxString& aName,
         return wxTreeItemId();
     }
 
+    // A multi-root project need not name a sheet after itself, so its list says which are roots
     if( !showAllSchematics && ( currfile.GetExt() == GetFileExt( TREE_FILE_TYPE::LEGACY_SCHEMATIC )
-                                || currfile.GetExt() == GetFileExt( TREE_FILE_TYPE::SEXPR_SCHEMATIC ) ) )
+                                || currfile.GetExt() == GetFileExt( TREE_FILE_TYPE::SEXPR_SCHEMATIC ) )
+        && !Prj().GetProjectFile().FindTopLevelSheet( aName ) )
     {
         if( aProjectNames )
         {
