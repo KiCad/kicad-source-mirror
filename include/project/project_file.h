@@ -146,6 +146,12 @@ public:
         return m_topLevelSheets;
     }
 
+    /// The absolute path of the first listed top-level sheet that can be read, else an empty string.
+    wxString FirstExistingTopLevelSheetFile() const;
+
+    /// The listed top-level sheet that aFilePath names, or nullptr if the list does not name it.
+    const TOP_LEVEL_SHEET_INFO* FindTopLevelSheet( const wxString& aFilePath ) const;
+
     std::shared_ptr<NET_SETTINGS>& NetSettings()
     {
         return m_NetSettings;

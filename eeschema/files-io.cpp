@@ -184,7 +184,11 @@ bool SCH_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
     WX_STRING_REPORTER loadReporter;
     LOAD_INFO_REPORTER_SCOPE loadReporterScope( &loadReporter );
 
-    bool differentProject = pro.GetFullPath() != Prj().GetProjectFullName();
+    // The open project owns a file it lists that has no project file of its own
+    bool ownedByOpenProject = !is_new && !pro.Exists()
+                              && Prj().GetProjectFile().FindTopLevelSheet( fullFileName );
+
+    bool differentProject = pro.GetFullPath() != Prj().GetProjectFullName() && !ownedByOpenProject;
 
     // This is for handling standalone mode schematic changes
     if( differentProject )
