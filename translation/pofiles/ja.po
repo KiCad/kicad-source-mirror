@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-24 16:00+0000\n"
+"PO-Revision-Date: 2026-12-25 03:10+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -5906,7 +5906,7 @@ msgstr ""
 #: common/dialogs/dialog_workspace_config.cpp:308
 #: common/dialogs/dialog_workspace_config_base.cpp:46
 msgid "Binding:"
-msgstr "束縛:"
+msgstr "結び付ける:"
 
 #: common/dialogs/dialog_workspace_config.cpp:339
 msgid "This project has no git remote yet."
@@ -15098,7 +15098,7 @@ msgstr "'%s' にはコンテンツ ストリームがありません。"
 
 #: common/io/easypc/easypc_document.cpp:161
 msgid "design"
-msgstr "デザイン／設計"
+msgstr "設計"
 
 #: common/io/easypc/easypc_document.cpp:181
 #, c-format
@@ -20218,9 +20218,8 @@ msgid_plural "%d team libraries not set up"
 msgstr[0] ""
 
 #: common/widgets/mdw_workspace_strip.cpp:221
-#, fuzzy
 msgid "Set Up Libraries..."
-msgstr "全てのライブラリーを保存 (&L)..."
+msgstr "ライブラリー設定..."
 
 #: common/widgets/mdw_workspace_strip.cpp:228
 #, c-format
@@ -20229,9 +20228,8 @@ msgid_plural "%d team libraries not fetched"
 msgstr[0] "%d 個のチーム ライブラリーを取得できなかった"
 
 #: common/widgets/mdw_workspace_strip.cpp:253
-#, fuzzy
 msgid "Disconnected on this computer"
-msgstr "このコンピュータ上では設定されていません"
+msgstr "このコンピューターからの接続を切断"
 
 #: common/widgets/mdw_workspace_strip.cpp:254
 msgid ""
@@ -20253,14 +20251,12 @@ msgstr "最終接続 %s"
 #: common/widgets/mdw_workspace_strip.cpp:504
 #: common/widgets/mdw_workspace_strip.cpp:515
 #: common/widgets/mdw_workspace_strip.cpp:531
-#, fuzzy
 msgid "The project's workspace settings could not be saved."
-msgstr "2つの領域のコンポーネントを組み合わせることができませんでした。"
+msgstr "プロジェクトのワークスペース設定を保存できませんでした。"
 
 #: common/widgets/mdw_workspace_strip.cpp:433
-#, fuzzy
 msgid "Release Design..."
-msgstr "デザイン バリアント名の変更..."
+msgstr "設計をリリース..."
 
 #: common/widgets/mdw_workspace_strip.cpp:450
 #, c-format
@@ -20268,44 +20264,36 @@ msgid "Change orders (needs %s PLM)"
 msgstr ""
 
 #: common/widgets/mdw_workspace_strip.cpp:458
-#, fuzzy
 msgid "Open Project from Workspace..."
-msgstr "テンプレートから新規プロジェクトを作成..."
+msgstr "ワークスペースからプロジェクトを開く..."
 
 #: common/widgets/mdw_workspace_strip.cpp:459
-#, fuzzy
 msgid "Add to Workspace"
-msgstr "配線を追加"
+msgstr "ワークスペースに追加"
 
 #: common/widgets/mdw_workspace_strip.cpp:463
-#, fuzzy
 msgid "Workspace Settings..."
-msgstr "ページ設定..."
+msgstr "ワークスペース設定..."
 
 #: common/widgets/mdw_workspace_strip.cpp:464
-#, fuzzy
 msgid "Design Workspace Preferences..."
-msgstr "設定を保存(&S)..."
+msgstr "設計ワークスペース設定..."
 
 #: common/widgets/mdw_workspace_strip.cpp:465
-#, fuzzy
 msgid "Connect on This Computer"
-msgstr "このコンピュータ上では設定されていません"
+msgstr "このコンピューターに接続"
 
 #: common/widgets/mdw_workspace_strip.cpp:465
-#, fuzzy
 msgid "Reconnect"
-msgstr "(&C)接続"
+msgstr "再接続"
 
 #: common/widgets/mdw_workspace_strip.cpp:466
-#, fuzzy
 msgid "Disconnect on This Computer"
-msgstr "このコンピュータ上では設定されていません"
+msgstr "このコンピューターから切断"
 
 #: common/widgets/mdw_workspace_strip.cpp:467
-#, fuzzy
 msgid "Unbind Project for Everyone..."
-msgstr "リポジトリからプロジェクトをクローン..."
+msgstr "すべてのプロジェクト結び付け解除..."
 
 #: common/widgets/mdw_workspace_strip.cpp:524
 #, c-format
@@ -20316,13 +20304,12 @@ msgid ""
 msgstr ""
 
 #: common/widgets/mdw_workspace_strip.cpp:527
-#, fuzzy
 msgid "Unbind Project"
-msgstr "プロジェクトを解凍"
+msgstr "プロジェクトの結び付け解除"
 
 #: common/widgets/mdw_workspace_strip.cpp:528
 msgid "Unbind"
-msgstr ""
+msgstr "結び付け解除"
 
 #: common/widgets/mdw_workspace_strip.cpp:558
 msgid "Save your changes before adding the project to the workspace."
@@ -20333,9 +20320,8 @@ msgid "Every design file of this project is already in the workspace."
 msgstr ""
 
 #: common/widgets/mdw_workspace_strip.cpp:600
-#, fuzzy
 msgid "Added from KiCad"
-msgstr "基板から除外"
+msgstr "KiCadから追加しました"
 
 #: common/widgets/mdw_workspace_strip.cpp:607
 msgid "The workspace already holds every design file of this project."
@@ -20356,14 +20342,12 @@ msgid "The workspace binding names no design."
 msgstr ""
 
 #: common/widgets/mdw_workspace_strip.cpp:696
-#, fuzzy
 msgid "Could not check the workspace binding."
-msgstr "ブランチを作成できませんでした。"
+msgstr "ワークスペースの結び付けを確認できませんでした。"
 
 #: common/widgets/mdw_workspace_strip.cpp:758
-#, fuzzy
 msgid "Could not list the workspace's files."
-msgstr "選択したファイルをステージできませんでした。"
+msgstr "ワークスペースのファイルを一覧できませんでした。"
 
 #: common/widgets/mdw_workspace_strip.cpp:777
 msgid "This project already has every file the workspace names for it."
@@ -20381,9 +20365,8 @@ msgstr ""
 "%s"
 
 #: common/widgets/mdw_workspace_strip.cpp:803
-#, fuzzy
 msgid "A file is already there."
-msgstr "ファイル %s はすでに存在します。"
+msgstr "ファイルはすでに存在します。"
 
 #: common/widgets/mdw_workspace_strip.cpp:826
 #, c-format
@@ -20392,9 +20375,8 @@ msgid_plural "Checked out %d files from the workspace."
 msgstr[0] "ワークスペースから %d 個のファイルをチェックアウトした。"
 
 #: common/widgets/paged_dialog.cpp:144
-#, fuzzy
 msgid "Search settings"
-msgstr "ネット設定"
+msgstr "検索設定"
 
 #: common/widgets/paged_dialog.cpp:173 common/widgets/paged_dialog.cpp:618
 #: eeschema/dialogs/dialog_bom_base.cpp:114
@@ -20576,9 +20558,8 @@ msgstr "閲覧"
 
 #: common/widgets/wx_dirpickerctrl.cpp:56
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:575
-#, fuzzy
 msgid "Select Output Folder"
-msgstr "出力ファイル名を選択"
+msgstr "出力フォルダを選択"
 
 #: common/widgets/wx_dirpickerctrl.cpp:58
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:577
@@ -20871,9 +20852,8 @@ msgid "GenCAD 1.4 board files"
 msgstr "GenCAD 1.4 ボード ファイル"
 
 #: common/wildcards_and_files_ext.cpp:576
-#, fuzzy
 msgid "Hyperlynx files"
-msgstr "HyperLynx エクスポート"
+msgstr "ハイパーリンク ファイル"
 
 #: common/wildcards_and_files_ext.cpp:582
 msgid "DXF Files"
@@ -21635,9 +21615,8 @@ msgstr "シート番号 X 1000 以降の最初の空き番号"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:136
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:122
-#, fuzzy
 msgid "Reused Sheets"
-msgstr "シートをリサイズ"
+msgstr "用紙を再利用"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:138
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:135
@@ -22168,9 +22147,8 @@ msgid "Update Symbols from Library"
 msgstr "ライブラリからシンボルを更新"
 
 #: eeschema/dialogs/dialog_create_bus_alias.cpp:62
-#, fuzzy
 msgid "Alias name cannot be empty."
-msgstr "ピン名を空欄にはできません。"
+msgstr "エイリアス名を空欄にはできません。"
 
 #: eeschema/dialogs/dialog_create_bus_alias.cpp:70
 #: eeschema/dialogs/panel_setup_buses.cpp:307
@@ -22179,23 +22157,20 @@ msgid "Alias name '%s' already in use."
 msgstr "エイリアス名 '%s' はすでに使われています。"
 
 #: eeschema/dialogs/dialog_create_bus_alias_base.cpp:19
-#, fuzzy
 msgid "Alias name:"
-msgstr "領域名:"
+msgstr "エイリアス名:"
 
 #: eeschema/dialogs/dialog_create_bus_alias_base.cpp:26
 msgid "Members:"
 msgstr "メンバー:"
 
 #: eeschema/dialogs/dialog_create_bus_alias_base.cpp:35
-#, fuzzy
 msgid "Place a bus label for this alias"
-msgstr "このイメージに対してスケール値が大きすぎます"
+msgstr "このエイリアスにバス ラベルをつける"
 
 #: eeschema/dialogs/dialog_create_bus_alias_base.h:48
-#, fuzzy
 msgid "Create Bus Alias"
-msgstr "レイヤーを作成"
+msgstr "バス エイリアスを作成"
 
 #: eeschema/dialogs/dialog_create_net_chain.cpp:63
 msgid "Filter chains by name or net..."
@@ -24977,9 +24952,9 @@ msgstr "シンボルから余計なボディ スタイルを削除しますか�
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:706
 #: eeschema/symbol_editor/symbol_editor.cpp:958
 #: eeschema/tools/symbol_editor_control.cpp:671
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol name may not contain '%s'."
-msgstr "フットプリント名には '%s' を含めることができません。"
+msgstr "シンボル名には '%s' を含めることができません。"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:719
 #, c-format
@@ -25493,18 +25468,16 @@ msgid "Graphic style:"
 msgstr "グラフィック スタイル:"
 
 #: eeschema/dialogs/dialog_pin_properties_base.cpp:138
-#, fuzzy
 msgid "Pin-stack notation:"
-msgstr "印刷設定:"
+msgstr "ピンスタック表記:"
 
 #: eeschema/dialogs/dialog_pin_properties_base.cpp:145
 msgid "How a stacked pin's number is drawn on the sheet."
 msgstr ""
 
 #: eeschema/dialogs/dialog_pin_properties_base.cpp:149
-#, fuzzy
 msgid "Show pin-stack icon on pin name"
-msgstr "アウトライン モードで配線を表示"
+msgstr "ピン名にピンスタック アイコンを表示"
 
 #: eeschema/dialogs/dialog_pin_properties_base.cpp:150
 msgid ""
@@ -25743,9 +25716,8 @@ msgid "Open output file with associated application after successful plot"
 msgstr "プロットが成功した後、関連するアプリケーションで出力ファイルを開く"
 
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:215
-#, fuzzy
 msgid "Drawing Sheet Override"
-msgstr "図面用紙 ファイル"
+msgstr "図面用紙を上書き"
 
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:222
 #: pagelayout_editor/files.cpp:156
@@ -25867,9 +25839,8 @@ msgid "Please enter a library prefix."
 msgstr "ライブラリ接頭辞を記載してください。"
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:253
-#, fuzzy
 msgid "Select Destination Folder"
-msgstr "宛先ディレクトリを選択"
+msgstr "宛先フォルダを選択"
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:255
 msgid "Select Destination Directory"
@@ -26366,9 +26337,8 @@ msgid "Sheet name is empty."
 msgstr "用紙の名前が空欄。"
 
 #: eeschema/dialogs/dialog_sheet_name_entry.cpp:131
-#, fuzzy
 msgid "File name is empty."
-msgstr "ファイル '%s' は空です。"
+msgstr "ファイル名は空です。"
 
 #: eeschema/dialogs/dialog_sheet_name_entry.cpp:143
 #, c-format
@@ -26565,9 +26535,8 @@ msgid "Custom"
 msgstr "カスタム"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:42
-#, fuzzy
 msgid "Analysis Parameters"
-msgstr "物理的パラメーター"
+msgstr "解析パラメーター"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:49
 #: eeschema/dialogs/dialog_sim_command_base.cpp:411
@@ -26696,9 +26665,8 @@ msgid "Swap sources"
 msgstr "ソースを入れ替え"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:253
-#, fuzzy
 msgid "Output time step:"
-msgstr "最大時間ステップ:"
+msgstr "出力時間間隔:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:255
 #: eeschema/dialogs/dialog_sim_command_base.cpp:260
@@ -26708,23 +26676,20 @@ msgid ""
 msgstr ""
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:269
-#, fuzzy
 msgid "Stop time:"
-msgstr "初期時間:"
+msgstr "停止時刻:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:280
-#, fuzzy
 msgid "Start time:"
-msgstr "始点 X:"
+msgstr "開始時刻:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:291
 msgid "(optional; default 0)"
 msgstr "(任意; 既定 0)"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:295
-#, fuzzy
 msgid "Max solver time step:"
-msgstr "最大時間ステップ:"
+msgstr "最大解法時間間隔:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:297
 #: eeschema/dialogs/dialog_sim_command_base.cpp:302
@@ -26824,9 +26789,8 @@ msgid "Zeros"
 msgstr "零点"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:652
-#, fuzzy
 msgid "Netlist Options"
-msgstr "アウトライン オプション"
+msgstr "ネットリスト オプション"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:657
 msgid "Add full path for .include library directives"
@@ -26865,9 +26829,8 @@ msgid "SPICE Command"
 msgstr "SPICE コマンド"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:704
-#, fuzzy
 msgid "Axis Scales"
-msgstr "横軸"
+msgstr "軸縮尺"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:708
 #: eeschema/dialogs/dialog_sim_command_base.cpp:747
@@ -27024,9 +26987,8 @@ msgid "Transient truncation error factor (default 7)"
 msgstr ""
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:1060
-#, fuzzy
 msgid "Minimum conductance (gmin):"
-msgstr "最小接続幅:"
+msgstr "最小伝導率 (gmin):"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:1062
 #: eeschema/dialogs/dialog_sim_command_base.cpp:1067
@@ -27089,14 +27051,12 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:1153
 #: eeschema/dialogs/dialog_sim_command_base.cpp:1170
-#, fuzzy
 msgid "°C"
-msgstr "°"
+msgstr "°C"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:1158
-#, fuzzy
 msgid "Nominal temperature (tnom):"
-msgstr "周囲の温度:"
+msgstr "標準温度 (tnom):"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:1160
 #: eeschema/dialogs/dialog_sim_command_base.cpp:1165
@@ -27104,9 +27064,8 @@ msgid "Temperature at which model parameters were measured (default 27 °C)"
 msgstr ""
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:1184
-#, fuzzy
 msgid "Simulator Options"
-msgstr "シミュレーション"
+msgstr "シミュレーター オプション"
 
 #: eeschema/dialogs/dialog_sim_command_base.h:242
 msgid "Simulation Analysis"
@@ -27610,9 +27569,8 @@ msgstr "ライブラリ シンボルを編集..."
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:294
 #: eeschema/tools/sch_actions.cpp:1360
 #: eeschema/widgets/sch_properties_panel.cpp:736
-#, fuzzy
 msgid "Assign Part..."
-msgstr "フットプリントを割り当て..."
+msgstr "パーツを割り当て..."
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:332
 #: eeschema/sch_pin.cpp:2789
@@ -28012,14 +27970,14 @@ msgid "There are no signals to check against yet.  Run the simulation first."
 msgstr ""
 
 #: eeschema/dialogs/dialog_user_defined_signals.cpp:218
-#, fuzzy, c-format
+#, c-format
 msgid "%s: unbalanced parentheses."
-msgstr "括弧文字が'%s' 中で不均衡。"
+msgstr "%s: 括弧文字が不均衡 。"
 
 #: eeschema/dialogs/dialog_user_defined_signals.cpp:227
-#, fuzzy, c-format
+#, c-format
 msgid "%s: %s is not a known signal."
-msgstr "'%s' は %s 、デザインではありません。"
+msgstr "%s : %s は未知の信号。"
 
 #: eeschema/dialogs/dialog_user_defined_signals.cpp:253
 #, c-format
@@ -28027,14 +27985,12 @@ msgid "Nets %s differ only in capitalization; ngspice cannot tell them apart."
 msgstr ""
 
 #: eeschema/dialogs/dialog_user_defined_signals.cpp:260
-#, fuzzy
 msgid "No problems found."
-msgstr "基板に問題はありません。"
+msgstr "問題はありません。"
 
 #: eeschema/dialogs/dialog_user_defined_signals.cpp:266
-#, fuzzy
 msgid "Signal Check"
-msgstr "信号レイヤー"
+msgstr "信号確認"
 
 #: eeschema/dialogs/dialog_user_defined_signals.cpp:269
 #, c-format
@@ -28059,9 +28015,8 @@ msgid "Check Syntax"
 msgstr "ルールの構文を確認"
 
 #: eeschema/dialogs/dialog_user_defined_signals_base.cpp:79
-#, fuzzy
 msgid "Check the signal expressions against the schematic's nets"
-msgstr "回路図にあるすべてのフットプリントと配線を選択"
+msgstr "回路図にあるネットと信号表現と相違を確認"
 
 #: eeschema/dialogs/dialog_user_defined_signals_base.h:65
 msgid "User-defined Signals"
@@ -28551,7 +28506,7 @@ msgid "Never show Rescue Symbols tool"
 msgstr "シンボルのレスキューを行わない"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:263
-#, fuzzy, c-format
+#, c-format
 msgid "These filters are inherited from '%s'."
 msgstr "このフィールドは '%s' から継承されます。"
 
@@ -29291,38 +29246,32 @@ msgid "Reset Libraries"
 msgstr "ライブラリを戻す"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:84
-#, fuzzy
 msgid "Matches"
 msgstr "一致"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:85
-#, fuzzy
 msgid "Different part"
-msgstr "差動ペア"
+msgstr "異なるパーツ"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:86
-#, fuzzy
 msgid "Part unknown"
-msgstr "不明"
+msgstr "不明なパーツ"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:87
-#, fuzzy
 msgid "Quantity differs"
-msgstr "数量"
+msgstr "数量違い"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:88
 msgid "Not in workspace BOM"
 msgstr ""
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:89
-#, fuzzy
 msgid "Not in design"
-msgstr "フットプリント デザイン"
+msgstr "設計に無い"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:341
-#, fuzzy
 msgid "Loading the workspace BOM..."
-msgstr "配線を読み込み中..."
+msgstr "ワークスペースの部品表(BOM)を読み込み中..."
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:346
 #, c-format
@@ -29335,14 +29284,13 @@ msgid "Offline, last checked %s"
 msgstr ""
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:373
-#, fuzzy, c-format
+#, c-format
 msgid "You do not have access to BOMs in %s."
-msgstr "ファイル \"%s\" を保存するための書き込み権限がありません。"
+msgstr "%s の部品表(BOM)にあなたはアクセス出来ません。"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:382
-#, fuzzy
 msgid "Could not load the workspace BOM."
-msgstr "強制的にプッシュを開始できませんでした。"
+msgstr "ワークスペースの部品表(BOM)を読み込みできませんでした。"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:388
 #, c-format
@@ -29355,9 +29303,9 @@ msgid "updated %s by %s"
 msgstr "%s が %s によって更新された"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:401
-#, fuzzy, c-format
+#, c-format
 msgid "updated %s"
-msgstr "[更新] %s"
+msgstr "%s を更新"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:458
 #, c-format
@@ -29385,52 +29333,44 @@ msgid "%d differences in %d references"
 msgstr "%d 個の違いが %d リファレンスにある"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:506
-#, fuzzy
 msgid "Could not load reviews."
-msgstr "ファイル '%s' を読み込めませんでした。"
+msgstr "レビューを読み込めませんでした。"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:509
 msgid "Too many reviews to summarize here."
 msgstr ""
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:532
-#, fuzzy
 msgid "Could not load change orders."
-msgstr "変更を取得できませんでした。"
+msgstr "変更注文を読み込みできませんでした。"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:534
-#, fuzzy
 msgid "Too many change orders to list here."
-msgstr "一時退避(stash)に変更は見つかりません。"
+msgstr "リストにあげるには変更注文が多過ぎます。"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace_base.cpp:39
-#, fuzzy
 msgid "Change Orders and Reviews..."
-msgstr "長さがゼロの場所(配線やビア)を確認中..."
+msgstr "変更注文とレビュー..."
 
 #: eeschema/dialogs/panel_symbol_fields_workspace_base.cpp:48
 msgid "Show differences only"
 msgstr "差異だけを表示"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace_base.cpp:88
-#, fuzzy
 msgid "Design"
-msgstr "デザイン／設計"
+msgstr "設計"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace_base.cpp:89
-#, fuzzy
 msgid "Design Qty"
-msgstr "指定子"
+msgstr "設計量"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace_base.cpp:91
-#, fuzzy
 msgid "Workspace Part"
-msgstr "ワークシート"
+msgstr "ワークスペース パーツ"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace_base.cpp:92
-#, fuzzy
 msgid "Workspace Qty"
-msgstr "ワークシート"
+msgstr "ワークスペース数"
 
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:77
 msgid "Rename Map..."
@@ -29591,9 +29531,8 @@ msgstr ""
 "たバス メンバーやオーバーフローの名前を変更します。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2139
-#, fuzzy
 msgid "Pin-stack notation"
-msgstr "アノテーション"
+msgstr "ピンスタック表記"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2140
 msgid ""
@@ -29779,16 +29718,16 @@ msgstr ""
 "う。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2215
-#, fuzzy
 msgid "Rule area variants"
-msgstr "ルール 領域 フラグ"
+msgstr "ルール 領域バリアント"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2216
-#, fuzzy
 msgid ""
 "Variant-specific DNP and exclusion flags on rule areas are removed. The base "
 "flags apply in every variant."
-msgstr "ルール 領域のDNPとそして除外フラグを削除しました。"
+msgstr ""
+"ルール領域内の各バリアントに対するDNPおよび除外フラグは削除されました。 基本"
+"フラグはすべてのバリアントに適用されます。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2219
 msgid "Rule area flags"
@@ -29873,18 +29812,17 @@ msgstr ""
 "できないので、 バリアントは基底シンボルにされます。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2353
-#, fuzzy
 msgid "Unrepresentable rule area variants"
-msgstr "表現できない代替バリアント シンボル"
+msgstr "表現できないルール 領域のバリアント"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2354
-#, fuzzy
 msgid ""
 "The target keeps variants but cannot store a rule area's variant flags, so "
 "the items in the area would follow its base flags in every variant."
 msgstr ""
-"ターゲットはバリアントを保持するが、 バリアントの代替シンボルを保存することは"
-"できないので、 バリアントは基底シンボルにされます。"
+"ターゲットはバリアントを保持するが、 ルール 領域内にバリアント フラグを置くこ"
+"とはできないので、 その領域内のアイテムは全てのバリアントで基底フラグに従いま"
+"す。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2428
 msgid ""
@@ -29938,9 +29876,8 @@ msgid ""
 msgstr ""
 
 #: eeschema/eeschema_config.cpp:207
-#, fuzzy
 msgid "Top-Level Sheets Changed on Disk"
-msgstr "ディスク上の回路図が変更された"
+msgstr "ディスク上のトップレベル用紙を変更した"
 
 #: eeschema/eeschema_config.cpp:213
 msgid ""
@@ -30105,7 +30042,6 @@ msgstr ""
 "%s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1312 pcbnew/pcbnew_jobs_handler.cpp:3899
-#, fuzzy
 msgid "Cannot export: the library uses features the target cannot represent.\n"
 msgstr ""
 "エクスポートできません: ライブラリーはターゲットが表現できない機能を使用して"
@@ -30127,9 +30063,8 @@ msgid "Could not create the output folder.\n"
 msgstr "出力フォルダを作成できませんでした。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1347
-#, fuzzy
 msgid "Could not export the downgraded library.\n"
-msgstr "ダウングレードした基板をエクスポートできませんでした。\n"
+msgstr "ダウングレードしたライブラリをエクスポートできませんでした。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1361 pcbnew/pcbnew_jobs_handler.cpp:3853
 #: pcbnew/pcbnew_jobs_handler.cpp:3939
@@ -30643,9 +30578,9 @@ msgid "Reference %s does not share the base of %s"
 msgstr ""
 
 #: eeschema/erc/erc.cpp:1228
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol '%s' is not released as placed: %s"
-msgstr "シンボルユニット ’%s’ はすでに配置済みです(シート '%s' 上)"
+msgstr "シンボル ’%s’ は配置済みだがリリースされなかった: %s"
 
 #: eeschema/erc/erc.cpp:1233
 #, c-format
@@ -31345,9 +31280,8 @@ msgid "No loader can read the specified file: '%s'."
 msgstr "ファイルを読み込めるローダーがありません: '%s'."
 
 #: eeschema/files-io.cpp:1101 pcbnew/files.cpp:953
-#, fuzzy
 msgid "Upgrade Format Now"
-msgstr "引出線のフォーマット"
+msgstr "いまフォーマットをアップグレード"
 
 #: eeschema/files-io.cpp:1108 pagelayout_editor/files.cpp:269
 #: pcbnew/files.cpp:960
@@ -31755,7 +31689,6 @@ msgstr "シンボル..."
 
 #: eeschema/menubar.cpp:116 eeschema/symbol_editor/menubar_symbol_editor.cpp:80
 #: pcbnew/menubar_footprint_editor.cpp:78 pcbnew/menubar_pcb_editor.cpp:134
-#, fuzzy
 msgid "For Older KiCad Version..."
 msgstr "古いKiCad版数用にエクスポート..."
 
@@ -32078,29 +32011,24 @@ msgid "NonLogic"
 msgstr "非ロジック"
 
 #: eeschema/pin_type.cpp:122 eeschema/sch_pin.cpp:2761
-#, fuzzy
 msgid "All numbers"
-msgstr "ピン番号"
+msgstr "全番号"
 
 #: eeschema/pin_type.cpp:123 eeschema/sch_pin.cpp:2762
-#, fuzzy
 msgid "First number only"
-msgstr "1ページ目のみ"
+msgstr "最初の番号のみ"
 
 #: eeschema/pin_type.cpp:124 eeschema/sch_pin.cpp:2763
-#, fuzzy
 msgid "First number and icon"
-msgstr "最初のパット番号:"
+msgstr "最初の番号とアイコン"
 
 #: eeschema/pin_type.cpp:125 eeschema/sch_pin.cpp:2764
-#, fuzzy
 msgid "First number and count"
-msgstr "フィルタあり (パッド数)"
+msgstr "最初の番号と回数"
 
 #: eeschema/pin_type.cpp:126 eeschema/sch_pin.cpp:2765
-#, fuzzy
 msgid "Icon only"
-msgstr "アイコン by"
+msgstr "アイコンのみ"
 
 #: eeschema/printing/dialog_print.cpp:409
 msgid "Print Schematic"
@@ -32385,9 +32313,9 @@ msgstr "ライブラリを指定する必要があります。"
 #: pcbnew/footprint_libraries_utils.cpp:534
 #: pcbnew/footprint_libraries_utils.cpp:742
 #: pcbnew/footprint_libraries_utils.cpp:1305
-#, fuzzy, c-format
+#, c-format
 msgid "Library name may not contain '%s'."
-msgstr "フットプリント名には '%s' を含めることができません。"
+msgstr "ライブラリ名には '%s' を含めることができません。"
 
 #: eeschema/sch_base_frame.cpp:783
 msgid "Create New Library"
@@ -32756,13 +32684,13 @@ msgstr ""
 "にネット名を付けます。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1801
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Net label '%s' made global because the project's net identifier scope joins "
 "it across sheets."
 msgstr ""
-"ネットラベル '%s' はグローバルとなっているので、Altium のように電源ポートの前"
-"にネット名を付けます。"
+"ネットラベル '%s' はグローバルとなっているので、プロジェクトのネットが用紙間"
+"で共有されています。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1831
 #, c-format
@@ -33787,7 +33715,7 @@ msgstr ""
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4083
 #, c-format
 msgid "Hierarchical source '%s' not found, creating empty sheet."
-msgstr "階層シート '%s' が見つからないため、空のシートが作成されます。"
+msgstr "階層ソース '%s' が見つからないため、空の用紙が作成されます。"
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4093
 #, c-format
@@ -34580,9 +34508,9 @@ msgid "No schematic pages could be read from the design."
 msgstr "デザインから回路図のページを読み込むことができませんでした。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:838
-#, fuzzy, c-format
+#, c-format
 msgid "Hierarchical block '%s' could not be linked to an imported schematic."
-msgstr "階層シート '%s' が見つからないため、空のシートが作成されます。"
+msgstr "階層ブロック '%s' をインポートした回路図にリンクできませんでした。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:899
 msgid "The file is not an OrCAD Capture library (no 'Library' stream)."
@@ -34967,9 +34895,8 @@ msgid "Pin Name"
 msgstr "ピン名"
 
 #: eeschema/sch_pin.cpp:2832
-#, fuzzy
 msgid "Pin-stack Notation"
-msgstr "印刷設定:"
+msgstr "ピンスタック表記:"
 
 #: eeschema/sch_pin.cpp:2836
 msgid "Pin-stack Icon on Name"
@@ -35192,9 +35119,8 @@ msgid "Hierarchical Sheet '%s'"
 msgstr "階層シート '%s'"
 
 #: eeschema/sch_sheet.cpp:2725
-#, fuzzy
 msgid "Full Suffix"
-msgstr "接尾辞"
+msgstr "完全な接尾辞"
 
 #: eeschema/sch_sheet.cpp:2733 eeschema/sch_table.cpp:714
 #: pcbnew/pcb_table.cpp:1124 pcbnew/pcb_tablecell.cpp:407
@@ -37699,17 +37625,14 @@ msgid " (amplitude)"
 msgstr " (振幅)"
 
 #: eeschema/sim/simulator_frame_ui.cpp:1141
-#, fuzzy
 msgid "Voltages"
 msgstr "電圧"
 
 #: eeschema/sim/simulator_frame_ui.cpp:1142
-#, fuzzy
 msgid "Currents"
 msgstr "電流"
 
 #: eeschema/sim/simulator_frame_ui.cpp:1144
-#, fuzzy
 msgid "User-defined"
 msgstr "ユーザー定義"
 
@@ -37731,18 +37654,16 @@ msgid "View %d"
 msgstr "ビュー %d"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2186
-#, fuzzy
 msgid "Plot On"
-msgstr "プロット"
+msgstr "プロットする"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2199
 msgid "Y Scale"
 msgstr "横軸"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2200
-#, fuzzy
 msgid "Color..."
-msgstr "色を設定..."
+msgstr "色..."
 
 #: eeschema/sim/simulator_frame_ui.cpp:2207
 #, c-format
@@ -37751,9 +37672,8 @@ msgstr "カーソル %d"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2229
 #: eeschema/sim/simulator_frame_ui.cpp:2968
-#, fuzzy
 msgid "Add Measurement"
-msgstr "計測"
+msgstr "計測を追加"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2242
 msgid "Perform Fourier Analysis..."
@@ -37801,7 +37721,6 @@ msgid "Max"
 msgstr "最大"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2524
-#, fuzzy
 msgid "Average"
 msgstr "平均を計測"
 
@@ -37810,29 +37729,24 @@ msgid "RMS"
 msgstr ""
 
 #: eeschema/sim/simulator_frame_ui.cpp:2528
-#, fuzzy
 msgid "Peak-to-peak"
-msgstr "ピーク間を計測"
+msgstr "ピーク間"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2530
-#, fuzzy
 msgid "Frequency of Min"
-msgstr "最小周波数を計測"
+msgstr "最小周波数"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2530
-#, fuzzy
 msgid "Time of Min"
-msgstr "最小時間を計測"
+msgstr "最小時間"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2532
-#, fuzzy
 msgid "Frequency of Max"
-msgstr "最大周波数を計測"
+msgstr "最大周波数"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2532
-#, fuzzy
 msgid "Time of Max"
-msgstr "最大時間を計測"
+msgstr "最大時間"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2534
 msgid "Integral"
@@ -37847,7 +37761,6 @@ msgid "Format Value..."
 msgstr "値をフォーマット..."
 
 #: eeschema/sim/simulator_frame_ui.cpp:2927
-#, fuzzy
 msgid "Delete Measurement"
 msgid_plural "Delete Measurements"
 msgstr[0] "計測を削除"
@@ -37862,14 +37775,13 @@ msgid "Measurement:"
 msgstr "計測:"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2995
-#, fuzzy
 msgid "Edit Measurement"
-msgstr "計測"
+msgstr "計測を編集"
 
 #: eeschema/sim/simulator_frame_ui.cpp:3234
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot evaluate measurement '%s'.\n"
-msgstr "入力ストリーム '%s' を作成できませんでした。\n"
+msgstr "計測 '%s' を評価できません。\n"
 
 #: eeschema/sim/simulator_frame_ui.cpp:3267
 msgid ""
@@ -37880,22 +37792,18 @@ msgstr ""
 "す。"
 
 #: eeschema/sim/simulator_frame_ui.cpp:3329
-#, fuzzy
 msgid "Resistors"
-msgstr "復元"
+msgstr "抵抗"
 
 #: eeschema/sim/simulator_frame_ui.cpp:3330
-#, fuzzy
 msgid "Capacitors"
 msgstr "コンデンサ"
 
 #: eeschema/sim/simulator_frame_ui.cpp:3331
-#, fuzzy
 msgid "Inductors"
-msgstr "インダクター"
+msgstr "インダクタ"
 
 #: eeschema/sim/simulator_frame_ui.cpp:3332
-#, fuzzy
 msgid "Sources"
 msgstr "ソース"
 
@@ -37924,9 +37832,9 @@ msgid "Error: simulation type doesn't support plotting.\n"
 msgstr "エラー: シミュレーション タイプはプロットを対応していません。\n"
 
 #: eeschema/sim/simulator_frame_ui.cpp:4066
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot evaluate user-defined signal '%s'.\n"
-msgstr "入力ストリーム '%s' を作成できませんでした。\n"
+msgstr "ユーザー定義信号 '%s' を評価できません。\n"
 
 #: eeschema/sim/simulator_frame_ui.cpp:5256
 msgid "Return loss"
@@ -38412,7 +38320,7 @@ msgid "Library not found in symbol library table."
 msgstr "ライブラリがシンボル ライブラリ テーブルに見つかりません。"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:2186
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol '%s' was not found in library '%s'."
 msgstr "シンボル '%s' がライブラリ '%s' に見つかりません。"
 
@@ -38425,9 +38333,9 @@ msgstr ""
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:2732
 #: eeschema/symbol_library_manager.cpp:1934
-#, fuzzy, c-format
+#, c-format
 msgid "Save or revert library '%s' first."
-msgstr "名前を付けてライブラリ '%s' を保存..."
+msgstr "ライブラリ '%s' を先ずは変更を破棄または保存してください。"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:2740
 #, c-format
@@ -38446,15 +38354,13 @@ msgstr ""
 "い。"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:3057
-#, fuzzy
 msgid "Upgrading Library Format"
-msgstr "ライブラリ形式"
+msgstr "アップグレード ライブラリ形式"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:3109
 #: pcbnew/footprint_edit_frame.cpp:1283
-#, fuzzy
 msgid "Not released"
-msgstr "穴なしパッド"
+msgstr "リリースされなかった"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:3119
 #: pcbnew/footprint_edit_frame.cpp:1296
@@ -38463,9 +38369,8 @@ msgstr ""
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:3128
 #: pcbnew/footprint_edit_frame.cpp:1305
-#, fuzzy
 msgid "No longer in its library"
-msgstr "ライブラリ '%s' にフットプリントがありません"
+msgstr "もうライブラリにありません"
 
 #: eeschema/symbol_editor/symbol_edit_frame.h:55
 #: eeschema/symbol_editor/symbol_edit_frame.h:56
@@ -40023,14 +39928,12 @@ msgid "Assign a netclass to nets matching a pattern"
 msgstr "パターンにマッチしたネットにネットクラスを割り当て"
 
 #: eeschema/tools/sch_actions.cpp:1093
-#, fuzzy
 msgid "Create Bus Alias..."
-msgstr "配列を作成..."
+msgstr "バス エイリアスを作成..."
 
 #: eeschema/tools/sch_actions.cpp:1094
-#, fuzzy
 msgid "Create a bus alias from the selected nets"
-msgstr "選択アイテムからアウトセット（輪郭）を作成"
+msgstr "選択したネットからバス エイリアスを作成"
 
 #: eeschema/tools/sch_actions.cpp:1100
 msgid "Find in Net Navigator"
@@ -40282,11 +40185,8 @@ msgid "Edit a table of fields from all symbols in the schematic"
 msgstr "回路図内のすべてのシンボルのフィールド テーブルを編集します"
 
 #: eeschema/tools/sch_actions.cpp:1361
-#, fuzzy
 msgid "Link the selected symbol to a workspace part that uses it"
-msgstr ""
-"選択したクラスの名を変更します(そのクラスを使用するすべてのチェーンが更新され"
-"る)"
+msgstr "選択したシンボルを使用しているワークスペース パーツに関連付ける"
 
 #: eeschema/tools/sch_actions.cpp:1366
 msgid "Bulk Edit Symbol Library Links..."
@@ -40860,9 +40760,8 @@ msgid "Draw plots with a black background"
 msgstr "背景色を黒にして描画"
 
 #: eeschema/tools/sch_actions.cpp:1984
-#, fuzzy
 msgid "Track Cursor"
-msgstr "配線 %s"
+msgstr "配線カーソル"
 
 #: eeschema/tools/sch_actions.cpp:1985
 msgid ""
@@ -41415,20 +41314,16 @@ msgid "No nets selected."
 msgstr "ネットが未選択です。"
 
 #: eeschema/tools/sch_editor_control.cpp:1535
-#, fuzzy
 msgid "All selected nets must be labeled."
-msgstr ""
-"ネットクラスを割り当てるには、選択したすべてのネットにラベルを付ける必要があ"
-"ります。"
+msgstr "選択したすべてのネットにラベルを付ける必要があります。"
 
 #: eeschema/tools/sch_editor_control.cpp:1541
 msgid "Select individual labeled nets, not a bus."
 msgstr ""
 
 #: eeschema/tools/sch_editor_control.cpp:1574
-#, fuzzy
 msgid "Select at least two labeled nets."
-msgstr "選択範囲にはラベルが付けられたネットが含まれていません。"
+msgstr "すくなくとも二つのラベル付けされたネットを選択してください。"
 
 #: eeschema/tools/sch_editor_control.cpp:1647
 msgid "No connected net selected."
@@ -41694,9 +41589,10 @@ msgid ""
 msgstr ""
 
 #: eeschema/tools/sch_mdw_part_tool.cpp:137
-#, fuzzy
 msgid "Could not read the workspace parts that use this symbol."
-msgstr "リポジトリ設定を読み取ることができませんでした。"
+msgstr ""
+"このシンボルを使用しているワークスペース パーツを読み取ることができませんでし"
+"た。"
 
 #: eeschema/tools/sch_mdw_part_tool.cpp:168
 #, c-format
@@ -41705,14 +41601,12 @@ msgstr "ワークスペースでパーツ %s を使っていない。"
 
 #: eeschema/tools/sch_mdw_part_tool.cpp:192
 #: eeschema/tools/sch_mdw_part_tool.cpp:217
-#, fuzzy
 msgid "Assign Part"
-msgstr "フットプリントを割り当て"
+msgstr "パーツを割り当て"
 
 #: eeschema/tools/sch_mdw_part_tool.cpp:194
-#, fuzzy
 msgid "Assign"
-msgstr "デザイン／設計"
+msgstr "割り当て"
 
 #: eeschema/tools/sch_move_tool.cpp:637
 msgid "Break Wire"
@@ -42321,9 +42215,8 @@ msgid "Compatibility Warnings:"
 msgstr "互換性 警告:"
 
 #: eeschema/widgets/panel_symbol_chooser.cpp:1064
-#, fuzzy
 msgid "The part changed and its symbol is not available here."
-msgstr "始点と終点は同じにはできません。"
+msgstr "変更したパーツとシンボルはここでは可用ではありません。"
 
 #: eeschema/widgets/panel_symbol_chooser.cpp:1081
 #, c-format
@@ -42348,9 +42241,8 @@ msgid ""
 msgstr ""
 
 #: eeschema/widgets/panel_symbol_chooser.cpp:1247
-#, fuzzy
 msgid "This part has no KiCad symbol."
-msgstr "フットプリント '%s' はシンボルに割り当てられていません。"
+msgstr "このパーツにはKiCadのシンボルがありません。"
 
 #: eeschema/widgets/panel_symbol_chooser.cpp:1251
 #, c-format
@@ -42358,9 +42250,9 @@ msgid "%s names symbol %s, which none of its libraries holds."
 msgstr ""
 
 #: eeschema/widgets/panel_symbol_chooser.cpp:1262
-#, fuzzy, c-format
+#, c-format
 msgid "Open in %s"
-msgstr "%s を開く"
+msgstr "%s で開く"
 
 #: eeschema/widgets/sch_design_block_pane.cpp:38
 msgid "Place as sheet"
@@ -42529,14 +42421,14 @@ msgid "Workspace Parts"
 msgstr ""
 
 #: eeschema/widgets/workspace_parts_search.cpp:50
-#, fuzzy, c-format
+#, c-format
 msgid "%s Parts"
-msgstr "%sのプロパティ"
+msgstr "%s パーツ"
 
 #: eeschema/widgets/workspace_parts_search.cpp:214
-#, fuzzy, c-format
+#, c-format
 msgid "You do not have access to parts in %s."
-msgstr "ファイル \"%s\" を保存するための書き込み権限がありません。"
+msgstr "%s のパーツには、 あなたはアクセス出来ません。"
 
 #: eeschema/widgets/workspace_parts_search.cpp:225
 #, c-format
@@ -43453,9 +43345,8 @@ msgid "RS274X: Command KNOCKOUT ignored by GerbView"
 msgstr "RS274X: コマンド KNOCKOUT は GerbViewで無視されます"
 
 #: gerbview/rs274x.cpp:690
-#, fuzzy
 msgid "ICAS Gerber command found but is illegal. Skip it"
-msgstr "IPNEG Gerberコマンドは2012年以降非推奨です。スキップしてください"
+msgstr "ICAS Gerberコマンドが見つかりましたが変です。スキップします"
 
 #: gerbview/rs274x.cpp:708
 msgid "IPNEG Gerber command is deprecated since 2012. Skip it"
@@ -43905,9 +43796,8 @@ msgid "Reset all colors in this theme to the KiCad defaults"
 msgstr "このテーマのすべての色を KiCad の既定値に戻す"
 
 #: include/downgrade_copy.h:44
-#, fuzzy
 msgid "The report file must not be a design or library file."
-msgstr "エクスポート 失敗: デザイン ルールを読み取ることができませんでした。"
+msgstr "レポート ファイルは設計やライブラリのファイルではありません。"
 
 #: include/downgrade_copy.h:67
 #, c-format
@@ -44021,9 +43911,8 @@ msgid "Selection contains non-cell items"
 msgstr "選択範囲にセル以外の項目が含まれています"
 
 #: include/tool/edit_table_tool_base.h:693
-#, fuzzy
 msgid "Cannot paste into a table whose cells are generated"
-msgstr "結合されたセルに貼り付けることはできません"
+msgstr "生成されたセルにテーブルは貼り付けることはできません"
 
 #: include/tool/edit_table_tool_base.h:699
 msgid "Selected cells are from different tables"
@@ -44270,13 +44159,12 @@ msgid "Comparison .pretty directory"
 msgstr "比較 .pretty ディレクトリ"
 
 #: kicad/cli/command_fp_downgrade.cpp:38
-#, fuzzy
 msgid ""
 "Export a copy of a footprint library readable by an older KiCad version. A "
 "new --output is required except for --dry-run."
 msgstr ""
-"古い版数のKiCadで読み取れる回路図のコピーをエクスポートする。--dry-runを除"
-"き、新しい --output フォルダーが必要です。"
+"古い版数のKiCadで読み取れるフットプリント ライブラリのコピーをエクスポートす"
+"る。--dry-runを除き、新しい --output フォルダーが必要です。"
 
 #: kicad/cli/command_fp_downgrade.cpp:44 kicad/cli/command_pcb_downgrade.cpp:46
 #: kicad/cli/command_project_downgrade.cpp:55
@@ -44319,19 +44207,16 @@ msgid "Also write the compatibility report as text to this file"
 msgstr "このファイルに互換性レポートを書き込む"
 
 #: kicad/cli/command_fp_downgrade.cpp:78
-#, fuzzy
 msgid "The footprint library does not exist or is not accessible\n"
-msgstr "フットプリント ライブラリが存在しないかアクセス不可です\n"
+msgstr "フットプリント ライブラリが存在しないかアクセスできません\n"
 
 #: kicad/cli/command_fp_downgrade.cpp:86 kicad/cli/command_sym_downgrade.cpp:86
-#, fuzzy
 msgid "An output library is required. Use --output.\n"
-msgstr "出力フォルダが必要です。 --output を使う。\n"
+msgstr "出力ライブラリが必要です。 --output を使う。\n"
 
 #: kicad/cli/command_fp_downgrade.cpp:98
-#, fuzzy
 msgid "The output must differ from the footprint library.\n"
-msgstr "出力フォルダは回路図フォルダと異なる必要があります。\n"
+msgstr "出力はフットプリント ライブラリと異なる必要があります。\n"
 
 #: kicad/cli/command_fp_export.h:32 kicad/cli/command_sym_export.h:33
 msgid "Export utilities (svg)"
@@ -44659,13 +44544,13 @@ msgid "Output path; extension picks the document type"
 msgstr "出力パス;拡張子でドキュメントの種類を選択します"
 
 #: kicad/cli/command_mergetool.cpp:127
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Unsupported output file '%s'. Expected .kicad_pcb, .kicad_sch, .kicad_sym, "
 "or .kicad_mod\n"
 msgstr ""
-"対応していない出力拡張子 '%s': 想定"
-"は .kicad_pcb, .kicad_sch, .kicad_sym, .kicad_mod\n"
+"対応していない出力拡張子 '%s': 想定は .kicad_pcb, .kicad_sch, .kicad_sym, "
+".kicad_mod\n"
 
 #: kicad/cli/command_mergetool.cpp:142
 msgid "Cannot find the main kicad binary alongside kicad-cli.\n"
@@ -44964,9 +44849,8 @@ msgid "Black and white only"
 msgstr "モノクロで出力"
 
 #: kicad/cli/command_pcb_export_base.h:35
-#, fuzzy
 msgid "Draw pad outlines on front and back fab layers"
-msgstr "(表面実装パッドが表裏両面の導体層にあります)"
+msgstr "表面と表裏の製造情報レイヤー にパッドを描画する"
 
 #: kicad/cli/command_pcb_export_base.h:38
 msgid "Plot pad numbers on top of sketched pads on fab layers"
