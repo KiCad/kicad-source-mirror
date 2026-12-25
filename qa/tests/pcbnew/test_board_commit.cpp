@@ -31,7 +31,9 @@
 #include <pcb_group.h>
 #include <pcb_board_outline.h>
 #include <lset.h>
+#include <generators/pcb_tuning_pattern.h>
 #include <generators/pcb_via_stack.h>
+#include <pcb_track.h>
 #include <pcb_view.h>
 #include <tools/pcb_selection_tool.h>
 
@@ -435,6 +437,57 @@ BOOST_AUTO_TEST_CASE( RevertToCheckpointKeepsEarlierItemsStaged )
 
     commit.Modify( rolledBack );
     BOOST_CHECK_EQUAL( commit.GetStatus( rolledBack ), CHT_MODIFY );
+}
+
+
+BOOST_AUTO_TEST_CASE( EmptiedTuningPatternIsRemoved )
+{
+    BOARD        board;
+    TOOL_MANAGER mgr;
+    mgr.SetEnvironment( &board, nullptr, nullptr, nullptr, nullptr );
+
+    PCB_TUNING_PATTERN* pattern = new PCB_TUNING_PATTERN( &board, F_Cu, SINGLE );
+    PCB_TRACK*          track = new PCB_TRACK( &board );
+
+    board.Add( track );
+    board.Add( pattern );
+    pattern->AddItem( track );
+
+    BOARD_COMMIT commit( &mgr, true, false );
+    commit.Remove( track );
+    commit.Push( wxT( "Delete" ), SKIP_UNDO | SKIP_TEARDROPS );
+
+    BOOST_REQUIRE_EQUAL( board.Generators().size(), 0 );
+
+    delete track;
+    delete pattern;
+}
+
+
+BOOST_AUTO_TEST_CASE( PartiallyEmptiedTuningPatternIsKept )
+{
+    BOARD        board;
+    TOOL_MANAGER mgr;
+    mgr.SetEnvironment( &board, nullptr, nullptr, nullptr, nullptr );
+
+    PCB_TUNING_PATTERN* pattern = new PCB_TUNING_PATTERN( &board, F_Cu, SINGLE );
+    PCB_TRACK*          removed = new PCB_TRACK( &board );
+    PCB_TRACK*          kept = new PCB_TRACK( &board );
+
+    board.Add( removed );
+    board.Add( kept );
+    board.Add( pattern );
+    pattern->AddItem( removed );
+    pattern->AddItem( kept );
+
+    BOARD_COMMIT commit( &mgr, true, false );
+    commit.Remove( removed );
+    commit.Push( wxT( "Delete" ), SKIP_UNDO | SKIP_TEARDROPS );
+
+    BOOST_REQUIRE_EQUAL( pattern->GetItems().size(), 1 );
+    BOOST_CHECK_EQUAL( board.Generators().size(), 1 );
+
+    delete removed;
 }
 
 

@@ -135,6 +135,8 @@ public:
 
     virtual bool LayerFollowsMembers() const { return true; }
 
+    virtual bool RequiresMembers() const { return false; }
+
     virtual bool CanDuplicate() const { return false; }
 
     virtual const STRING_ANY_MAP GetProperties() const;

@@ -1053,7 +1053,7 @@ void PCB_TUNING_PATTERN::Remove( GENERATOR_TOOL* aTool, BOARD* aBoard, BOARD_COM
     // PNS layers and PCB layers have different coding. so convert PCB layer to PNS layer
     int pnslayer = iface->GetPNSLayerFromBoardLayer( GetLayer() );
 
-    if( baselineValid() )
+    if( baselineValid() && !GetItems().empty() )
     {
         bool success = true;
 
