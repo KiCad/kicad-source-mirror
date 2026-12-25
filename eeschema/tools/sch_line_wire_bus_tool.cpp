@@ -1395,25 +1395,58 @@ void SCH_LINE_WIRE_BUS_TOOL::finishSegments( SCH_COMMIT& aCommit )
 }
 
 
+/// The selected items followed by everything inside the selected groups
+static std::deque<EDA_ITEM*> withGroupMembers( SCH_SELECTION& aSelection )
+{
+    std::deque<EDA_ITEM*> items;
+
+    for( EDA_ITEM* item : aSelection.Items() )
+    {
+        items.push_back( item );
+
+        if( item->Type() == SCH_GROUP_T )
+        {
+            static_cast<SCH_GROUP*>( item )->RunOnChildren(
+                    [&]( SCH_ITEM* child )
+                    {
+                        items.push_back( child );
+                    },
+                    RECURSE_MODE::RECURSE );
+        }
+    }
+
+    return items;
+}
+
+
 int SCH_LINE_WIRE_BUS_TOOL::TrimOverLappingWires( SCH_COMMIT* aCommit, SCH_SELECTION* aSelection  )
 {
     SCHEMATIC* sch = getModel<SCHEMATIC>();
     SCH_SCREEN* screen = sch->CurrentSheet().LastScreen();
 
-    std::set<SCH_LINE*> lines;
-    BOX2I bb = aSelection->GetBoundingBox();
-
-    for( EDA_ITEM* item : screen->Items().Overlapping( SCH_LINE_T, bb ) )
-        lines.insert( static_cast<SCH_LINE*>( item ) );
-
-    for( unsigned ii = 0; ii < aSelection->GetSize(); ii++ )
+    for( EDA_ITEM* edaItem : withGroupMembers( *aSelection ) )
     {
-        SCH_ITEM* item = dynamic_cast<SCH_ITEM*>( aSelection->GetItem( ii ) );
+        SCH_ITEM* item = dynamic_cast<SCH_ITEM*>( edaItem );
 
         if( !item || !item->IsConnectable() || ( item->Type() == SCH_LINE_T ) )
             continue;
 
         std::vector<VECTOR2I> pts = item->GetConnectionPoints();
+
+        if( pts.size() < 2 )
+            continue;
+
+        // Hidden pins can lie outside the item's own bounding box
+        BOX2I bb( pts.front() );
+
+        for( const VECTOR2I& pt : pts )
+            bb.Merge( pt );
+
+        // Queried per item because an earlier trim can leave a new segment under this one
+        std::set<SCH_LINE*> lines;
+
+        for( EDA_ITEM* line : screen->Items().Overlapping( SCH_LINE_T, bb ) )
+            lines.insert( static_cast<SCH_LINE*>( line ) );
 
         /// If the line intersects with an item in the selection at only two points,
         /// then we can remove the line between the two points.
@@ -1442,23 +1475,8 @@ int SCH_LINE_WIRE_BUS_TOOL::TrimOverLappingWires( SCH_COMMIT* aCommit, SCH_SELEC
 int SCH_LINE_WIRE_BUS_TOOL::AddJunctionsIfNeeded( SCH_COMMIT* aCommit, SCH_SELECTION* aSelection )
 {
     SCH_SCREEN*           screen = m_frame->GetScreen();
-    std::deque<EDA_ITEM*> allItems;
 
-    for( EDA_ITEM* item : aSelection->Items() )
-    {
-        allItems.push_back( item );
-
-        if( item->Type() == SCH_GROUP_T )
-        {
-            static_cast<SCH_GROUP*>( item )->RunOnChildren(
-                    [&]( SCH_ITEM* child )
-                    {
-                        allItems.push_back( child );
-                    }, RECURSE_MODE::RECURSE );
-        }
-    }
-
-    for( const VECTOR2I& point : screen->GetNeededJunctions( allItems ) )
+    for( const VECTOR2I& point : screen->GetNeededJunctions( withGroupMembers( *aSelection ) ) )
     {
         wxLogTrace( "KICAD_SCH_MOVE", "AddJunctionsIfNeeded: adding junction at %s", point.Format().c_str() );
         AddJunction( aCommit, m_frame->GetScreen(), point );

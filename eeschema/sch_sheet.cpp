@@ -1599,8 +1599,12 @@ std::map<SCH_SHEET_PIN*, SCH_NO_CONNECT*> SCH_SHEET::GetNoConnects() const
     {
         for( SCH_SHEET_PIN* sheetPin : m_pins )
         {
+            // The query also returns markers which only come near the pin
             for( SCH_ITEM* noConnect : screen->Items().Overlapping( SCH_NO_CONNECT_T, sheetPin->GetTextPos() ) )
-                noConnects[sheetPin] = static_cast<SCH_NO_CONNECT*>( noConnect );
+            {
+                if( noConnect->GetPosition() == sheetPin->GetTextPos() )
+                    noConnects[sheetPin] = static_cast<SCH_NO_CONNECT*>( noConnect );
+            }
         }
     }
 

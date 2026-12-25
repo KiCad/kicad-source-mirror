@@ -1024,6 +1024,21 @@ static SCH_SELECTION ungroupedSelection( const SCH_SELECTION& aSelection )
 }
 
 
+/// The no-connects on every sheet of the selection, which have to follow their pins
+static std::map<SCH_SHEET_PIN*, SCH_NO_CONNECT*> sheetNoConnects( const SCH_SELECTION& aItems )
+{
+    std::map<SCH_SHEET_PIN*, SCH_NO_CONNECT*> noConnects;
+
+    for( EDA_ITEM* item : aItems )
+    {
+        if( item->Type() == SCH_SHEET_T )
+            noConnects.merge( static_cast<SCH_SHEET*>( item )->GetNoConnects() );
+    }
+
+    return noConnects;
+}
+
+
 /// Half step point near aCenter which keeps the items on grid when mirrored about it,
 /// or when turned about it in the direction of aTurnClockwise
 static VECTOR2I gridCenter( TOOL_MANAGER* aToolMgr, const SCH_SELECTION& aItems, const VECTOR2I& aCenter,
@@ -1273,6 +1288,7 @@ int SCH_EDIT_TOOL::Rotate( const TOOL_EVENT& aEvent )
         else
             rotPoint = gridCenter( m_toolMgr, members, members.GetCenter(), clockwise );
 
+        noConnects = sheetNoConnects( members );
     }
 
     for( EDA_ITEM* edaItem : selection )
@@ -1329,11 +1345,7 @@ int SCH_EDIT_TOOL::Rotate( const TOOL_EVENT& aEvent )
         }
         else if( item->Type() == SCH_SHEET_T )
         {
-            SCH_SHEET* sheet = static_cast<SCH_SHEET*>( item );
-
-            noConnects = sheet->GetNoConnects();
-
-            sheet->Rotate( rotPoint, !clockwise );
+            static_cast<SCH_SHEET*>( item )->Rotate( rotPoint, !clockwise );
         }
         else
         {
@@ -1538,6 +1550,8 @@ int SCH_EDIT_TOOL::Mirror( const TOOL_EVENT& aEvent )
         else
             mirrorPoint = gridCenter( m_toolMgr, members, members.GetCenter() );
 
+        noConnects = sheetNoConnects( members );
+
         for( EDA_ITEM* edaItem : selection )
         {
             item = static_cast<SCH_ITEM*>( edaItem );
@@ -1584,9 +1598,6 @@ int SCH_EDIT_TOOL::Mirror( const TOOL_EVENT& aEvent )
             {
                 SCH_SHEET* sheet = static_cast<SCH_SHEET*>( item );
 
-                for( const auto& [pin, noConnect] : sheet->GetNoConnects() )
-                    noConnects[pin] = noConnect;
-
                 if( vertical )
                     sheet->MirrorVertically( mirrorPoint.y );
                 else
@@ -1604,8 +1615,17 @@ int SCH_EDIT_TOOL::Mirror( const TOOL_EVENT& aEvent )
                 item->SetFieldsAutoplaced( AUTOPLACE_NONE );
             }
 
-            connections |= item->IsConnectable();
             m_frame->UpdateItem( item, false, true );
+        }
+
+        for( EDA_ITEM* member : members )
+        {
+            SCH_ITEM* schItem = static_cast<SCH_ITEM*>( member );
+
+            // A group does not pass this on to its members
+            schItem->SetFieldsAutoplaced( AUTOPLACE_NONE );
+
+            connections |= schItem->IsConnectable();
         }
     }
 
