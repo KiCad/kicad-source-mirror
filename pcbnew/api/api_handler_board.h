@@ -141,6 +141,9 @@ private:
     HANDLER_RESULT<PadShapeAsPolygonResponse> handleGetPadShapeAsPolygon(
             const HANDLER_CONTEXT<GetPadShapeAsPolygon>& aCtx );
 
+    HANDLER_RESULT<ItemCollisionsResponse> handleCheckItemCollisions(
+            const HANDLER_CONTEXT<CheckItemCollisions>& aCtx );
+
     HANDLER_RESULT<PadstackPresenceResponse> handleCheckPadstackPresenceOnLayers(
             const HANDLER_CONTEXT<CheckPadstackPresenceOnLayers>& aCtx );
 

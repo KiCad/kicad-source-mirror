@@ -1,4 +1,3 @@
-
 /*
  * This program source code file is part of KiCad, a free EDA CAD application.
  *
@@ -90,6 +89,8 @@ API_HANDLER_BOARD::API_HANDLER_BOARD( std::shared_ptr<BOARD_CONTEXT> aContext,
             &API_HANDLER_BOARD::handleGetBoardBoundingBox );
     registerHandler<GetPadShapeAsPolygon, PadShapeAsPolygonResponse>(
             &API_HANDLER_BOARD::handleGetPadShapeAsPolygon );
+    registerHandler<CheckItemCollisions, ItemCollisionsResponse>(
+            &API_HANDLER_BOARD::handleCheckItemCollisions );
     registerHandler<CheckPadstackPresenceOnLayers, PadstackPresenceResponse>(
             &API_HANDLER_BOARD::handleCheckPadstackPresenceOnLayers );
     registerHandler<ExpandTextVariables, ExpandTextVariablesResponse>(
