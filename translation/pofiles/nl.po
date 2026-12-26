@@ -15,13 +15,15 @@
 # Robin Janssens <robin@robinjanssens.net>, 2025, 2026.
 # Herman van der Vaart <vaarttuig@gmail.com>, 2026.
 # Steyn <steyn.guelen@me.com>, 2026.
+# Robin Janssens <robinjanssens@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-07-29 23:15+0000\n"
-"Last-Translator: Seth Hillbrand <seth@kipro-pcb.com>\n"
+"PO-Revision-Date: 2026-12-26 19:30+0000\n"
+"Last-Translator: Robin Janssens "
+"<robinjanssens@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/kicad/master-"
 "source/nl/>\n"
 "Language: nl\n"
@@ -29,7 +31,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-Basepath: ../../\n"
 "X-Poedit-KeywordsList: _\n"
 "X-Poedit-SearchPath-0: pcbnew\n"
@@ -742,24 +744,20 @@ msgid "Show user ECO2 layer"
 msgstr "Gebruikers-ECO2 laag weergeven"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:82
-#, fuzzy
 msgid "Show front fabrication layer"
-msgstr "Pads schetsen op fabricatielagen"
+msgstr "Voorkant fabricatielaag weergeven"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:83
-#, fuzzy
 msgid "Show back fabrication layer"
-msgstr "Pads schetsen op fabricatielagen"
+msgstr "Achterkant fabricatielagen weergeven"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:84
-#, fuzzy
 msgid "Show front courtyard layer"
-msgstr "Afbakeningslaag"
+msgstr "Voorkant afbakeningslaag weergeven"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:85
-#, fuzzy
 msgid "Show back courtyard layer"
-msgstr "Afbakeningslaag"
+msgstr "Achterkant afbakeningslaag weergeven"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:86
 msgid "Show user defined layer 1"
@@ -1092,9 +1090,8 @@ msgid "Show All Inner Layers"
 msgstr "Alleen binnenste lagen weergeven"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:293
-#, fuzzy
 msgid "Hide All Inner Layers"
-msgstr "Verberg alle koperlagen"
+msgstr "Verberg alle binnenste lagen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:714
 msgid "Left double click or middle click to change color"
@@ -1774,9 +1771,8 @@ msgid "Align"
 msgstr "Uitlijnen"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:592
-#, fuzzy
 msgid "Cancel alignment"
-msgstr "Verticale uitlijning"
+msgstr "Uitlijning annuleren"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:596
 msgid "Click the model face that sits on the board. Press Esc to cancel."
