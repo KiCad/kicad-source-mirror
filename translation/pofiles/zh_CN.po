@@ -46,7 +46,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-26 03:51+0000\n"
+"PO-Revision-Date: 2026-12-27 04:52+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/v10/zh_Hans/>\n"
@@ -2239,7 +2239,7 @@ msgstr "保存 (&S)"
 
 #: common/confirm.cpp:73 common/confirm.cpp:114
 msgid "&Discard Changes"
-msgstr "放弃变更 (&D)"
+msgstr "放弃更改 (&D)"
 
 #: common/confirm.cpp:76 common/confirm.cpp:183
 msgid "&Apply to all"
@@ -5920,7 +5920,7 @@ msgstr "差分对间隙"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:60
 msgid "Tuning Profile"
-msgstr "调整配置"
+msgstr "走线调节配置"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:61
 msgid "PCB Color"
@@ -7796,15 +7796,15 @@ msgstr "与远程仓库建立连接失败。"
 
 #: common/git/kicad_git_errors.cpp:70
 msgid "Tag not found."
-msgstr "找不到 tag。"
+msgstr "找不到 Tag。"
 
 #: common/git/kicad_git_errors.cpp:71
 msgid "Failed to create tag."
-msgstr "创建 tag 失败。"
+msgstr "创建 Tag 失败。"
 
 #: common/git/kicad_git_errors.cpp:72
 msgid "Failed to delete tag."
-msgstr "删除 tag 失败。"
+msgstr "删除 Tag 失败。"
 
 #: common/git/kicad_git_errors.cpp:74
 msgid "Unknown error."
@@ -9541,9 +9541,7 @@ msgstr "还原版本"
 msgid ""
 "Your current files are backed up first so you can undo the restore. Files "
 "that are not part of this version are left untouched."
-msgstr ""
-"系统会先备份您当前的文件, 以便您可以撤销还原操作。不属于此版本的文件将保持不"
-"变。"
+msgstr "系统会先备份你当前的文件, 以便你撤销恢复操作。不属于此版本的文件将保持不变。"
 
 #: common/netclass.cpp:331 pcbnew/component_classes/component_class.cpp:67
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1229 pcbnew/zone.cpp:1040
@@ -12822,7 +12820,7 @@ msgstr "(文件缺失)"
 #: eeschema/dialogs/dialog_bom.cpp:244
 #, c-format
 msgid "The selected BOM generator script %s could not be found."
-msgstr "找不到所选的 BOM (物料清单) 生成器脚本: %s。"
+msgstr "找不到所选 BOM 生成器脚本 %s。"
 
 #: eeschema/dialogs/dialog_bom.cpp:249
 #, c-format
@@ -20674,7 +20672,7 @@ msgstr "设置分组设计图块链接"
 #: eeschema/sch_design_block_utils.cpp:518
 #: pcbnew/pcb_design_block_utils.cpp:544
 msgid "The selection contains more than one group linked to this design block."
-msgstr "所选的项目中有多个分组关联到此设计图块。"
+msgstr "所选项目中有多个分组关联到此设计图块。"
 
 #: eeschema/sch_design_block_utils.cpp:659
 #: pcbnew/pcb_design_block_utils.cpp:634
@@ -24203,7 +24201,7 @@ msgstr "波特率对于上升/下降缘可能过高"
 #: eeschema/sim/legacy_workbook.cpp:118
 #, c-format
 msgid "Error loading workbook: line %d: %s."
-msgstr "工作簿载入错误: 行 %d: %s。"
+msgstr "工作簿加载错误: 行 %d: %s。"
 
 #: eeschema/sim/legacy_workbook.cpp:133
 msgid "expecting version"
@@ -24660,13 +24658,13 @@ msgstr "差值"
 msgid ""
 "The current analysis must have a plot in order to tune the value of a "
 "passive R, L, C model or voltage or current source."
-msgstr "当前分析必须包含绘图, 才能调整无源 R, L, C 模型或电压源, 电流源的值。"
+msgstr "当前分析必须包含仿真图, 才能调节无源 R, L, C 模型、电压源或电流源的值。"
 
 #: eeschema/sim/simulator_frame_ui.cpp:1711
 #: eeschema/sim/simulator_frame_ui.cpp:1736
 #: eeschema/sim/simulator_frame_ui.cpp:2383
 msgid "Could not apply tuned value(s):"
-msgstr "无法应用调整后的值:"
+msgstr "无法应用调节后的值:"
 
 #: eeschema/sim/simulator_frame_ui.cpp:1737
 #: eeschema/sim/simulator_frame_ui.cpp:2366
@@ -27150,11 +27148,11 @@ msgstr "添加仿真工具探针"
 
 #: eeschema/tools/sch_actions.cpp:1761
 msgid "Add Tuned Value..."
-msgstr "添加调整后的值..."
+msgstr "添加可调值..."
 
 #: eeschema/tools/sch_actions.cpp:1762
 msgid "Select a value to be tuned"
-msgstr "选择要调整的值"
+msgstr "选择要调节的值"
 
 #: eeschema/tools/sch_actions.cpp:1768
 msgid "User-defined Signals..."
@@ -28314,7 +28312,7 @@ msgstr "添加新的工程库表条目"
 #: eeschema/widgets/tuner_slider.cpp:69 eeschema/widgets/tuner_slider.cpp:137
 #, c-format
 msgid "Tune %s"
-msgstr "调整 %s"
+msgstr "调节 %s"
 
 #: eeschema/widgets/tuner_slider.cpp:91
 #, c-format
@@ -28325,7 +28323,7 @@ msgid ""
 msgstr ""
 "%s 的仿真模型类型为 '%s %s'。\n"
 "\n"
-"只能调整无源 R, L, C 模型以及电压源和电流源。"
+"仅可调节无源 R, L, C 模型以及电压源和电流源的值。"
 
 #: eeschema/widgets/tuner_slider.cpp:140
 #: eeschema/widgets/tuner_slider_base.cpp:39
@@ -31336,9 +31334,9 @@ msgid ""
 "\n"
 "Do you want to create a new empty directory for the project?"
 msgstr ""
-"所选的目录非空, 建议在空目录中创建工程。\n"
+"所选目录不为空。建议为每个工程使用单独的空目录。\n"
 "\n"
-"是否为工程创建一个新建的空目录?"
+"是否为此工程新建一个空目录?"
 
 #: kicad/import_project.cpp:141
 msgid ""
@@ -36993,7 +36991,7 @@ msgstr "<br/>%d %s 位于 %s (舍入为 %s)"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:403
 msgid "Selected options resulted in errors! Change them and try again."
-msgstr "所选的选项导致错误! 更改它们, 再试一次。"
+msgstr "选中的选项导致错误! 更改它们, 再试一次。"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:409
 #, c-format
@@ -37248,12 +37246,12 @@ msgstr "预设尺寸"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:197
 msgid "Length-tuning Patterns"
-msgstr "长度调整规则"
+msgstr "长度调节形状"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:207
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:84
 msgid "Tuning Profiles"
-msgstr "调整配置"
+msgstr "走线调节配置"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:229
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas_base.cpp:29
@@ -37274,7 +37272,7 @@ msgstr "放弃对自定义规则的更改?"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:303
 msgid "Discard Changes"
-msgstr "放弃变更"
+msgstr "放弃更改"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:443
 #, c-format
@@ -38792,7 +38790,7 @@ msgstr "导出 ODB++ 文件"
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:164
 msgid "The selected output file name is not a supported archive format."
-msgstr "所选的归档文件名称格式不支持。"
+msgstr "选中的归档文件名称格式不支持。"
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:221
 msgid "Output file name cannot be empty."
@@ -40773,13 +40771,13 @@ msgstr "仅起始层和结束层"
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:206
 msgid "Via protection features:"
-msgstr "过孔保护特性:"
+msgstr "过孔保护类型:"
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:213
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:394
 msgid ""
 "Select which protection feature according to IPC-4761 the via should have."
-msgstr "根据 IPC-4761 标准, 选择过孔应具备的保护功能。"
+msgstr "根据 IPC-4761 标准选择过孔的保护类型。"
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:220
 msgid "Set to net class / custom rule values"
@@ -40910,7 +40908,7 @@ msgstr "泪滴默认设置"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:75
 msgid "Length-tuning pattern defaults"
-msgstr "长度调整规则默认值"
+msgstr "长度调节形状默认值"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:81
 msgid "Component classes"
@@ -43216,7 +43214,7 @@ msgstr "孔环:"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:387
 msgid "Protection features:"
-msgstr "阻焊覆盖:"
+msgstr "保护类型:"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:426
 msgid "Backdrill:"
@@ -43320,7 +43318,7 @@ msgstr "间距 (s):"
 msgid ""
 "Minimum spacing between adjacent tuning segments. The resulting spacing may "
 "be greater based on design rules."
-msgstr "相邻调整段之间的最小间距。根据设计规则, 产生的间距可能更大。"
+msgstr "相邻调节走线段之间的最小间距。根据设计规则, 实际间距可能更大。"
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties_base.cpp:114
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:109
@@ -43346,7 +43344,7 @@ msgstr "单侧"
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties_base.h:81
 msgid "Tuning Pattern Properties"
-msgstr "调整规则属性"
+msgstr "调节形状属性"
 
 #: pcbnew/dialogs/dialog_unused_pad_layers.cpp:51
 msgid "Remove Unused Layers"
@@ -44225,7 +44223,7 @@ msgstr "最小散热引线数量:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:465
 msgid "Length Tuning"
-msgstr "长度调整"
+msgstr "长度调节"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:472
 msgid "Include stackup height in track length calculations"
@@ -46057,7 +46055,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:138
 msgid "Delete the selected via sizes"
-msgstr "删除所选的过孔尺寸"
+msgstr "删除所选过孔尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:152
 msgid "Differential Pairs"
@@ -46085,7 +46083,7 @@ msgstr "删除所选差分对尺寸"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:19
 msgid "Default Properties for Single Track Tuning"
-msgstr "单端走线的调整默认属性"
+msgstr "单端走线调节的默认属性"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:148
 msgid "Default Properties for Differential Pairs"
@@ -46111,19 +46109,15 @@ msgstr "无法计算走线传播延迟"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:831
 msgid "Tuning profile must have a name"
-msgstr "调整配置必须具有名称"
+msgstr "走线调节配置必须具有名称"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:845
-#, fuzzy
 msgid "Tuning profile name already in use"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "走线调节配置名称已被使用"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:861
 msgid "Duplicated signal layer configuration in tuning profile"
-msgstr "调整配置中存在重复的信号层配置"
+msgstr "走线调节配置中存在重复的信号层配置"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:889
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:900
@@ -46228,7 +46222,7 @@ msgstr "ohms"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:81
 msgid "Enable time domain tuning"
-msgstr "启用时域调整"
+msgstr "启用时域调节"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:101
 msgid "Track Propagation"
@@ -46480,7 +46474,7 @@ msgstr "网络类 '%s' (微孔)"
 #: pcbnew/drc/drc_engine.cpp:517 pcbnew/drc/drc_engine.cpp:538
 #, c-format
 msgid "tuning profile '%s'"
-msgstr "长度调整配置 '%s'"
+msgstr "走线调节配置 '%s'"
 
 #: pcbnew/drc/drc_engine.cpp:599
 #, c-format
@@ -47112,11 +47106,11 @@ msgstr "底层上的非镜像文本"
 
 #: pcbnew/drc/drc_item.cpp:306
 msgid "Missing tuning profile"
-msgstr "缺失的调整配置"
+msgstr "缺少走线调节配置"
 
 #: pcbnew/drc/drc_item.cpp:310
 msgid "Tuning profile track geometries"
-msgstr "调整配置文件走线几何图形"
+msgstr "走线调节配置中的走线几何形状"
 
 #: pcbnew/drc/drc_item.cpp:314
 msgid "Track connected to post-machined or backdrilled layer"
@@ -47974,7 +47968,7 @@ msgstr "正在检查断言..."
 
 #: pcbnew/drc/drc_test_provider_misc.cpp:653
 msgid "Checking for missing tuning profiles..."
-msgstr "正在检查缺失的调整配置..."
+msgstr "正在检查是否缺少走线调节配置..."
 
 #: pcbnew/drc/drc_test_provider_physical_clearance.cpp:95
 msgid "Gathering physical items..."
@@ -48867,14 +48861,11 @@ msgid "OCC exception creating countersink: %s"
 msgstr "创建埋头孔时发生 OCC 异常: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1749
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Board stackup does not define a board thickness; exporting a %.3f mm board "
 "body."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "电路板叠层中未定义板厚; 将导出厚度为 %.3f mm 的电路板实体。"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1788
 #, c-format
@@ -49436,16 +49427,13 @@ msgstr ""
 #: pcbnew/footprint_import_reconciler.cpp:312
 #, c-format
 msgid "Error writing imported footprint cache '%s': %s"
-msgstr "写入导入封装缓存 '%s' 时出错: %s"
+msgstr "写入导入的封装缓存 '%s' 时出错: %s"
 
 #: pcbnew/footprint_import_reconciler.cpp:335
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "A library already exists at '%s'; leaving imported footprints unresolved."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "'%s' 处已存在库; 导入的封装仍未解析。"
 
 #: pcbnew/footprint_import_reconciler.cpp:346
 #, c-format
@@ -49643,12 +49631,12 @@ msgstr "太短"
 #: pcbnew/generators/pcb_tuning_pattern.cpp:1338
 #: pcbnew/generators/pcb_tuning_pattern.cpp:1927
 msgid "tuned"
-msgstr "已调整"
+msgstr "已调节"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2005
 #: pcbnew/generators/pcb_tuning_pattern.h:118
 msgid "Edit Tuning Pattern"
-msgstr "编辑调整规则"
+msgstr "编辑调节形状"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2072
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2074
@@ -49707,7 +49695,7 @@ msgstr "目标 skew: %s"
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2234
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2268
 msgid "(from tuning pattern properties)"
-msgstr "(来自调整规则属性)"
+msgstr "(来自调节形状属性)"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2242
 #, c-format
@@ -49738,20 +49726,20 @@ msgstr "长度约束: %s"
 #: pcbnew/generators/pcb_tuning_pattern.h:103
 #: pcbnew/generators/pcb_tuning_pattern.h:108
 msgid "Tuning Pattern"
-msgstr "调整规则"
+msgstr "调节形状"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2498
 msgid "Unable to tune segments inside other tuning patterns."
-msgstr "无法在其他调整规则内调整走线段。"
+msgstr "无法调节位于其他调节形状内的走线段。"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2536
 msgid "Tune"
-msgstr "调整"
+msgstr "调节"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2565
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2586
 msgid "Select a track to tune first."
-msgstr "先选择一条要调整的走线。"
+msgstr "请先选择要调节的走线。"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2654
 msgid "Single track"
@@ -49783,7 +49771,7 @@ msgstr "规则属性"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2716
 msgid "Tuning Mode"
-msgstr "调整模式"
+msgstr "走线调节模式"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2721
 msgid "Min Amplitude"
@@ -49831,11 +49819,11 @@ msgstr "圆角"
 
 #: pcbnew/generators/pcb_tuning_pattern.h:113
 msgid "Tuning Patterns"
-msgstr "调整规则"
+msgstr "调节形状"
 
 #: pcbnew/generators/pcb_tuning_pattern.h:524
 msgid "Tuning"
-msgstr "调整"
+msgstr "走线调节"
 
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:170
 msgid "Please select a file to import."
@@ -50109,7 +50097,7 @@ msgstr "形状没有点。"
 
 #: pcbnew/microwave/microwave_tool.cpp:93
 msgid "Place microwave feature"
-msgstr "放置微波特征"
+msgstr "放置微波封装"
 
 #: pcbnew/netinfo_item.cpp:90 pcbnew/widgets/pcb_net_inspector_panel.cpp:112
 msgid "Net Name"
@@ -51295,7 +51283,7 @@ msgstr "尺寸界线偏移"
 
 #: pcbnew/pcb_dimension.cpp:1988
 msgid "Text Position"
-msgstr "文字位置"
+msgstr "文本位置"
 
 #: pcbnew/pcb_dimension.cpp:1999
 msgid "Keep Aligned with Dimension"
@@ -51895,7 +51883,7 @@ msgstr "正在加载 unicode 字符串..."
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5486
 #, c-format
 msgid "Imported %d length-tuning pattern(s)."
-msgstr "导入了 %d 条长度调整规则。"
+msgstr "已导入 %d 个长度调节形状。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5815
 msgid "Loading text..."
@@ -54561,7 +54549,7 @@ msgstr "找不到耦合网络 \"%s\" 的合适起点。"
 #: pcbnew/router/pns_dp_meander_placer.cpp:91
 #: pcbnew/router/pns_meander_placer.cpp:70
 msgid "Please select a track whose length you want to tune."
-msgstr "请选择要调整长度的走线。"
+msgstr "请选择要调节长度的走线。"
 
 #: pcbnew/router/pns_dp_meander_placer.cpp:105
 msgid ""
@@ -54569,8 +54557,8 @@ msgid ""
 "sure the names of the nets belonging to a differential pair end with either "
 "_N/_P or +/-."
 msgstr ""
-"无法找到用于进行长度调整的互补差分对网络。请确保该差分对的网络名称以 _N/_P "
-"或 +/- 结尾。"
+"找不到与所选网络配对的网络, 无法进行长度调节。请确保差分对的两个网络名称使用"
+"成对的后缀 (_N/_P 或 +/-)。"
 
 #: pcbnew/router/pns_dragger.cpp:165
 #, c-format
@@ -54617,7 +54605,7 @@ msgstr "布线"
 
 #: pcbnew/router/pns_meander_skew_placer.cpp:59
 msgid "Please select a differential pair track you want to tune."
-msgstr "请选择要调整的差分对走线。"
+msgstr "请选择要调节的差分对走线。"
 
 #: pcbnew/router/pns_meander_skew_placer.cpp:75
 msgid ""
@@ -54625,8 +54613,8 @@ msgid ""
 "sure the names of the nets belonging to a differential pair end with either "
 "_N/_P or +/-."
 msgstr ""
-"无法找到互补差分对网络进行 skew 调整。请确保该差分对的网络名称以 _N/_P 或 "
-"+/- 结尾。"
+"找不到与所选网络配对的网络, 无法进行 skew 调节。请确保差分对的两个网络名称使"
+"用成对的后缀 (_N/_P 或 +/-)。"
 
 #: pcbnew/router/pns_router.cpp:229
 msgid "Diff pair gap is less than board minimum clearance."
@@ -55062,7 +55050,7 @@ msgstr "走线布置工具"
 
 #: pcbnew/toolbars_pcb_editor.cpp:238
 msgid "Track tuning tools"
-msgstr "走线调整工具"
+msgstr "走线调节工具"
 
 #: pcbnew/toolbars_pcb_editor.cpp:294
 msgid "PCB origins and points"
@@ -55075,7 +55063,7 @@ msgid ""
 "if the 'Use Existing Track Width' feature is enabled."
 msgstr ""
 "选择新走线的默认宽度。请注意, 这个宽度可以被电路板的最小走线宽度覆盖; 如果启"
-"用了\"使用现有线路宽度\"功能, 还会被现有走线的宽度覆盖。"
+"用了 '使用现有线路宽度' 特性, 还会被现有走线的宽度覆盖。"
 
 #: pcbnew/toolbars_pcb_editor.cpp:649
 msgid "Track: use netclass width"
@@ -56464,7 +56452,7 @@ msgstr "增大间距"
 # 此处需要考证step的真正位置以便匹配其翻译
 #: pcbnew/tools/pcb_actions.cpp:242
 msgid "Increase tuning pattern spacing by one step."
-msgstr "将间距增加一级。"
+msgstr "将调节形状的间距增大一级。"
 
 #: pcbnew/tools/pcb_actions.cpp:250
 msgid "Decrease Spacing"
@@ -56472,7 +56460,7 @@ msgstr "减小间距"
 
 #: pcbnew/tools/pcb_actions.cpp:251
 msgid "Decrease tuning pattern spacing by one step."
-msgstr "将间距降低一级。"
+msgstr "将调节形状的间距减小一级。"
 
 #: pcbnew/tools/pcb_actions.cpp:259
 msgid "Increase Amplitude"
@@ -56480,7 +56468,7 @@ msgstr "增大幅度"
 
 #: pcbnew/tools/pcb_actions.cpp:260
 msgid "Increase tuning pattern amplitude by one step."
-msgstr "将幅度增加一级。"
+msgstr "将调节形状的幅度增大一级。"
 
 #: pcbnew/tools/pcb_actions.cpp:268
 msgid "Decrease Amplitude"
@@ -56488,7 +56476,7 @@ msgstr "减小幅度"
 
 #: pcbnew/tools/pcb_actions.cpp:269
 msgid "Decrease tuning pattern amplitude by one step."
-msgstr "将幅度降低一级。"
+msgstr "将调节形状的幅度减小一级。"
 
 #: pcbnew/tools/pcb_actions.cpp:277
 msgid "Draw Aligned Dimensions"
@@ -58125,15 +58113,15 @@ msgstr "更改布线的活动层对"
 
 #: pcbnew/tools/pcb_actions.cpp:2633
 msgid "Tune Length of a Single Track"
-msgstr "调整单端走线长度"
+msgstr "调节单端走线的长度"
 
 #: pcbnew/tools/pcb_actions.cpp:2645
 msgid "Tune Length of a Differential Pair"
-msgstr "调整差分对走线长度"
+msgstr "调节差分对走线的长度"
 
 #: pcbnew/tools/pcb_actions.cpp:2657
 msgid "Tune Skew of a Differential Pair"
-msgstr "调整差分对走线 skew"
+msgstr "调节差分对走线的 skew"
 
 #: pcbnew/tools/pcb_actions.cpp:2673
 msgid "Walks the current track back one segment."
@@ -58212,11 +58200,11 @@ msgstr "拖拽走线中最近的连接点, 不限制相连走线的角度。"
 
 #: pcbnew/tools/pcb_actions.cpp:2755
 msgid "Update All Tuning Patterns"
-msgstr "更新所有调整规则"
+msgstr "更新所有调节形状"
 
 #: pcbnew/tools/pcb_actions.cpp:2756
 msgid "Attempt to re-tune existing tuning patterns within their bounds"
-msgstr "尝试在其范围内重新调整现有的调整规则"
+msgstr "尝试在各调节形状的原有范围内重新调节走线"
 
 #: pcbnew/tools/pcb_actions.cpp:2763
 msgid "Rebuild All Generators"
@@ -58244,15 +58232,15 @@ msgstr "显示管理生成器对象的对话框"
 
 #: pcbnew/tools/pcb_actions.cpp:2814
 msgid "Length Tuning Settings"
-msgstr "长度调整设置"
+msgstr "长度调节设置"
 
 #: pcbnew/tools/pcb_actions.cpp:2815
 msgid "Length Tuning Settings..."
-msgstr "长度调整设置..."
+msgstr "长度调节设置..."
 
 #: pcbnew/tools/pcb_actions.cpp:2816
 msgid "Displays tuning pattern properties dialog"
-msgstr "显示调整规则属性对话框"
+msgstr "显示「调节形状属性」对话框"
 
 #: pcbnew/tools/pcb_actions.cpp:2836
 msgid "Show wizards selector"
@@ -58433,12 +58421,9 @@ msgid "Error loading board."
 msgstr "电路板加载出错。"
 
 #: pcbnew/tools/pcb_control.cpp:2261
-#, fuzzy, c-format
+#, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "电路板的铜层数已从 %d 层更改为 %d 层, 已更新叠层。"
 
 #: pcbnew/tools/pcb_control.cpp:2338
 msgid "Append Board"
@@ -59547,7 +59532,7 @@ msgstr "焊盘数量"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1088
 msgid "Highlight Selected Net"
-msgstr "高亮所选的网络"
+msgstr "高亮选中的网络"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1104
 msgid "Rename Selected Net..."
