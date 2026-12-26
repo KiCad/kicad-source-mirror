@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-26 04:20+0000\n"
+"PO-Revision-Date: 2026-12-26 17:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -63,8 +63,8 @@ msgstr ""
 #: 3d-viewer/3d_canvas/board_adapter.cpp:1158
 msgid "Board outline is missing or malformed. Run DRC for a full analysis."
 msgstr ""
-"基板のアウトラインが欠落しているか、不正な形式です。完全な分析のためにDRCを実"
-"行します。"
+"基板外形が欠落しているか、不正な形式です。完全な分析のために設計規則確認 "
+"(DRC)を実行します。"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:382
 msgid "Create tracks and vias"
@@ -333,14 +333,14 @@ msgstr "外観"
 #: 3d-viewer/dialogs/appearance_controls_3D_base.cpp:67
 #: pcbnew/dialogs/dialog_render_job_base.cpp:75
 msgid "Follow PCB Editor"
-msgstr "PCB エディターの設定に従う"
+msgstr "プリント基板図 エディターの設定に従う"
 
 #: 3d-viewer/3d_viewer/eda_3d_viewer_frame.cpp:372
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:891
 #: 3d-viewer/dialogs/appearance_controls_3D_base.cpp:67
 #: pcbnew/dialogs/dialog_render_job_base.cpp:75
 msgid "Follow PCB Plot Settings"
-msgstr "PCBのプロットの設定に従う"
+msgstr "プリント基板のプロットの設定に従う"
 
 #: 3d-viewer/3d_viewer/eda_3d_viewer_frame.cpp:595
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:920
@@ -1015,12 +1015,12 @@ msgstr "基板積層構造の色を使用"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:218
 msgid "Use PCB editor copper colors"
-msgstr "PCB エディターの銅色を使用する"
+msgstr "プリント基板図 エディターの導体色を使用する"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:220
 msgid ""
 "Use the board editor layer colors for copper layers (realtime renderer only)"
-msgstr "PCB エディターの銅色を使用する（リアルタイム レンダラーのみ）"
+msgstr "基板エディターの導体レイヤー色を使用する（リアルタイム レンダラーのみ）"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:237
 #, c-format
@@ -1953,7 +1953,7 @@ msgstr "アクションが登録されていない"
 
 #: common/api/api_plugin_manager.cpp:619
 msgid "no entrypoint for this platform"
-msgstr ""
+msgstr "このプラットフォームにはエントリーポイントが無い"
 
 #: common/api/api_plugin_manager.cpp:646
 msgid "missing plugin environment"
@@ -1980,6 +1980,8 @@ msgstr "プラグインを起動できません"
 #: common/api/api_plugin_manager.cpp:980
 msgid "No Python interpreter is configured. Set one in Preferences > Plugins."
 msgstr ""
+"Pythonインタプリタが設定されていません。 設定 >プラグイン で設定してください"
+"。"
 
 #: common/api/api_plugin_manager.cpp:991 common/api/api_plugin_manager.cpp:1109
 #: common/api/api_plugin_manager.cpp:1210
@@ -3331,7 +3333,7 @@ msgstr "互換性レポート"
 #: common/dialogs/dialog_edit_library_tables.cpp:105
 #, c-format
 msgid "'%s' changed on disk after it was loaded."
-msgstr ""
+msgstr "読み込まれた後で'%s' はディスク上で変更された。"
 
 #: common/dialogs/dialog_edit_library_tables.cpp:106
 msgid "Overwrite Library Table?"
@@ -3339,7 +3341,7 @@ msgstr "ライブラリー テーブルを上書きしますか?"
 
 #: common/dialogs/dialog_edit_library_tables.cpp:107
 msgid "Saving replaces the version on disk with the one in this dialog."
-msgstr ""
+msgstr "保存するとディスク上の版がこのダイアログ上のものに置き換わります。"
 
 #: common/dialogs/dialog_edit_library_tables.cpp:108
 #: common/dialogs/panel_embedded_files.cpp:467
@@ -3484,8 +3486,8 @@ msgid ""
 "Omit features that would otherwise be approximated. This may remove drawing "
 "or electrical data from the exported copy."
 msgstr ""
-"近似される機能を省略する。これはエクスポートされたコピーから図形や電気データ"
-"が削除される場合があります。"
+"近似される機能を省略する。これはエクスポートされたコピーから図形や電気的"
+"データが削除される場合があります。"
 
 #: common/dialogs/dialog_fields_table.cpp:137
 msgid "Revert Row"
@@ -4204,8 +4206,8 @@ msgid ""
 "This project file contains multiple PCB+Schematic combinations.\n"
 "Choose which one should be imported to KiCad."
 msgstr ""
-"このプロジェクトファイルには、複数のPCBとSchematicの組み合わせが含まれていま"
-"す。\n"
+"このプロジェクトファイルには、複数のプリント基板と回路の組み合わせが含まれて"
+"います。\n"
 "いずれか一つを選択してKiCad にインポートする必要があります."
 
 #: common/dialogs/dialog_import_choose_project_base.h:48
@@ -4230,7 +4232,7 @@ msgstr "インポート拡大／縮小率は正の数でなければなりませ
 
 #: common/dialogs/dialog_import_gfx.cpp:431
 msgid "Import position is too far from the origin for this scale."
-msgstr ""
+msgstr "この拡大／縮小率ではインポート位置が原点から遠すぎます。"
 
 #: common/dialogs/dialog_import_gfx.cpp:469
 #: common/dialogs/panel_setup_severities.cpp:41 common/kidialog.cpp:119
@@ -4286,7 +4288,7 @@ msgstr "配置"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:43
 msgid "Interactive placement"
-msgstr "インタラクティブ配置"
+msgstr "対話型配置"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:50
 msgid "At"
@@ -4609,12 +4611,12 @@ msgstr ""
 #: common/dialogs/dialog_library_source_setup.cpp:210
 #, c-format
 msgid "This project uses '%s' with the nickname prefix '%s'."
-msgstr ""
+msgstr "このプロジェクトの '%s' はニックネームの接頭辞 '%s' を一緒に使う。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:244
 #, c-format
 msgid "'%s' is already set up with the nickname prefix '%s'."
-msgstr ""
+msgstr "'%s' は既にニックネームの接頭辞 '%s' として設定されている。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:259
 #: common/mdw/client/mdw_library_sources.cpp:536
@@ -4633,14 +4635,16 @@ msgstr "フォルダ名として使用できる名前を入力してください
 #: common/dialogs/dialog_library_source_setup.cpp:287
 msgid "The nickname prefix contains a character a library nickname cannot use."
 msgstr ""
+"ニックネーム接頭辞にはライブラリのニックネームとして使用できない文字を含んで"
+"います。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:337
 msgid "Choose a backend and enter the location and name first."
-msgstr ""
+msgstr "バックエンドを選択して、先ずは位置と名前を入力してください。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:374
 msgid "The login was entered for another server. Enter it again."
-msgstr ""
+msgstr "ログインは別のサーバー用に入力されました。 再度入力してください。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:403
 #: common/dialogs/dialog_library_source_setup.cpp:1137
@@ -4689,19 +4693,23 @@ msgstr "そしてあと%zu 個"
 
 #: common/dialogs/dialog_library_source_setup.cpp:698
 msgid "Team libraries are already being updated. Try again once that finishes."
-msgstr ""
+msgstr "チーム ライブラリーは既に更新中です。終了したらもう一度試してください。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:741
 msgid ""
 "These team libraries were not added because the global library tables "
 "already have libraries with the same names:"
 msgstr ""
+"これらのチーム ライブラリーは追加されませんでした。 なぜなら、 グローバル "
+"ライブラリー テーブルに同じ名前のライブラリーが既にあるからです:"
 
 #: common/dialogs/dialog_library_source_setup.cpp:749
 msgid ""
 "These pinned team libraries were not added because the project library "
 "tables already have libraries with the same names:"
 msgstr ""
+"これらのピン留めされたチーム ライブラリーは追加されませんでした。 なぜなら、 "
+"プロジェクト ライブラリー テーブルに同じ名前のライブラリーが既にあるからです:"
 
 #: common/dialogs/dialog_library_source_setup.cpp:844
 #, c-format
@@ -4806,7 +4814,7 @@ msgstr "%s を取り除く。"
 #: common/dialogs/dialog_library_source_setup.cpp:937
 #, c-format
 msgid "Took the team library's version of %s."
-msgstr ""
+msgstr "チーム ライブラリの版 %s を奪いました。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:938
 #, c-format
@@ -4826,7 +4834,7 @@ msgstr "手動で %s をマージ。"
 #: common/dialogs/dialog_library_source_setup.cpp:944
 #, c-format
 msgid "Merged the changes made to %s on both sides."
-msgstr ""
+msgstr "両側でおこなわれた %s の変更をマージした。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:951
 msgid "Both earlier versions are saved."
@@ -4850,6 +4858,8 @@ msgid ""
 "The team library was updated. Parts placed from it keep their old copies "
 "until they are updated from the library."
 msgstr ""
+"チームライブラリが更新されました。 ライブラリから配置されたパーツは、"
+"ライブラリから更新がされるまで、古いコピーのまま保持されます。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1017
 msgid "Library Updated"
@@ -4866,7 +4876,7 @@ msgstr "見つかりませんでした"
 #: common/dialogs/dialog_library_source_setup.cpp:1036
 #, c-format
 msgid "%s: stopped before it finished."
-msgstr ""
+msgstr "%s: 終了する前に停止した。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1039
 #, c-format
@@ -4888,6 +4898,8 @@ msgid ""
 "%s updated. Symbol libraries: %ld, footprint libraries: %ld, parts changed: "
 "%zu"
 msgstr ""
+"%s が更新。シンボル ライブラリー: %ld, フットプリント ライブラリー: %ld, "
+"パーツ更新: %zu"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1107
 msgid ""
@@ -4935,13 +4947,13 @@ msgstr "'%s' は削除できませんでした。"
 #: common/dialogs/dialog_library_source_setup.cpp:1441
 #, c-format
 msgid "'%s' was not set up because the set-up was cancelled."
-msgstr ""
+msgstr "'%s' は設定が取り消されたので設定されません。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1443
 #, c-format
 msgid ""
 "The libraries of '%s' were not fetched because the update was cancelled."
-msgstr ""
+msgstr "'%s' のライブラリーは更新が取り消されたので取得できなかった。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1449
 #, c-format
@@ -4954,6 +4966,9 @@ msgid ""
 "'%s' was not set up because libraries with the same names are already in the "
 "library tables. Set it up again with a nickname prefix."
 msgstr ""
+"'%s' は設定されませんでした。なぜなら 同じ名前のライブラリーが既に"
+"ライブラリー テーブルにあるからです。 ニックネーム接頭辞をつけて再度設定して"
+"ください。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1586
 msgid "Team libraries set up on this computer:"
@@ -4982,6 +4997,8 @@ msgid ""
 "%s was not saved, since saving it over a newer version in the team library "
 "could not be recorded."
 msgstr ""
+"%s は保存されませんでした。 チームライブラリの新しい版に上書きして保存するこ"
+"とが記録できなかったためです。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1711
 #, c-format
@@ -4989,10 +5006,12 @@ msgid ""
 "%s was saved over a newer version in the team library and could not be "
 "merged with it. It was not released."
 msgstr ""
+"%s はチーム ライブラリで新しい版に上書きされ、マージできませんでした。なお"
+"リリースはされていません。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1736
 msgid "Getting the team library's version..."
-msgstr ""
+msgstr "チーム ライブラリの版を取得中..."
 
 #: common/dialogs/dialog_library_source_setup.cpp:1765
 msgid ""
@@ -5813,7 +5832,7 @@ msgstr "基板と回路図の等価性をテスト"
 #: common/dialogs/dialog_rc_job_base.cpp:86
 #: pcbnew/dialogs/dialog_drc_base.cpp:45
 msgid "Refill all zones before performing DRC"
-msgstr "DRC 実行前にすべてのゾーンを塗り直す"
+msgstr "設計規則確認 (DRC)実行前にすべてのゾーンを塗り直す"
 
 #: common/dialogs/dialog_rc_job_base.cpp:95
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:38
@@ -7914,7 +7933,7 @@ msgstr "回路図 エディター"
 #: pcbnew/menubar_pcb_editor.cpp:176 pcbnew/pcb_edit_frame.cpp:219
 #: pcbnew/pcb_edit_frame.cpp:2589 pcbnew/tools/zone_filler_tool.cpp:374
 msgid "PCB Editor"
-msgstr "PCB エディター"
+msgstr "プリント基板図 エディター"
 
 #: common/dialogs/git/git_status_entries.cpp:582 common/eda_base_frame.cpp:1789
 #: common/tool/actions.cpp:1362 common/tool/common_tools.cpp:591
@@ -9606,16 +9625,16 @@ msgstr "この変更は、エディターを再起動すると有効になりま
 #: common/dialogs/panel_common_settings_base.cpp:177
 msgid "Focus follows mouse between schematic and PCB editors"
 msgstr ""
-"回路図 エディターとPCB エディターの間でマウスの移動に合わせてフォーカスを切り"
-"替える"
+"回路図 エディターとプリント基板図 エディターの間でマウスの移動に合わせて"
+"フォーカスを切り替える"
 
 #: common/dialogs/panel_common_settings_base.cpp:178
 msgid ""
 "If the mouse cursor is moved over the canvas of a schematic or PCB editor "
 "window, that window is raised."
 msgstr ""
-"回路図 エディター もしくは PCB エディター のウィンドウのキャンバス上にマウス "
-"カーソルを移動すると、 そのウィンドウが前面に表示されます。"
+"回路図 エディター もしくは プリント基板図 エディター のウィンドウのキャンバス"
+"上にマウス カーソルを移動すると、 そのウィンドウが前面に表示されます。"
 
 #: common/dialogs/panel_common_settings_base.cpp:182
 msgid "Show popup indicator when toggling settings with hotkeys"
@@ -9821,7 +9840,7 @@ msgid ""
 "and board editors with previously open files"
 msgstr ""
 "チェックされている場合、プロジェクトを起動するときに以前開いたファイルで回路"
-"図 エディターおよびPCB エディターのツールも起動します"
+"図 エディターおよびプリント基板図 エディターのツールも起動します"
 
 #: common/dialogs/panel_common_settings_base.cpp:393
 msgid "File history size:"
@@ -9922,8 +9941,8 @@ msgstr ""
 "\n"
 "自発的にこの報告活動に参加することを選択 ( '匿名レポートの提供に同意')した場"
 "合、 KiCadはクラッシュやイベントが発生した時に自動的にレポートを送信します。 "
-"回路図やPCBのようなユーザーの設計ファイルはこの過程で共有されることはありませ"
-"ん。"
+"回路図やプリント基板図のようなユーザーの設計ファイルはこの過程で共有されるこ"
+"とはありません。"
 
 #: common/dialogs/panel_data_collection_base.cpp:24
 msgid "I agree to provide anonymous reports"
@@ -11062,7 +11081,7 @@ msgstr "回路図のワイヤーの線のスタイル"
 
 #: common/dialogs/panel_setup_netclasses.cpp:741
 msgid "PCB netclass color"
-msgstr "PCBネットクラスの色"
+msgstr "プリント基板ネットクラスの色"
 
 #: common/dialogs/panel_setup_netclasses.cpp:786
 msgid "The default net class is required."
@@ -11126,7 +11145,7 @@ msgstr "等長配線の調整プロファイル"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:61
 msgid "PCB Color"
-msgstr "PCBの色"
+msgstr "プリント基板の色"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:62
 msgid "Wire Thickness"
@@ -11429,15 +11448,15 @@ msgid ""
 "this process."
 msgstr ""
 "KiCadはクラッシュや稀なイベントのデータを匿名で開発者にレポート報告することが"
-"出来ます。 これにより、バグの特定と修正、パフォーマンスの向上に役立てられま"
-"す。\n"
+"出来ます。 これにより、バグの特定と修正、パフォーマンスの向上に役立てられます"
+"。\n"
 "\n"
-"匿名レポートの提供に同意を有効にすると、KiCad はクラッシュやその他の重要なイ"
-"ベントが発生した際に自動的にレポートを送信します。これらのレポートには、レ"
-"ポート送信時の KiCad ソフトウェアの状態に関する技術的な詳細情報が含まれます。"
-"個人を特定できる情報(PII:Personally Identifiable Information)は収集されず、回"
-"路図、PCB、ライブラリなどの設計ファイルがこの過程で共有されることはありませ"
-"ん。"
+"匿名レポートの提供に同意を有効にすると、KiCad はクラッシュやその他の重要な"
+"イベントが発生した際に自動的にレポートを送信します。これらのレポートには、"
+"レポート送信時の KiCad ソフトウェアの状態に関する技術的な詳細情報が含まれます"
+"。個人を特定できる情報(PII:Personally Identifiable Information)は収集されず、"
+"回路図、プリント基板図 、ライブラリなどの設計ファイルがこの過程で共有されるこ"
+"とはありません。"
 
 #: common/dialogs/panel_startwizard_privacy_base.cpp:42
 msgid "Enable anonymous data collection"
@@ -15224,7 +15243,7 @@ msgstr "回路図: 部品表 (BOM) を生成"
 
 #: common/jobs/job_export_bom.cpp:138
 msgid "PCB: Generate Bill of Materials"
-msgstr "PCB:部品表(BOM)を生成"
+msgstr "プリント基板:部品表(BOM)を生成"
 
 #: common/jobs/job_export_pcb_3d.cpp:185
 msgid "3D model export"
@@ -15236,7 +15255,7 @@ msgstr "3Dモデル エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_3d.cpp:213
 msgid "PCB: Export 3D Model"
-msgstr "PCB: 3Dモデル としてエクスポート"
+msgstr "プリント基板: 3Dモデル としてエクスポート"
 
 #: common/jobs/job_export_pcb_drill.cpp:137
 msgid "Export drill data"
@@ -15248,7 +15267,7 @@ msgstr "ドリルデータ エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_drill.cpp:146
 msgid "PCB: Export Drill Data"
-msgstr "PCB: ドリルデータ としてエクスポート"
+msgstr "プリント基板: ドリルデータ としてエクスポート"
 
 #: common/jobs/job_export_pcb_dxf.cpp:60
 #: common/jobs/job_export_sch_plot.cpp:147 kicad/kicad_cli.cpp:216
@@ -15262,7 +15281,7 @@ msgstr "DXF エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_dxf.cpp:70
 msgid "PCB: Export DXF"
-msgstr "PCB: DXF としてエクスポート"
+msgstr "プリント基板: DXF としてエクスポート"
 
 #: common/jobs/job_export_pcb_gencad.cpp:49
 #: pcbnew/dialogs/dialog_gencad_export_options.cpp:119
@@ -15275,7 +15294,7 @@ msgstr "GenCAD エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_gencad.cpp:59
 msgid "PCB: Export GenCAD"
-msgstr "PCB: GenCAD としてエクスポート"
+msgstr "プリント基板: GenCAD としてエクスポート"
 
 #: common/jobs/job_export_pcb_gerber.cpp:59
 msgid "Export single Gerber"
@@ -15295,7 +15314,7 @@ msgstr "ガーバー エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_gerbers.cpp:47
 msgid "PCB: Export Gerbers"
-msgstr "PCB: ガーバー のエクスポート"
+msgstr "プリント基板: ガーバー のエクスポート"
 
 #: common/jobs/job_export_pcb_hpgl.cpp:33
 #: common/jobs/job_export_sch_plot.cpp:204 kicad/kicad_cli.cpp:218
@@ -15304,7 +15323,7 @@ msgstr "HPGLとしてエクスポート"
 
 #: common/jobs/job_export_pcb_hpgl.cpp:37
 msgid "PCB: Export HPGL"
-msgstr "PCB: HPGL としてエクスポート"
+msgstr "プリント基板: HPGL としてエクスポート"
 
 #: common/jobs/job_export_pcb_hyperlynx.cpp:36
 msgid "Export Hyperlynx"
@@ -15316,7 +15335,7 @@ msgstr "ハイパーリンク エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_hyperlynx.cpp:56
 msgid "PCB: Export Hyperlynx"
-msgstr "PCB: ハイパーリンクとしてエクスポート"
+msgstr "プリント基板: ハイパーリンクとしてエクスポート"
 
 #: common/jobs/job_export_pcb_idf.cpp:63
 #: pcbnew/dialogs/dialog_export_idf_base.h:77
@@ -15329,7 +15348,7 @@ msgstr "IDFv3 エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_idf.cpp:83
 msgid "PCB: Export IDFv3"
-msgstr "PCB: IDFv3 としてエクスポート"
+msgstr "プリント基板: IDFv3 としてエクスポート"
 
 #: common/jobs/job_export_pcb_ipc2581.cpp:82
 #: pcbnew/dialogs/dialog_export_2581_base.h:76
@@ -15342,7 +15361,7 @@ msgstr "IPC-2581 エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_ipc2581.cpp:101
 msgid "PCB: Export IPC-2581"
-msgstr "PCB: IPC-2581 としてエクスポート"
+msgstr "プリント基板: IPC-2581 としてエクスポート"
 
 #: common/jobs/job_export_pcb_ipcd356.cpp:35
 msgid "Export IPC-D-356"
@@ -15354,7 +15373,7 @@ msgstr "IPC-D-356 エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_ipcd356.cpp:55
 msgid "PCB: Export IPC-D-356"
-msgstr "PCB: IPC-D-356 としてエクスポート"
+msgstr "プリント基板: IPC-D-356 としてエクスポート"
 
 #: common/jobs/job_export_pcb_odb.cpp:123
 #: pcbnew/dialogs/dialog_export_odbpp_base.h:87
@@ -15367,7 +15386,7 @@ msgstr "ODB++ エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_odb.cpp:142
 msgid "PCB: Export ODB++"
-msgstr "PCB: ODB++ としてエクスポート"
+msgstr "プリント基板: ODB++ としてエクスポート"
 
 #: common/jobs/job_export_pcb_pdf.cpp:63
 #: common/jobs/job_export_sch_plot.cpp:128 kicad/kicad_cli.cpp:186
@@ -15382,7 +15401,7 @@ msgstr "PDF エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_pdf.cpp:73
 msgid "PCB: Export PDF"
-msgstr "PCB: PDF としてエクスポート"
+msgstr "プリント基板: PDF としてエクスポート"
 
 #: common/jobs/job_export_pcb_png.cpp:48
 #: common/jobs/job_export_sch_plot.cpp:221 kicad/kicad_cli.cpp:226
@@ -15396,7 +15415,7 @@ msgstr "PNG エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_png.cpp:58
 msgid "PCB: Export PNG"
-msgstr "PCB: PNG としてエクスポート"
+msgstr "プリント基板: PNG としてエクスポート"
 
 #: common/jobs/job_export_pcb_pos.cpp:123
 msgid "Export position data"
@@ -15408,7 +15427,7 @@ msgstr "位置データ エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_pos.cpp:147
 msgid "PCB: Export Position Data"
-msgstr "PCB: 位置データ としてエクスポート"
+msgstr "プリント基板: 位置データ としてエクスポート"
 
 #: common/jobs/job_export_pcb_ps.cpp:58 common/jobs/job_export_sch_plot.cpp:185
 msgid "Export Postscript"
@@ -15420,7 +15439,7 @@ msgstr "Postscript エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_ps.cpp:68
 msgid "PCB: Export Postscript"
-msgstr "PCB: PostScript としてエクスポート"
+msgstr "プリント基板: PostScript としてエクスポート"
 
 #: common/jobs/job_export_pcb_specctra_dsn.cpp:32
 msgid "Export Specctra DSN File"
@@ -15432,7 +15451,7 @@ msgstr "Specctra DSN エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_specctra_dsn.cpp:42
 msgid "PCB: Export Specctra DSN"
-msgstr "PCB:Specctra DSN としてエクスポート"
+msgstr "プリント基板:Specctra DSN としてエクスポート"
 
 #: common/jobs/job_export_pcb_stackup.cpp:67
 msgid "Export board stackup table"
@@ -15444,7 +15463,7 @@ msgstr "基板積層構造 エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_stackup.cpp:92
 msgid "PCB: Export Stackup Table"
-msgstr "PCB:積層構造テーブル としてエクスポート"
+msgstr "プリント基板:積層構造テーブル としてエクスポート"
 
 #: common/jobs/job_export_pcb_stats.cpp:63
 msgid "Export board statistics"
@@ -15456,7 +15475,7 @@ msgstr "基板統計 エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_stats.cpp:90
 msgid "PCB: Export Board Statistics"
-msgstr "PCB: 基板統計をエクスポート"
+msgstr "プリント基板: 基板統計をエクスポート"
 
 #: common/jobs/job_export_pcb_svg.cpp:49
 #: common/jobs/job_export_sch_plot.cpp:166 kicad/kicad_cli.cpp:224
@@ -15470,7 +15489,7 @@ msgstr "SVG エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_svg.cpp:59
 msgid "PCB: Export SVG"
-msgstr "PCB: SVG としてエクスポート"
+msgstr "プリント基板: SVG としてエクスポート"
 
 #: common/jobs/job_export_sch_netlist.cpp:84
 #, c-format
@@ -15551,15 +15570,15 @@ msgstr "インポート レポートを '%s' に書き込むのに失敗しま�
 
 #: common/jobs/job_pcb_drc.cpp:43
 msgid "Perform DRC"
-msgstr "DRC を実行"
+msgstr "設計規則確認 (DRC)を実行"
 
 #: common/jobs/job_pcb_drc.cpp:49 pcbnew/dialogs/dialog_drc_job_config.cpp:26
 msgid "DRC Job Settings"
-msgstr "DRCのジョブ設定"
+msgstr "設計規則確認 (DRC)のジョブ設定"
 
 #: common/jobs/job_pcb_drc.cpp:53
 msgid "PCB: Perform DRC"
-msgstr "PCB: DRC を実行"
+msgstr "プリント基板: 設計規則確認 (DRC)を実行"
 
 #: common/jobs/job_pcb_import.cpp:51
 msgid "Import PCB"
@@ -15576,23 +15595,23 @@ msgstr "レンダリング %s"
 
 #: common/jobs/job_pcb_render.cpp:140
 msgid "Render PCB Job Settings"
-msgstr "レンダリング PCB ジョブ設定"
+msgstr "レンダリング プリント基板 ジョブ設定"
 
 #: common/jobs/job_pcb_render.cpp:144
 msgid "PCB: Render"
-msgstr "PCB: レンダリング（PNG または JPEG） としてエクスポート"
+msgstr "プリント基板: レンダリング（PNG または JPEG） としてエクスポート"
 
 #: common/jobs/job_sch_erc.cpp:33
 msgid "Perform ERC"
-msgstr "ERC を実行"
+msgstr "電気的規則確認(ERC) を実行"
 
 #: common/jobs/job_sch_erc.cpp:39
 msgid "Schematic ERC Job Settings"
-msgstr "回路図のERCジョブ設定"
+msgstr "回路図の電気的規則確認(ERC)ジョブ設定"
 
 #: common/jobs/job_sch_erc.cpp:43
 msgid "Schematic: Perform ERC"
-msgstr "回路図: ERC を実行"
+msgstr "回路図: 電気的規則確認(ERC) を実行"
 
 #: common/jobs/job_sch_import.cpp:54
 msgid "Import schematic"
@@ -15838,16 +15857,16 @@ msgstr "シミュレーションから除外されたマーカー"
 
 #: common/layer_id.cpp:104
 msgid "ERC warnings"
-msgstr "ERC 警告"
+msgstr "電気的規則確認(ERC) 警告"
 
 #: common/layer_id.cpp:105
 msgid "ERC errors"
-msgstr "ERC エラー"
+msgstr "電気的規則確認(ERC) エラー"
 
 #: common/layer_id.cpp:106 common/project/project_file_downgrade.cpp:695
 #: common/project/project_file_downgrade.cpp:715
 msgid "ERC exclusions"
-msgstr "ERC 除外"
+msgstr "電気的規則確認(ERC) 除外"
 
 #: common/layer_id.cpp:107 common/layer_id.cpp:147
 #: pcbnew/widgets/appearance_controls.cpp:367
@@ -15986,24 +16005,24 @@ msgstr "ラッツネスト"
 
 #: common/layer_id.cpp:142
 msgid "DRC warnings"
-msgstr "DRC 警告"
+msgstr "設計規則確認 (DRC) 警告"
 
 #: common/layer_id.cpp:143
 msgid "DRC errors"
-msgstr "DRC エラー"
+msgstr "設計規則確認 (DRC) エラー"
 
 #: common/layer_id.cpp:144 common/project/project_file_downgrade.cpp:918
 #: common/project/project_file_downgrade.cpp:932
 msgid "DRC exclusions"
-msgstr "DRC 除外"
+msgstr "設計規則確認 (DRC) 除外"
 
 #: common/layer_id.cpp:145
 msgid "DRC marker shadows"
-msgstr "DRC マーカーの影"
+msgstr "設計規則確認 (DRC) マーカーの影"
 
 #: common/layer_id.cpp:146
 msgid "DRC highlighted"
-msgstr "強調表示されたDRC"
+msgstr "強調表示された設計規則確認 (DRC)"
 
 #: common/layer_id.cpp:150
 msgid "Via stitching"
@@ -16576,7 +16595,7 @@ msgstr ""
 
 #: common/mdw/client/mdw_library_sources.cpp:509
 msgid "Choose a backend and enter a location."
-msgstr ""
+msgstr "バックエンドを選択して位置を入力。"
 
 #: common/mdw/client/mdw_library_sources.cpp:514
 #, c-format
@@ -16601,7 +16620,7 @@ msgstr "'%s' はライブラリ ソースのコピーではありません。"
 #: common/mdw/client/mdw_library_sources.cpp:1074
 #, c-format
 msgid "'%s' changed while its copy was being written."
-msgstr ""
+msgstr "'%s' がコピーに書き込み中に変更した。"
 
 #: common/mdw/client/mdw_library_sources.cpp:1163
 #, c-format
@@ -16622,13 +16641,13 @@ msgstr "制限付き"
 
 #: common/mdw/client/mdw_lifecycle.cpp:45
 msgid "Released"
-msgstr ""
+msgstr "リリースされた"
 
 #: common/mdw/client/mdw_lifecycle.cpp:59 common/widgets/mdw_part_state.cpp:227
 #: eeschema/widgets/panel_symbol_chooser.cpp:72
 #, c-format
 msgid "Rev %s"
-msgstr ""
+msgstr "リビジョン %s"
 
 #: common/mdw/client/mdw_op.cpp:215
 msgid "Receiving objects"
@@ -16650,12 +16669,12 @@ msgstr ""
 #: common/mdw/client/mdw_paged_read.cpp:115
 #: common/mdw/mdw_workspace_service.cpp:65
 msgid "The workspace backend returned an invalid list."
-msgstr ""
+msgstr "ワークスペースのバックエンドが不正なリストを返してきました。"
 
 #: common/mdw/client/mdw_paged_read.cpp:129
 #: common/mdw/mdw_workspace_service.cpp:68
 msgid "The list is too long to load in full."
-msgstr ""
+msgstr "リストが長すぎて読み込みが満杯で全部読み込めない。"
 
 #: common/mdw/client/mdw_project_ref.cpp:109
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:351
@@ -16667,6 +16686,8 @@ msgid ""
 "The design has unsaved changes, so it is not committed yet. Save it, then "
 "commit and push it."
 msgstr ""
+"設計に保存されていない変更があり、まだコミットされていません。 保存してから"
+"コミットとプッシュをしてください。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:36
 msgid ""
@@ -16684,6 +16705,8 @@ msgstr "%s によってロックされた。"
 #: common/mdw/client/mdw_release_readiness.cpp:55
 msgid "The design is not committed yet. Commit and push it before releasing."
 msgstr ""
+"設計はまだコミットされていません。 リリースする前にコミットとプッシュをしてく"
+"ださい。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:56
 msgid "The design is not checked in yet. Check it in before releasing."
@@ -17573,7 +17596,7 @@ msgstr "コンポーネントクラス設定"
 
 #: common/project/project_file_downgrade.cpp:1019
 msgid "ERC settings"
-msgstr "ERC設定"
+msgstr "電気的規則確認(ERC)設定"
 
 #: common/project/project_file_downgrade.cpp:1023
 msgid "board design settings"
@@ -18325,7 +18348,7 @@ msgstr "選択したアイテムを削除"
 
 #: common/tool/actions.cpp:470
 msgid "Interactive Delete Tool"
-msgstr "インタラクティブ削除ツール"
+msgstr "対話型削除ツール"
 
 #: common/tool/actions.cpp:471
 msgid "Delete clicked items"
@@ -18958,7 +18981,7 @@ msgstr "計測ツール"
 
 #: common/tool/actions.cpp:1319
 msgid "Interactively measure distance between points"
-msgstr "２点間の距離をインタラクティブに計測"
+msgstr "２点間の距離を対話的に計測"
 
 #: common/tool/actions.cpp:1338
 msgid "Switch to Project Manager"
@@ -19029,7 +19052,7 @@ msgstr "回路図から基板を更新..."
 
 #: common/tool/actions.cpp:1425
 msgid "Update PCB with changes made to schematic"
-msgstr "回路図で行われた変更で基板 (PCB) を更新"
+msgstr "回路図で行われた変更でプリント基板図を更新"
 
 #: common/tool/actions.cpp:1431
 msgid "Update Schematic from PCB..."
@@ -19037,7 +19060,7 @@ msgstr "基板から回路図を更新..."
 
 #: common/tool/actions.cpp:1432
 msgid "Update schematic with changes made to PCB"
-msgstr "基板 (PCB) で行われた変更で回路図を更新"
+msgstr "プリント基板図で行われた変更で回路図を更新"
 
 #: common/tool/actions.cpp:1439 common/widgets/mdw_library_notice.cpp:96
 msgid "Preferences..."
@@ -20825,7 +20848,7 @@ msgstr "以前の形式のフットプリント エクスポート ファイル"
 
 #: common/wildcards_and_files_ext.cpp:528
 msgid "Electrical rule check file"
-msgstr "エレクトリカル ルール チェック ファイル"
+msgstr "電気的規則確認(ERC)ファイル"
 
 #: common/wildcards_and_files_ext.cpp:534
 msgid "SPICE library file"
@@ -21003,8 +21026,8 @@ msgstr "ライブラリ位置: %s"
 msgid ""
 "No PCB footprint libraries are listed in the current footprint library table."
 msgstr ""
-"現在の フットプリント ライブラリ テーブルには、 PCB フットプリント ライブラリ"
-"がありません。"
+"現在の フットプリント ライブラリ テーブルには、 プリント基板 フットプリント "
+"ライブラリがありません。"
 
 #: cvpcb/cvpcb_mainframe.cpp:904
 msgid "Configuration Error"
@@ -21177,8 +21200,8 @@ msgid ""
 "correctly the next time you import the netlist in Pcbnew."
 msgstr ""
 "\n"
-"次回 Pcbnew にネットリストをインポートする時に正しくアップデートされているた"
-"めには、手動で再配置する必要があります。"
+"次回プリント基板図 エディターにネットリストをインポートする時に正しく"
+"アップデートされているためには、手動で再配置する必要があります。"
 
 #: cvpcb/readwrite_dlgs.cpp:302
 msgid "Schematic saved"
@@ -21415,7 +21438,7 @@ msgstr "APIでシンボルを配置した"
 
 #: eeschema/api/api_handler_sch_tasks.cpp:108
 msgid "Running ERC"
-msgstr "ERCを実行中"
+msgstr "電気的規則確認(ERC)を実行中"
 
 #: eeschema/api/api_sch_annotation.cpp:52
 msgid "Duplicate sheet names found."
@@ -23297,7 +23320,7 @@ msgstr "シンボルの参照ライブラリ"
 
 #: eeschema/dialogs/dialog_erc.cpp:148
 msgid "Run ERC"
-msgstr "ERC を実行"
+msgstr "電気的規則確認(ERC) を実行"
 
 #: eeschema/dialogs/dialog_erc.cpp:207
 msgid "Show Annotation dialog"
@@ -23306,8 +23329,8 @@ msgstr "アノテーション ダイアログを表示"
 #: eeschema/dialogs/dialog_erc.cpp:214
 msgid "Schematic is not fully annotated. ERC results will be incomplete."
 msgstr ""
-"回路図は完全にアノテーションされていません。ERCの結果は不完全なものになりま"
-"す。"
+"回路図は完全にアノテーションされていません。電気的規則確認(ERC)の結果は不完全"
+"なものになります。"
 
 #: eeschema/dialogs/dialog_erc.cpp:250 pcbnew/dialogs/dialog_drc.cpp:406
 msgid "Cross-probe Selected Items"
@@ -23315,7 +23338,9 @@ msgstr "選択したアイテムをクロス プローブする"
 
 #: eeschema/dialogs/dialog_erc.cpp:251
 msgid "Highlight corresponding items on canvas when selected in the ERC list"
-msgstr "ERCリストで選択されたときにキャンバス上の対応するアイテムを強調表示"
+msgstr ""
+"電気的規則確認(ERC)リストで選択されたときにキャンバス上の対応するアイテムを強"
+"調表示"
 
 #: eeschema/dialogs/dialog_erc.cpp:255 pcbnew/dialogs/dialog_drc.cpp:411
 msgid "Center on Cross-probe"
@@ -23332,7 +23357,7 @@ msgstr "すべてのエラーを表示"
 
 #: eeschema/dialogs/dialog_erc.cpp:261
 msgid "Show duplicate ERC markers on all applicable pins"
-msgstr "該当するすべてのピンに重複した ERC マーカーを表示する"
+msgstr "該当するすべてのピンに重複した 電気的規則確認(ERC) マーカーを表示する"
 
 #: eeschema/dialogs/dialog_erc.cpp:435 pcbnew/dialogs/dialog_drc.cpp:1464
 msgid "Delete exclusions too?"
@@ -23359,7 +23384,7 @@ msgstr "%d個のシンボルにアノテーションが必要です。<br><br>"
 
 #: eeschema/dialogs/dialog_erc.cpp:554
 msgid "-------- ERC cancelled by user.<br><br>"
-msgstr "-------- ERC はユーザーによってキャンセルされました。<br><br>"
+msgstr "-------- 電気的規則確認(ERC) はユーザーによってキャンセルされました。<br><br>"
 
 #: eeschema/dialogs/dialog_erc.cpp:556 pcbnew/dialogs/dialog_drc.cpp:603
 msgid "Done.<br><br>"
@@ -23554,11 +23579,11 @@ msgstr "マーカーを削除"
 
 #: eeschema/dialogs/dialog_erc_base.h:106 eeschema/tools/sch_actions.cpp:48
 msgid "Electrical Rules Checker"
-msgstr "エレクトリカル ルール チェッカー(ERC)"
+msgstr "電気的規則確認(ERC)"
 
 #: eeschema/dialogs/dialog_erc_job_config.cpp:23
 msgid "ERC Job Settings"
-msgstr "ERCジョブ設定"
+msgstr "電気的規則確認(ERC)ジョブ設定"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:269
 msgid "Export netlist in KiCad format"
@@ -24442,7 +24467,7 @@ msgstr "ピン番号"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:335
 #: eeschema/sch_pin.cpp:2793
 msgid "Electrical Type"
-msgstr "エレクトリカル タイプ"
+msgstr "電気的種類"
 
 #: eeschema/dialogs/dialog_lib_edit_pin_table.cpp:69
 #: eeschema/dialogs/dialog_lib_edit_pin_table_base.cpp:97
@@ -25373,7 +25398,7 @@ msgstr "代替ピン機能定義"
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:199
 msgid "Electrical Type "
-msgstr "エレクトリカル タイプ "
+msgstr "電気的種類 "
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:200
 msgid "Graphic Style "
@@ -25461,11 +25486,11 @@ msgstr "番号の文字サイズ(&z):"
 
 #: eeschema/dialogs/dialog_pin_properties_base.cpp:95
 msgid "Electrical type:"
-msgstr "エレクトリカル タイプ:"
+msgstr "電気的種類:"
 
 #: eeschema/dialogs/dialog_pin_properties_base.cpp:97
 msgid "Used by the ERC."
-msgstr "ERCで使用します。"
+msgstr "電気的規則確認(ERC)で使用します。"
 
 #: eeschema/dialogs/dialog_pin_properties_base.cpp:104
 msgid "Graphic style:"
@@ -26169,7 +26194,7 @@ msgstr "部品表(BOM)プリセット"
 
 #: eeschema/dialogs/dialog_schematic_setup.cpp:99
 msgid "Electrical Rules"
-msgstr "エレクトリカル ルール"
+msgstr "電気的規則"
 
 #: eeschema/dialogs/dialog_schematic_setup.cpp:115
 #: eeschema/sch_edit_frame.cpp:2681 eeschema/tools/sch_actions.cpp:62
@@ -27873,7 +27898,7 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:55
 msgid "Update references of symbols that have been changed in the PCB editor."
-msgstr "PCB エディターで変更したシンボルのリファレンスを更新します。"
+msgstr "プリント基板図 エディターで変更したシンボルのリファレンスを更新します。"
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:59
 msgid "Footprint assignments"
@@ -27889,7 +27914,7 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:67
 msgid "Update symbols values that have been replaced in the PCB editor."
-msgstr "PCB エディターで置き換えられたシンボルの値を更新します。"
+msgstr "プリント基板図 エディターで置き換えられたシンボルの値を更新します。"
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:71
 msgid "Net names"
@@ -27898,7 +27923,8 @@ msgstr "ネット名"
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:73
 msgid "Update schematic net labels to match net names from the PCB editor."
 msgstr ""
-"PCB エディターのネット名と一致するように回路図のネット ラベルを更新します。"
+"プリント基板図 エディターのネット名と一致するように回路図のネット ラベルを更"
+"新します。"
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:79
 msgid ""
@@ -27942,7 +27968,7 @@ msgstr ""
 #: eeschema/dialogs/dialog_update_from_pcb_base.h:59
 #: eeschema/tools/backannotate.cpp:1235
 msgid "Update Schematic from PCB"
-msgstr "基板 (PCB) から回路図を更新"
+msgstr "プリント基板図 から回路図を更新"
 
 #: eeschema/dialogs/dialog_update_symbol_fields.cpp:156
 #: eeschema/dialogs/dialog_update_symbol_fields_base.h:67
@@ -28126,7 +28152,7 @@ msgstr "クロスプローブ"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:43
 msgid "Select/highlight objects corresponding to PCB selection"
-msgstr "PCB エディターでの選択に対応するオブジェクトを選択/強調表示します"
+msgstr "プリント基板図 エディターでの選択に対応するオブジェクトを選択/強調表示します"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:45
 msgid "Highlight symbols corresponding to selected footprints"
@@ -28153,7 +28179,7 @@ msgstr "クロスプローブされたネットを強調表示"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:61
 msgid "Highlight nets when they are highlighted in the PCB editor"
-msgstr "PCB エディターで強調表示されたネットを強調表示"
+msgstr "プリント基板図 エディターで強調表示されたネットを強調表示"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:65
 #: pcbnew/dialogs/panel_display_options_base.cpp:190
@@ -28189,15 +28215,15 @@ msgstr "指示ラベルを表示"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:124
 msgid "Show ERC errors"
-msgstr "ERC エラーを表示"
+msgstr "電気的規則確認(ERC) エラーを表示"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:128
 msgid "Show ERC warnings"
-msgstr "ERC 警告を表示"
+msgstr "電気的規則確認(ERC) 警告を表示"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:132
 msgid "Show ERC exclusions"
-msgstr "ERC 除外の表示"
+msgstr "電気的規則確認(ERC) 除外の表示"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:135
 msgid "Mark items which are excluded from simulation"
@@ -28958,8 +28984,8 @@ msgid ""
 "Group net chains under a class label so DRC rules can target the whole group "
 "via "
 msgstr ""
-"DRCルールが inNetChainClass('name')を介してグループ全体を対象に出来るように"
-"ネット チェーンをクラス ラベルの下にグループ化します。 "
+"グループのネット チェーンをクラス ラベルの下にまとめることで、設計規則確認 "
+"(DRC)ルールがそのグループ全体を通じて適用できるようにします "
 
 #: eeschema/dialogs/panel_setup_net_chains_base.cpp:128
 msgid "inNetChainClass('name')"
@@ -29124,7 +29150,7 @@ msgstr "テーマを使用:"
 
 #: eeschema/dialogs/panel_sym_display_options_base.cpp:41
 msgid "Show pin &electrical type"
-msgstr "ピンのエレクトリカル タイプを表示 (&e)"
+msgstr "ピンの電気的種類を表示 (&e)"
 
 #: eeschema/dialogs/panel_sym_display_options_base.cpp:45
 msgid "Show pin &alternate mode indicator icons"
@@ -30117,7 +30143,7 @@ msgstr "%d 個の違反を検出しました\n"
 #: eeschema/eeschema_jobs_handler.cpp:1558
 #, c-format
 msgid "Unable to save ERC report to %s\n"
-msgstr "ERC レポートを %s に保存できません\n"
+msgstr "電気的規則確認(ERC) レポートを %s に保存できません\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1562
 #, c-format
@@ -32478,9 +32504,9 @@ msgid ""
 "mode. In order to create/update PCBs from schematics, launch the main KiCad "
 "application and create a project."
 msgstr ""
-"回路図 エディターがスタンドアローン モードで開かれているため、プリント基板 "
-"(PCB) を更新できません。回路図から基板を作成または更新するには、メインの"
-"KiCad プロジェクトマネージャーから起動して、プロジェクトを作成して下さい。"
+"回路図 エディターがスタンドアローン モードで開かれているため、プリント基板図 "
+"を更新できません。回路図から基板を作成または更新するには、メインのKiCad "
+"プロジェクトマネージャーから起動して、プロジェクトを作成して下さい。"
 
 #: eeschema/sch_edit_frame.cpp:1570
 msgid "New Schematic"
@@ -32762,7 +32788,7 @@ msgstr "予期しないピンの向き."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:2961
 msgid "Pin has unexpected electrical type."
-msgstr "予期しないピンのエレクトリカル タイプ."
+msgstr "ピンが想定外の電気的種類。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:2966
 msgid "Pin has unexpected outer edge type."
@@ -34855,7 +34881,7 @@ msgstr "除外"
 
 #: eeschema/sch_marker.h:101
 msgid "ERC Marker"
-msgstr "ERCマーカー"
+msgstr "電気的規則確認(ERC) マーカー"
 
 #: eeschema/sch_no_connect.h:95 eeschema/tools/sch_edit_tool.cpp:277
 msgid "No Connect"
@@ -38926,8 +38952,8 @@ msgid ""
 "Footprint '%s' is not present on PCB. Corresponding symbols in schematic "
 "must be manually deleted (if desired)."
 msgstr ""
-"フットプリント '%s' はPCBに存在しません。回路図の対応するシンボルは、手動で削"
-"除する必要があります(必要な場合)。"
+"フットプリント '%s' はプリント基板図に存在しません。回路図の対応するシンボル"
+"は、手動で削除する必要があります(必要な場合)。"
 
 #: eeschema/tools/backannotate.cpp:549
 msgid "Re-linking footprints requires a fully annotated schematic."
@@ -39115,7 +39141,7 @@ msgstr "ルール 領域を描画"
 
 #: eeschema/tools/sch_actions.cpp:49
 msgid "Show the electrical rules checker window"
-msgstr "エレクトリカル ルール チェッカー(ERC)のウィンドウを表示"
+msgstr "電気的規則確認(ERC)ウィンドウを表示"
 
 #: eeschema/tools/sch_actions.cpp:55
 msgid "Symbol Checker"
@@ -39427,11 +39453,11 @@ msgstr "回路図に現在のシンボルを追加"
 
 #: eeschema/tools/sch_actions.cpp:369
 msgid "Show Pin Electrical Types"
-msgstr "ピンのエレクトリカル タイプを表示"
+msgstr "ピンの電気的種類を表示"
 
 #: eeschema/tools/sch_actions.cpp:370
 msgid "Annotate pins with their electrical types"
-msgstr "ピンにエレクトリカル タイプの注釈をつける"
+msgstr "ピンに電気的種類の注釈をつける"
 
 #: eeschema/tools/sch_actions.cpp:377
 msgid "Show Pin Numbers"
@@ -40216,7 +40242,7 @@ msgstr "フットプリントの割り当てをインポート..."
 msgid ""
 "Import symbol footprint assignments from .cmp file created by board editor"
 msgstr ""
-"PCB エディターで作成した .cmp ファイルからシンボルのフットプリント割り当てを"
+"基板 エディターで作成した .cmp ファイルからシンボルのフットプリント割り当てを"
 "インポート"
 
 #: eeschema/tools/sch_actions.cpp:1387
@@ -40242,8 +40268,7 @@ msgstr "回路図の設定..."
 
 #: eeschema/tools/sch_actions.cpp:1403
 msgid "Edit schematic setup including annotation styles and electrical rules"
-msgstr ""
-"アノテーション スタイルとエレクトリカル ルールを含んでいる回路図の設定を編集"
+msgstr "アノテーション スタイルと電気的規則を含んでいる回路図の設定を編集"
 
 #: eeschema/tools/sch_actions.cpp:1409
 msgid "Edit Sheet Page Number..."
@@ -40320,11 +40345,11 @@ msgstr "現在の回路図シートを別のアプリケーションからイン
 
 #: eeschema/tools/sch_actions.cpp:1467
 msgid "Switch to PCB Editor"
-msgstr "PCB エディターに切り替え"
+msgstr "プリント基板図 エディターに切り替え"
 
 #: eeschema/tools/sch_actions.cpp:1468
 msgid "Open PCB in board editor"
-msgstr "プリント基板をPCB エディターで開く"
+msgstr "基板をプリント基板図 エディターで開く"
 
 #: eeschema/tools/sch_actions.cpp:1474
 msgid "Export Netlist..."
@@ -40381,7 +40406,7 @@ msgstr "基板上で選択"
 
 #: eeschema/tools/sch_actions.cpp:1512
 msgid "Select corresponding items in PCB editor"
-msgstr "PCB エディターで対応するアイテムを選択"
+msgstr "プリント基板図 エディターで対応するアイテムを選択"
 
 #: eeschema/tools/sch_actions.cpp:1531
 msgid "Show Directive Labels"
@@ -40389,27 +40414,27 @@ msgstr "指示ラベルを表示"
 
 #: eeschema/tools/sch_actions.cpp:1537
 msgid "Show ERC Warnings"
-msgstr "ERC 警告を表示"
+msgstr "電気的規則確認(ERC) 警告を表示"
 
 #: eeschema/tools/sch_actions.cpp:1538
 msgid "Show markers for electrical rules checker warnings"
-msgstr "エレクトリカル ルール チェッカーの警告マーカーを表示"
+msgstr "電気的規則確認(ERC)の警告マーカーを表示"
 
 #: eeschema/tools/sch_actions.cpp:1544
 msgid "Show ERC Errors"
-msgstr "ERC エラーを表示"
+msgstr "電気的規則確認(ERC) エラーを表示"
 
 #: eeschema/tools/sch_actions.cpp:1545
 msgid "Show markers for electrical rules checker errors"
-msgstr "エレクトリカル ルール チェッカーのエラーマーカーを表示"
+msgstr "電気的規則確認(ERC)のエラーマーカーを表示"
 
 #: eeschema/tools/sch_actions.cpp:1551
 msgid "Show ERC Exclusions"
-msgstr "除外したERCマーカーを表示"
+msgstr "除外した電気的規則確認(ERC)マーカーを表示"
 
 #: eeschema/tools/sch_actions.cpp:1552
 msgid "Show markers for excluded electrical rules checker violations"
-msgstr "除外したエレクトリカル ルール チェッカーの違反マーカーを表示"
+msgstr "除外した電気的規則確認(ERC)違反マーカーを表示"
 
 #: eeschema/tools/sch_actions.cpp:1558
 msgid "Mark items excluded from simulation"
@@ -42518,7 +42543,7 @@ msgstr "ガーバーをKiCadの既存のレイア : %d"
 
 #: gerbview/dialogs/dialog_map_gerber_layers_to_pcb.cpp:214
 msgid "Assign to matching PCB layers?"
-msgstr "一致する PCB レイヤーに割り当てますか?"
+msgstr "一致する プリント基板 レイヤーに割り当てますか?"
 
 #: gerbview/dialogs/dialog_map_gerber_layers_to_pcb.cpp:215
 msgid "Automatic Layer Assignment"
@@ -43467,7 +43492,7 @@ msgstr "現在のレイヤーのソース ファイルを表示する"
 
 #: gerbview/tools/gerbview_actions.cpp:97
 msgid "Export to PCB Editor..."
-msgstr "PCB エディターへエクスポート..."
+msgstr "プリント基板図 エディターへエクスポート..."
 
 #: gerbview/tools/gerbview_actions.cpp:98
 msgid "Export data as a KiCad PCB file"
@@ -43686,7 +43711,7 @@ msgstr "図面用紙のページの限界を表示"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:139
 msgid "PCB Background"
-msgstr "PCB の背景"
+msgstr "プリント基板 の背景"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:158
 #: pcbnew/widgets/appearance_controls.cpp:2027
@@ -43867,20 +43892,20 @@ msgstr "不完全な出力 '%s' を削除できませんでした。"
 
 #: include/drc_rules_downgrade.h:177
 msgid "Design rule comments must start on a separate line."
-msgstr "デザインルールのコメントは別の行から開始する必要があります。"
+msgstr "設計規則のコメントは別の行から開始する必要があります。"
 
 #: include/drc_rules_downgrade.h:188
 msgid "Design rules contain text outside a rule."
-msgstr "デザイン ルールにルール以外のテキストが含まれています。"
+msgstr "設計規則にルール以外のテキストが含まれています。"
 
 #: include/drc_rules_downgrade.h:238
 msgid "Unbalanced parentheses in design rules."
-msgstr "括弧文字がデザイン ルール中で不均衡。"
+msgstr "括弧文字が設計規則中で不均衡。"
 
 #: include/drc_rules_downgrade.h:524
 #, c-format
 msgid "No design rule vocabulary is recorded for %s."
-msgstr "%s に対するデザインルールの用語は記録されていません。"
+msgstr "%s に対する設計規則の用語は記録されていません。"
 
 #: include/panel_hotkeys_editor.h:53
 msgid "Reset all hotkeys to the built-in KiCad defaults"
@@ -44201,7 +44226,7 @@ msgstr "何も書かずに互換性レポートをプリント"
 msgid ""
 "Omit features instead of approximating them; may remove drawing or "
 "electrical data"
-msgstr "機能を近似ではなく省略; 描画や電気データを削除する可能性があります"
+msgstr "機能を近似ではなく省略; 描画や電気的データを削除する可能性があります"
 
 #: kicad/cli/command_fp_downgrade.cpp:61 kicad/cli/command_pcb_downgrade.cpp:63
 #: kicad/cli/command_project_downgrade.cpp:76
@@ -44258,8 +44283,9 @@ msgid ""
 "View and compare existing Gerber/Excellon files. To export Gerbers from a "
 "PCB, use 'pcb export gerbers'"
 msgstr ""
-"既存のガーバー/Excellon ファイルを表示および比較します。ガーバーをエクスポー"
-"トするには、'PCB: ガーバー としてエクスポート' を使用します"
+"既存のガーバー/Excellon ファイルを表示および比較します。ガーバーを"
+"エクスポートするには、'プリント基板: ガーバー としてエクスポート' を使用しま"
+"す"
 
 #: kicad/cli/command_gerber_convert.h:33
 msgid "Convert Gerber/Excellon to other formats"
@@ -44622,7 +44648,9 @@ msgstr "出力ファイルが必要です。 --output を使用してくださ�
 
 #: kicad/cli/command_pcb_drc.cpp:49
 msgid "Runs the Design Rules Check (DRC) on the PCB and creates a report"
-msgstr "PCB のデザイン ルール チェック (DRC) を実行し、レポートを作成します"
+msgstr ""
+"プリント基板の設計規則確認 (DRC: Design Rules Check) を実行し、レポートを作成"
+"します"
 
 #: kicad/cli/command_pcb_drc.cpp:54 kicad/cli/command_pcb_export_stats.cpp:40
 #: kicad/cli/command_sch_erc.cpp:50
@@ -44638,44 +44666,46 @@ msgid ""
 "Report all DRC violations, this is equivalent to including all the other "
 "severity arguments"
 msgstr ""
-"すべての DRC 違反を報告します。他のすべての深刻度の指定を含めるの同じです"
+"すべての 設計規則確認 (DRC) 違反を報告します。他のすべての深刻度の指定を含め"
+"るのと同じです"
 
 #: kicad/cli/command_pcb_drc.cpp:76
 msgid ""
 "Report all DRC error level violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"すべての DRCのエラーを報告します。これは他の深刻度の指定と組み合わせることが"
-"できます"
+"すべての 設計規則確認 (DRC)エラーを報告します。これは他の深刻度の指定と組み合"
+"わせることができます"
 
 #: kicad/cli/command_pcb_drc.cpp:81
 msgid ""
 "Report all DRC warning level violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"すべての DRCの警告を報告します。これは他の深刻度の指定と組み合わせることがで"
-"きます"
+"すべての 設計規則確認 (DRC)警告を報告します。これは他の深刻度の指定と組み合わ"
+"せることができます"
 
 #: kicad/cli/command_pcb_drc.cpp:86
 msgid ""
 "Report all excluded DRC violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"除外されたすべての DRC 違反を報告します。他の深刻度の指定と組み合わせることが"
-"できます"
+"除外されたすべての 設計規則確認 (DRC)違反を報告します。他の深刻度の指定と組み"
+"合わせることができます"
 
 #: kicad/cli/command_pcb_drc.cpp:91
 msgid "Return a nonzero exit code if DRC violations exist"
-msgstr "DRC違反があった場合にゼロ以外の値を返します"
+msgstr "設計規則確認 (DRC)違反があった場合にゼロ以外の値を返します"
 
 #: kicad/cli/command_pcb_drc.cpp:95
 msgid "Refill zones before running DRC"
-msgstr "DRC 実行前にゾーンを塗り直す"
+msgstr "設計規則確認 (DRC) 実行前にゾーンを塗り直す"
 
 #: kicad/cli/command_pcb_drc.cpp:99
 msgid "Save the board after DRC, must be used with --refill-zones"
 msgstr ""
-"DRC後に基板を保存します。 --refill-zones と一緒に使用する必要があります"
+"設計規則確認 (DRC)後に基板を保存します。 --refill-zones と一緒に使用する必要"
+"があります"
 
 #: kicad/cli/command_pcb_drc.cpp:158 kicad/cli/command_pcb_export_3d.cpp:309
 #: kicad/cli/command_pcb_export_drill.cpp:166
@@ -45155,7 +45185,9 @@ msgstr "KiCadのガーバーファイル拡張子を使用"
 msgid ""
 "Plot multiple Gerbers for a PCB, including the ability to use stored board "
 "plot settings"
-msgstr "PCBの複数のガーバーをプロット, 保存された基板のプロット設定を使用する"
+msgstr ""
+"プリント基板の複数のガーバーをプロット, 保存された基板のプロット設定を使用す"
+"る"
 
 #: kicad/cli/command_pcb_export_gerbers.cpp:37
 msgid "Use the Gerber plot settings already configured in the board file"
@@ -45221,7 +45253,7 @@ msgstr "基板を反転 (裏面から表示するのに便利です)"
 #: kicad/cli/command_pcb_export_pdf.cpp:93
 #: kicad/cli/command_pcb_export_ps.cpp:96
 msgid "Color theme to use (will default to PCB Editor settings)"
-msgstr "使用する色テーマ (PCB エディターの設定が既定値)"
+msgstr "使用する色テーマ (プリント基板図 エディターの設定が既定値)"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:109
 msgid "Plot the layers to individual PDF files"
@@ -45246,7 +45278,7 @@ msgstr "レイヤーのリストからPNGを出力"
 #: kicad/cli/command_pcb_export_png.cpp:54
 #: kicad/cli/command_pcb_export_svg.cpp:58
 msgid "Color theme to use (will default to PCB editor settings)"
-msgstr "使用する色テーマ (PCB エディターの設定が既定値)"
+msgstr "使用する色テーマ (プリント基板図 エディターの設定が既定値)"
 
 #: kicad/cli/command_pcb_export_png.cpp:102
 #: kicad/cli/command_sch_export_plot.cpp:111
@@ -45699,43 +45731,43 @@ msgstr "出力フォルダは回路図フォルダと異なる必要がありま
 #: kicad/cli/command_sch_erc.cpp:45
 msgid ""
 "Runs the Electrical Rules Check (ERC) on the schematic and creates a report"
-msgstr ""
-"回路図のエレクトリカル ルール チェック(ERC)を行い、レポートを生成します"
+msgstr "回路図の電気的規則確認(ERC)を行い、レポートを生成します"
 
 #: kicad/cli/command_sch_erc.cpp:58
 msgid ""
 "Report all ERC violations, this is equivalent to including all the other "
 "severity arguments"
 msgstr ""
-"すべてのERC違反を報告します。すべての深刻度の設定を含めることと同じです"
+"すべての電気的規則確認(ERC)違反を報告します。すべての深刻度の設定を含めること"
+"と同じです"
 
 #: kicad/cli/command_sch_erc.cpp:63
 msgid ""
 "Report all ERC error level violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"すべての ERCのエラーを報告します。これは他の深刻度の指定と組み合わせることが"
-"できます"
+"すべての 電気的規則確認(ERC)のエラーを報告します。これは他の深刻度の指定と組"
+"み合わせることができます"
 
 #: kicad/cli/command_sch_erc.cpp:68
 msgid ""
 "Report all ERC warning level violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"すべての ERCの警告を報告します。これは他の深刻度の指定と組み合わせることがで"
-"きます"
+"すべての 電気的規則確認(ERC)の警告を報告します。これは他の深刻度の指定と組み"
+"合わせることができます"
 
 #: kicad/cli/command_sch_erc.cpp:73
 msgid ""
 "Report all excluded ERC violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"除外されたすべてのERC違反を報告します。他の深刻度の設定と組み合わせることがで"
-"きます"
+"除外されたすべての電気的規則確認(ERC)違反を報告します。他の深刻度の設定と組み"
+"合わせることができます"
 
 #: kicad/cli/command_sch_erc.cpp:78
 msgid "Return a nonzero exit code if ERC violations exist"
-msgstr "ERC違反があった場合、0以外の値を返します"
+msgstr "電気的規則確認(ERC)違反があった場合、0以外の終了コードを返します"
 
 #: kicad/cli/command_sch_export.h:33
 msgid "Export utilities (netlist, pdf, bom, etc)"
@@ -46327,7 +46359,9 @@ msgstr "プロジェクトの基板デザインを編集します"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:169
 msgid "Edit global and/or project PCB footprint libraries"
-msgstr "グローバルおよびプロジェクトのPCBフットプリント ライブラリを編集します"
+msgstr ""
+"グローバルおよびプロジェクトのプリント基板 フットプリント ライブラリを編集し"
+"ます"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:172
 msgid "Preview Gerber files"
@@ -46374,7 +46408,7 @@ msgstr ""
 #: kicad/dialogs/template_default_html.h:251
 #: pcbnew/dialogs/dialog_board_setup.cpp:167 pcbnew/footprint_wizard.cpp:219
 msgid "Design Rules"
-msgstr "デザインルール"
+msgstr "設計規則"
 
 #: kicad/dialogs/template_default_html.h:252
 msgid ""
@@ -46431,8 +46465,8 @@ msgstr "回路図と基板を開く"
 #: kicad/dialogs/template_default_html.h:420
 msgid "Use the Project Manager to launch the Schematic and PCB editors."
 msgstr ""
-"プロジェクト マネージャーから、回路図 エディターやPCB エディターを起動しま"
-"す。"
+"プロジェクト マネージャーから、回路図 エディターやプリント基板図 エディターを"
+"起動します。"
 
 #: kicad/dialogs/template_default_html.h:426
 msgid "Review settings"
@@ -46441,8 +46475,8 @@ msgstr "設定を確認する"
 #: kicad/dialogs/template_default_html.h:427
 msgid "Verify libraries, design rules, and board stackup match your needs."
 msgstr ""
-"シンボル／フットプリント ライブラリ、デザイン ルール、基板積層構造がニーズに"
-"合っているか確認します。"
+"シンボル／フットプリント ライブラリ、設計規則、基板積層構造がニーズに合ってい"
+"るか確認します。"
 
 #: kicad/dialogs/template_default_html.h:434
 msgid "Add a description by creating"
@@ -47531,7 +47565,7 @@ msgstr "プロジェクト ライブラリ テーブル"
 
 #: kicad/project_downgrade.cpp:422
 msgid "Invalid custom DRC rules"
-msgstr "不正なカスタム DRC ルール"
+msgstr "不正なカスタム 設計規則確認 (DRC) ルール"
 
 #: kicad/project_downgrade.cpp:426
 msgid "unnamed"
@@ -47540,7 +47574,7 @@ msgstr "名前なし"
 #: kicad/project_downgrade.cpp:428
 #, c-format
 msgid "Custom DRC rule '%s'"
-msgstr "カスタム DRC ルール '%s'"
+msgstr "カスタム 設計規則確認 (DRC) ルール '%s'"
 
 #: kicad/project_downgrade.cpp:429
 msgid ""
@@ -47594,7 +47628,7 @@ msgstr "エクスポート 失敗: プロジェクト ファイルを移行で�
 
 #: kicad/project_downgrade.cpp:614
 msgid "Export failed: could not read the design rules file."
-msgstr "エクスポート 失敗: デザイン ルールを読み取ることができませんでした。"
+msgstr "エクスポート 失敗: 設計規則を読み取ることができませんでした。"
 
 #: kicad/project_downgrade.cpp:620
 #, c-format
@@ -47603,7 +47637,7 @@ msgstr "エクスポート 失敗: %s"
 
 #: kicad/project_downgrade.cpp:625
 msgid "Export failed: could not write the design rules file."
-msgstr "エクスポート 失敗:デザイン ルール ファイルを書き込みできませんでした。"
+msgstr "エクスポート 失敗:設計規則ファイルを書き込みできませんでした。"
 
 #: kicad/project_downgrade.cpp:637
 msgid "Export failed: could not write the library table."
@@ -47970,11 +48004,11 @@ msgstr "回路図 エディターで回路図を編集する"
 
 #: kicad/tools/kicad_manager_actions.cpp:124
 msgid "Edit PCB in PCB editor"
-msgstr "PCB エディターでプリント基板を編集する"
+msgstr "プリント基板図 エディターでプリント基板を編集する"
 
 #: kicad/tools/kicad_manager_actions.cpp:135
 msgid "Create, delete and edit PCB footprints"
-msgstr "PCBフットプリントを作成、削除、編集"
+msgstr "プリント基板 フットプリントを作成、削除、編集"
 
 #: kicad/tools/kicad_manager_actions.cpp:146
 msgid "Preview Gerber output files"
@@ -49967,11 +50001,11 @@ msgstr "インピーダンス エラー"
 
 #: pcb_calculator/calculator_panels/panel_regulator.cpp:191
 msgid "PCB Calculator data file"
-msgstr "PCB 電卓データ ファイル"
+msgstr "プリント基板 計算機データ ファイル"
 
 #: pcb_calculator/calculator_panels/panel_regulator.cpp:197
 msgid "Select PCB Calculator Data File"
-msgstr "PCB 電卓データ ファイルを選択"
+msgstr "プリント基板 計算機 データ ファイルを選択"
 
 #: pcb_calculator/calculator_panels/panel_regulator.cpp:214
 msgid "Do you want to load this file and replace current regulator list?"
@@ -50997,8 +51031,8 @@ msgid ""
 "\tR1 | R2 |...| Rn\tresistors in parallel\n"
 "\tR1 + (R2|R3)...\t\tany combination of the above\n"
 msgstr ""
-"- この電卓は、標準的なE系列の部品(10Ω から1MΩ )から任意の値を作成する組み合わ"
-"せを見つけます。\n"
+"- この計算機は、標準的なE系列の部品(10Ω から1MΩ )から任意の値を作成する組み合"
+"わせを見つけます。\n"
 "- 求める抵抗値には0.0025Ωから4000 kΩまで入力できます。\n"
 "- 最大で4つの部品を使用する解が求められます。\n"
 "\n"
@@ -51540,7 +51574,7 @@ msgstr "APIでインポートされたSpecctra セッション"
 
 #: pcbnew/api/api_handler_pcb.cpp:2437
 msgid "API injected DRC marker"
-msgstr "APIにより挿入されたDRC マーカー"
+msgstr "APIにより挿入された設計規則確認 (DRC) マーカー"
 
 #: pcbnew/api/api_handler_pcb.cpp:3744
 msgid "Placed footprint via API"
@@ -51552,16 +51586,16 @@ msgstr "API実行のちゾーンを塗り直し"
 
 #: pcbnew/api/api_handler_pcb_tasks.cpp:264
 msgid "Running DRC"
-msgstr "DRC を実行中"
+msgstr "設計規則確認 (DRC) を実行中"
 
 #: pcbnew/api/api_handler_pcb_tasks.cpp:352
 msgid "DRC (cancelled)"
-msgstr "DRC(キャンセルされた)"
+msgstr "設計規則確認 (DRC)(キャンセルされた)"
 
 #: pcbnew/api/api_handler_pcb_tasks.cpp:369 pcbnew/pcbnew_jobs_handler.cpp:3134
 #: pcbnew/tools/drc_tool.cpp:210
 msgid "DRC"
-msgstr "DRC"
+msgstr "設計規則確認 (DRC)"
 
 #: pcbnew/api/api_handler_pcb_tasks.cpp:427 pcbnew/pcbnew_jobs_handler.cpp:3040
 #: pcbnew/tools/drc_tool.cpp:172
@@ -52313,7 +52347,7 @@ msgid ""
 "PCB statistics report\n"
 "====================="
 msgstr ""
-"PCB 統計レポート\n"
+"プリント基板 統計レポート\n"
 "====================="
 
 #: pcbnew/board_statistics_report.cpp:592
@@ -53055,7 +53089,7 @@ msgstr "制約"
 #: pcbnew/dialogs/constraint_rules_list.cpp:171
 #: pcbnew/dialogs/panel_setup_rules.cpp:1108
 msgid "Design rules cannot be added without a project"
-msgstr "プロジェクトなしでデザインルールを追加することはできません"
+msgstr "プロジェクトなしで設計規則を追加することはできません"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:173
 msgid ""
@@ -53397,8 +53431,8 @@ msgid ""
 "You may wish to run DRC with 'Test for parity between PCB and schematic' "
 "checked."
 msgstr ""
-"'基板と回路図の等価性をテスト' を選択した状態で DRC を実行することもできま"
-"す。"
+"'基板と回路図の等価性をテスト' を選択した状態で 設計規則確認 (DRC) を実行する"
+"こともできます。"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:429
 #, c-format
@@ -53613,7 +53647,7 @@ msgstr "基板積層構造"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:119
 msgid "Board Editor Layers"
-msgstr "PCB エディターのレイヤー"
+msgstr "基板 エディターのレイヤー"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:128
 msgid "Physical Stackup"
@@ -53715,7 +53749,7 @@ msgstr "カスタム ルールの変更を破棄しますか?"
 #: pcbnew/dialogs/dialog_board_setup.cpp:436
 #, c-format
 msgid "Cannot save design rules: %s"
-msgstr "デザイン ルールを保存できない: %s"
+msgstr "設計規則を保存できない: %s"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:724
 #, c-format
@@ -54808,7 +54842,7 @@ msgstr "寸法線のプロパティ"
 
 #: pcbnew/dialogs/dialog_drc.cpp:174
 msgid "Run DRC"
-msgstr "DRC を実行"
+msgstr "設計規則確認 (DRC) を実行"
 
 #: pcbnew/dialogs/dialog_drc.cpp:348
 #, c-format
@@ -54825,15 +54859,15 @@ msgstr "チェックを外すと、各配線の最初のエラーのみレポー
 
 #: pcbnew/dialogs/dialog_drc.cpp:407
 msgid "Highlight corresponding items on canvas when selected in the DRC list"
-msgstr "DRC リストの選択に対応するキャンバス上のアイテムを強調表示"
+msgstr "設計規則確認 (DRC) リストの選択に対応するキャンバス上のアイテムを強調表示"
 
 #: pcbnew/dialogs/dialog_drc.cpp:510 pcbnew/pcbnew_jobs_handler.cpp:3021
 msgid "DRC incomplete: could not compile custom design rules."
-msgstr "DRC が不完全: カスタム デザインルールをコンパイルできませんでした。"
+msgstr "設計規則確認 (DRC) が不完全: カスタム設計規則をコンパイルできませんでした。"
 
 #: pcbnew/dialogs/dialog_drc.cpp:512 pcbnew/tools/board_inspection_tool.cpp:434
 msgid "Show design rules."
-msgstr "デザインルールを表示します。"
+msgstr "設計規則を表示します。"
 
 #: pcbnew/dialogs/dialog_drc.cpp:563
 msgid "Elapsed: 0 s"
@@ -54846,7 +54880,7 @@ msgstr "%1$d 分 %2$d 秒"
 
 #: pcbnew/dialogs/dialog_drc.cpp:596
 msgid "-------- DRC canceled by user.<br><br>"
-msgstr "-------- DRCがユーザーによってキャンセルされました。<br><br>"
+msgstr "-------- 設計規則確認 (DRC)がユーザーによってキャンセルされました。<br><br>"
 
 #: pcbnew/dialogs/dialog_drc.cpp:599
 #, c-format
@@ -54907,7 +54941,7 @@ msgstr "回路図の等価性 (%s)"
 
 #: pcbnew/dialogs/dialog_drc_base.h:110 pcbnew/tools/pcb_actions.cpp:821
 msgid "Design Rules Checker"
-msgstr "デザインルール チェッカー(DRC)"
+msgstr "設計規則確認(DRC)"
 
 #: pcbnew/dialogs/dialog_drill_groups.cpp:62
 #, c-format
@@ -55096,8 +55130,9 @@ msgid ""
 "them back to the PCB."
 msgstr ""
 "文字列の更新/リセット: これらの説明がカバーする必要がある 2 つのケースがあり"
-"ます: ユーザーが PCB 上のフットプリントを上書きしてそれらを削除する場合、また"
-"はユーザーがライブラリのフットプリントの変更して PCB に反映させたい場合です。"
+"ます: ユーザーが プリント基板 上のフットプリントを上書きしてそれらを削除する"
+"場合、またはユーザーがライブラリのフットプリントの変更して プリント基板 に反"
+"映させたい場合です。"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:405
 #, c-format
@@ -55671,7 +55706,7 @@ msgid ""
 "Run DRC for a full analysis."
 msgstr ""
 "基板外形がないか、%.3f mm の許容差で閉じられていません。\n"
-"完全な解析のためにDRCを実行してください。"
+"完全な解析のために設計規則確認 (DRC)を実行してください。"
 
 #: pcbnew/dialogs/dialog_export_step.cpp:572
 msgid "STEP/GLTF Export"
@@ -55775,7 +55810,9 @@ msgstr "選択対象のみ"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:106
 msgid "Export only the component models that are selected in the PCB editor"
-msgstr "PCB エディターで選択されたコンポーネントモデルのみをエクスポートします"
+msgstr ""
+"プリント基板図 エディターで選択されたコンポーネントモデルのみをエクスポートし"
+"ます"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:110
 msgid "Components matching filter:"
@@ -56053,7 +56090,7 @@ msgstr "フットプリントのリファレンス指定子を検索(&D)"
 
 #: pcbnew/dialogs/dialog_find_base.cpp:80
 msgid "Search DRC &markers"
-msgstr "DRC マーカーを検索(&m)"
+msgstr "設計規則確認 (DRC) マーカーを検索(&m)"
 
 #: pcbnew/dialogs/dialog_find_base.cpp:84
 msgid "Search footprint &values"
@@ -56700,7 +56737,7 @@ msgstr "コートヤード要件から除外"
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:441
 msgid "Will not generate \"missing courtyard\" DRC violations"
-msgstr "「コートヤードがない」のDRC違反を発生させない"
+msgstr "「欠落したコートヤード」の設計規則確認 (DRC)違反を生成させない"
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:452
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:994
@@ -57605,11 +57642,11 @@ msgstr "(自動)"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:37
 msgid "PCB graphic items"
-msgstr "PCB 図形アイテム"
+msgstr "プリント基板 図形アイテム"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:43
 msgid "PCB text items"
-msgstr "PCB テキスト アイテム"
+msgstr "プリント基板 テキスト アイテム"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:46
 msgid "Other footprint fields"
@@ -57621,7 +57658,7 @@ msgstr "リファレンス指定子または値フィールドではないフッ
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:51
 msgid "PCB dimensions"
-msgstr "PCB 寸法"
+msgstr "プリント基板 寸法"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:54
 msgid "Footprint graphic items"
@@ -57967,7 +58004,7 @@ msgstr "テキストと図形のフォーマット"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:62
 msgid "Design rule constraints"
-msgstr "デザインルールの制約"
+msgstr "設計規則の制約"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:65
 msgid "Predefined track && via dimensions"
@@ -59100,7 +59137,7 @@ msgstr "プレスフィット (ラウンド スルーホールのみ)"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:633
 msgid "Simulation electrical type:"
-msgstr "シミュレーション エレクトリカル タイプ:"
+msgstr "シミュレーションの電気的種類:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:640 pcbnew/pad.cpp:3694
 msgid "Sink"
@@ -59356,8 +59393,8 @@ msgid ""
 "Width correction constrained.  The width correction value must be in the "
 "range of [%s; %s] for the current design rules."
 msgstr ""
-"幅の補正は制限されています。  妥当な幅の補正値は、現在のデザインルールの設定"
-"では [%s; %s] の範囲でなければなりません。"
+"幅の補正は制限されています。  妥当な幅の補正値は、現在の設計規則の設定では "
+"[%s; %s] の範囲でなければなりません。"
 
 #: pcbnew/dialogs/dialog_plot.cpp:1460
 msgid "No layer selected, Nothing to plot"
@@ -59704,12 +59741,12 @@ msgstr "裏面のフットプリントのプロパティのポップアップを
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:518
 msgid "Run DRC..."
-msgstr "DRC を実行..."
+msgstr "設計規則確認 (DRC) を実行..."
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:521
 #, c-format
 msgid "(%d known DRC violations; %d exclusions)"
-msgstr "(%d 既知の DRC 違反; %d 除外)"
+msgstr "(%d 個の既知の 設計規則確認 (DRC) 違反; %d 除外)"
 
 #: pcbnew/dialogs/dialog_pns_diff_pair_dimensions.cpp:55
 msgid "Track gap must be greater than 0."
@@ -59755,15 +59792,15 @@ msgstr "自由角度モード"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:34
 msgid "Allow DRC violations"
-msgstr "DRC違反を許容する"
+msgstr "設計規則確認 (DRC)違反を許容する"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:35
 msgid ""
 "(Highlight collisions mode only) - allows one to establish a track even if "
 "is violating the DRC rules."
 msgstr ""
-"(衝突箇所強調表示モードのみ) - DRC ルール違反があっても配線することを許容しま"
-"す。"
+"(衝突箇所強調表示モードのみ) - 設計規則確認 (DRC)ルール違反があっても配線する"
+"ことを許容します。"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:45
 #: pcbnew/router/router_tool.cpp:3859
@@ -59907,7 +59944,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_pns_settings_base.h:64
 msgid "Interactive Router Settings"
-msgstr "インタラクティブ ルーターの設定"
+msgstr "対話型ルーターの設定"
 
 #: pcbnew/dialogs/dialog_position_relative.cpp:215
 msgid "Select reference item..."
@@ -60190,7 +60227,7 @@ msgstr "面光源の高さ:"
 
 #: pcbnew/dialogs/dialog_render_job_base.h:104
 msgid "Render PCB Job Options"
-msgstr "レンダPCB ジョブ オプション"
+msgstr "レンダプリント基板 ジョブ オプション"
 
 #: pcbnew/dialogs/dialog_router_save_test_case_base.cpp:25
 msgid "Test cases directory:"
@@ -60274,7 +60311,7 @@ msgstr "領域名:"
 #: pcbnew/dialogs/dialog_rule_area_properties_base.cpp:43
 #: pcbnew/dialogs/dialog_rule_area_properties_base.cpp:51
 msgid "A unique name for this rule area for use in DRC rules"
-msgstr "DRC ルールで使用するためのこのルール 領域での固有名"
+msgstr "設計規則確認 (DRC)ルールで使用するためのこのルール 領域での固有名"
 
 #: pcbnew/dialogs/dialog_rule_area_properties_base.cpp:71
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:159
@@ -60726,8 +60763,8 @@ msgid ""
 "Minimum spacing between adjacent tuning segments. The resulting spacing may "
 "be greater based on design rules."
 msgstr ""
-"隣接するチューニング区間の最小間隔。結果として得られる間隔は、デザインルール"
-"のものより大きくなる場合があります。"
+"隣接するチューニング区間の最小間隔。結果として得られる間隔は、設計規則のもの"
+"より大きくなる場合があります。"
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties_base.cpp:114
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:109
@@ -61877,7 +61914,7 @@ msgstr "パッドの配置を禁止"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:29
 msgid "Raise a DRC error if a pad overlaps this area"
-msgstr "パッドがこの領域に重なっている場合、DRC エラーを発生させる"
+msgstr "パッドがこの領域に重なっている場合、設計規則確認 (DRC) エラーを発生させる"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:33
 msgid "Keep out zone fills"
@@ -61894,8 +61931,8 @@ msgstr "フットプリントの配置を禁止"
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:39
 msgid "Raise a DRC error if a footprint courtyard overlaps this area"
 msgstr ""
-"フットプリントのコートヤードとこの領域が重なっている場合、DRCエラーを発生させ"
-"ます"
+"フットプリントのコートヤードとこの領域が重なっている場合、設計規則確認 (DRC)"
+"エラーを発生させます"
 
 #: pcbnew/dialogs/panel_rule_area_properties_placement_base.cpp:20
 msgid "No placement"
@@ -62225,7 +62262,7 @@ msgstr "最小導体クリアランス:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:178
 msgid "The minimum slot width from DRC creepage checks"
-msgstr "導体アイテムの接続部分の幅の最小幅を設定します"
+msgstr "設計規則確認 (DRC)の沿面距離確認の最小長穴幅"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:214
 msgid "Minimum drill size:"
@@ -62793,9 +62830,9 @@ msgid ""
 "different net than the solder mask opening's parent.\n"
 "Distances smaller than this minimum will create a DRC error."
 msgstr ""
-"ハンダマスク開口部と、親ハンダマスク開口部とは異なるネットを持つ銅アイテムと"
-"の間の最小距離。\n"
-"この最小値より短い距離では、DRC エラーが発生させる。"
+"ハンダマスク開口部と、親ハンダマスク開口部とは異なるネットを持つ導体アイテム"
+"との間の最小距離。\n"
+"この最小値より短い距離では、設計規則確認 (DRC) エラーが発生する。"
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:105
 msgid "Allow bridged solder mask apertures between pads within footprints"
@@ -62808,8 +62845,8 @@ msgid ""
 "Disable DRC error checking for solder mask aperture bridging between pads in "
 "the same footprint."
 msgstr ""
-"同じフットプリント内のパッド間のハンダマスク 開口部 ブリッジの DRC エラー "
-"チェックを無効にする。"
+"同じフットプリント内のパッド間のハンダマスク 開口部 ブリッジの 設計規則確認 "
+"(DRC) エラー チェックを無効にする。"
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:116
 msgid "Solder Paste Settings"
@@ -62844,7 +62881,7 @@ msgstr "プロジェクトを開いていないと一致するアイテムが表
 #: pcbnew/dialogs/panel_setup_rules.cpp:270
 #: pcbnew/dialogs/panel_setup_rules.cpp:978
 msgid "DRC rules"
-msgstr "DRC ルール"
+msgstr "設計規則確認 (DRC)ルール"
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:257
 #: pcbnew/dialogs/panel_setup_rules.cpp:986
@@ -62877,7 +62914,7 @@ msgstr "ルール '%s' を解析後特定できませんでした。"
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:403
 msgid "DRC engine not available."
-msgstr "DRCエンジンが利用できません。"
+msgstr "設計規則確認 (DRC)エンジンが利用できません。"
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:429
 #, c-format
@@ -62901,7 +62938,7 @@ msgstr "ルール '%s' は未定義のレイヤーを参照しています: %s�
 
 #: pcbnew/dialogs/panel_setup_rules_base.cpp:23
 msgid "DRC Rules"
-msgstr "DRC ルール"
+msgstr "設計規則確認 (DRC)ルール"
 
 #: pcbnew/dialogs/panel_setup_rules_base.cpp:77
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor_base.cpp:139
@@ -65020,7 +65057,9 @@ msgstr "ゾーン名:"
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:39
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:44
 msgid "A unique name for this zone, used to identify it in DRC rules"
-msgstr "このゾーンに対する DRC で識別・使用するためのゾーン固有の名前"
+msgstr ""
+"このゾーンに対する 設計規則確認 (DRC)ルール で識別・使用するためのゾーン固有"
+"の名前"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:76
 msgid "Copper clearance for this zone (set to 0 to use the netclass clearance)"
@@ -65325,7 +65364,7 @@ msgstr "パッドSimulationタイプ"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2803
 msgid "The simulation electrical type is left out."
-msgstr "シミュレーション エレクトリカル タイプが除外されています。"
+msgstr "シミュレーション用の電気的種類が除外されています。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2805
 msgid "Footprint unit metadata"
@@ -67709,7 +67748,7 @@ msgstr "ルール 領域内にアイテムを配置する必要があります"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:117
 msgid "Custom match expression in the DRC rule language"
-msgstr "DRCルール言語のカスタム一致式"
+msgstr "設計規則確認 (DRC)ルール言語でのカスタム一致式"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:147
 msgid "Remove this condition"
@@ -67721,7 +67760,7 @@ msgstr "ルールテキストは空欄にできません"
 
 #: pcbnew/drc/rule_editor/drc_re_custom_rule_panel.cpp:44
 msgid "Complete rule text in the DRC rule language"
-msgstr "DRCルール言語の完全なルールテキスト"
+msgstr "設計規則確認 (DRC)ルール言語の完全なルールテキスト"
 
 #: pcbnew/drc/rule_editor/drc_re_custom_rule_panel.cpp:300
 #: pcbnew/drc/rule_editor/drc_re_custom_rule_panel.cpp:302
@@ -68099,7 +68138,7 @@ msgstr "エラー:バリデーション用の条件テキストが指定され�
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:939
 msgid "DRC rule"
-msgstr "DRC ルール"
+msgstr "設計規則確認 (DRC)ルール"
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1046
 msgid "The rule does not compile."
@@ -68277,7 +68316,7 @@ msgstr "GenCADファイルへのエクスポート"
 #: pcbnew/exporters/step/exporter_step.cpp:1298
 #: pcbnew/specctra_import_export/specctra_export.cpp:122
 msgid "Board outline is malformed. Run DRC for a full analysis."
-msgstr "基板外形が不正です。完全な解析のためにDRCを実行してください。"
+msgstr "基板外形が不正です。完全な解析のために設計規則確認 (DRC)を実行してください。"
 
 #: pcbnew/exporters/export_hyperlynx.cpp:183
 msgid ""
@@ -68410,7 +68449,7 @@ msgstr ""
 
 #: pcbnew/exporters/step/exporter_step.cpp:1410
 msgid "Could not create PCB solid model.\n"
-msgstr "PCB ソリッド モデルを作成できませんでした。\n"
+msgstr "プリント基板 ソリッド モデルを作成できませんでした。\n"
 
 #: pcbnew/exporters/step/exporter_step.cpp:1480
 msgid ""
@@ -68833,14 +68872,14 @@ msgid ""
 "the line thicknesses of the board boundary on the Edge Cuts layer."
 msgstr ""
 "基板のゾーンが塗りつぶされる場合には、導体から基板端クリアランス設定が使用さ"
-"れます ([基板の設定] > デザインルール > 制約 を参照)。\n"
+"れます ([基板の設定] > 設計規則 > 制約 を参照)。\n"
 "これにより、Edge Cuts レイヤーの基板外形線の太さを使用していた以前の KiCad 版"
 "数とは異なる結果の塗りつぶしとなる可能性があります。"
 
 #: pcbnew/files.cpp:539
 #, c-format
 msgid "PCB '%s' is already open by '%s' at '%s'."
-msgstr "PCB '%s' はすでに[ユーザー:'%s' ホスト:'%s']によって開かれています。"
+msgstr "プリント基板 '%s' はすでに[ユーザー:'%s' ホスト:'%s']によって開かれています。"
 
 #: pcbnew/files.cpp:556
 msgid "The current PCB has been modified.  Save changes?"
@@ -68853,7 +68892,7 @@ msgstr "基板 ’%s' は存在しません。 作成しますか?"
 
 #: pcbnew/files.cpp:590
 msgid "Create PCB"
-msgstr "PCBを作成"
+msgstr "プリント基板を作成"
 
 #: pcbnew/files.cpp:605
 msgid "File format is not supported"
@@ -69683,7 +69722,7 @@ msgstr "この基板にはスタック型マイクロビア レイヤーが存�
 
 #: pcbnew/generators/pcb_via_stack.cpp:1362
 msgid "Microvia stack location violates DRC."
-msgstr "スタック型マイクロビアの位置が DRC に違反しています。"
+msgstr "スタック型マイクロビアの位置が 設計規則確認 (DRC) に違反しています。"
 
 #: pcbnew/generators/pcb_via_stack.cpp:1386 pcbnew/tools/pcb_actions.cpp:700
 msgid "Place Microvia Stack"
@@ -69761,21 +69800,18 @@ msgstr "ビア ステッチング除外の除去"
 
 #: pcbnew/import_design_rules.cpp:37
 msgid "Imported design rules were not saved, the board has no name.\n"
-msgstr ""
-"インポートされたデザイン ルールは保存されません。 基板には名前がありませ"
-"ん。\n"
+msgstr "インポートされた設計規則は保存されません。 基板には名前がありません。\n"
 
 #: pcbnew/import_design_rules.cpp:56
 #, c-format
 msgid "Imported design rules were not saved, '%s' already exists.\n"
-msgstr ""
-"インポートされたデザイン ルールは保存されません; '%s' はすでに存在します。\n"
+msgstr "インポートされた設計規則は保存されません; '%s' はすでに存在します。\n"
 
 #: pcbnew/import_design_rules.cpp:57 pcbnew/import_design_rules.cpp:73
 #: pcbnew/pcbnew_jobs_handler.cpp:4386
 #, c-format
 msgid "Could not write imported design rules to '%s'\n"
-msgstr "'%s' にインポートされたデザイン ルールを書き込みできませんでした\n"
+msgstr "'%s' にインポートされた設計規則を書き込みできませんでした\n"
 
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:443
 msgid "Please select a file to import."
@@ -69815,7 +69851,7 @@ msgstr "配置:"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:153
 msgid "If not checked: use interactive placement."
-msgstr "チェックしない場合: インタラクティブ配置を行います。"
+msgstr "チェックしない場合: 対話型配置を行います。"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:211
 msgid "Current layer"
@@ -70981,7 +71017,7 @@ msgstr "パッド番号"
 
 #: pcbnew/pad.cpp:3824
 msgid "Simulation Electrical Type"
-msgstr "Simulationのエレクトリカル タイプ"
+msgstr "シミュレーション用の電気的種類"
 
 #: pcbnew/pad.cpp:3865
 msgid "Corner Radius Ratio"
@@ -71476,7 +71512,7 @@ msgstr "ガイド十字"
 
 #: pcbnew/pcb_edit_frame.cpp:253
 msgid "KiCad PCB Editor"
-msgstr "KiCad PCB エディター"
+msgstr "KiCad プリント基板図 エディター"
 
 #: pcbnew/pcb_edit_frame.cpp:260
 msgid "Export netlist used to update schematics"
@@ -71517,9 +71553,9 @@ msgid ""
 "order to create or update PCBs from schematics, you must launch the KiCad "
 "project manager and create a project."
 msgstr ""
-"PCB エディターがスタンドアローン モードで開かれているため、基板 (PCB) を更新"
-"できません。回路図から基板を作成または更新するには、KiCad プロジェクト マネー"
-"ジャーを起動して、プロジェクトを作成しなければなりません。"
+"プリント基板図 エディターがスタンドアローン モードで開かれているため、基板 "
+"(PCB) を更新できません。回路図から基板を作成または更新するには、KiCad "
+"プロジェクト マネージャーを起動して、プロジェクトを作成しなければなりません。"
 
 #: pcbnew/pcb_edit_frame.cpp:2833
 msgid ""
@@ -71531,11 +71567,11 @@ msgstr ""
 
 #: pcbnew/pcb_edit_frame.cpp:2960
 msgid "Edit design rules"
-msgstr "デザインルールを編集"
+msgstr "設計規則を編集"
 
 #: pcbnew/pcb_edit_frame.cpp:2966
 msgid "Could not compile custom design rules."
-msgstr "カスタム デザインルールをコンパイルできません。"
+msgstr "カスタム設計規則をコンパイルできません。"
 
 #: pcbnew/pcb_edit_frame.cpp:3120
 msgid "Violation Report"
@@ -72373,9 +72409,9 @@ msgid ""
 "procedure in CADSTAR and re-import, to avoid inconsistencies between the PCB "
 "and the schematic. "
 msgstr ""
-"選択したファイルは、ネットが回路図と同期していない可能性があることを示しま"
-"す。PCBと回路図の間の不整合を避けるために、CADSTAR で 'Align Nets' の手順を実"
-"行して再インポートすることをお勧めします。 "
+"選択したファイルは、ネットが回路図と同期していない可能性があることを示します"
+"。プリント基板図と回路図の間の不整合を避けるために、CADSTAR で 'Align Nets' "
+"の手順を実行して再インポートすることをお勧めします。 "
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:135
 #, c-format
@@ -72385,8 +72421,8 @@ msgid ""
 "of the zone priorities is required."
 msgstr ""
 "レイヤー '%s' のゾーン塗りつぶしの優先順位を決定できません。最善の尽くしてい"
-"ますが、DRCエラーが存在するためゾーンの優先順位を手動で編集する必要があるかも"
-"しれません。"
+"ますが、設計規則確認 (DRC)エラーが存在するためゾーンの優先順位を手動で編集す"
+"る必要があるかもしれません。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:147
 msgid ""
@@ -72419,9 +72455,10 @@ msgid ""
 "alignment issues that may cause DRC errors. Please review the imported text "
 "elements carefully and correct manually if required."
 msgstr ""
-"CADSTAR フォントは KiCad のフォントとは異なります。これにより、DRCエラーを引"
-"き起こす可能性のある配置の問題が発生する可能性があります。インポートされたテ"
-"キスト要素を注意深く確認し、必要に応じて手動で修正してください。"
+"CADSTAR フォントは KiCad のフォントとは異なります。これにより、設計規則確認 "
+"(DRC)エラーを引き起こす可能性のある配置の問題が発生する可能性があります。"
+"インポートされたテキスト要素を注意深く確認し、必要に応じて手動で修正してくだ"
+"さい。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:236
 #, c-format
@@ -72459,7 +72496,7 @@ msgstr "レイヤースタック内に予期しないレイヤー '%s' があり
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:764
 #, c-format
 msgid "Design rule %s was not found. This was ignored."
-msgstr "デザインルール %s が見つかりませんでした。これは無視されました。"
+msgstr "設計規則 %s が見つかりませんでした。これは無視されました。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:794
 msgid ""
@@ -72467,9 +72504,9 @@ msgid ""
 "design rules were imported. It is recommended that you review the design "
 "rules that have been applied."
 msgstr ""
-"KiCadのデザインルールはCADSTARのデザインルールとは異なります。互換性のあるデ"
-"ザインルールのみがインポートされました。適用されているデザインルールを確認す"
-"ることをお勧めします。"
+"KiCadの設計規則はCADSTARのデザインルールとは異なります。互換性のある設計規則"
+"のみがインポートされました。適用されている設計規則を確認することをお勧めしま"
+"す。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1018
 #, c-format
@@ -72781,10 +72818,10 @@ msgid ""
 "imported. Please review the design rules as copper pours may be affected by "
 "this."
 msgstr ""
-"CADSTARのデザインでは、'Spacing Class' が割り当てられたネットが含まれていま"
-"す。KiCad には CADSTAR の'Spacing Class' と同等のものがないため、これらの要素"
-"はインポートされませんでした。銅の注入はこれによって影響を受けるため、設計"
-"ルールを確認してください。"
+"CADSTARのデザインでは、'Spacing Class' が割り当てられたネットが含まれています"
+"。KiCad には CADSTAR の'Spacing Class' と同等のものがないため、これらの要素は"
+"インポートされませんでした。導体の注入はこれによって影響を受けるため、設計規"
+"則を確認してください。"
 
 #: pcbnew/pcb_io/cadstar/pcb_io_cadstar_archive.h:37
 msgid "CADSTAR PCB Archive files"
@@ -72901,8 +72938,8 @@ msgid ""
 "DipTrace import: could not write design rules to '%s'; imported board is "
 "missing DipTrace-specific clearance rules."
 msgstr ""
-"DipTrace インポート:デザイン ルールを'%s'に書き込めませんでした; インポートさ"
-"れた基板には DipTrace仕様のクリアランスルールががありません。"
+"DipTrace インポート:設計規則'%s'に書き込めませんでした; インポートされた基板"
+"には DipTrace仕様のクリアランスルールがありません。"
 
 #: pcbnew/pcb_io/diptrace/pcb_io_diptrace.h:39
 msgid "DipTrace PCB files"
@@ -73048,7 +73085,7 @@ msgstr "フットプリント '%s' を '%s' から読み込めません: %s"
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_v3.cpp:340
 #, c-format
 msgid "PCB document '%s' not found in '%s'"
-msgstr "PCBドキュメント '%s' が '%s' に見つかりません"
+msgstr "プリント基板ドキュメント '%s' が '%s' に見つかりません"
 
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_v3.h:47
 msgid "EasyEDA (JLCEDA) Pro v3 project"
@@ -73470,7 +73507,9 @@ msgstr "CADデータを生成中"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3307
 msgid "Board outline is invalid or missing.  Please run DRC."
-msgstr "基板外形が存在しないか、欠落しています。DRCを実行してください。"
+msgstr ""
+"基板外形が存在しないか、欠落しています。設計規則確認 (DRC)を実行してください"
+"。"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3736
 msgid "Generating components"
@@ -73777,8 +73816,8 @@ msgid ""
 "One or more items were found on undefined layers (%s). Open the board in the "
 "PCB Editor to resolve."
 msgstr ""
-"未定義レイヤー(%s)に1つ以上のアイテムがありました。解決するためPCB エディター"
-"で基板を開いてください。"
+"未定義レイヤー(%s)に1つ以上のアイテムがありました。解決するためプリント基板"
+"図 エディターで基板を開いてください。"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:1862
 #, c-format
@@ -74164,8 +74203,8 @@ msgid ""
 "Skipped design rule for differential pair '%s'; a net name ends with a "
 "backslash."
 msgstr ""
-"差動ペア '%s' のデザインルールをスキップしました。ネット名がバックスラッシュ"
-"で終わっています。"
+"差動ペア '%s' の設計規則をスキップしました。ネット名がバックスラッシュで終わ"
+"っています。"
 
 #: pcbnew/pcb_io/pads/pads_pcb_converter.cpp:818
 #, c-format
@@ -74173,14 +74212,14 @@ msgid ""
 "Design rules for the imported differential pairs were not written; '%s' "
 "already exists."
 msgstr ""
-"インポートされた差動ペアの設計ルールは書き込まれません;'%s'がすでに存在してい"
-"ます。"
+"インポートされた差動ペアの設計規則は書き込まれません;'%s'がすでに存在していま"
+"す。"
 
 #: pcbnew/pcb_io/pads/pads_pcb_converter.cpp:820
 #: pcbnew/pcb_io/pads/pads_pcb_converter.cpp:841
 #, c-format
 msgid "Could not write design rules to '%s'."
-msgstr "デザイン ルール を '%s' に書き込みできませんでした。"
+msgstr "設計規則 を '%s' に書き込みできませんでした。"
 
 #: pcbnew/pcb_io/pads/pads_pcb_converter.cpp:865
 #, c-format
@@ -74443,7 +74482,9 @@ msgstr "プロット用のレイヤーが未選択です。"
 #: pcbnew/pcb_plotter.cpp:500
 #, c-format
 msgid "Color theme '%s' not found, will use theme from PCB Editor.\n"
-msgstr "色テーマ '%s' が見つからないため、PCB エディターのテーマを使います。\n"
+msgstr ""
+"色テーマ '%s' が見つからないため、プリント基板図 エディターのテーマを使います"
+"。\n"
 
 #: pcbnew/pcb_point.cpp:300
 msgid "PCB Point"
@@ -74502,11 +74543,11 @@ msgstr "表のセル %s"
 
 #: pcbnew/pcb_target.cpp:151
 msgid "PCB Target"
-msgstr "PCBターゲット"
+msgstr "プリント基板 ターゲット"
 
 #: pcbnew/pcb_text.cpp:344
 msgid "PCB Text"
-msgstr "PCBテキスト"
+msgstr "プリント基板 テキスト"
 
 #: pcbnew/pcb_text.cpp:683
 #, c-format
@@ -75519,8 +75560,8 @@ msgid ""
 "Warning: board has unannotated footprints, please use the PCB editor to "
 "annotate them\n"
 msgstr ""
-"警告: 基板図に注釈のないフットプリントがあります。PCB エディターで修正してく"
-"ださい\n"
+"警告: 基板図に注釈のないフットプリントがあります。プリント基板図 エディターで"
+"修正してください\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:1173 pcbnew/pcbnew_jobs_handler.cpp:1244
 #: pcbnew/pcbnew_jobs_handler.cpp:1291
@@ -75652,12 +75693,12 @@ msgstr "%d 個の回路図の等価性の問題が見つかりました\n"
 #: pcbnew/pcbnew_jobs_handler.cpp:3175
 #, c-format
 msgid "Unable to save DRC report to %s\n"
-msgstr "%s にDRC レポートを保存できません\n"
+msgstr "%s に設計規則確認 (DRC) レポートを保存できません\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3181
 #, c-format
 msgid "Saved DRC Report to %s\n"
-msgstr "%s にDRC レポートを保存\n"
+msgstr "%s に設計規則確認 (DRC) レポートを保存\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3187
 msgid "Saved board\n"
@@ -75833,7 +75874,7 @@ msgstr "マージした %s の保存に失敗しました: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4859
 msgid "custom DRC rules"
-msgstr "カスタム DRC ルール"
+msgstr "カスタム 設計規則確認 (DRC)ルール"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4872
 msgid "footprint library table"
@@ -75984,7 +76025,7 @@ msgstr "テキスト アイテムから配線を開始することはできま�
 
 #: pcbnew/router/pns_router.cpp:451
 msgid "The routing start point violates DRC."
-msgstr "配線の開始点は DRC に違反しています。"
+msgstr "配線の開始点は 設計規則確認 (DRC) に違反しています。"
 
 #: pcbnew/router/pns_router.cpp:460
 msgid "Cannot start a differential pair in the middle of nowhere."
@@ -76231,7 +76272,7 @@ msgstr "幅 %s, ギャップ %s, ビア ギャップ %s"
 
 #: pcbnew/router/router_tool.cpp:636
 msgid "Interactive Router"
-msgstr "インタラクティブ ルーター"
+msgstr "対話型ルーター"
 
 #: pcbnew/router/router_tool.cpp:724
 msgid "Track Corner Mode"
@@ -76314,7 +76355,7 @@ msgstr "(%s をとにかく確定させます。)"
 
 #: pcbnew/router/router_tool.cpp:2849 pcbnew/router/router_tool.cpp:3545
 msgid "Track violates DRC."
-msgstr "配線はDRCに違反します。"
+msgstr "配線は設計規則確認 (DRC)に違反します。"
 
 #: pcbnew/router/router_tool.cpp:3132
 msgid "The selection contains items that cannot be dragged."
@@ -76641,9 +76682,9 @@ msgid ""
 "order to create or update PCBs from schematics, you must launch the KiCad "
 "project manager and create a project."
 msgstr ""
-"Pcbnewがスタンドアローン モードで開かれているため、回路図を更新できません。回"
-"路図から基板を作成または更新するには、KiCad プロジェクト マネージャーを起動し"
-"て、プロジェクトを作成しなければなりません。"
+"プリント基板図がスタンドアローン モードで開かれているため、回路図を更新できま"
+"せん。回路図から基板を作成または更新するには、KiCad プロジェクト マネージャー"
+"を起動して、プロジェクトを作成しなければなりません。"
 
 #: pcbnew/tools/board_editor_control.cpp:980
 #, c-format
@@ -76728,7 +76769,7 @@ msgstr "[ネットクラス %s]"
 
 #: pcbnew/tools/board_inspection_tool.cpp:432
 msgid "Report incomplete: could not compile custom design rules."
-msgstr "不完全なレポート：カスタムデザインルールをコンパイルできませんでした。"
+msgstr "不完全なレポート：カスタム設計規則をコンパイルできませんでした。"
 
 #: pcbnew/tools/board_inspection_tool.cpp:622
 msgid "Uncoupled Length"
@@ -77163,7 +77204,7 @@ msgstr ""
 #: pcbnew/tools/board_inspection_tool.cpp:1891
 #: pcbnew/tools/board_inspection_tool.cpp:1915
 msgid "Run DRC for a full analysis."
-msgstr "完全な解析のためDRCを実行します。"
+msgstr "完全な解析のため設計規則確認 (DRC)を実行します。"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1898
 msgid "Item <b>disallowed</b> at current location."
@@ -77346,7 +77387,7 @@ msgstr "ローカル遅延差（スキュー）"
 #: pcbnew/tools/diff_phase_skew_tool.cpp:1346
 #, c-format
 msgid "Net %s has multiple simulation electrical source pads"
-msgstr "ネット %s には複数のSimulation電源ソースパッドがある"
+msgstr "ネット %s には複数のシミュレーション電源ソースパッドがある"
 
 #: pcbnew/tools/diff_phase_skew_tool.cpp:1350
 #, c-format
@@ -77358,7 +77399,7 @@ msgstr ""
 #: pcbnew/tools/diff_phase_skew_tool.cpp:1358
 #, c-format
 msgid "Net %s is missing electrical simulation source pad"
-msgstr "ネット %s には電気Simulationソースパッドがありません"
+msgstr "ネット %s には電気シミュレーション ソースパッドがありません"
 
 #: pcbnew/tools/diff_phase_skew_tool.cpp:1395
 #: pcbnew/tools/diff_phase_skew_tool.cpp:1462
@@ -77423,7 +77464,7 @@ msgstr "ネットを選択:"
 
 #: pcbnew/tools/drawing_tool.cpp:4866
 msgid "Via location violates DRC."
-msgstr "ビアの場所は DRC に違反します。"
+msgstr "ビアの場所は 設計規則確認 (DRC) に違反します。"
 
 #: pcbnew/tools/drawing_tool.cpp:4955
 msgid "Place via"
@@ -78527,9 +78568,8 @@ msgid "Add Stackup Table"
 msgstr "積層構造のテーブルを追加"
 
 #: pcbnew/tools/pcb_actions.cpp:504
-#, fuzzy
 msgid "Add a board stackup table that follows the stackup"
-msgstr "図形レイヤーに基板積層構造の表を追加します"
+msgstr "基板積層構造のテーブルを基板に追加"
 
 #: pcbnew/tools/pcb_actions.cpp:511
 msgid "Add Drill Chart"
@@ -78724,7 +78764,7 @@ msgstr "作成中の外形を閉じます"
 
 #: pcbnew/tools/pcb_actions.cpp:822
 msgid "Show the design rules checker window"
-msgstr "デザインルール チェッカー(DRC)のウィンドウを表示"
+msgstr "設計規則確認(DRC)のウィンドウを表示"
 
 #: pcbnew/tools/pcb_actions.cpp:831
 msgid "Add selected design block to current board"
@@ -78854,14 +78894,12 @@ msgid "Mirrors selected item(s) across the X axis"
 msgstr "選択したアイテムをX軸対称に複製"
 
 #: pcbnew/tools/pcb_actions.cpp:1078
-#, fuzzy
 msgid "Mirror Interactive"
-msgstr "ミラー / 回転"
+msgstr "対話型ミラー"
 
 #: pcbnew/tools/pcb_actions.cpp:1079
-#, fuzzy
 msgid "Mirrors selected item(s) interactively"
-msgstr "選択したアイテムをY軸対称に複製"
+msgstr "選択したアイテムを対話形式でミラーする"
 
 #: pcbnew/tools/pcb_actions.cpp:1093
 msgid "Swap nets between two selected pads and their connected copper"
@@ -79368,7 +79406,8 @@ msgstr "別の基板を開いて、その内容を現在の基板に追加する
 #: pcbnew/tools/pcb_actions.cpp:1668
 msgid "Clear board and get last rescue file automatically saved by PCB editor"
 msgstr ""
-"基板をクリアし、PCB エディターで保存した直近のレスキュー ファイルを取得します"
+"基板をクリアし、プリント基板図 エディターで保存した直近のレスキュー ファイル"
+"を取得します"
 
 #: pcbnew/tools/pcb_actions.cpp:1674
 msgid "Import Non-KiCad Board File..."
@@ -79397,7 +79436,7 @@ msgstr "基板の設定..."
 
 #: pcbnew/tools/pcb_actions.cpp:1690
 msgid "Edit board setup including layers, design rules and various defaults"
-msgstr "レイヤー、デザインルール、様々な既定値を含む基板の設定を編集"
+msgstr "レイヤー、設計規則、様々な既定値を含む基板の設定を編集"
 
 #: pcbnew/tools/pcb_actions.cpp:1696
 msgid "Import Netlist..."
@@ -79545,9 +79584,8 @@ msgid "Collect footprint 3D models and embed them into the board"
 msgstr "フットプリントの3Dモデルを集めて、基板に埋め込みます"
 
 #: pcbnew/tools/pcb_actions.cpp:1835
-#, fuzzy
 msgid "Extract Embedded 3D Models"
-msgstr "埋め込み3Dモデル"
+msgstr "埋め込み3Dモデルを抽出"
 
 #: pcbnew/tools/pcb_actions.cpp:1836
 msgid "Write embedded 3D models to the project folder and link to them there"
@@ -79685,13 +79723,12 @@ msgid "Open schematic in schematic editor"
 msgstr "回路図を回路図 エディターで開く"
 
 #: pcbnew/tools/pcb_actions.cpp:2107
-#, fuzzy
 msgid "Design Rules..."
-msgstr "デザイン ルール(&D)..."
+msgstr "設計規則..."
 
 #: pcbnew/tools/pcb_actions.cpp:2108
 msgid "Edit the design rules in Board Setup"
-msgstr "デザイン ルールを [基板の設定] で編集"
+msgstr "設計規則を [基板の設定] で編集"
 
 #: pcbnew/tools/pcb_actions.cpp:2116
 msgid "Local Ratsnest"
@@ -80177,11 +80214,11 @@ msgstr "選択したアイテムの位置を他への相対値で指定"
 
 #: pcbnew/tools/pcb_actions.cpp:2877
 msgid "Interactive Offset Tool"
-msgstr "インタラクティブ 移動 ツール"
+msgstr "対話型オフセット移動 ツール"
 
 #: pcbnew/tools/pcb_actions.cpp:2878
 msgid "Interactive tool for offsetting items by exact amounts"
-msgstr "正確な数値でアイテムを移動するためのインタラクティブ 移動 ツール"
+msgstr "正確な数値でアイテムを移動するための対話型ツール"
 
 #: pcbnew/tools/pcb_actions.cpp:2900
 msgid ""
@@ -80395,11 +80432,11 @@ msgstr "差動ペアを配線"
 
 #: pcbnew/tools/pcb_actions.cpp:3120
 msgid "Interactive Router Settings..."
-msgstr "インタラクティブ ルーターの設定..."
+msgstr "対話型ルーターの設定..."
 
 #: pcbnew/tools/pcb_actions.cpp:3121
 msgid "Open Interactive Router settings"
-msgstr "インタラクティブ ルーターの設定を開く"
+msgstr "対話型ルーターの設定を開く"
 
 #: pcbnew/tools/pcb_actions.cpp:3127
 msgid "Differential Pair Dimensions..."
@@ -80462,9 +80499,8 @@ msgid "Tune Skew of a Differential Pair"
 msgstr "差動ペアの遅延差（スキュー）を調整"
 
 #: pcbnew/tools/pcb_actions.cpp:3210
-#, fuzzy
 msgid "Spread Tracks"
-msgstr "配線を分割"
+msgstr "配線を広げる"
 
 #: pcbnew/tools/pcb_actions.cpp:3226
 msgid "Walks the current track back one segment."
@@ -80864,9 +80900,8 @@ msgid "Place Board Characteristics"
 msgstr "基板の特性を置く"
 
 #: pcbnew/tools/pcb_control.cpp:3189
-#, fuzzy
 msgid "No documentation layer is enabled to hold a stackup table."
-msgstr "ドリル表を保持するためのドキュメントレイヤーは有効になっていません。"
+msgstr "積層構造テーブルを保持するためのドキュメントレイヤーは有効になっていません。"
 
 #: pcbnew/tools/pcb_control.cpp:3190
 msgid "Place Board Stackup Table"
@@ -80907,9 +80942,8 @@ msgid "The board has no embedded 3D models."
 msgstr "この基板には埋め込み3Dモデルは無い。"
 
 #: pcbnew/tools/pcb_control.cpp:3526
-#, fuzzy
 msgid "Save the board before extracting its 3D models."
-msgstr "ローカル履歴と比較する前に基板を保存してください。"
+msgstr "3Dモデルを抽出する前に基板を保存してください。"
 
 #: pcbnew/tools/pcb_control.cpp:3541
 msgid "Open the saved board again before extracting its 3D models."
@@ -80922,23 +80956,21 @@ msgid ""
 msgstr ""
 
 #: pcbnew/tools/pcb_control.cpp:3552
-#, fuzzy
 msgid "Select Folder for Extracted 3D Models"
-msgstr "3Dモデルを集めて埋め込む"
+msgstr "3Dモデルを抽出するフォルダを選択"
 
 #: pcbnew/tools/pcb_control.cpp:3562
 msgid "Cannot extract the 3D models."
 msgstr "3Dモデルを抽出できません。"
 
 #: pcbnew/tools/pcb_control.cpp:3563
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' cannot be written to."
-msgstr "フィールド '%s' は削除できません。"
+msgstr "'%s' には書き込みできません。"
 
 #: pcbnew/tools/pcb_control.cpp:3600 pcbnew/tools/pcb_control.cpp:3609
-#, fuzzy
 msgid "Extract 3D Models"
-msgstr "3D モデルをエクスポート"
+msgstr "3D モデルを抽出"
 
 #: pcbnew/tools/pcb_control.cpp:3628
 #, c-format
@@ -80964,17 +80996,17 @@ msgstr ""
 "せん。"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3030
-#, fuzzy, c-format
+#, c-format
 msgid "The move violates DRC. (%s to commit anyway.)"
-msgstr "(%s をとにかく確定させます。)"
+msgstr "移動は設計規則確認 (DRC)に違反(%s を強制的に確定。)"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3650
 #: pcbnew/tools/pcb_point_editor.cpp:3894
 #: pcbnew/tools/pcb_point_editor.cpp:3901
 #: pcbnew/tools/pcb_point_editor.cpp:3913
-#, fuzzy, c-format
+#, c-format
 msgid "%s cannot be dragged."
-msgstr "フィールド名 '%s' を変更できませんでした。"
+msgstr "'%s' をドラッグすることができません。"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3674
 #: pcbnew/tools/pcb_point_editor.cpp:3696
@@ -80983,43 +81015,38 @@ msgid "%s is locked. Enable 'Override locks' to move it."
 msgstr "%s はロックされています。移動するには 'ロックを無視'を有効化します。"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3787
-#, fuzzy
 msgid ""
 "A locked connected item prevents the drag. Enable 'Override locks' to move "
 "it."
 msgstr ""
-"選択範囲にロックされたアイテムが含まれています。'ロックを無視'を有効化してか"
-"ら操作してください。"
+"ロックされた接続されているアイテムはドラッグできません。' ロックを無視'を有効"
+"化してから移動してください。"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3803
 msgid "The router is busy."
 msgstr ""
 
 #: pcbnew/tools/pcb_point_editor.cpp:3952
-#, fuzzy
 msgid "The copper in the selection cannot be dragged."
-msgstr "選択範囲内では何もドラッグできません。"
+msgstr "選択した導体はドラッグできません。"
 
 #: pcbnew/tools/pcb_point_editor.cpp:4470
 msgid "The move would break a geometric constraint."
 msgstr "その移動は幾何学的拘束を壊すだろう。"
 
 #: pcbnew/tools/pcb_point_editor.cpp:4527
-#, fuzzy
 msgid "The move violates DRC."
-msgstr "配線はDRCに違反します。"
+msgstr "移動は設計規則確認 (DRC)に違反します。"
 
 #: pcbnew/tools/pcb_point_editor.cpp:4638
 msgid "The move would break a zone outline."
 msgstr "その移動はゾーンのアウトラインを壊すだろう。"
 
 #: pcbnew/tools/pcb_point_editor.cpp:4639
-#, fuzzy
 msgid "The move would break the board outline."
-msgstr "基板外形を決定できません。"
+msgstr "その移動は基板外形を切断することになる。"
 
 #: pcbnew/tools/pcb_point_editor.cpp:4655
-#, fuzzy
 msgid "Drag block"
 msgstr "ブロックをドラッグ"
 
@@ -81105,7 +81132,7 @@ msgstr "新しいオフセットを定義するポイントを選択する。"
 
 #: pcbnew/tools/position_relative_tool.cpp:280
 msgid "Set Relative Position Interactively"
-msgstr "インタラクティブに相対位置を設定"
+msgstr "対話的に相対位置を設定"
 
 #: pcbnew/tools/position_relative_tool.cpp:470
 msgid "Position Relative"
@@ -81133,13 +81160,13 @@ msgstr "ゾーンをチェック"
 
 #: pcbnew/tools/zone_filler_tool.cpp:212 pcbnew/tools/zone_filler_tool.cpp:316
 msgid "Show DRC rules"
-msgstr "DRC ルールを表示"
+msgstr "設計規則確認 (DRC)ルールを表示"
 
 #: pcbnew/tools/zone_filler_tool.cpp:218 pcbnew/tools/zone_filler_tool.cpp:322
 msgid "Zone fills may be inaccurate.  DRC rules contain errors."
 msgstr ""
-"ゾーンの塗りつぶしが不正確である可能性があります。 DRC ルールにエラーが含まれ"
-"ています。"
+"ゾーンの塗りつぶしが不正確である可能性があります。 設計規則確認 (DRC)ルールに"
+"エラーが含まれています。"
 
 #: pcbnew/tools/zone_filler_tool.cpp:336
 #, c-format
@@ -81357,27 +81384,27 @@ msgstr "未接続のネットをラッツネストとして表示"
 
 #: pcbnew/widgets/appearance_controls.cpp:364
 msgid "DRC Warnings"
-msgstr "DRC 警告"
+msgstr "設計規則確認 (DRC) 警告"
 
 #: pcbnew/widgets/appearance_controls.cpp:364
 msgid "DRC violations with a Warning severity"
-msgstr "深刻度が警告のDRC 違反"
+msgstr "深刻度が警告の設計規則確認 (DRC) 違反"
 
 #: pcbnew/widgets/appearance_controls.cpp:365
 msgid "DRC Errors"
-msgstr "DRC エラー"
+msgstr "設計規則確認 (DRC) エラー"
 
 #: pcbnew/widgets/appearance_controls.cpp:365
 msgid "DRC violations with an Error severity"
-msgstr "深刻度がエラーのDRC 違反"
+msgstr "深刻度がエラーの設計規則確認 (DRC) 違反"
 
 #: pcbnew/widgets/appearance_controls.cpp:366
 msgid "DRC Exclusions"
-msgstr "DRC 除外"
+msgstr "設計規則確認 (DRC) 除外"
 
 #: pcbnew/widgets/appearance_controls.cpp:366
 msgid "DRC violations which have been individually excluded"
-msgstr "個別に除外した DRC 違反"
+msgstr "個別に除外した 設計規則確認 (DRC) 違反"
 
 #: pcbnew/widgets/appearance_controls.cpp:367
 msgid "Show footprint and text origins as a cross"
@@ -82682,19 +82709,19 @@ msgstr "回路図設計と回路基板レイアウトのためのツール群"
 
 #: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:9
 msgid "KiCad PCB Calculator"
-msgstr "KiCad PCB 計算機"
+msgstr "KiCad プリント基板 計算機"
 
 #: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:10
 msgid "PCB;Calculator;"
-msgstr "PCB;Calculator;"
+msgstr "プリント基板;計算機;"
 
 #: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:11
 msgid "PCB Calculator"
-msgstr "PCB 電卓"
+msgstr "プリント基板 計算機"
 
 #: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:12
 msgid "Calculator for various electronics-related computations"
-msgstr "様々な電気関係の計算用ツール"
+msgstr "様々な電気関係の計算機ツール"
 
 #: resources/linux/launchers/org.kicad.pcbnew.desktop.in:4
 msgid "pcbnew;PCB;Circuit;Layout;Design;Editor;Footprint;"
@@ -82702,15 +82729,15 @@ msgstr "pcbnew;PCB;Circuit;Layout;Design;Editor;Footprint;"
 
 #: resources/linux/launchers/org.kicad.pcbnew.desktop.in:11
 msgid "KiCad PCB Editor (Standalone)"
-msgstr "KiCad PCB エディター (スタンドアロン)"
+msgstr "KiCad プリント基板図 エディター (スタンドアロン)"
 
 #: resources/linux/launchers/org.kicad.pcbnew.desktop.in:12
 msgid "PCB layout editor"
-msgstr "PCB エディター"
+msgstr "プリント基板レイアウト エディター"
 
 #: resources/linux/launchers/org.kicad.pcbnew.desktop.in:13
 msgid "Standalone circuit board editor for KiCad boards"
-msgstr "KiCad基板のPCB エディター (スタンドアロン)"
+msgstr "KiCad基板のプリント基板図 エディター (スタンドアロン)"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:14
 msgid "An EDA suite for schematic and circuit board design"
@@ -82742,7 +82769,7 @@ msgstr ""
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:61
 msgid "KiCad PCB Layout Editor"
-msgstr "KiCad PCB レイアウト エディター"
+msgstr "KiCad プリント基板 レイアウト エディター"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:81
 msgid "The KiCad Developers"
