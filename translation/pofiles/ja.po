@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-25 16:46+0000\n"
+"PO-Revision-Date: 2026-12-26 04:20+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -65272,12 +65272,12 @@ msgid "Drill symbol configuration"
 msgstr "ドリルシンボル設定"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2774
-#, fuzzy
 msgid ""
 "Drill symbol assignments, display settings and hole tolerances are removed. "
 "Holes are unchanged."
 msgstr ""
-"ドリル シンボル 割り当てと表示設定は削除しました。穴は変更されていません。"
+"ドリル シンボル 割り当て、 表示設定、 許容差は削除しました。穴は変更されてい"
+"ません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2776
 msgid "Linked placement rule areas"
@@ -65461,20 +65461,20 @@ msgid "The link from a group to its design block is removed."
 msgstr "グループからそのデザインブロックへのリンクを削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2903
-#, fuzzy
 msgid "Live stackup tables"
-msgstr "積層構造のテーブルを追加"
+msgstr "のこった積層構造テーブル"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2904
 msgid ""
 "Converted to a static table with the same contents. Column configuration and "
 "the link to the board stackup are lost."
 msgstr ""
+"同じ内容の静的なテーブルに変換されました。 列設定や基板積層構造へのリンクは失"
+"われています。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2907
-#, fuzzy
 msgid "Stackup tables are omitted instead of converted to static tables."
-msgstr "バーコードは多角形に変換ではなく省略した。"
+msgstr "積層構造テーブルは、 静的テーブルに変換されるのではなく、 省略した。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2908
 msgid "Knockout text boxes"
@@ -65546,14 +65546,12 @@ msgid "The target cannot represent a scaled footprint."
 msgstr "対象はスケールされたフットプリントを表現できません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2938
-#, fuzzy
 msgid "Non-component pads"
-msgstr "コンポーネント %s"
+msgstr "コンポーネント パッドでは無い"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2939
-#, fuzzy
 msgid "The target cannot represent non-component pads."
-msgstr "対象はスケールされたフットプリントを表現できません。"
+msgstr "対象はコンポーネント パッドでは無いを表現できません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2961
 msgid "Unreviewed board format"
@@ -66165,7 +66163,6 @@ msgid "Padstack is not valid"
 msgstr "パッド スタックが無効"
 
 #: pcbnew/drc/drc_item.cpp:195
-#, fuzzy
 msgid "Microvia hole size out of range"
 msgstr "マイクロビアの穴サイズが許容範囲外"
 
@@ -66190,9 +66187,8 @@ msgid "Microvia crosses core material"
 msgstr "マイクロビアがコア材料を貫通する"
 
 #: pcbnew/drc/drc_item.cpp:219
-#, fuzzy
 msgid "Microvia spans more than one dielectric"
-msgstr "マイクロビアのメッキ穴の直径"
+msgstr "マイクロビアは複数の誘電体を跨ぐ"
 
 #: pcbnew/drc/drc_item.cpp:223
 msgid "Courtyards overlap"
@@ -66287,9 +66283,8 @@ msgid "Silkscreen clearance"
 msgstr "シルクスクリーンのクリアランス"
 
 #: pcbnew/drc/drc_item.cpp:327
-#, fuzzy
 msgid "Line width out of range"
-msgstr "文字の高さが許容範囲外"
+msgstr "線幅が許容範囲外"
 
 #: pcbnew/drc/drc_item.cpp:331
 msgid "Text height out of range"
@@ -66787,19 +66782,19 @@ msgid "%s keep out vias setting differs."
 msgstr "%s はビアの配置を禁止の設定が異なります。"
 
 #: pcbnew/drc/drc_provider_library_parity.cpp:731
-#, fuzzy, c-format
+#, c-format
 msgid "%s placement area setting differs."
-msgstr "%s は配線を禁止の設定が異なります。"
+msgstr "%s の配置領域設定が異なります。"
 
 #: pcbnew/drc/drc_provider_library_parity.cpp:736
-#, fuzzy, c-format
+#, c-format
 msgid "%s placement area source type differs."
-msgstr "%s はパッドのタイプが異なります。"
+msgstr "%s の配置領域のソース タイプが異なります。"
 
 #: pcbnew/drc/drc_provider_library_parity.cpp:738
-#, fuzzy, c-format
+#, c-format
 msgid "%s placement area source differs."
-msgstr "%s はローカル クリアランスが異なります。"
+msgstr "%s の配置領域のソースが異なります。"
 
 #: pcbnew/drc/drc_provider_library_parity.cpp:757
 #, c-format
@@ -66882,9 +66877,8 @@ msgid "%s corners differ."
 msgstr "%s は角が異なります。"
 
 #: pcbnew/drc/drc_provider_library_parity.cpp:892
-#, fuzzy
 msgid "Multiple rule areas differ."
-msgstr "ルール 領域の数が異なります。"
+msgstr "複数のルール 領域が異なります。"
 
 #: pcbnew/drc/drc_provider_library_parity.cpp:917
 msgid "Footprint stackup mode differs."
@@ -66990,9 +66984,8 @@ msgid "Footprint '%s' does not match copy in library '%s'"
 msgstr "フットプリント '%s' が、ライブラリ '%s' のコピーと一致しません"
 
 #: pcbnew/drc/drc_provider_line_width.cpp:67
-#, fuzzy
 msgid "Checking graphic line widths..."
-msgstr "配線幅を確認中..."
+msgstr "グラフィック線の太さを確認中..."
 
 #: pcbnew/drc/drc_provider_line_width.cpp:91
 #: pcbnew/drc/drc_provider_track_width.cpp:121
@@ -67967,12 +67960,10 @@ msgid "Restrict this rule to a single via type"
 msgstr "このルールをシングルのビアタイプに制限する"
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:91
-#, fuzzy
 msgid "Minimum Via Diameter cannot be negative"
 msgstr "最小ビア直径は0より大きくなければなりません"
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:94
-#, fuzzy
 msgid "Maximum Via Diameter cannot be negative"
 msgstr "最大ビア直径は0より大きくなければなりません"
 
@@ -67981,12 +67972,10 @@ msgid "Minimum Via Diameter cannot be greater than Maximum Via Diameter"
 msgstr "最小ビア径は最大ビア径より大きくできません"
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:103
-#, fuzzy
 msgid "Minimum Via Hole Size cannot be negative"
 msgstr "最小ビア穴サイズは0より大きくなければなりません"
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:106
-#, fuzzy
 msgid "Maximum Via Hole Size cannot be negative"
 msgstr "最大ビア穴サイズは0より大きくなければなりません"
 
@@ -68223,9 +68212,8 @@ msgid "TOLERANCE"
 msgstr ""
 
 #: pcbnew/drill/drill_chart_template.cpp:62
-#, fuzzy
 msgid "Diameter tolerance"
-msgstr "直径 ／ 穴"
+msgstr "直径の許容差"
 
 #: pcbnew/drill/drill_chart_template.cpp:124
 #, c-format
@@ -68783,9 +68771,9 @@ msgid "Cannot identify actual file type for '%s'."
 msgstr "'%s' の実際のファイルタイプを識別できません。"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:4040
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot repair unwritable geometry in '%s'."
-msgstr "ライブラリ テーブルのパス '%s' が作成できません。"
+msgstr "'%s' の書き込み不可の形状を置き換えることはできません。"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:4049
 #, c-format
@@ -68890,12 +68878,11 @@ msgid "Memory exhausted loading PCB '%s'"
 msgstr "基板 '%s' の読み込み中メモリー不足が発生しました"
 
 #: pcbnew/files.cpp:849
-#, fuzzy
 msgid "Duplicate imported layer name"
-msgstr "パラメーターを複製"
+msgstr "インポートされたレイヤー名が重複しています"
 
 #: pcbnew/files.cpp:850
-#, fuzzy, c-format
+#, c-format
 msgid "Layer name '%s' is already in use."
 msgstr "レイヤー名 '%s' はすでに使われています。"
 
@@ -69368,9 +69355,9 @@ msgid "Footprint '%s' added to '%s'"
 msgstr "フットプリント '%s' を '%s' に追加しました"
 
 #: pcbnew/footprint_libraries_utils.cpp:1418
-#, fuzzy, c-format
+#, c-format
 msgid "Revert '%s' to version from board?"
-msgstr "'%s' を最後に保存したバージョンへ戻しますか?"
+msgstr "'%s' を基板の版に戻しますか?"
 
 #: pcbnew/footprint_utils.cpp:209
 #, c-format
@@ -70639,14 +70626,14 @@ msgstr ""
 "がありません。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2089
-#, fuzzy, c-format
+#, c-format
 msgid "Reconnect via stitching from %s to %s."
-msgstr "ビアを %s から %s へ再接続します。"
+msgstr "%s から %s へのビア ステッチングを再接続します。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2090
-#, fuzzy, c-format
+#, c-format
 msgid "Reconnected via stitching from %s to %s."
-msgstr "ビアを %s から %s へ再接続しました。"
+msgstr "%s から %s へのビア ステッチングを再接続しました。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2122
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2196
@@ -71439,17 +71426,14 @@ msgid "Show Totals"
 msgstr "合計を表示"
 
 #: pcbnew/pcb_drill_chart.cpp:541
-#, fuzzy
 msgid "Include Holes"
-msgstr "ゾーンを含む (&z)"
+msgstr "穴を含める"
 
 #: pcbnew/pcb_drill_chart.cpp:543
-#, fuzzy
 msgid "Plated Holes"
 msgstr "メッキ穴"
 
 #: pcbnew/pcb_drill_chart.cpp:548
-#, fuzzy
 msgid "Non-plated Holes"
 msgstr "メッキなし穴"
 
@@ -71612,19 +71596,16 @@ msgid "Decimal Places"
 msgstr "小数点以下の桁数"
 
 #: pcbnew/pcb_generated_table.cpp:1150
-#, fuzzy
 msgid "Column Separators"
 msgstr "列 セパレーター"
 
 #: pcbnew/pcb_generated_table.cpp:1165 pcbnew/pcb_tablecell.cpp:452
-#, fuzzy
 msgid "Font Name"
-msgstr "フットプリント名"
+msgstr "フォント名"
 
 #: pcbnew/pcb_generated_table.cpp:1175 pcbnew/pcb_tablecell.cpp:460
-#, fuzzy
 msgid "Font Size"
-msgstr "表面"
+msgstr "フォント サイズ"
 
 #: pcbnew/pcb_generator.cpp:181 pcbnew/pcb_generator.cpp:218
 msgid "Update Order"
@@ -71777,14 +71758,13 @@ msgid "Failed to build board from Allegro data"
 msgstr "Allegroのデータから基板の構築に失敗しました"
 
 #: pcbnew/pcb_io/allegro/pcb_io_allegro.cpp:300
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not an Allegro footprint drawing."
-msgstr "'%s' は有効なフットプリントではありません。"
+msgstr "'%s' はAllegroのフットプリント図面ではありません。"
 
 #: pcbnew/pcb_io/allegro/pcb_io_allegro.h:42
-#, fuzzy
 msgid "Allegro footprint files"
-msgstr "Allegroネットリストファイル"
+msgstr "Allegroフットプリント ファイル"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:264
 #, c-format
@@ -71840,9 +71820,9 @@ msgstr "不明なタイプ: %d."
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3296
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3383
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3407
-#, fuzzy, c-format
+#, c-format
 msgid "Could not embed 3D model '%s'."
-msgstr "リモート '%s' を削除できませんでした。"
+msgstr "3Dモデル '%s' を埋め込みできませんでした。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1642
 msgid "Loading extended primitive information data..."
@@ -71897,9 +71877,9 @@ msgid "3D bodies are extruded from outlines drawn on layer %s."
 msgstr "3Dボディはレイヤー %s 上の輪郭描画から押し出されます。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2977
-#, fuzzy, c-format
+#, c-format
 msgid "Building a 3D body failed: %s"
-msgstr "3Dモデルファイル %s を開くことができませんでした"
+msgstr "3Dボディの作成に失敗しました: %s"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3267
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3308
@@ -72729,15 +72709,15 @@ msgstr ""
 "変更されています。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3717
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The CADSTAR Hatching code '%s' has %d hatches defined. KiCad only supports 2 "
 "hatches (crosshatching) 90 degrees apart.  The imported hatching will be "
 "crosshatched."
 msgstr ""
 "CADSTAR のハッチングコード '%s' には %d つのハッチングが定義されています。"
-"KiCad は、90 度離れた 2 つのハッチ (クロスハッチング) のみ対応している。イン"
-"ポートされたハッチングはクロスハッチングになります。"
+"KiCad は、90 度離れた 2 つのハッチ (クロスハッチング) のみ対応している。"
+"インポートされたハッチングはクロスハッチングになります。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3727
 #, c-format
@@ -73720,9 +73700,9 @@ msgid "This file does not contain a PCB."
 msgstr "このファイルは基板 (PCB) を含んでいません。"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:4188
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' does not exist."
-msgstr "ディレクトリー '%s' がありません。"
+msgstr "ライブラリ '%s' は存在しません。"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:4190
 #, c-format
@@ -75208,9 +75188,8 @@ msgid "Via layer is outside the board stack."
 msgstr "ビア レイヤーは基板スタックの外側。"
 
 #: pcbnew/pcb_track.cpp:2242
-#, fuzzy
 msgid "Via start layer must be defined."
-msgstr "始点と終点のレイヤーは異なる必要があります。"
+msgstr "ビアの開始レイヤーを定義する必要があります。"
 
 #: pcbnew/pcb_track.cpp:2248
 msgid "Via end layer must be defined."
@@ -75762,7 +75741,6 @@ msgid "the footprint libraries"
 msgstr "フットプリント ライブラリ"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3947
-#, fuzzy
 msgid "Downgraded footprint library\n"
 msgstr "ダウングレードしたフットプリント ライブラリー\n"
 
@@ -76313,9 +76291,8 @@ msgid "Set Spreading Distance"
 msgstr ""
 
 #: pcbnew/router/router_tool.cpp:2497
-#, fuzzy
 msgid "Please select a group of tracks you want to spread."
-msgstr "調整したい差動ペア配線を選択してください。"
+msgstr "広げたい配線のグループを選択してください。"
 
 #: pcbnew/router/router_tool.cpp:2501
 msgid "Pick a track you want to spread other tracks around."
@@ -76778,14 +76755,13 @@ msgid "Resolved height constraints: min %s; max %s."
 msgstr "高さの制約: 最小 %s; 最大 %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:653
-#, fuzzy
 msgid "Line width resolution for:"
-msgstr "スポーク幅の解決:"
+msgstr "線幅の解決:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:661
-#, fuzzy, c-format
+#, c-format
 msgid "Resolved line width constraints: min %s; max %s."
-msgstr "幅の制約: 最小 %s; 最大 %s."
+msgstr "線幅の制約を解決する: 最小 %s; 最大 %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:667
 #: pcbnew/tools/board_inspection_tool.cpp:1723
@@ -77470,9 +77446,8 @@ msgid "Edit Field Properties..."
 msgstr "フィールド プロパティを編集..."
 
 #: pcbnew/tools/drc_tool.cpp:344
-#, fuzzy
 msgid "Edit Graphic Properties..."
-msgstr "テキスト && 図形のプロパティを編集..."
+msgstr "グラフィックのプロパティを編集..."
 
 #: pcbnew/tools/drc_tool.cpp:346
 msgid "Edit Text Properties..."
@@ -77598,9 +77573,8 @@ msgstr ""
 "た。"
 
 #: pcbnew/tools/edit_tool.cpp:3016 pcbnew/tools/edit_tool.cpp:3063
-#, fuzzy
 msgid "Select the first point of the mirror axis..."
-msgstr "回路で繰り返すフットプリントを選択."
+msgstr "鏡の軸の最初の点を選択..."
 
 #: pcbnew/tools/edit_tool.cpp:3043
 msgid "Items that cannot be mirrored about an arbitrary axis were skipped."
@@ -77983,9 +77957,8 @@ msgid "Tables"
 msgstr "テーブル"
 
 #: pcbnew/tools/match_properties.cpp:70
-#, fuzzy
 msgid "Generated Tables"
-msgstr "生成された %s"
+msgstr "テーブルが生成された"
 
 #: pcbnew/tools/match_properties.cpp:71
 msgid "Table Cells"
