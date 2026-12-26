@@ -443,10 +443,47 @@ static wxString canonicalizePath( const wxString& aPath )
 }
 
 
+static bool matchesVenvInterpreter( const wxString& aConfiguredInterpreter, const wxString& aRecordedPath,
+                                    bool aDirectoryOnly )
+{
+    const wxString recorded = canonicalizePath( aRecordedPath );
+
+    auto matches = [&]( const wxString& aPath )
+    {
+        const wxString path = canonicalizePath( aPath );
+        return recorded == ( aDirectoryOnly ? wxFileName( path ).GetPath() : path );
+    };
+
+    if( matches( aConfiguredInterpreter ) )
+        return true;
+
+#ifndef _WIN32
+    // A launcher such as pyenv is a script, so realpath cannot tell which Python it selects.
+    // Ask the configured launcher only on a mismatch, using the same working directory as -m venv.
+    wxFileName launcher( aConfiguredInterpreter );
+
+    if( !launcher.IsAbsolute() || !launcher.IsFileExecutable() )
+        return false;
+
+    PYTHON_MANAGER manager( aConfiguredInterpreter );
+    wxString       output;
+    const wxString probe = wxS( "import sys; print(sys.executable)" );
+
+    if( manager.ExecuteSync( { wxS( "-I" ), wxS( "-S" ), wxS( "-c" ), probe }, &output ) != 0 )
+        return false;
+
+    output.Trim();
+    return wxFileName( output ).IsAbsolute() && matches( output );
+#else
+    return false;
+#endif
+}
+
+
 bool PYTHON_MANAGER::IsVenvStale( const wxString& aEnvPath, const wxString& aConfiguredInterpreter )
 {
     if( std::optional<wxString> executable = GetVenvInterpreter( aEnvPath ) )
-        return canonicalizePath( *executable ) != canonicalizePath( aConfiguredInterpreter );
+        return !matchesVenvInterpreter( aConfiguredInterpreter, *executable, false );
 
     wxFileName cfg( aEnvPath, wxS( "pyvenv.cfg" ) );
 
@@ -474,6 +511,5 @@ bool PYTHON_MANAGER::IsVenvStale( const wxString& aEnvPath, const wxString& aCon
     if( home.IsEmpty() )
         return false;
 
-    wxFileName configuredFn( canonicalizePath( aConfiguredInterpreter ) );
-    return canonicalizePath( home ) != configuredFn.GetPath();
+    return !matchesVenvInterpreter( aConfiguredInterpreter, home, true );
 }
