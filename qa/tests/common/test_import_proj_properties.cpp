@@ -28,18 +28,20 @@ BOOST_AUTO_TEST_CASE( NetNameMapRoundTripsAndDistinguishesAbsence )
     const std::map<wxString, wxString> names = { { wxS( "N123" ), wxS( "Net-(R1-Pad1)" ) },
                                                  { wxS( "N456" ), wxS( "/sheet/SDA" ) } };
 
-    auto decoded = IMPORT_PROJ_PROPS::SplitNetNameMap( IMPORT_PROJ_PROPS::JoinNetNameMap( names ) );
+    wxString encoded = IMPORT_PROJ_PROPS::JoinTaggedMap( IMPORT_PROJ_PROPS::NET_NAME_MAP_TAG, names );
+    auto decoded = IMPORT_PROJ_PROPS::SplitTaggedMap( IMPORT_PROJ_PROPS::NET_NAME_MAP_TAG, encoded );
     BOOST_REQUIRE( decoded );
     BOOST_CHECK( *decoded == names );
 
     // A design that maps no nets still has to report that the import ran, because the manager reads
     // a present map as the schematic import having succeeded.
-    auto empty = IMPORT_PROJ_PROPS::SplitNetNameMap( IMPORT_PROJ_PROPS::JoinNetNameMap( {} ) );
-    BOOST_REQUIRE( empty );
-    BOOST_CHECK( empty->empty() );
+    encoded = IMPORT_PROJ_PROPS::JoinTaggedMap( IMPORT_PROJ_PROPS::NET_NAME_MAP_TAG, {} );
+    decoded = IMPORT_PROJ_PROPS::SplitTaggedMap( IMPORT_PROJ_PROPS::NET_NAME_MAP_TAG, encoded );
+    BOOST_REQUIRE( decoded );
+    BOOST_CHECK( decoded->empty() );
 
     // An import that never replied decodes to nothing at all.
-    BOOST_CHECK( !IMPORT_PROJ_PROPS::SplitNetNameMap( wxString() ) );
+    BOOST_CHECK( !IMPORT_PROJ_PROPS::SplitTaggedMap( IMPORT_PROJ_PROPS::NET_NAME_MAP_TAG, wxString() ) );
 }
 
 BOOST_AUTO_TEST_SUITE_END()

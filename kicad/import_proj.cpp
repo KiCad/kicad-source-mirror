@@ -192,8 +192,16 @@ void IMPORT_PROJ_HELPER::doImport( const wxString& aFile, FRAME_T aFrameType, in
             m_importedFrames.insert( aFrameType );
 
         if( aFrameType == FRAME_SCH && aImportedFileType == SCH_IO_MGR::SCH_ORCAD
-            && IMPORT_PROJ_PROPS::SplitNetNameMap( From_UTF8( packet ) ) )
+            && IMPORT_PROJ_PROPS::SplitTaggedMap( IMPORT_PROJ_PROPS::NET_NAME_MAP_TAG, From_UTF8( packet ) ) )
+        {
             m_properties[IMPORT_PROJ_PROPS::NET_NAME_MAP] = packet;
+        }
+
+        if( aFrameType == FRAME_SCH && aImportedFileType == SCH_IO_MGR::SCH_ALTIUM
+            && IMPORT_PROJ_PROPS::SplitTaggedMap( IMPORT_PROJ_PROPS::SHEET_NAME_MAP_TAG, From_UTF8( packet ) ) )
+        {
+            m_properties[IMPORT_PROJ_PROPS::SHEET_NAME_MAP] = packet;
+        }
 
         if( !frame->IsShownOnScreen() )
             frame->Show( true );

@@ -17,8 +17,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#ifndef IMPORT_PROJ_PROPERTIES_H
-#define IMPORT_PROJ_PROPERTIES_H
+#pragma once
 
 #include <map>
 #include <optional>
@@ -44,6 +43,7 @@ inline constexpr char SOURCE_FP_LIBS[]     = "import_source_fp_libs";
 inline constexpr char SYM_CACHE_NICKNAME[] = "import_sym_cache_nickname";
 inline constexpr char SOURCE_SYM_LIBS[]    = "import_source_sym_libs";
 inline constexpr char NET_NAME_MAP[]       = "import_net_name_map";
+inline constexpr char SHEET_NAME_MAP[]     = "import_sheet_name_map";
 
 /// Source project file, present when the importer is handed a project's sheets rather than one file.
 inline constexpr char PROJECT_FILE[]       = "project_file";
@@ -87,6 +87,9 @@ inline constexpr char NET_NAME_MAP_TAG[] = "netmap";
 /// Leading field marking a value as an encoded map from reference to footprint LIB_ID.
 inline constexpr char FOOTPRINT_ID_MAP_TAG[] = "fpids";
 
+/// Leading field marking a value as an encoded map from sheet name to sheet UUID.
+inline constexpr char SHEET_NAME_MAP_TAG[] = "sheetnamemap";
+
 /// Encode a string map as a single property value led by a tag.
 inline wxString JoinTaggedMap( const char* aTag, const std::map<wxString, wxString>& aPairs )
 {
@@ -116,18 +119,6 @@ inline std::optional<std::map<wxString, wxString>> SplitTaggedMap( const char* a
         pairs.emplace( fields[i], fields[i + 1] );
 
     return pairs;
-}
-
-/// Encode source-to-imported net names as a single property value.
-inline wxString JoinNetNameMap( const std::map<wxString, wxString>& aNames )
-{
-    return JoinTaggedMap( NET_NAME_MAP_TAG, aNames );
-}
-
-/// Decode a net-name map property value, or nothing when the value is not one.
-inline std::optional<std::map<wxString, wxString>> SplitNetNameMap( const wxString& aValue )
-{
-    return SplitTaggedMap( NET_NAME_MAP_TAG, aValue );
 }
 
 /// Read the footprint-import coordination properties out of a properties map.
@@ -170,5 +161,3 @@ inline wxString MakeSymbolCacheNickname( const wxString& aStem )
     return LIB_ID::FixIllegalLibNicknameChars( aStem + wxS( "-import-syms" ) ).wx_str();
 }
 }
-
-#endif // IMPORT_PROJ_PROPERTIES_H

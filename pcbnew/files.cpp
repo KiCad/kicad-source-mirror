@@ -762,10 +762,10 @@ bool PCB_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
 
             if( loaded && props.count( IMPORT_PROJ_PROPS::NET_NAME_MAP ) )
             {
-                std::optional<std::map<wxString, wxString>> netNames =
-                        IMPORT_PROJ_PROPS::SplitNetNameMap( props.at( IMPORT_PROJ_PROPS::NET_NAME_MAP ).wx_str() );
+                wxString packet = props.at( IMPORT_PROJ_PROPS::NET_NAME_MAP ).wx_str();
+                auto     netNames = IMPORT_PROJ_PROPS::SplitTaggedMap( IMPORT_PROJ_PROPS::NET_NAME_MAP_TAG, packet );
 
-                if( !netNames )
+                if( !netNames.has_value() )
                     THROW_IO_ERROR( _( "Invalid imported net-name map." ) );
 
                 if( !ApplyImportedNetNameMap( *loaded, *netNames, loadReporter ) )

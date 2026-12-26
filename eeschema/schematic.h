@@ -178,10 +178,17 @@ public:
 
     const IMPORT_NET_MAP* GetImportNetMap() const
     {
-        return m_importNetMap ? &*m_importNetMap : nullptr;
+        return m_importNetMap.has_value() ? &m_importNetMap.value() : nullptr;
     }
 
     void SetImportNetMap( IMPORT_NET_MAP aMap ) { m_importNetMap = std::move( aMap ); }
+
+    const std::map<wxString, wxString>* GetImportSheetMap() const
+    {
+        return m_importSheetMap.has_value() ? &m_importSheetMap.value() : nullptr;
+    }
+
+    void SetImportSheetMap( std::map<wxString, wxString> aMap ) { m_importSheetMap = std::move( aMap ); }
 
     /// Return a reference to the project this schematic is part of
     PROJECT& Project() const { return *m_project; }
@@ -881,14 +888,16 @@ private:
     void ensureCurrentSheetIsTopLevel();
     void rebuildHierarchyState( bool aResetConnectionGraph );
 
-    PROJECT* m_project;
-    std::optional<IMPORT_NET_MAP> m_importNetMap;
+private:
+    PROJECT*                                    m_project;
+    std::optional<IMPORT_NET_MAP>               m_importNetMap;
+    std::optional<std::map<wxString, wxString>> m_importSheetMap;
 
     /// Sentinel whose expiry signals to LOCAL_HISTORY that this schematic has been destroyed.
-    std::shared_ptr<void> m_historyLifetime = std::make_shared<char>();
+    std::shared_ptr<void>   m_historyLifetime = std::make_shared<char>();
 
     /// The virtual root sheet (has no screen, contains all top-level sheets)
-    SCH_SHEET* m_rootSheet;
+    SCH_SHEET*              m_rootSheet;
 
     /// List of top-level sheets (direct children of virtual root)
     std::vector<SCH_SHEET*> m_topLevelSheets;
@@ -900,14 +909,14 @@ private:
      * want to know the current sheet.  Potentially this can be moved back to the UI code once
      * the only places that want to know it are UI-related.
      */
-    SCH_SHEET_PATH* m_currentSheet;
+    SCH_SHEET_PATH*         m_currentSheet;
 
     /// Hold and calculate connectivity information of this schematic.
-    CONNECTION_GRAPH* m_connectionGraph;
-    std::unique_ptr<SCH_CONNECTIVITY::FACADE> m_connectivity;
+    CONNECTION_GRAPH*                                   m_connectionGraph;
+    std::unique_ptr<SCH_CONNECTIVITY::FACADE>           m_connectivity;
     std::unique_ptr<SCH_CONNECTIVITY::NETCHAIN_MANAGER> m_netChains;
 
-    wxString m_highlightedNetChain;
+    wxString                                            m_highlightedNetChain;
 
     /**
      * Holds a map of labels to the page sequence (virtual page number) that they appear on.

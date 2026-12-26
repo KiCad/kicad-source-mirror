@@ -439,20 +439,22 @@ private:
 
     void remapUnsureLayers( std::vector<ABOARD6_LAYER_STACKUP>& aStackup );
 
+private:
     BOARD*                               m_board;
     std::vector<FOOTPRINT*>              m_components;
     std::vector<ZONE*>                   m_polygons;
     std::vector<PCB_DIM_RADIAL*>         m_radialDimensions;
 
     // The outline waits for every board cutout, since a cutout can run over the board edge
-    SHAPE_LINE_CHAIN              m_boardOutline;
-    std::vector<SHAPE_LINE_CHAIN> m_boardCutouts;
-    int                           m_outlineJogCount = 0;
-    int                           m_outlineJogLargest = 0;
+    SHAPE_LINE_CHAIN                     m_boardOutline;
+    std::vector<SHAPE_LINE_CHAIN>        m_boardCutouts;
+    int                                  m_outlineJogCount = 0;
+    int                                  m_outlineJogLargest = 0;
     std::map<uint32_t, wxString>         m_unicodeStrings;
     std::vector<int>                     m_altiumToKicadNetcodes;
-    std::map<wxString, wxString>         m_schematicNetNames; // upper cased name to schematic casing
-    std::map<ALTIUM_LAYER, PCB_LAYER_ID> m_layermap; // used to correctly map layers
+    std::map<wxString, wxString>         m_schematicNetNames;      // upper cased name to schematic casing
+    std::map<wxString, wxString>         m_schematicSheetNameMap;  // sheet name to sheet KIID
+    std::map<ALTIUM_LAYER, PCB_LAYER_ID> m_layermap;               // used to correctly map layers
 
     /// Models generated from component bodies, by name, so components built the same way do
     /// not each build one of their own
@@ -496,6 +498,7 @@ private:
     PROGRESS_REPORTER* m_progressReporter;   ///< optional; may be nullptr
     REPORTER*          m_reporter;           ///< optional; may be nullptr
     std::set<wxString> m_specialStrings;     ///< special strings in text that KiCad has no variable for
+    bool               m_reportedStalePath;  ///< flag so we only do this once
     unsigned           m_doneCount;
     unsigned           m_lastProgressCount;
     unsigned           m_totalCount;         ///< for progress reporting

@@ -75,6 +75,7 @@
 #include <magic_enum.hpp>
 #include <mmh3_hash.h>
 #include <pcb_3d_body.h>
+#include <import_proj_properties.h>
 
 #include <exporters/step/step_shape_models.h>
 
@@ -494,6 +495,7 @@ ALTIUM_PCB::ALTIUM_PCB( BOARD* aBoard, PROGRESS_REPORTER* aProgressReporter,
     m_progressReporter = aProgressReporter;
     m_layerMappingHandler = aHandler;
     m_reporter = aReporter;
+    m_reportedStalePath = false;
     m_doneCount = 0;
     m_lastProgressCount = 0;
     m_totalCount = 0;
@@ -639,8 +641,21 @@ void ALTIUM_PCB::Parse( const ALTIUM_PCB_COMPOUND_FILE&              altiumPcbFi
                         const std::map<ALTIUM_PCB_DIR, std::string>& aFileMapping,
                         const std::map<std::string, UTF8>*           aProperties )
 {
+    m_schematicSheetNameMap.clear();
+
     if( aProperties )
+    {
         MapSchematicNetNames( *aProperties );
+
+        if( aProperties->contains( IMPORT_PROJ_PROPS::SHEET_NAME_MAP ) )
+        {
+            wxString packet = aProperties->at( IMPORT_PROJ_PROPS::SHEET_NAME_MAP ).wx_str();
+            auto     decoded = IMPORT_PROJ_PROPS::SplitTaggedMap( IMPORT_PROJ_PROPS::SHEET_NAME_MAP_TAG, packet );
+
+            if( decoded.has_value() )
+                m_schematicSheetNameMap = decoded.value();
+        }
+    }
 
     // this vector simply declares in which order which functions to call.
     const std::vector<std::tuple<bool, ALTIUM_PCB_DIR, PARSE_FUNCTION_POINTER_fp>> parserOrder = {
@@ -2690,9 +2705,25 @@ void ALTIUM_PCB::ParseComponents6Data( const ALTIUM_PCB_COMPOUND_FILE& aAltiumPc
         footprint->SetReference( reference );
 
         KIID id = AltiumUniqueIdToKiid( elem.sourceUniqueID );
-        KIID pathid( elem.sourceHierachicalPath );
         KIID_PATH path;
-        path.push_back( pathid );
+
+        for( const wxString& pathStep : wxSplit( elem.sourceHierachicalPath, '\\' ) )
+        {
+            if( m_schematicSheetNameMap.contains( pathStep ) )
+            {
+                path.push_back( KIID( m_schematicSheetNameMap.at( pathStep ) ) );
+            }
+            else if( m_reporter && m_schematicSheetNameMap.size() > 1 && !m_reportedStalePath )
+            {
+                m_reportedStalePath = true;
+                m_reporter->Report( _( "Some Altium footprints contain stale 'source hierarchical path' data.  You "
+                                       "will probably need to use the 'Re-link footprints to schematic symbols based "
+                                       "on their reference designators' checkbox the first time you update the board "
+                                       "from the schematic." ),
+                                    RPT_SEVERITY_WARNING );
+            }
+        }
+
         path.push_back( id );
 
         footprint->SetPath( path );

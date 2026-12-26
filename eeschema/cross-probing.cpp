@@ -628,7 +628,14 @@ void SCH_EDIT_FRAME::KiwayMailIn( KIWAY_MAIL_EVENT& mail )
             if( map )
                 names = GetBoardNetNameMap( *map, LOAD_INFO_REPORTER::GetInstance() );
 
-            payload = TO_UTF8( IMPORT_PROJ_PROPS::JoinNetNameMap( names ) );
+            payload = TO_UTF8( IMPORT_PROJ_PROPS::JoinTaggedMap( IMPORT_PROJ_PROPS::NET_NAME_MAP_TAG, names ) );
+        }
+        else if( importFormat == SCH_IO_MGR::SCH_ALTIUM )
+        {
+            const std::map<wxString, wxString>* map = Schematic().GetImportSheetMap();
+
+            if( map )
+                payload = TO_UTF8( IMPORT_PROJ_PROPS::JoinTaggedMap( IMPORT_PROJ_PROPS::SHEET_NAME_MAP_TAG, *map ) );
         }
         else
         {

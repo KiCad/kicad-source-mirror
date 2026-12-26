@@ -564,6 +564,14 @@ SCH_SHEET* SCH_IO_ALTIUM::LoadSchematicProject( SCHEMATIC* aSchematic, const std
             getCurrentScreen()->Remove( sheet );
     }
 
+    std::map<wxString, wxString> sheetMap;
+    SCH_SHEET_LIST sheetHierarchy( m_rootSheet );
+
+    for( const SCH_SHEET_PATH& sheet : sheetHierarchy )
+        sheetMap[sheet.Last()->GetName()] = sheet.Last()->m_Uuid.AsString();
+
+    aSchematic->SetImportSheetMap( sheetMap );
+
     return m_rootSheet;
 }
 
@@ -2785,7 +2793,10 @@ void SCH_IO_ALTIUM::ParseComponent( int aIndex, const std::map<wxString, wxStrin
     m_symbols.insert( { aIndex, symbol } );
 
     if( !elem.uniqueid.empty() )
+    {
+        const_cast<KIID&>( symbol->m_Uuid ) = AltiumUniqueIdToKiid( elem.uniqueid );
         m_altiumSymbolToUid[symbol] = elem.uniqueid;
+    }
 }
 
 
