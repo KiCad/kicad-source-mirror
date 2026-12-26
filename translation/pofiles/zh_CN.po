@@ -52,7 +52,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-26 17:52+0000\n"
+"PO-Revision-Date: 2026-12-26 19:30+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hans/>\n"
@@ -2153,7 +2153,7 @@ msgstr "保存 (&S)"
 
 #: common/confirm.cpp:72 common/confirm.cpp:113
 msgid "&Discard Changes"
-msgstr "放弃变更 (&D)"
+msgstr "放弃更改 (&D)"
 
 #: common/confirm.cpp:75 common/confirm.cpp:182
 msgid "&Apply to all"
@@ -3315,7 +3315,7 @@ msgstr "关闭"
 #: common/dialogs/dialog_downgrade_report.cpp:79
 #, c-format
 msgid "Exporting to %s will change some features:"
-msgstr "导出到 %s 将更改部分功能:"
+msgstr "导出到 %s 将更改部分特性:"
 
 #: common/dialogs/dialog_downgrade_report.cpp:80
 #: common/dialogs/dialog_fields_table_base.cpp:393
@@ -3364,7 +3364,7 @@ msgstr "兼容性报告"
 #: common/dialogs/dialog_edit_library_tables.cpp:105
 #, c-format
 msgid "'%s' changed on disk after it was loaded."
-msgstr "载入后, 磁盘上的 '%s' 已发生更改。"
+msgstr "加载后, 磁盘上的 '%s' 已发生更改。"
 
 #: common/dialogs/dialog_edit_library_tables.cpp:106
 msgid "Overwrite Library Table?"
@@ -3479,7 +3479,7 @@ msgstr "请选择目标文件夹。"
 #: pcbnew/tools/board_editor_control.cpp:476
 #: pcbnew/tools/footprint_editor_control.cpp:653
 msgid "Export for Older KiCad Version"
-msgstr "导出为较旧的 KiCad 版本"
+msgstr "导出为旧版 KiCad 格式"
 
 #: common/dialogs/dialog_export_older_version.cpp:196
 #: kicad/tools/kicad_manager_control.cpp:822
@@ -3512,7 +3512,7 @@ msgstr "选择文件夹"
 
 #: common/dialogs/dialog_export_older_version_base.cpp:61
 msgid "Drop features instead of approximating them"
-msgstr "舍弃相关功能, 不作近似处理"
+msgstr "舍弃相关特性, 不作近似处理"
 
 #: common/dialogs/dialog_export_older_version_base.cpp:62
 #, fuzzy
@@ -4531,12 +4531,8 @@ msgid "Comparison:"
 msgstr "比较:"
 
 #: common/dialogs/dialog_kicad_diff_base.cpp:68
-#, fuzzy
 msgid "Select a change in the tree to view details"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "在树中选择一项更改以查看详情"
 
 #: common/dialogs/dialog_kicad_diff_base.h:61
 #: eeschema/eeschema_jobs_handler.cpp:3199
@@ -4581,12 +4577,8 @@ msgid "Select a conflict on the left to see details."
 msgstr "选择左侧的冲突以查看详情。"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:463
-#, fuzzy
 msgid "Merge both changes"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "合并双方的更改"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:463
 msgid "Not decided yet"
@@ -4628,20 +4620,12 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:507
-#, fuzzy
 msgid "Pick Ours, Theirs, or Ancestor to preview and keep that version."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "选择「我方版本」、「对方版本」或「共同祖先版本」以预览并保留相应版本。"
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:19
-#, fuzzy
 msgid "Resolve each conflict by picking which side to keep, then click Apply."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "为每个冲突选择要保留的一方, 然后单击「应用」。"
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:31
 #: eeschema/erc/erc_item.cpp:38
@@ -4778,49 +4762,49 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.cpp:844
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' exists only in the team library (%zu of %zu).\n"
 "\n"
 "How should it be resolved?"
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"'%s' 仅存在于团队库中 (第 %zu 项, 共 %zu 项)。\n"
 "\n"
-"DO NOT submit any content without human review."
+"如何解决此冲突?"
 
 #: common/dialogs/dialog_library_source_setup.cpp:846
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' was deleted here but changed in the team library (%zu of %zu).\n"
 "\n"
 "How should it be resolved?"
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"'%s' 已在本地删除, 但在团队库中已更改 (第 %zu 项, 共 %zu 项)。\n"
 "\n"
-"DO NOT submit any content without human review."
+"如何解决此冲突?"
 
 #: common/dialogs/dialog_library_source_setup.cpp:848
 #: common/dialogs/git/git_commit_pane.cpp:3531
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' exists only here (%zu of %zu).\n"
 "\n"
 "How should it be resolved?"
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"'%s' 仅存在于本地 (第 %zu 项, 共 %zu 项)。\n"
 "\n"
-"DO NOT submit any content without human review."
+"如何解决此冲突?"
 
 #: common/dialogs/dialog_library_source_setup.cpp:850
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' was changed here but deleted in the team library (%zu of %zu).\n"
 "\n"
 "How should it be resolved?"
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"'%s' 已在本地更改, 但在团队库中已删除 (第 %zu 项, 共 %zu 项)。\n"
 "\n"
-"DO NOT submit any content without human review."
+"如何解决此冲突?"
 
 #: common/dialogs/dialog_library_source_setup.cpp:852
 #, fuzzy, c-format
@@ -4839,12 +4823,8 @@ msgid "Use the team library's version"
 msgstr "使用团队库的版本"
 
 #: common/dialogs/dialog_library_source_setup.cpp:856
-#, fuzzy
 msgid "Delete it, as in the team library"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "删除此项, 与团队库保持一致"
 
 #: common/dialogs/dialog_library_source_setup.cpp:857
 #, fuzzy
@@ -4893,12 +4873,9 @@ msgid "Took the team library's version of %s."
 msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.cpp:938
-#, fuzzy, c-format
+#, c-format
 msgid "Deleted %s, as in the team library."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已删除 %s, 与团队库保持一致。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:939
 #, fuzzy, c-format
@@ -4913,7 +4890,7 @@ msgstr "已手动合并 %s。"
 #: common/dialogs/dialog_library_source_setup.cpp:944
 #, c-format
 msgid "Merged the changes made to %s on both sides."
-msgstr ""
+msgstr "已合并双方对 %s 所做的更改。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:951
 msgid "Both earlier versions are saved."
@@ -4991,15 +4968,15 @@ msgstr "正在获取有冲突的版本..."
 
 #: common/dialogs/dialog_library_source_setup.cpp:1274
 #: common/dialogs/git/git_status_entries.cpp:807
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
 "\n"
 "Save or discard those changes before continuing."
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"以下编辑器中有未保存的更改:%s\n"
 "\n"
-"DO NOT submit any content without human review."
+"请先保存或放弃这些更改, 然后再继续。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1314
 #: common/dialogs/dialog_library_source_setup.cpp:1407
@@ -5009,9 +4986,9 @@ msgstr "尚未签入的本地更改与最新版本冲突。"
 #: common/dialogs/dialog_library_source_setup.cpp:1317
 #: common/dialogs/dialog_library_source_setup.cpp:1451
 #: common/dialogs/dialog_library_source_setup.cpp:1460
-#, fuzzy, c-format
+#, c-format
 msgid "The libraries of '%s' could not be fetched."
-msgstr "无法删除设计图块库 '%s'。"
+msgstr "无法获取 '%s' 的库。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1426
 #, c-format
@@ -5030,9 +5007,9 @@ msgid ""
 msgstr "由于已取消更新, 未获取 '%s' 的库。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1449
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' was not set up because its libraries could not be fetched."
-msgstr "无法访问数据库文件 %s"
+msgstr "由于无法获取 '%s' 的库, 未完成设置。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1480
 #, c-format
@@ -5180,9 +5157,9 @@ msgid "'%s' has no changes to check in."
 msgstr "'%s' 没有可签入的更改。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:213
-#, fuzzy, c-format
+#, c-format
 msgid "Save the changes to '%s' before checking in?"
-msgstr "是否在关闭前将变更保存到 '%s'?"
+msgstr "是否在签入前保存对 '%s' 所做的更改?"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:214
 #: common/dialogs/dialog_mdw_library_checkin.cpp:385
@@ -5217,7 +5194,7 @@ msgstr "无法保存 '%s'。"
 msgid ""
 "Save every symbol of '%s' in the current file format, and check that in for "
 "the whole team?"
-msgstr ""
+msgstr "是否以当前文件格式保存 '%s' 中的所有符号并将更改签入团队库?"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:295
 msgid "Upgrade Team Library Format"
@@ -5241,9 +5218,8 @@ msgid "'%s' was not upgraded."
 msgstr "未升级 '%s'。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:333
-#, fuzzy
 msgid "Checking in the upgraded library..."
-msgstr "正在对照库内容检查电路板封装..."
+msgstr "正在签入升级后的库..."
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:349
 #, c-format
@@ -6264,7 +6240,7 @@ msgstr ""
 
 #: common/dialogs/git/dialog_git_new_tag.cpp:47
 msgid "Enter a name for the tag."
-msgstr "输入 tag 名称。"
+msgstr "输入 Tag 名称。"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:23
 msgid "Tag name:"
@@ -6316,9 +6292,9 @@ msgid "Connection successful"
 msgstr "连接成功"
 
 #: common/dialogs/git/dialog_git_repository.cpp:388
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a repository address."
-msgstr "'%s' 不是一个目录"
+msgstr "'%s' 不是仓库地址。"
 
 #: common/dialogs/git/dialog_git_repository.cpp:412
 #, c-format
@@ -6418,12 +6394,8 @@ msgid "Add"
 msgstr "添加"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:68
-#, fuzzy
 msgid "approved"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已核准"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:69
 #, fuzzy
@@ -6508,9 +6480,8 @@ msgstr ""
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:324
 #: common/dialogs/git/dialog_mdw_design_release.cpp:429
-#, fuzzy
 msgid "Review: checking..."
-msgstr "检查扩展内容包..."
+msgstr "评审: 正在检查..."
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:340
 #, c-format
@@ -6750,7 +6721,7 @@ msgstr "%s 决定发布时是否需要已核准的评审。"
 #: common/dialogs/git/dialog_mdw_design_release.cpp:482
 #: common/dialogs/git/dialog_mdw_design_release.cpp:852
 msgid "This design needs an approved review before release."
-msgstr "此设计必须先获得评审核准，才能发布。"
+msgstr "此设计必须先获得评审核准, 才能发布。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:513
 #, fuzzy
@@ -6796,9 +6767,9 @@ msgid "Footprint"
 msgstr "封装"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:670
-#, fuzzy, c-format
+#, c-format
 msgid "%s (pinned to %s)"
-msgstr "%2$s 的字段 %1$s (%3$s)"
+msgstr "%s (固定到 %s)"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:788
 #, c-format
@@ -6830,9 +6801,8 @@ msgstr "提交并推送..."
 #: common/dialogs/git/dialog_mdw_design_release.cpp:837
 #: common/dialogs/git/workspace_detail.cpp:174 common/tool/actions.cpp:139
 #: common/widgets/mdw_part_controller.cpp:1043
-#, fuzzy
 msgid "Check In..."
-msgstr "检查敷铜..."
+msgstr "签入..."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1055
 msgid ""
@@ -6875,7 +6845,7 @@ msgstr "发布正在等待核准。"
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1208
 #, c-format
 msgid "The release is waiting for approval in %s."
-msgstr ""
+msgstr "发布正在 %s 中等待核准。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1215
 #, c-format
@@ -6902,7 +6872,7 @@ msgstr "发布说明:"
 
 #: common/dialogs/git/dialog_mdw_design_release_base.cpp:75
 msgid "Record Exception..."
-msgstr "记录例外……"
+msgstr "记录例外..."
 
 #: common/dialogs/git/dialog_mdw_part_history.cpp:40
 #, c-format
@@ -6977,24 +6947,17 @@ msgstr "仓库"
 #: common/dialogs/git/git_advanced_dialog.cpp:587
 #: common/dialogs/git/git_status_entries.cpp:1112
 msgid "BASE (HEAD)"
-msgstr "基准（HEAD）"
+msgstr "基准 (HEAD)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:587
-#, fuzzy, c-format
+#, c-format
 msgid "BASE (%s)"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "基准 (%s)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:595
 #: common/dialogs/git/git_status_entries.cpp:1114
-#, fuzzy
 msgid "WORKING (changes)"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "工作区 (更改)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:670
 #: common/dialogs/git/git_advanced_dialog.cpp:672
@@ -7004,12 +6967,8 @@ msgstr "正在获取远程数据..."
 
 #: common/dialogs/git/git_advanced_dialog.cpp:697
 #: common/dialogs/git/git_commit_pane.cpp:2116
-#, fuzzy
 msgid "No remote is configured to get changes from."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "尚未配置可从中获取更改的远程仓库。"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:809
 #: common/dialogs/git/git_advanced_dialog.cpp:827
@@ -7093,20 +7052,12 @@ msgid "Commit and Push"
 msgstr "提交并推送"
 
 #: common/dialogs/git/git_commit_pane.cpp:323
-#, fuzzy
 msgid "Show what changed in the selected file. Pick a file in the list first."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "显示对所选文件所做的更改。请先在列表中选择一个文件。"
 
 #: common/dialogs/git/git_commit_pane.cpp:333
-#, fuzzy
 msgid "Double click a file to see what changed in it. Right click for more."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "双击文件以查看其中的更改。右键单击以查看更多选项。"
 
 #: common/dialogs/git/git_commit_pane.cpp:350
 msgid "Stop editing after push"
@@ -7242,12 +7193,8 @@ msgstr[0] ""
 "DO NOT submit any content without human review."
 
 #: common/dialogs/git/git_commit_pane.cpp:1072
-#, fuzzy
 msgid "Committed changes are waiting to be pushed."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已提交的更改正等待推送。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1074
 #: common/dialogs/git/git_commit_pane_base.cpp:93
@@ -7406,13 +7353,9 @@ msgid "Tick a file to commit it."
 msgstr "请勾选要提交的文件。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1571
-#, fuzzy
 msgid ""
 "The open editors have unsaved changes. Committing offers to save them first."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已打开的编辑器中有未保存的更改。提交时会先提示你保存这些更改。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1580
 #, fuzzy
@@ -7476,7 +7419,7 @@ msgstr "显示此文件的历史记录"
 #: pcbnew/dialogs/dialog_board_setup.cpp:400
 #: pcbnew/footprint_edit_frame.cpp:1815
 msgid "Discard Changes"
-msgstr "放弃变更"
+msgstr "放弃更改"
 
 #: common/dialogs/git/git_commit_pane.cpp:1835 kicad/project_tree_pane.cpp:2553
 msgid "Ignore This File"
@@ -7491,12 +7434,8 @@ msgstr "忽略所有 '%s' 文件"
 #: common/dialogs/git/git_commit_pane.cpp:2603
 #: common/dialogs/git/git_commit_pane.cpp:2723
 #: common/dialogs/git/git_commit_pane.cpp:3706
-#, fuzzy
 msgid "Checking changes..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "正在检查更改..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1899
 #, fuzzy
@@ -7521,15 +7460,15 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/dialogs/git/git_commit_pane.cpp:1919
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Throw away the changes to '%s'?\n"
 "\n"
 "The file goes back to the last committed version."
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"是否放弃对 '%s' 所做的更改?\n"
 "\n"
-"DO NOT submit any content without human review."
+"文件将恢复为上次提交的版本。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1925
 #, fuzzy, c-format
@@ -7543,12 +7482,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/dialogs/git/git_commit_pane.cpp:1931
-#, fuzzy
 msgid "Resolve"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "解决冲突"
 
 #: common/dialogs/git/git_commit_pane.cpp:1932
 #: kicad/kicad_manager_frame.cpp:1183
@@ -7561,12 +7496,9 @@ msgid "Move to Trash"
 msgstr "移动到垃圾箱"
 
 #: common/dialogs/git/git_commit_pane.cpp:1964
-#, fuzzy, c-format
+#, c-format
 msgid "Could not discard the changes to '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法放弃对 '%s' 所做的更改。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1985
 #, fuzzy, c-format
@@ -7602,12 +7534,8 @@ msgstr "没有可推送的提交。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2176
 #: common/dialogs/git/git_commit_pane.cpp:3384
-#, fuzzy
 msgid "Checking working files..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "正在检查工作文件..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2195
 #, fuzzy
@@ -7782,12 +7710,8 @@ msgid "Committed. No remote is configured to push to."
 msgstr "已提交。尚未配置用于推送的远程仓库。"
 
 #: common/dialogs/git/git_commit_pane.cpp:3205
-#, fuzzy
 msgid "Checking remote..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "正在检查远程仓库..."
 
 #: common/dialogs/git/git_commit_pane.cpp:3215
 #: common/dialogs/git/git_commit_pane.cpp:3225
@@ -7804,15 +7728,14 @@ msgid "Pushed to remote."
 msgstr "已推送到远程仓库。"
 
 #: common/dialogs/git/git_commit_pane.cpp:3375
-#, fuzzy
 msgid ""
 "Someone else pushed changes first.\n"
 "\n"
 "Get their changes and push again?"
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"其他人已先行推送了更改。\n"
 "\n"
-"DO NOT submit any content without human review."
+"是否获取对方的更改后重新推送?"
 
 #: common/dialogs/git/git_commit_pane.cpp:3389
 msgid "Push failed."
@@ -7860,76 +7783,64 @@ msgstr "创建合并提交"
 #: common/dialogs/git/git_commit_pane.cpp:3552
 #: common/dialogs/git/git_commit_pane.cpp:3579
 #: common/dialogs/git/git_commit_pane.cpp:3615
-#, fuzzy
 msgid "Getting changes was cancelled. Your files are unchanged."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已取消获取更改。你的文件未发生更改。"
 
 #: common/dialogs/git/git_commit_pane.cpp:3527
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' exists only on the remote (%zu of %zu).\n"
 "\n"
 "How should it be resolved?"
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"'%s' 仅存在于远程仓库中 (第 %zu 项, 共 %zu 项)。\n"
 "\n"
-"DO NOT submit any content without human review."
+"如何解决此冲突?"
 
 #: common/dialogs/git/git_commit_pane.cpp:3529
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' was deleted here but changed on the remote (%zu of %zu).\n"
 "\n"
 "How should it be resolved?"
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"'%s' 已在本地删除, 但在远程仓库中已更改 (第 %zu 项, 共 %zu 项)。\n"
 "\n"
-"DO NOT submit any content without human review."
+"如何解决此冲突?"
 
 #: common/dialogs/git/git_commit_pane.cpp:3533
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' was changed here but deleted on the remote (%zu of %zu).\n"
 "\n"
 "How should it be resolved?"
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"'%s' 已在本地更改, 但在远程仓库中已删除 (第 %zu 项, 共 %zu 项)。\n"
 "\n"
-"DO NOT submit any content without human review."
+"如何解决此冲突?"
 
 #: common/dialogs/git/git_commit_pane.cpp:3535
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' was changed both here and on the remote (%zu of %zu).\n"
 "\n"
 "How should it be resolved?"
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"'%s' 在本地和远程仓库中均已更改 (第 %zu 项, 共 %zu 项)。\n"
 "\n"
-"DO NOT submit any content without human review."
+"如何解决此冲突?"
 
 #: common/dialogs/git/git_commit_pane.cpp:3537
 msgid "Use the remote version"
 msgstr "使用远程版本"
 
 #: common/dialogs/git/git_commit_pane.cpp:3538
-#, fuzzy
 msgid "Delete it, as on the remote"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "删除此项, 与远程仓库保持一致"
 
 #: common/dialogs/git/git_commit_pane.cpp:3539
-#, fuzzy
 msgid "Leave it out, as on the remote"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "不包含此项, 与远程仓库保持一致"
 
 #: common/dialogs/git/git_commit_pane.cpp:3612
 msgid "Another git operation is in progress. Try again?"
@@ -7948,12 +7859,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/dialogs/git/git_commit_pane.cpp:3648
-#, fuzzy, c-format
+#, c-format
 msgid "Changes merged. The versions you did not keep are saved in '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已合并更改。你未选择保留的版本已保存到 '%s'。"
 
 #: common/dialogs/git/git_commit_pane.cpp:3715
 #: common/dialogs/git/git_commit_pane.cpp:3725
@@ -7965,12 +7873,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/dialogs/git/git_commit_pane.cpp:3803
-#, fuzzy
 msgid "Could not start getting changes."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法开始获取更改。"
 
 #: common/dialogs/git/git_commit_pane.cpp:3834
 msgid "Already up to date."
@@ -8077,12 +7981,8 @@ msgid ""
 msgstr "撤销上次提交。只有在该提交尚未推送到此工程的任何已知远程仓库时, 才能撤销。"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:158
-#, fuzzy
 msgid "The remote changed while this window was open. Try the operation again."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "此窗口打开期间远程仓库已发生更改。请重试。"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:171
 msgid ""
@@ -8141,7 +8041,7 @@ msgstr "此文件不是纯文本文件, 因此没有可显示的比较结果。"
 #: common/dialogs/git/git_file_diff_area.cpp:186
 #: common/dialogs/git/panel_mdw_versions.cpp:887
 msgid "Loading comparison..."
-msgstr "正在载入比较结果..."
+msgstr "正在加载比较结果..."
 
 #: common/dialogs/git/git_file_diff_area.cpp:189
 #: common/dialogs/git/git_file_diff_area.cpp:366
@@ -8333,15 +8233,15 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:906
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
 "\n"
 "Save them and review the updated file list before committing?"
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"以下编辑器中有未保存的更改:%s\n"
 "\n"
-"DO NOT submit any content without human review."
+"是否先保存这些更改并查看更新后的文件列表, 然后再提交?"
 
 #: common/dialogs/git/git_status_entries.cpp:910
 msgid "&Save and Review"
@@ -8372,9 +8272,8 @@ msgid "Could not open the diff."
 msgstr "无法打开差异视图。"
 
 #: common/dialogs/git/git_status_entries.cpp:1164
-#, fuzzy
 msgid "Could not change which files are ignored."
-msgstr "无法获取仓库 HEAD。"
+msgstr "无法更改要忽略的文件列表。"
 
 #: common/dialogs/git/git_status_entries.cpp:1194
 #, c-format
@@ -8399,20 +8298,12 @@ msgid "Could not read the committed version of '%s'."
 msgstr "无法读取 '%s' 已提交的版本。"
 
 #: common/dialogs/git/git_status_entries.cpp:1315
-#, fuzzy
 msgid "This commit has no file changes to show."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "此提交中没有可显示的文件更改。"
 
 #: common/dialogs/git/git_status_entries.cpp:1328
-#, fuzzy
 msgid "This commit changed more than one file. Select one to compare:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "此提交更改了多个文件。请选择一个文件进行比较:"
 
 #: common/dialogs/git/git_status_entries.cpp:1330
 msgid "Select File to Compare"
@@ -8423,12 +8314,9 @@ msgid "Could not read this commit's file contents."
 msgstr "无法读取此次提交中的文件内容。"
 
 #: common/dialogs/git/git_status_entries.cpp:1416
-#, fuzzy, c-format
+#, c-format
 msgid "This commit did not change '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "此提交未更改 '%s'。"
 
 #: common/dialogs/git/git_transfer.cpp:249
 #, c-format
@@ -8475,13 +8363,9 @@ msgid "Enter your name. It is recorded as the author of your commits."
 msgstr "请输入姓名。此姓名将被记录为提交作者。"
 
 #: common/dialogs/git/git_ui_utils.cpp:266
-#, fuzzy
 msgid ""
 "Enter a valid email address. It is recorded as the author of your commits."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "请输入有效的电子邮箱地址。该地址将作为作者信息记录在你的提交中。"
 
 #: common/dialogs/git/git_ui_utils.cpp:294
 #, c-format
@@ -8567,21 +8451,14 @@ msgid "Resolve Conflict"
 msgstr "解决冲突"
 
 #: common/dialogs/git/merge_conflict_prompt.cpp:120
-#, fuzzy
 msgid "Stop resolving? The file you merged by hand is discarded with the rest."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "是否停止解决冲突? 你手动合并的文件也将一并丢弃。"
 
 #: common/dialogs/git/merge_conflict_prompt.cpp:122
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Stop resolving? The %d files you merged by hand are discarded with the rest."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "是否停止解决冲突? 你手动合并的 %d 个文件也将一并丢弃。"
 
 #: common/dialogs/git/merge_conflict_prompt.cpp:148
 msgid "The merge tool did not produce a result."
@@ -8838,12 +8715,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/dialogs/git/panel_git_history.cpp:381
-#, fuzzy
 msgid "Double click a commit to see what it changed. Right click for more."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "双击提交以查看此次提交所做的更改。右键单击以查看更多选项。"
 
 #: common/dialogs/git/panel_git_history.cpp:416
 msgid "Amend Last Commit..."
@@ -8858,12 +8731,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/dialogs/git/panel_git_history.cpp:463
-#, fuzzy
 msgid "Double click a file to see what the commit changed in it."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "双击文件以查看此次提交对该文件所做的更改。"
 
 #: common/dialogs/git/panel_git_history.cpp:518
 msgid "All Branches"
@@ -9164,12 +9033,8 @@ msgid ""
 msgstr "姓名和电子邮箱地址仅适用于此工程。留空时将使用「偏好设置」中的默认值。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:73
-#, fuzzy
 msgid "Double click a file to see what the stash changes in it."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "双击文件以查看此贮藏对该文件所做的更改。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:180
 #, fuzzy, c-format
@@ -9200,38 +9065,26 @@ msgid "Apply this stash to the working tree?"
 msgstr "是否将此贮藏应用到工作树?"
 
 #: common/dialogs/git/panel_git_stashes.cpp:302
-#, fuzzy
 msgid ""
 "Could not pop the stash. Another program may have changed the stash list, so "
 "nothing was applied."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法弹出贮藏。其他程序可能已更改贮藏列表, 因此未应用任何更改。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:304
-#, fuzzy
 msgid ""
 "Could not apply the stash. Another program may have changed the stash list, "
 "so nothing was applied."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法应用贮藏。其他程序可能已更改贮藏列表, 因此未应用任何更改。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:335
 msgid "Drop this stash? This cannot be undone."
 msgstr "是否丢弃此贮藏? 此操作无法撤销。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:348
-#, fuzzy
 msgid ""
 "Could not drop the stash. Another program may have changed the stash list, "
 "so nothing was dropped."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法丢弃贮藏。其他程序可能已更改贮藏列表, 因此未丢弃任何贮藏。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:433
 #, fuzzy
@@ -9245,32 +9098,20 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/dialogs/git/panel_git_stashes.cpp:439
-#, fuzzy
 msgid "There are no changes to stash."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "没有可贮藏的更改。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:445
 msgid "Optional description for this stash:"
 msgstr "此贮藏的说明 (可选):"
 
 #: common/dialogs/git/panel_git_stashes.cpp:445
-#, fuzzy
 msgid "Stash Changes"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "贮藏更改"
 
 #: common/dialogs/git/panel_git_stashes.cpp:462
-#, fuzzy
 msgid "Could not stash the changes."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法贮藏更改。"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:41
 msgid "Stash Details"
@@ -9297,12 +9138,8 @@ msgid "Drop Stash"
 msgstr "丢弃贮藏"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:102
-#, fuzzy
 msgid "Stash Changes..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "贮藏更改..."
 
 #: common/dialogs/git/panel_git_tags.cpp:40
 #, fuzzy
@@ -9351,12 +9188,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/dialogs/git/panel_git_tags.cpp:248
-#, fuzzy, c-format
+#, c-format
 msgid "Could not check out tag '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法签出 Tag '%s'。"
 
 #: common/dialogs/git/panel_git_tags.cpp:264
 #, c-format
@@ -9370,12 +9204,8 @@ msgstr "无法删除 Tag '%s'。"
 
 #: common/dialogs/git/panel_git_tags_base.cpp:74
 #: common/dialogs/git/workspace_detail.cpp:173
-#, fuzzy
 msgid "Check Out"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "签出"
 
 #: common/dialogs/git/panel_git_tags_base.cpp:77
 msgid "Delete Tag"
@@ -9439,9 +9269,8 @@ msgid "Where used"
 msgstr "使用位置"
 
 #: common/dialogs/git/panel_git_workspace.cpp:1540
-#, fuzzy
 msgid "Checking out..."
-msgstr "正在检查单元..."
+msgstr "正在签出..."
 
 #: common/dialogs/git/panel_git_workspace.cpp:1550
 msgid "Changing state..."
@@ -9453,16 +9282,13 @@ msgstr "通知团队成员你正在编辑。其他成员仍可编辑。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:1952
 #: common/dialogs/git/panel_git_workspace.cpp:1998
-#, fuzzy, c-format
+#, c-format
 msgid "Could not change the state of %s."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法更改 %s 的状态。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:1957
 msgid "Its permissions are still loading. Try again in a moment."
-msgstr "仍在载入权限。请稍后重试。"
+msgstr "仍在加载权限。请稍后重试。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2017
 #, c-format
@@ -9476,17 +9302,17 @@ msgstr "KiCad 无法打开 '%s'。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2131
 msgid "The workspace gives this file no path in the project to check out to."
-msgstr ""
+msgstr "工作区未指定此文件在工程中的签出路径。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2140
 #, c-format
 msgid "'%s' already holds the checkout of %s."
-msgstr ""
+msgstr "'%s' 中已有 %s 的签出副本。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2150
 #: common/dialogs/git/panel_git_workspace.cpp:2484
 msgid "Save your changes before checking out over an existing file."
-msgstr ""
+msgstr "签出并覆盖现有文件之前, 请先保存你的更改。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2154
 #, c-format
@@ -9494,12 +9320,8 @@ msgid "Replace '%s' with the checked out version?"
 msgstr "是否用已签出的版本替换 '%s'?"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2220
-#, fuzzy
 msgid "Could not check out the file."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法签出文件。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2236
 msgid "Checked out, but the project's settings could not be saved."
@@ -9511,22 +9333,16 @@ msgid "Checked out to %s"
 msgstr "已签出到 %s"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2276
-#, fuzzy
 msgid "Check out the file before checking it in."
-msgstr "绘制前检查填充区填充内容"
+msgstr "请先签出文件, 然后再签入。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2289
-#, fuzzy
 msgid "Check-in comment:"
-msgstr "正在检查元件 "
+msgstr "签入说明:"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2419
-#, fuzzy
 msgid "Could not check in the file."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法签入文件。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2433
 msgid "Checked in, but the project's settings could not be saved."
@@ -9597,7 +9413,7 @@ msgstr "工作副本"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:507
 msgid "Older versions could not be loaded"
-msgstr "无法载入旧版本"
+msgstr "无法加载旧版本"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:590
 #, c-format
@@ -9617,7 +9433,7 @@ msgstr "无法打开比较视图。"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:824
 msgid "The version before this one is not loaded yet."
-msgstr "尚未载入上一版本。"
+msgstr "尚未加载上一版本。"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:969
 msgid "Save Copy"
@@ -9704,9 +9520,8 @@ msgid "(top)"
 msgstr ""
 
 #: common/dialogs/git/workspace_detail.cpp:103
-#, fuzzy
 msgid "Last change"
-msgstr "最后修改"
+msgstr "上次更改"
 
 #: common/dialogs/git/workspace_detail.cpp:117
 #: common/widgets/mdw_part_controller.cpp:213
@@ -9733,9 +9548,8 @@ msgstr "打开"
 #: common/dialogs/git/workspace_detail.cpp:180
 #: common/dialogs/git/workspace_detail.cpp:202 common/tool/actions.cpp:169
 #: common/widgets/mdw_part_controller.cpp:1051
-#, fuzzy
 msgid "Change State..."
-msgstr "替换符号..."
+msgstr "更改状态..."
 
 #: common/dialogs/git/workspace_detail.cpp:180
 msgid "Reading states..."
@@ -9847,12 +9661,12 @@ msgstr "等待核准"
 #: common/dialogs/mdw_library_checkin_rows.cpp:158
 #, c-format
 msgid "Waiting for approval in %s"
-msgstr ""
+msgstr "正在 %s 中等待核准"
 
 #: common/dialogs/mdw_library_checkin_rows.cpp:166
-#, fuzzy, c-format
+#, c-format
 msgid "Checked in as %s"
-msgstr "正在检查 %s。"
+msgstr "已签入为 %s"
 
 #: common/dialogs/panel_color_settings.cpp:54
 msgid "Reveal Themes in Finder"
@@ -12052,12 +11866,8 @@ msgid "Theirs: %s"
 msgstr "对方版本: %s"
 
 #: common/diff_merge/auto_resolution.cpp:417
-#, fuzzy
 msgid "Current resolution: "
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review. "
+msgstr "当前解决方案: "
 
 #: common/diff_merge/auto_resolution.cpp:421
 msgid "Take ours"
@@ -12102,9 +11912,9 @@ msgstr[0] ""
 "DO NOT submit any content without human review.\n"
 
 #: common/diff_merge/auto_resolution.cpp:446
-#, fuzzy, c-format
+#, c-format
 msgid "Changed on either side: %s\n"
-msgstr "无法写入索引: %s"
+msgstr "任一方所做的更改: %s\n"
 
 #: common/diff_merge/diff_job_output.cpp:88
 msgid "Failed to render diff image\n"
@@ -12125,7 +11935,7 @@ msgstr "正在比较..."
 #: common/diff_merge/kicad_differ.cpp:78
 #, c-format
 msgid "Loading %s (%s)..."
-msgstr "正在载入 %s (%s)..."
+msgstr "正在加载 %s (%s)..."
 
 #: common/diff_merge/merge_dispatch.cpp:62
 #, fuzzy
@@ -12760,9 +12570,8 @@ msgid "Drill Map"
 msgstr "钻孔图"
 
 #: common/eda_item.cpp:602
-#, fuzzy
 msgid "Stackup Table"
-msgstr "添加叠层表"
+msgstr "叠层表"
 
 #: common/eda_item.cpp:603 common/eda_item.cpp:635
 #: eeschema/sch_tablecell.cpp:419 pcbnew/pcb_tablecell.cpp:314
@@ -13852,15 +13661,15 @@ msgstr "与远程仓库建立连接失败。"
 
 #: common/git/kicad_git_errors.cpp:84
 msgid "Tag not found."
-msgstr "找不到 tag。"
+msgstr "找不到 Tag。"
 
 #: common/git/kicad_git_errors.cpp:85
 msgid "Failed to create tag."
-msgstr "创建 tag 失败。"
+msgstr "创建 Tag 失败。"
 
 #: common/git/kicad_git_errors.cpp:86
 msgid "Failed to delete tag."
-msgstr "删除 tag 失败。"
+msgstr "删除 Tag 失败。"
 
 #: common/git/kicad_git_errors.cpp:88
 msgid "Unknown error."
@@ -13949,14 +13758,11 @@ msgid ""
 msgstr "已知主机文件 %s 中有一行无法读取。请修复或移除该行后重试。"
 
 #: common/git/kigit_failure.cpp:325
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Could not find the server %s. Check the address, and that you are connected "
 "to the network or VPN that reaches it."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "找不到服务器 %s。请检查地址, 并确认已连接到可访问该服务器的网络或 VPN。"
 
 #: common/git/kigit_failure.cpp:333
 #, c-format
@@ -13988,14 +13794,11 @@ msgstr ""
 "中的代理配置。"
 
 #: common/git/kigit_failure.cpp:359
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "%s has no repository at this address, or your account cannot see it. Check "
 "the repository address."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "%s 在此地址没有仓库, 或者你的账户无权查看该仓库。请检查仓库地址。"
 
 #: common/git/kigit_failure.cpp:364
 #, fuzzy, c-format
@@ -14035,14 +13838,10 @@ msgid "%s refused the request. The server's reason is shown in the details."
 msgstr "%s 拒绝了请求。请在详情中查看服务器给出的原因。"
 
 #: common/git/kigit_failure.cpp:387
-#, fuzzy
 msgid ""
 "The remote has changes you do not have yet. Get changes first, then push "
 "again."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "远程仓库中有你尚未获取的更改。请先获取更改, 然后重新推送。"
 
 #: common/git/kigit_failure.cpp:405
 #, c-format
@@ -14050,13 +13849,10 @@ msgid "Could not clone from %s. The details below may help your administrator."
 msgstr "无法从 %s 克隆。以下详情可能有助于管理员排查问题。"
 
 #: common/git/kigit_failure.cpp:409
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Could not get changes from %s. The details below may help your administrator."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法从 %s 获取更改。以下详细信息可能对你的管理员有所帮助。"
 
 #: common/git/kigit_failure.cpp:413
 #, c-format
@@ -14132,7 +13928,7 @@ msgstr ""
 #: common/git/kigit_ignore.cpp:177 common/git/kigit_ignore.cpp:239
 #, c-format
 msgid "'%s' is a symbolic link, so KiCad does not edit it."
-msgstr "'%s'是符号链接, 因此 KiCad 不会编辑它。"
+msgstr "'%s' 是符号链接, 因此 KiCad 不会编辑它。"
 
 #: common/git/kigit_ignore.cpp:193
 #, c-format
@@ -14184,14 +13980,11 @@ msgstr ""
 "密钥。"
 
 #: common/git/kigit_transport.cpp:364
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The address of %s could not be matched to the remote, so its key was not "
 "checked. Check the remote URL."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法将 %s 的地址与远程仓库匹配, 因此未检查其密钥。请检查远程仓库的 URL。"
 
 #: common/git/kigit_transport.cpp:417
 #, c-format
@@ -14250,14 +14043,10 @@ msgid "Could not create directory '%s'"
 msgstr "无法创建目录 '%s'"
 
 #: common/git/libgit_backend.cpp:474
-#, fuzzy
 msgid ""
 "This project has conflicts that are not resolved yet. Finish or abort the "
 "merge with git, then commit here."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "此工程中仍有未解决的冲突。请先使用 Git 完成或中止合并, 然后在此处提交。"
 
 #: common/git/libgit_backend.cpp:489
 msgid "bisect"
@@ -14288,24 +14077,16 @@ msgid "Could not prepare the commit."
 msgstr "无法准备提交。"
 
 #: common/git/libgit_backend.cpp:592
-#, fuzzy
 msgid ""
 "The branch moved while this was running, so nothing was committed. Review "
 "the changes and try again."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "操作期间分支指向已发生变化, 因此未提交任何内容。请查看更改后重试。"
 
 #: common/git/libgit_backend.cpp:602
-#, fuzzy
 msgid ""
 "The staged files changed outside KiCad while this ran. Nothing was "
 "committed. Review the changes and try again."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "操作期间暂存的文件已在 KiCad 外部发生更改。未提交任何内容。请查看更改后重试。"
 
 #: common/git/libgit_backend.cpp:644 common/git/libgit_backend.cpp:657
 #: common/git/libgit_backend.cpp:818 common/git/libgit_backend.cpp:827
@@ -14326,14 +14107,10 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/git/libgit_backend.cpp:739
-#, fuzzy
 msgid ""
 "The commit was created, but the list of staged files was left alone, because "
 "another program kept changing it."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已创建提交。由于其他程序不断更改暂存文件列表, 未对该列表做任何修改。"
 
 #: common/git/libgit_backend.cpp:746
 msgid ""
@@ -14359,14 +14136,10 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/git/libgit_backend.cpp:905
-#, fuzzy
 msgid ""
 "The commit was amended, but the list of staged files was left alone, because "
 "another program kept changing it."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已修正提交。由于其他程序不断更改暂存文件列表, 未对该列表做任何修改。"
 
 #: common/git/libgit_backend.cpp:912
 msgid ""
@@ -14382,22 +14155,14 @@ msgid "Could not check whether the commit was already sent to a remote."
 msgstr "无法检查此次提交是否已发送到远程仓库。"
 
 #: common/git/libgit_backend.cpp:1128
-#, fuzzy
 msgid ""
 "The branch or its last commit changed while the push was waiting. Review the "
 "changes and try again."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "等待推送时, 分支或其最新提交已发生更改。请查看更改后重试。"
 
 #: common/git/libgit_backend.cpp:1178
-#, fuzzy
 msgid "The remote changed while the push was waiting. Review it and try again."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "等待推送时远程仓库已发生更改。请查看更改后重试。"
 
 #: common/git/libgit_backend.cpp:1205 common/git/libgit_backend.cpp:2184
 #: common/git/libgit_backend.cpp:2448 common/git/libgit_backend.cpp:2763
@@ -14464,12 +14229,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/git/libgit_backend.cpp:1703
-#, fuzzy
 msgid "Commit or stash your changes first."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "请先提交或贮藏你的更改。"
 
 #: common/git/libgit_backend.cpp:1705
 #, fuzzy, c-format
@@ -14496,36 +14257,32 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:2145 common/git/libgit_backend.cpp:2641
-#, fuzzy
 msgid ""
 "Could not read the status of the project files, so getting changes was "
 "stopped."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法读取工程文件的状态, 已停止获取更改。"
 
 #: common/git/libgit_backend.cpp:2152
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The incoming changes would run over changes that are not committed yet:%s\n"
 "\n"
 "Commit them first."
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"获取的更改将覆盖尚未提交的更改:%s\n"
 "\n"
-"DO NOT submit any content without human review."
+"请先提交这些更改。"
 
 #: common/git/libgit_backend.cpp:2161
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Getting changes would overwrite files that were never committed:%s\n"
 "\n"
 "Commit or discard them first."
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"获取更改将覆盖从未提交过的文件:%s\n"
 "\n"
-"DO NOT submit any content without human review."
+"请先提交或丢弃这些文件。"
 
 #: common/git/libgit_backend.cpp:2192 common/git/libgit_backend.cpp:2201
 #: common/git/libgit_backend.cpp:2378 common/git/libgit_backend.cpp:2490
@@ -14554,21 +14311,13 @@ msgid "Could not create the branch '%s'."
 msgstr "无法创建分支 '%s'。"
 
 #: common/git/libgit_backend.cpp:2249
-#, fuzzy
 msgid "Could not check out the remote branch, so nothing was changed."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法签出远程分支, 未做任何更改。"
 
 #: common/git/libgit_backend.cpp:2250
-#, fuzzy
 msgid ""
 "Could not check out the remote branch, and the project may be partly changed."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法签出远程分支, 工程可能已部分更改。"
 
 #: common/git/libgit_backend.cpp:2290
 #, fuzzy
@@ -14616,20 +14365,12 @@ msgid "Could not read the remote branch '%s'."
 msgstr "无法读取远程分支 '%s'。"
 
 #: common/git/libgit_backend.cpp:2584
-#, fuzzy
 msgid "Could not update the project files, so nothing was changed."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法更新工程文件, 未做任何更改。"
 
 #: common/git/libgit_backend.cpp:2585
-#, fuzzy
 msgid "Could not update the project files, and they may be partly changed."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法更新工程文件, 工程文件可能已部分更改。"
 
 #: common/git/libgit_backend.cpp:2600
 #, fuzzy
@@ -14662,13 +14403,9 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:2720
-#, fuzzy
 msgid ""
 "Could not undo the merge, so the project files may be left part way merged."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法撤销合并, 工程文件可能处于部分合并状态。"
 
 #: common/git/libgit_backend.cpp:2726
 #, fuzzy
@@ -14827,12 +14564,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/git/libgit_backend.cpp:3732 common/git/libgit_backend.cpp:4306
-#, fuzzy, c-format
+#, c-format
 msgid "Could not update the working files, so nothing was changed: %s"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法更新工作文件, 未做任何更改: %s"
 
 #: common/git/libgit_backend.cpp:3736 common/git/libgit_backend.cpp:4310
 #, fuzzy, c-format
@@ -14889,12 +14623,8 @@ msgid "Could not extract the conflicting file versions."
 msgstr "无法提取有冲突的文件版本。"
 
 #: common/git/libgit_backend.cpp:4137
-#, fuzzy
 msgid "The repository changed while resolving. Get changes again."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "解决冲突时仓库已发生更改。请重新获取更改。"
 
 #: common/git/libgit_backend.cpp:4155 common/git/libgit_backend.cpp:4199
 #, c-format
@@ -14902,20 +14632,14 @@ msgid "Could not mark '%s' as resolved."
 msgstr "无法将 '%s' 标记为已解决。"
 
 #: common/git/libgit_backend.cpp:4166
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the resolved file for '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法读取已解决冲突的文件 '%s'。"
 
 #: common/git/libgit_backend.cpp:4186
-#, fuzzy, c-format
+#, c-format
 msgid "Could not store the resolved file for '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法存储已解决冲突的文件 '%s'。"
 
 #: common/git/libgit_backend.cpp:4206
 msgid "Not every conflict was resolved."
@@ -14938,22 +14662,16 @@ msgid "Could not create merge commit: %s"
 msgstr "无法创建合并提交: %s"
 
 #: common/git/libgit_backend.cpp:4317
-#, fuzzy, c-format
+#, c-format
 msgid "Could not record the merge commit, so nothing was changed: %s"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法记录合并提交, 未做任何更改: %s"
 
 #: common/git/libgit_backend.cpp:4321
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Could not record the merge commit, and the working files may have been "
 "changed: %s"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法记录合并提交, 工作文件可能已发生更改: %s"
 
 #: common/git/project_git_utils.cpp:620
 msgid ""
@@ -16531,20 +16249,12 @@ msgid "Over-constrained tint"
 msgstr "过约束着色"
 
 #: common/layer_id.cpp:165
-#, fuzzy
 msgid "Router clearance shadow"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "布线器间距阴影"
 
 #: common/layer_id.cpp:166
-#, fuzzy
 msgid "Router collision marker"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "布线器碰撞标记"
 
 #: common/layer_id.cpp:167
 msgid "Items outside group opacity"
@@ -16844,7 +16554,7 @@ msgid ""
 "overwritten. Discard the changes and reopen this dialog to see the current "
 "file."
 msgstr ""
-"载入后, 磁盘上的库表 '%s' 已发生更改, 因此未覆盖该文件。请放弃当前更改并重新"
+"加载后, 磁盘上的库表 '%s' 已发生更改, 因此未覆盖该文件。请放弃当前更改并重新"
 "打开此对话框以查看最新内容。"
 
 #: common/libraries/library_table_parser.cpp:194
@@ -16901,16 +16611,14 @@ msgstr "将工程回滚到 %s 时的版本?"
 msgid ""
 "Your current files are backed up first so you can undo the restore. Files "
 "that are not part of this version are left untouched."
-msgstr ""
-"系统会先备份您当前的文件, 以便您可以撤销还原操作。不属于此版本的文件将保持不"
-"变。"
+msgstr "系统会先备份你当前的文件, 以便你撤销恢复操作。不属于此版本的文件将保持不变。"
 
 #: common/mdw/client/mdw_baseline_design.cpp:295
 #, c-format
 msgid ""
 "'%s' is not set up on this computer. Connect it, then open Release Design "
 "again"
-msgstr "此计算机尚未设置'%s'。请先连接它, 然后重新打开「发布设计」。"
+msgstr "此计算机尚未设置 '%s'。请先连接它, 然后重新打开「发布设计」。"
 
 #: common/mdw/client/mdw_baseline_design.cpp:301
 #, c-format
@@ -17049,12 +16757,8 @@ msgid "%s was checked in by %s."
 msgstr "%s 已由 %s 签入。"
 
 #: common/mdw/client/mdw_event_notice.cpp:67
-#, fuzzy
 msgid "Lifecycle changed"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "生命周期已更改"
 
 #: common/mdw/client/mdw_event_notice.cpp:68
 #, c-format
@@ -17065,7 +16769,7 @@ msgstr "%s 的生命周期状态已更改。"
 #: common/mdw/client/mdw_pending_changes.cpp:163
 #, c-format
 msgid "'%s' cannot be read. Fix or remove it first."
-msgstr "无法读取'%s'。请先修复或删除它。"
+msgstr "无法读取 '%s'。请先修复或删除它。"
 
 #: common/mdw/client/mdw_library_sources.cpp:160
 #, c-format
@@ -17080,7 +16784,7 @@ msgstr "'%s' 链接到一个不存在的文件。"
 #: common/mdw/client/mdw_library_sources.cpp:491
 #, c-format
 msgid "'%s' is being changed by another KiCad."
-msgstr "另一个 KiCad 实例正在更改'%s'。"
+msgstr "另一个 KiCad 实例正在更改 '%s'。"
 
 #: common/mdw/client/mdw_library_sources.cpp:509
 msgid "Choose a backend and enter a location."
@@ -17109,7 +16813,7 @@ msgstr "'%s' 是 %s, 而不是库文件。"
 #: common/mdw/client/mdw_library_sources.cpp:1074
 #, c-format
 msgid "'%s' changed while its copy was being written."
-msgstr "'%s'在写入其副本时发生了更改。"
+msgstr "'%s' 在写入其副本时发生了更改。"
 
 #: common/mdw/client/mdw_library_sources.cpp:1163
 #, c-format
@@ -17163,7 +16867,7 @@ msgstr "工作区后端返回了无效的列表。"
 #: common/mdw/client/mdw_paged_read.cpp:129
 #: common/mdw/mdw_workspace_service.cpp:68
 msgid "The list is too long to load in full."
-msgstr "列表过长, 无法完整载入。"
+msgstr "列表过长, 无法完整加载。"
 
 #: common/mdw/client/mdw_project_ref.cpp:109
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:351
@@ -17174,7 +16878,7 @@ msgstr "此工程未关联到工作区项目。"
 msgid ""
 "The design has unsaved changes, so it is not committed yet. Save it, then "
 "commit and push it."
-msgstr ""
+msgstr "设计中有未保存的更改, 因此尚未提交。请先保存设计, 然后提交并推送。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:36
 msgid ""
@@ -17196,14 +16900,10 @@ msgid "The design is not checked in yet. Check it in before releasing."
 msgstr "设计尚未签入。请先签入再发布。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:62
-#, fuzzy
 msgid ""
 "The design has changes that are not committed yet. Commit and push them "
 "before releasing."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "设计中有尚未提交的更改。请先提交并推送这些更改再发布。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:64
 msgid ""
@@ -17244,9 +16944,9 @@ msgid "Editing claim unknown"
 msgstr "编辑选项"
 
 #: common/mdw/mdw_claim_text.cpp:55
-#, fuzzy, c-format
+#, c-format
 msgid "Being edited by %s since %s"
-msgstr "断开连接的 %s 引脚 %s。"
+msgstr "%s 从 %s 开始编辑至今"
 
 #: common/mdw/mdw_claim_text.cpp:60
 #, c-format
@@ -17330,7 +17030,7 @@ msgstr "%s 已将 %s 标记为正在编辑。共享这些更改时可能需要�
 #: common/mdw/mdw_claim_text.cpp:141
 #, c-format
 msgid "Your check out of %s is no longer held."
-msgstr "你对 %s 的检出锁已不再保留。"
+msgstr "你对 %s 的签出已解除。"
 
 #: common/mdw/mdw_claim_text.cpp:143
 #, c-format
@@ -17370,12 +17070,8 @@ msgid "Stop Editing"
 msgstr "停止编辑"
 
 #: common/mdw/mdw_claim_text.cpp:172
-#, fuzzy
 msgid "Undo Check Out"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "撤销签出"
 
 #: common/mdw/mdw_claim_text.cpp:178
 #, c-format
@@ -17402,7 +17098,7 @@ msgstr "解除 %s 的锁定..."
 msgid ""
 "Break the lock %s holds? Changes %s has not checked in will have to be "
 "merged."
-msgstr ""
+msgstr "是否解除 %s 持有的锁? 届时需要合并 %s 尚未签入的更改。"
 
 #: common/mdw/mdw_framework.cpp:106
 #, c-format
@@ -17429,12 +17125,8 @@ msgid "'%s' already exists. Move it aside to set up '%s'."
 msgstr "'%s' 已存在。请先将其移至其他位置, 再设置 '%s'。"
 
 #: common/mdw/mdw_setup.cpp:923
-#, fuzzy
 msgid "The library copy changed. List its changes again."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "库副本已发生更改。请重新列出其中的更改。"
 
 #: common/mdw/mdw_setup.cpp:1048 common/mdw/mdw_setup.cpp:2594
 msgid "The library copy is being updated."
@@ -17460,12 +17152,8 @@ msgid "The library could not be saved in the current file format."
 msgstr "无法以当前文件格式保存库。"
 
 #: common/mdw/mdw_setup.cpp:2464
-#, fuzzy
 msgid "The library changed while it was being upgraded."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "库在升级期间发生了更改。"
 
 #: common/mdw/mdw_setup.cpp:2475
 #, c-format
@@ -17481,7 +17169,7 @@ msgstr "升级时已添加 '%s'。"
 msgid ""
 "Saving in the current file format would change a symbol, so the library was "
 "not upgraded."
-msgstr ""
+msgstr "以当前文件格式保存会导致符号发生更改, 因此未升级库。"
 
 #: common/mdw/mdw_setup.cpp:2581
 #, c-format
@@ -17491,13 +17179,13 @@ msgstr "'%s' 使用的不是当前文件格式。"
 #: common/mdw/mdw_setup.cpp:2602
 #, c-format
 msgid "'%s' changed while it was being upgraded."
-msgstr ""
+msgstr "升级期间 '%s' 已发生更改。"
 
 #: common/mdw/mdw_setup.cpp:2630
 msgid ""
 "Check in or undo the changes to this library first, so that the upgrade "
 "changes only its format."
-msgstr ""
+msgstr "请先签入或撤销对此库所做的更改, 以便升级时仅更改库的格式。"
 
 #: common/mdw/mdw_setup.cpp:2719
 msgid "The upgrade was not checked in."
@@ -17552,21 +17240,16 @@ msgid "That lifecycle transition is not allowed."
 msgstr "不允许进行此生命周期状态转换。"
 
 #: common/mdw/mdw_types.cpp:332
-#, fuzzy
 msgid "There are no changes to check in."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "没有可签入的更改。"
 
 #: common/mdw/mdw_types.cpp:333
 msgid "The operation was cancelled."
 msgstr "操作已取消。"
 
 #: common/mdw/mdw_types.cpp:334
-#, fuzzy
 msgid "The workspace rejected a value as invalid."
-msgstr "原理图工程设置无效。"
+msgstr "工作区拒绝了一个无效值。"
 
 #: common/mdw/mdw_types.cpp:335
 msgid "The workspace backend is not available."
@@ -18630,14 +18313,12 @@ msgid "Throw away changes"
 msgstr "放弃变更"
 
 #: common/tool/actions.cpp:127
-#, fuzzy
 msgid "Check In Team Library Changes..."
-msgstr "正在检查走线角度..."
+msgstr "签入团队库更改..."
 
 #: common/tool/actions.cpp:128
-#, fuzzy
 msgid "Check in the selected local changes to this team library"
-msgstr "从库中移除所选符号"
+msgstr "将所选本地更改签入此团队库"
 
 #: common/tool/actions.cpp:134
 msgid "Bring the team library's local copy up to date with its source"
@@ -20168,22 +19849,22 @@ msgstr "评审已针对其他修订版 (%s) 获得核准。当前修订版没有
 #: common/widgets/mdw_change_orders.cpp:289
 #, c-format
 msgid "Review: Approved (%s)."
-msgstr "评审: 已核准 (%s) 。"
+msgstr "评审: 已核准 (%s)。"
 
 #: common/widgets/mdw_change_orders.cpp:290
 #, c-format
 msgid "Review: Approved by %s (%s)."
-msgstr "评审: 由 %s 核准 (%s) 。"
+msgstr "评审: 由 %s 核准 (%s)。"
 
 #: common/widgets/mdw_change_orders.cpp:295
 #, c-format
 msgid "Review: Changes requested (%s)."
-msgstr "评审: 要求修改 (%s) 。"
+msgstr "评审: 要求修改 (%s)。"
 
 #: common/widgets/mdw_change_orders.cpp:296
 #, c-format
 msgid "Review: Changes requested by %s (%s)."
-msgstr "评审: 由 %s 要求修改 (%s) 。"
+msgstr "评审: 由 %s 要求修改 (%s)。"
 
 #: common/widgets/mdw_change_orders.cpp:301
 #, c-format
@@ -20210,12 +19891,8 @@ msgid "Affects"
 msgstr "影响"
 
 #: common/widgets/mdw_change_orders.cpp:347
-#, fuzzy
 msgid "Approved"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已核准"
 
 #: common/widgets/mdw_change_orders.cpp:348
 #, fuzzy
@@ -20234,9 +19911,8 @@ msgid "Withdrawn"
 msgstr "已撤回"
 
 #: common/widgets/mdw_change_orders.cpp:355
-#, fuzzy
 msgid "(required)"
-msgstr "* 为必填项"
+msgstr "(必填)"
 
 #: common/widgets/mdw_editing.cpp:133
 #, c-format
@@ -20294,7 +19970,7 @@ msgstr "在签入团队库之前, 保存到 %s 的更改仅保留在此计算机
 
 #: common/widgets/mdw_member_index.cpp:280
 msgid "Its library is not loaded yet"
-msgstr "尚未载入其所在的库"
+msgstr "尚未加载其所在的库"
 
 #: common/widgets/mdw_member_index.cpp:289
 #: common/widgets/mdw_part_state.cpp:200
@@ -20357,12 +20033,9 @@ msgid "It is not released (%s)."
 msgstr "尚未发布 (%s)。"
 
 #: common/widgets/mdw_part_controller.cpp:191
-#, fuzzy, c-format
+#, c-format
 msgid "%s has unsaved changes. Releasing saves them first."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "%s 有未保存的更改。发布时会先保存这些更改。"
 
 #: common/widgets/mdw_part_controller.cpp:198
 #, c-format
@@ -20423,7 +20096,7 @@ msgstr "无法读取 %s 的状态: %s"
 #: common/widgets/mdw_part_controller.cpp:1030
 #, c-format
 msgid "Release %s to load the version you chose for it."
-msgstr "请发布 %s 以载入为其选择的版本。"
+msgstr "请发布 %s 以加载为其选择的版本。"
 
 #: common/widgets/mdw_part_controller.cpp:1063
 #, c-format
@@ -20470,7 +20143,7 @@ msgstr "放弃对自定义规则的更改?"
 
 #: common/widgets/mdw_part_controller.cpp:1239
 msgid "Changes you saved since the release are discarded too."
-msgstr ""
+msgstr "此操作还会放弃你自发布以来保存的更改。"
 
 #: common/widgets/mdw_part_controller.cpp:1263
 #, fuzzy, c-format
@@ -20534,18 +20207,17 @@ msgstr "已解除 %1$s 对 %2$s 的锁定。"
 #: common/widgets/mdw_part_controller.cpp:1457
 #, c-format
 msgid "Why is %s moving to %s?"
-msgstr ""
+msgstr "为什么要将 %s 移至 %s?"
 
 #: common/widgets/mdw_part_controller.cpp:1458
 #: common/widgets/mdw_part_controller.cpp:1507
-#, fuzzy
 msgid "Change State"
-msgstr "修改图纸"
+msgstr "更改状态"
 
 #: common/widgets/mdw_part_controller.cpp:1479
 #, c-format
 msgid "%s cannot change state now."
-msgstr ""
+msgstr "目前无法更改 %s 的状态。"
 
 #: common/widgets/mdw_part_controller.cpp:1507
 #, c-format
@@ -20553,12 +20225,9 @@ msgid "Move %s to:"
 msgstr "将 %s 移至:"
 
 #: common/widgets/mdw_part_controller.cpp:1532
-#, fuzzy, c-format
+#, c-format
 msgid "Could not change the state of %s: %s"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法更改 %s 的状态: %s"
 
 #: common/widgets/mdw_part_controller.cpp:1566
 #, c-format
@@ -20645,12 +20314,12 @@ msgstr "%s 正在编辑"
 
 #: common/widgets/mdw_part_state.cpp:213
 msgid "release awaiting approval"
-msgstr ""
+msgstr "发布正在等待核准"
 
 #: common/widgets/mdw_part_state.cpp:214
 #, c-format
 msgid "release awaiting approval in %s"
-msgstr ""
+msgstr "发布正在 %s 中等待核准"
 
 #: common/widgets/mdw_part_state.cpp:219
 #, c-format
@@ -20717,7 +20386,7 @@ msgid ""
 "\n"
 "Save the local changes anyway?"
 msgstr ""
-"\"%s\" 在设计工作区中的状态为%s, 可能不接受编辑。\n"
+"\"%s\" 在设计工作区中的状态为 %s, 可能不接受编辑。\n"
 "\n"
 "仍要保存本地更改吗?"
 
@@ -20730,9 +20399,8 @@ msgid "status unknown"
 msgstr "状态未知"
 
 #: common/widgets/mdw_status_pill.cpp:119
-#, fuzzy
 msgid "Checking"
-msgstr "正在检查 %s。"
+msgstr "正在检查"
 
 #: common/widgets/mdw_status_pill.cpp:323
 msgid "Show in Version Control"
@@ -20863,16 +20531,15 @@ msgstr "解除绑定"
 
 #: common/widgets/mdw_workspace_strip.cpp:558
 msgid "Save your changes before adding the project to the workspace."
-msgstr "请先保存更改，然后再将工程添加到工作区。"
+msgstr "请先保存更改, 然后再将工程添加到工作区。"
 
 #: common/widgets/mdw_workspace_strip.cpp:579
 msgid "Every design file of this project is already in the workspace."
 msgstr "此工程的所有设计文件都已在工作区中。"
 
 #: common/widgets/mdw_workspace_strip.cpp:600
-#, fuzzy
 msgid "Added from KiCad"
-msgstr "不在电路板中绘制"
+msgstr "从 KiCad 添加"
 
 #: common/widgets/mdw_workspace_strip.cpp:607
 msgid "The workspace already holds every design file of this project."
@@ -20886,7 +20553,7 @@ msgstr[0] ""
 
 #: common/widgets/mdw_workspace_strip.cpp:677
 msgid "Save your changes before checking out the design."
-msgstr ""
+msgstr "请先保存你的更改, 然后再签出设计。"
 
 #: common/widgets/mdw_workspace_strip.cpp:695
 msgid "The workspace binding names no design."
@@ -20911,6 +20578,9 @@ msgid ""
 "\n"
 "%s"
 msgstr ""
+"是否将这些文件签出到 %s?\n"
+"\n"
+"%s"
 
 #: common/widgets/mdw_workspace_strip.cpp:803
 msgid "A file is already there."
@@ -23238,7 +22908,7 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1171
 msgid "Data source changed; click Test Connection to apply it."
-msgstr "数据源已更改; 请点击测试连接以应用更改。"
+msgstr "数据源已更改; 请单击「测试连接」以应用更改。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1199
 msgid "Connection attempt stopped."
@@ -27212,8 +26882,8 @@ msgid ""
 "transient is being stepped over.  Defaults to whichever is smaller: the "
 "output time step, or 1/50 of the simulated time span."
 msgstr ""
-"求解器内部时间步长的上限。如果求解器跳过了快速瞬态过程, 请减小此值。默认取输"
-"出时间步长与1/50的仿真时长二者中的较小值。"
+"求解器内部时间步长的上限。如果求解器跳过了快速瞬态过程, 请减小此值。默认值为"
+"输出时间步长与仿真时长的 1/50 中较小的一个。"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:310
 msgid "(optional; default: smaller of output step and 1/50 of time span)"
@@ -28045,7 +27715,7 @@ msgstr "显示引脚名称"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:206
 msgid "Local power"
-msgstr "局部电源"
+msgstr "局部电源符号"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:243
 msgid ""
@@ -29762,7 +29432,7 @@ msgstr "不在设计中"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:341
 msgid "Loading the workspace BOM..."
-msgstr "正在载入工作区 BOM..."
+msgstr "正在加载工作区 BOM..."
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:346
 #, c-format
@@ -29781,7 +29451,7 @@ msgstr "没有权限查看 %s 中的 BOM。"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:382
 msgid "Could not load the workspace BOM."
-msgstr "无法载入工作区 BOM。"
+msgstr "无法加载工作区 BOM。"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:388
 #, c-format
@@ -29825,7 +29495,7 @@ msgstr "%2$d 个位号中有 %1$d 处差异"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:506
 msgid "Could not load reviews."
-msgstr "无法载入评审。"
+msgstr "无法加载评审。"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:509
 msgid "Too many reviews to summarize here."
@@ -30109,12 +29779,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2160
-#, fuzzy
 msgid "Unresolved custom body styles"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "未解析的自定义图形样式"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2161
 msgid "The selected drawing cannot be preserved without its library symbol."
@@ -30301,12 +29967,8 @@ msgid "Rule area flags"
 msgstr "规则域标志"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2220
-#, fuzzy
 msgid "DNP and exclusion flags on rule areas are removed."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将移除规则域上的 DNP 标志和排除标志。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2222
 #, fuzzy
@@ -30405,12 +30067,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2353
-#, fuzzy
 msgid "Unrepresentable rule area variants"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法表示的规则域变体"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2354
 #, fuzzy
@@ -30485,12 +30143,8 @@ msgstr ""
 "次保存时写回工程文件。"
 
 #: eeschema/eeschema_config.cpp:207
-#, fuzzy
 msgid "Top-Level Sheets Changed on Disk"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "磁盘上的顶层图纸已更改"
 
 #: eeschema/eeschema_config.cpp:213
 msgid ""
@@ -30521,7 +30175,7 @@ msgstr "原理图 '%s' 的根图纸实例路径格式错误。"
 #: eeschema/eeschema_helpers.cpp:192
 #, c-format
 msgid "Schematic '%s' is a hierarchical subsheet; load its root schematic."
-msgstr "原理图 '%s' 是层次子图纸; 请载入其根原理图。"
+msgstr "原理图 '%s' 是层次子图纸; 请加载其根原理图。"
 
 #: eeschema/eeschema_helpers.cpp:267 eeschema/files-io.cpp:468
 #: eeschema/picksymbol.cpp:135
@@ -30653,12 +30307,12 @@ msgid ""
 "Error loading symbol library '%s'.\n"
 "%s"
 msgstr ""
-"载入符号库 '%s' 时出错。\n"
+"加载符号库 '%s' 时出错。\n"
 "%s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1312 pcbnew/pcbnew_jobs_handler.cpp:3899
 msgid "Cannot export: the library uses features the target cannot represent.\n"
-msgstr "无法导出: 库使用了目标版本无法表示的功能。\n"
+msgstr "无法导出: 库使用了目标版本无法表示的特性。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1319
 #: eeschema/eeschema_jobs_handler.cpp:1857
@@ -30765,7 +30419,7 @@ msgstr "无法创建原理图输出文件夹。\n"
 #: eeschema/eeschema_jobs_handler.cpp:1810
 #, c-format
 msgid "Cannot export: symbol library '%s' uses a feature %s cannot open.\n"
-msgstr "无法导出: 符号库 '%s' 使用了 %s 无法打开的功能。\n"
+msgstr "无法导出: 符号库 '%s' 使用了 %s 无法打开的特性。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1824
 #, c-format
@@ -30783,7 +30437,7 @@ msgstr "库降级时不适用变体。\n"
 #: eeschema/eeschema_jobs_handler.cpp:1850 pcbnew/pcbnew_jobs_handler.cpp:3820
 msgid ""
 "Cannot export: the libraries use features the target cannot represent.\n"
-msgstr "无法导出: 这些库使用了目标版本无法表示的功能。\n"
+msgstr "无法导出: 这些库使用了目标版本无法表示的特性。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1901
 msgid "Could not establish a project for the schematic\n"
@@ -30801,7 +30455,7 @@ msgid ""
 "Cannot export: the schematic did not load completely.\n"
 "%s"
 msgstr ""
-"无法导出: 原理图未完整载入。\n"
+"无法导出: 原理图未完整加载。\n"
 "%s"
 
 #: eeschema/eeschema_jobs_handler.cpp:2045
@@ -31387,12 +31041,8 @@ msgid "Checking field names..."
 msgstr "正在检查字段名称..."
 
 #: eeschema/erc/erc.cpp:3807
-#, fuzzy
 msgid "Checking for empty power symbol values..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "正在检查值为空的电源符号..."
 
 #: eeschema/erc/erc.cpp:3815
 msgid "Checking for empty label names..."
@@ -31994,22 +31644,16 @@ msgid "Error copying symbol library '%s'."
 msgstr "复制符号库 '%s' 时出错。"
 
 #: eeschema/import_net_map.cpp:65
-#, fuzzy, c-format
+#, c-format
 msgid "Ambiguous imported net name '%s'; board net rename omitted."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "导入的网络名称 '%s' 存在歧义; 已跳过电路板网络重命名。"
 
 #: eeschema/import_net_map.cpp:81
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Imported net name '%s' is claimed by more than one source net; board net "
 "rename omitted."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "多个源网络使用了导入的网络名称 '%s'; 已跳过电路板网络重命名。"
 
 #: eeschema/lib_symbol.cpp:815 eeschema/sch_symbol.cpp:1424
 #, c-format
@@ -32445,12 +32089,8 @@ msgid "Failed to export schematic: %s"
 msgstr "导出原理图失败: %s"
 
 #: eeschema/netlist_exporters/netlist_exporter_base.cpp:98
-#, fuzzy
 msgid "Connectivity changed while preparing the netlist."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "准备网表时连接关系已发生更改。"
 
 #: eeschema/netlist_exporters/netlist_exporter_base.cpp:103
 #: eeschema/netlist_exporters/netlist_exporter_base.cpp:120
@@ -33272,20 +32912,12 @@ msgstr ""
 "二进制文件的十六进制数据大小无效。预期字符数: %d, 十六进制字符串长度: %d"
 
 #: eeschema/sch_io/altium/altium_parser_sch.cpp:140
-#, fuzzy
 msgid "Storage stream was not parsed correctly"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "未能正确解析 Storage 流"
 
 #: eeschema/sch_io/altium/altium_parser_sch.cpp:152
-#, fuzzy
 msgid "Additional stream was not parsed correctly"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "未能正确解析 Additional 流"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1705
 #, c-format
@@ -33486,7 +33118,7 @@ msgstr "符号 %s 中的引脚编号与元件 %s 中定义的引脚编号不一�
 msgid ""
 "The CADSTAR design contains variants are not currently supported.  Only the "
 "master variant ('%s') was loaded."
-msgstr "目前不支持此 CADSTAR 设计中的变体。仅载入主变体 ('%s')。"
+msgstr "目前不支持此 CADSTAR 设计中的变体。仅加载主变体 ('%s')。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:400
 msgid ""
@@ -33747,7 +33379,7 @@ msgstr ""
 #: eeschema/sch_io/database/sch_io_database.cpp:539
 #: eeschema/sch_io/database/sch_io_database.cpp:552
 msgid "Database library load cancelled"
-msgstr "已取消载入数据库库"
+msgstr "已取消加载数据库库"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:542
 #: eeschema/sch_io/database/sch_io_database.cpp:1132
@@ -33770,7 +33402,7 @@ msgstr "无法加载数据库库: 设置文件 %s 丢失或无效"
 #: eeschema/sch_io/database/sch_io_database.cpp:997
 #, c-format
 msgid "Could not load database library: %s"
-msgstr "无法载入数据库库: %s"
+msgstr "无法加载数据库库: %s"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1005
 msgid "connection string"
@@ -34208,7 +33840,7 @@ msgstr "元件 '%1$s': 第 %2$d 个单元在 '%4$s' 中的项目 '%3$s' 不是�
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:246
 #, c-format
 msgid "Component '%s': gate %d symbol '%s' could not be loaded from '%s' (%s)."
-msgstr "元件 '%1$s': 无法从 '%4$s' 载入第 %2$d 个单元的符号 '%3$s' (%5$s)。"
+msgstr "元件 '%1$s': 无法从 '%4$s' 加载第 %2$d 个单元的符号 '%3$s' (%5$s)。"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:297
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.cpp:142
@@ -34495,7 +34127,7 @@ msgstr "在手动修复这些错误之前, 无法保存该库。"
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp:157
 #, c-format
 msgid "Loading symbol library '%s' was cancelled."
-msgstr "已取消载入符号库 '%s'。"
+msgstr "已取消加载符号库 '%s'。"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp:222
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:365
@@ -34841,12 +34473,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3255
-#, fuzzy, c-format
+#, c-format
 msgid "OrCAD source net '%s' remains disconnected after local repair:%s"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "OrCAD 源网络 '%s' 经局部修复后仍未连通:%s"
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3367
 #, c-format
@@ -34986,7 +34615,7 @@ msgstr "该文件不包含 OrCAD Capture 设计的 'Library' stream。"
 msgid ""
 "The design has no 'Cache' stream; placeholder symbols will be synthesized "
 "for all parts."
-msgstr "该设计没有 'Cache' stream; 将为所有元件生成占位符符号。"
+msgstr "该设计没有 'Cache' 流; 将为所有元件生成占位符符号。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:564
 #, c-format
@@ -34997,7 +34626,7 @@ msgstr "无法解析封装流 '%s': %s"
 msgid ""
 "The file does not contain a 'Views' storage; it is not a supported OrCAD "
 "Capture design."
-msgstr "该文件不包含 'Views' storage, 因此不是受支持的 OrCAD Capture 设计。"
+msgstr "该文件不包含 'Views' 存储区, 因此不是受支持的 OrCAD Capture 设计。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:617
 #, c-format
@@ -37615,7 +37244,7 @@ msgstr "波特率对于上升/下降缘可能过高"
 #: eeschema/sim/legacy_workbook.cpp:116
 #, c-format
 msgid "Error loading workbook: line %d: %s."
-msgstr "工作簿载入错误: 行 %d: %s。"
+msgstr "工作簿加载错误: 行 %d: %s。"
 
 #: eeschema/sim/legacy_workbook.cpp:131
 msgid "expecting version"
@@ -38652,7 +38281,7 @@ msgstr "库变更未保存"
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1167
 #, c-format
 msgid "Editing %s from schematic.  Saving will update the schematic only."
-msgstr "正在编辑来自项目原理图的符号 %s, 保存时将仅更新原理图。"
+msgstr "正在编辑原理图中的符号 %s, 保存时仅更新原理图。"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1171
 #, c-format
@@ -39091,14 +38720,11 @@ msgid "Imported symbol '%s' from '%s' was renamed to '%s' in the import cache."
 msgstr "从 '%2$s' 导入的符号 '%1$s' 已在导入缓存中重命名为 '%3$s'。"
 
 #: eeschema/symbol_import_reconciler.cpp:449
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "A symbol library named '%s' is already registered; leaving imported symbols "
 "unresolved."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已注册名为 '%s' 的符号库; 导入的符号仍未解析。"
 
 #: eeschema/symbol_import_reconciler.cpp:460
 #, fuzzy
@@ -39114,12 +38740,9 @@ msgid "Error writing imported symbol cache '%s': %s"
 msgstr "写入导入的符号缓存 '%s' 时出错: %s"
 
 #: eeschema/symbol_import_reconciler.cpp:531
-#, fuzzy, c-format
+#, c-format
 msgid "A library already exists at '%s'; leaving imported symbols unresolved."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "'%s' 处已存在库; 导入的符号仍未解析。"
 
 #: eeschema/symbol_import_reconciler.cpp:541
 #, c-format
@@ -39131,13 +38754,9 @@ msgid "Cannot register imported symbol cache: no project library table."
 msgstr "无法注册导入的符号缓存: 缺少工程库表。"
 
 #: eeschema/symbol_import_reconciler.cpp:588
-#, fuzzy
 msgid ""
 "Error saving project symbol library table; imported symbols left unresolved."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "保存工程符号库表时出错; 导入的符号仍未解析。"
 
 #: eeschema/symbol_import_reconciler.cpp:643
 #, fuzzy, c-format
@@ -39182,7 +38801,7 @@ msgstr "更新库缓冲区时出错。"
 #: eeschema/symbol_library_manager.cpp:1396
 #, c-format
 msgid "Error loading library '%s'."
-msgstr "载入库 '%s' 时出错。"
+msgstr "加载库 '%s' 时出错。"
 
 #: eeschema/symbol_library_manager.cpp:1701
 #: eeschema/tools/sch_editor_control.cpp:768
@@ -39426,12 +39045,9 @@ msgid "Change %s 'Exclude from bill of materials' from '%s' to '%s'."
 msgstr "将 %s 的「从物料清单中移除」特性由「%s」更改为「%s」。"
 
 #: eeschema/tools/backannotate.cpp:1072
-#, fuzzy, c-format
+#, c-format
 msgid "Change %s 'Exclude from simulation' from '%s' to '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将 %s 的「不参与电路仿真」特性由「%s」更改为「%s」。"
 
 #: eeschema/tools/backannotate.cpp:1086
 #, c-format
@@ -39709,11 +39325,10 @@ msgid "Upgrade Team Library Format..."
 msgstr "升级团队库格式..."
 
 #: eeschema/tools/sch_actions.cpp:223
-#, fuzzy
 msgid ""
 "Save the team library in the current file format and check that in for the "
 "team"
-msgstr "将 %d 个旧格式库另存为当前 KiCad 版本格式并替换表中的旧条目?"
+msgstr "以当前文件格式保存团队库并为团队签入此次更改"
 
 #: eeschema/tools/sch_actions.cpp:230
 msgid "New Symbol..."
@@ -41967,12 +41582,8 @@ msgid "No local history snapshots for this project."
 msgstr "此工程没有本地历史记录快照。"
 
 #: eeschema/tools/sch_inspection_tool.cpp:860
-#, fuzzy
 msgid "No local history snapshots change this schematic."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "本地历史记录中没有涉及此原理图更改的快照。"
 
 #: eeschema/tools/sch_inspection_tool.cpp:1052
 #: eeschema/tools/sch_inspection_tool.cpp:1204
@@ -42187,14 +41798,10 @@ msgstr "请先选择库。"
 #: eeschema/tools/symbol_editor_control.cpp:930
 #: kicad/tools/kicad_manager_control.cpp:732
 #: pcbnew/tools/footprint_editor_control.cpp:669
-#, fuzzy
 msgid ""
 "A library editor has unsaved changes. The export uses the last saved library "
 "files. Continue?"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "库编辑器中有未保存的更改。导出时将使用上次保存的库文件。是否继续?"
 
 #: eeschema/tools/symbol_editor_control.cpp:977
 #: pcbnew/tools/footprint_editor_control.cpp:721
@@ -44605,7 +44212,7 @@ msgstr "目标版本名称或 ID, 例如 \"KiCad 10.0\" 或 \"10.0\"。默认为
 #: kicad/cli/command_sch_downgrade.cpp:49
 #: kicad/cli/command_sym_downgrade.cpp:47
 msgid "Export even if some features must be dropped or approximated"
-msgstr "即使必须舍弃某些功能或对其作近似处理也要导出"
+msgstr "即使必须舍弃某些特性或对其作近似处理也要导出"
 
 #: kicad/cli/command_fp_downgrade.cpp:51 kicad/cli/command_pcb_downgrade.cpp:53
 #: kicad/cli/command_project_downgrade.cpp:62
@@ -44963,20 +44570,12 @@ msgid ""
 msgstr "共同祖先文件 (.kicad_pcb, .kicad_sch, .kicad_sym 或 .kicad_mod)"
 
 #: kicad/cli/command_mergetool.cpp:95
-#, fuzzy
 msgid "'Ours' file"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "「我方版本」文件"
 
 #: kicad/cli/command_mergetool.cpp:99
-#, fuzzy
 msgid "'Theirs' file"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "「对方版本」文件"
 
 #: kicad/cli/command_mergetool.cpp:104
 msgid "Output path; extension picks the document type"
@@ -46027,7 +45626,7 @@ msgstr "强制重新保存电路板文件, 忽略版本控制"
 
 #: kicad/cli/command_project_downgrade.cpp:49
 msgid "Export a copy of the whole project readable by an older KiCad version"
-msgstr "导出整个工程的副本, 供较旧版本的 KiCad 读取"
+msgstr "导出整个工程的副本, 供旧版 KiCad 读取"
 
 #: kicad/cli/command_project_downgrade.cpp:72
 msgid "Also write the compatibility report as JSON to this file"
@@ -46040,7 +45639,7 @@ msgstr "工程文件不存在或无法访问\n"
 #: kicad/cli/command_project_downgrade.cpp:129
 #: kicad/cli/command_sch_downgrade.cpp:96
 msgid "An output folder is required. Use --output.\n"
-msgstr "需要指定输出文件夹。请使用 --output。\n"
+msgstr "需要指定输出文件夹。请使用参数 --output。\n"
 
 #: kicad/cli/command_project_downgrade.cpp:162
 msgid "The report file must differ from the source project files.\n"
@@ -46058,7 +45657,7 @@ msgstr "无法导出: 工程使用了目标版本无法表示的特性。\n"
 #: kicad/cli/command_project_downgrade.cpp:240
 #, c-format
 msgid "Exported to '%s'\n"
-msgstr "已导出 '%s'。\n"
+msgstr "已导出到 '%s'。\n"
 
 #: kicad/cli/command_sch.h:31
 msgid "Schematics"
@@ -46081,8 +45680,8 @@ msgid ""
 "Export a copy of the schematic readable by an older KiCad version. A new --"
 "output folder is required except for --dry-run."
 msgstr ""
-"导出可由旧版 KiCad 读取的原理图副本。除 --dry-run 外, 都指定一个新的 --"
-"output 文件夹。"
+"导出可由旧版 KiCad 读取的原理图副本。除非使用参数 --dry-run, 否则必须使用参"
+"数 --output 指定新的输出文件夹。"
 
 #: kicad/cli/command_sch_downgrade.cpp:68
 msgid ""
@@ -46304,14 +45903,10 @@ msgid "Archive file:"
 msgstr "打包文件:"
 
 #: kicad/dialogs/dialog_archive_job_settings_base.cpp:29
-#, fuzzy
 msgid ""
 "Text variables such as ${PROJECTNAME} are expanded. A relative path is "
 "resolved against the working directory."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将展开 ${PROJECTNAME} 等文本变量。相对路径将以工作目录为基准进行解析。"
 
 #: kicad/dialogs/dialog_archive_job_settings_base.cpp:40
 #, fuzzy
@@ -47117,9 +46712,8 @@ msgid "The workspace backend keeps stopping. Choose Restart to try again."
 msgstr "工作区后端持续停止。选择「重新启动」以重试。"
 
 #: kicad/kicad_manager_frame.cpp:864
-#, fuzzy
 msgid "Jobset changes are unsaved"
-msgstr "封装变更未保存"
+msgstr "作业集的更改尚未保存"
 
 #: kicad/kicad_manager_frame.cpp:1113
 msgid "Error opening jobs file"
@@ -48228,7 +47822,7 @@ msgstr "停止忽略此文件"
 
 #: kicad/project_tree_pane.cpp:2539
 msgid "Stop Ignoring Selected Items"
-msgstr "停止忽略选中项目"
+msgstr "停止忽略所选项目"
 
 #: kicad/project_tree_pane.cpp:2540
 msgid "Take the rule naming these out of the project's ignored files"
@@ -48249,7 +47843,7 @@ msgstr "忽略此文件夹"
 
 #: kicad/project_tree_pane.cpp:2554
 msgid "Ignore Selected Items"
-msgstr "忽略选中项目"
+msgstr "忽略所选项目"
 
 #: kicad/project_tree_pane.cpp:2555
 msgid "Leave these out of version control"
@@ -48777,7 +48371,7 @@ msgstr "图像 PPI"
 #: pagelayout_editor/pl_properties.cpp:243
 msgid ""
 "Text supports ${keyword} variables. Click the button to edit multiple lines."
-msgstr "文本支持 ${keyword} 变量。点击按钮可编辑多行。"
+msgstr "文本支持 ${keyword} 变量。单击按钮可编辑多行。"
 
 #: pagelayout_editor/pl_properties.cpp:263
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:240
@@ -51865,7 +51459,7 @@ msgstr "无法读取网表: %s"
 #: pcbnew/api/api_pcb_annotation.cpp:130
 #, c-format
 msgid "Footprints could not be loaded: %s"
-msgstr "无法载入封装: %s"
+msgstr "无法加载封装: %s"
 
 #: pcbnew/api/headless_pcb_context.cpp:215 pcbnew/netlist_reader/netlist.cpp:61
 #, c-format
@@ -53395,7 +52989,7 @@ msgstr "添加规则"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:489
 msgid "Save the form back to the selected rule."
-msgstr "将表单内容写回选中的规则。"
+msgstr "将表单内容写回所选规则。"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:490
 msgid "Check the form and add it to the list of rules above."
@@ -53506,7 +53100,7 @@ msgid ""
 "Move the selected rule one place later. Rules are read from top to bottom "
 "and the last one that matches decides the value, so a rule lower down wins."
 msgstr ""
-"将选定规则下移一位。规则按从上到下的顺序读取, 最后一条匹配的规则决定取值, 因"
+"将所选规则下移一位。规则按从上到下的顺序读取, 最后一条匹配的规则决定取值, 因"
 "此位置靠后的规则优先。"
 
 #: pcbnew/dialogs/constraint_rules_list_base.cpp:40
@@ -55268,7 +54862,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:65
 msgid "Selected group"
-msgstr "选中的分组"
+msgstr "所选分组"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:73
 msgid "Mark:"
@@ -55439,9 +55033,9 @@ msgstr ""
 "并希望将其移除; 或者用户对库的封装进行了变更, 并希望将其传递回PCB。"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:405
-#, fuzzy, c-format
+#, c-format
 msgid "Updating changes the pads of %d footprint(s) (%s)."
-msgstr "更新封装 %s (%s)"
+msgstr "更新将更改 %d 个封装 (%s) 的焊盘。"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:408
 msgid "Tracks and vias may no longer connect to the changed pads."
@@ -55474,9 +55068,9 @@ msgid ": (no changes)"
 msgstr ": (无更改)"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:540
-#, fuzzy, c-format
+#, c-format
 msgid ": pads changed (%s)"
-msgstr ": (无更改)"
+msgstr ": 焊盘已更改 (%s)"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:545
 msgid ": OK"
@@ -55543,14 +55137,10 @@ msgid "Reset scale"
 msgstr "重置缩放比例"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:146
-#, fuzzy
 msgid ""
 "Reset the footprint scale to 1 when changing to a different library "
 "footprint. Unchecked: keep the existing scale."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "更换为其他库封装时将封装缩放比例重置为 1。未勾选时保留现有缩放比例。"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:150
 msgid "Match pad positions"
@@ -55710,7 +55300,7 @@ msgstr "文件 \"%s\" 已存在。"
 #: pcbnew/dialogs/dialog_export_idf.cpp:305
 #, c-format
 msgid "Files %s and %s already exist."
-msgstr "文件 \"%s\" 与 \"%s\" 已存在。"
+msgstr "文件 %s 与 %s 已存在。"
 
 #: pcbnew/dialogs/dialog_export_idf.cpp:321
 msgid "IDF Export"
@@ -58060,13 +57650,13 @@ msgstr "仅起始层和结束层"
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:206
 msgid "Via protection features:"
-msgstr "过孔保护特性:"
+msgstr "过孔保护类型:"
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:213
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:401
 msgid ""
 "Select which protection feature according to IPC-4761 the via should have."
-msgstr "根据 IPC-4761 标准, 选择过孔应具备的保护功能。"
+msgstr "根据 IPC-4761 标准选择过孔的保护类型。"
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:220
 msgid "Set to net class / custom rule values"
@@ -58432,7 +58022,7 @@ msgstr "层名称"
 
 #: pcbnew/dialogs/dialog_map_layers.cpp:315
 msgid "Rename Selected..."
-msgstr "重命名选中项..."
+msgstr "重命名所选项..."
 
 #: pcbnew/dialogs/dialog_map_layers.cpp:448
 #, c-format
@@ -58454,8 +58044,8 @@ msgid ""
 "%d invalid layer names. %s Select a red name and click Rename Selected, or "
 "select 'Keep KiCad layer names'."
 msgstr ""
-"有 %d 个无效的板层名称。%s 请选择红色名称, 然后单击「重命名选中项」, 或选择"
-"「保留 KiCad 板层名称」。"
+"有 %d 个无效的板层名称。%s 请选择红色名称, 然后单击「重命名所选项」, 或选择「"
+"保留 KiCad 板层名称」。"
 
 #: pcbnew/dialogs/dialog_map_layers.cpp:582
 msgid ""
@@ -60913,7 +60503,7 @@ msgstr "孔环:"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:394
 msgid "Protection features:"
-msgstr "阻焊覆盖:"
+msgstr "保护类型:"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:433
 msgid "Backdrill:"
@@ -61764,7 +61354,7 @@ msgstr "当前 (%s)"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:227
 msgid "Selected variants…"
-msgstr "选定的变体…"
+msgstr "所选变体…"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:228
 msgid "All variants"
@@ -61781,7 +61371,7 @@ msgstr "选择要导出的变体"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:465
 msgid "Selected variants"
-msgstr "选定的变体"
+msgstr "所选变体"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:30
 msgid "Data set:"
@@ -62690,8 +62280,8 @@ msgid ""
 "Without this the fill is clipped to the outline, so smoothing can only "
 "remove copper."
 msgstr ""
-"允许在对填充部分进行圆角或倒角处理时，超出填充区外框。禁用此选项时, 将沿外框"
-"裁剪填充部分, 因此平滑处理只能移除铜箔。"
+"允许填充部分在进行圆角或倒角处理时超出填充区外框。禁用此选项时, 将沿外框裁剪"
+"填充部分, 因此平滑处理只能移除铜箔。"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:455
 msgid "Minimum thermal relief spoke count:"
@@ -63786,7 +63376,7 @@ msgstr ""
 "\n"
 "### 图形规则编辑器\n"
 "\n"
-"将规则载入图形编辑器时, 约束会自动映射到相应的编辑面板。包含多个约束的规则可"
+"将规则加载图形编辑器时, 约束会自动映射到相应的编辑面板。包含多个约束的规则可"
 "能会拆分到多个面板中, 每个面板显示该规则的部分约束。\n"
 "\n"
 "系统会优先匹配「过孔样式」 (`via_diameter` + `hole_size`) 和「差分对布线」 "
@@ -64435,7 +64025,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:138
 msgid "Delete the selected via sizes"
-msgstr "删除选中的过孔尺寸"
+msgstr "删除所选过孔尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:152
 msgid "Differential Pairs"
@@ -64741,11 +64331,11 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_via_stacks_base.cpp:53
 msgid "Edit the selected preset"
-msgstr "编辑选中的预设"
+msgstr "编辑所选预设"
 
 #: pcbnew/dialogs/panel_setup_via_stacks_base.cpp:61
 msgid "Delete the selected preset"
-msgstr "删除选中的预设"
+msgstr "删除所选预设"
 
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:19
 msgid "Zone Hatched Fill Offsets"
@@ -64974,14 +64564,10 @@ msgid "Local grids"
 msgstr "局部栅格"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2719
-#, fuzzy
 msgid ""
 "Placement, snapping, and routing grid configuration is removed. Copper is "
 "unchanged."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将移除布置、捕获和布线的栅格配置。铜箔保持不变。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2721
 #, fuzzy
@@ -65060,28 +64646,20 @@ msgid "Drill charts and maps"
 msgstr "钻孔表与钻孔图"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2771
-#, fuzzy
 msgid ""
 "Drill chart tables and drill map symbols are removed from the fabrication "
 "drawings. Holes are kept."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将从制造图纸中移除钻孔表和钻孔图符号。保留钻孔。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2773
 msgid "Drill symbol configuration"
 msgstr "钻孔符号配置"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2774
-#, fuzzy
 msgid ""
 "Drill symbol assignments, display settings and hole tolerances are removed. "
 "Holes are unchanged."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将移除钻孔符号分配和显示设置。钻孔保持不变。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2776
 msgid "Linked placement rule areas"
@@ -65098,24 +64676,16 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2787
-#, fuzzy
 msgid "No equivalent in the target. Connectivity will change."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "目标版本没有对应功能。连接关系将发生更改。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2793
 msgid "Extruded 3D bodies"
 msgstr "拉伸 3D 实体"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2794
-#, fuzzy
 msgid "No equivalent in the target. The 3D body is left out."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "目标版本没有对应功能。将不包含该 3D 实体。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2796
 msgid "Footprint overall height"
@@ -65211,12 +64781,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2819
-#, fuzzy
 msgid "Backdrilling changes copper connectivity and cannot be represented."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "背钻会改变铜箔的连接关系, 目标版本无法表示此类更改。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2821
 #, fuzzy
@@ -65288,12 +64854,8 @@ msgid "Hatched copper fills"
 msgstr "影线铜箔填充"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2874
-#, fuzzy
 msgid "Converted to a solid fill. Copper geometry may change."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将转换为实心填充。铜箔的几何形状可能会发生变化。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2891
 msgid "PCB points"
@@ -65336,9 +64898,8 @@ msgid "The link from a group to its design block is removed."
 msgstr "将移除分组与其设计图块之间的关联。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2903
-#, fuzzy
 msgid "Live stackup tables"
-msgstr "添加叠层表"
+msgstr "动态叠层表"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2904
 msgid ""
@@ -65347,12 +64908,8 @@ msgid ""
 msgstr "已转换为内容相同的静态表格。列配置以及与电路板叠层的关联将丢失。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2907
-#, fuzzy
 msgid "Stackup tables are omitted instead of converted to static tables."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将省略叠层表, 不会将其转换为静态表格。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2908
 msgid "Knockout text boxes"
@@ -65363,12 +64920,8 @@ msgid "Drawn as plain text boxes."
 msgstr "绘制为普通文本框。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2912
-#, fuzzy
 msgid "Knockout text boxes are omitted instead of drawn as plain text."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将省略反显文本框, 不会将其绘制为普通文本。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2916
 #, fuzzy
@@ -65389,13 +64942,9 @@ msgid "Drawn as plain cells."
 msgstr "绘制为普通单元格。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2921
-#, fuzzy
 msgid ""
 "Knockout cell contents are omitted; empty cells and the table grid are kept."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将省略反显单元格的内容; 保留空单元格和表格网格。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2922
 msgid "Per-zone layer properties"
@@ -65415,22 +64964,14 @@ msgstr "目标版本仅支持 9 个用户层。"
 
 # Padstack  焊盘槽/孔
 #: pcbnew/downgrade/board_downgrade.cpp:2928
-#, fuzzy
 msgid "Custom footprint stackups"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "自定义封装叠层"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2929
-#, fuzzy
 msgid ""
 "The target would expand the footprint's inner layers and change its "
 "connectivity."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "目标版本会展开封装的内层, 从而改变其连接关系。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2931
 msgid "Scaled footprints"
@@ -65457,13 +64998,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2962
-#, fuzzy
 msgid ""
 "The current board format has changed since the downgrade rules were reviewed."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "自上次审查降级规则以来, 当前电路板格式已发生更改。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2967
 msgid "PNG plot selection"
@@ -65482,13 +65019,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2978
-#, fuzzy
 msgid ""
 "Affected property variables or expressions could not be safely resolved."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法安全地解析受影响的属性变量或表达式。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2985
 #, fuzzy
@@ -66945,9 +66478,8 @@ msgid "Footprint '%s' does not match copy in library '%s'"
 msgstr "封装 '%s' 与库 '%s' 中的副本不匹配"
 
 #: pcbnew/drc/drc_provider_line_width.cpp:67
-#, fuzzy
 msgid "Checking graphic line widths..."
-msgstr "正在检查走线宽度..."
+msgstr "正在检查图形线宽..."
 
 #: pcbnew/drc/drc_provider_line_width.cpp:91
 #: pcbnew/drc/drc_provider_track_width.cpp:121
@@ -67063,12 +66595,8 @@ msgid ""
 msgstr "网络类 '%s' 不能用于规则中; 不检查其间距和宽度"
 
 #: pcbnew/drc/drc_provider_misc.cpp:667
-#, fuzzy
 msgid "Checking net class names..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "正在检查网络类名称..."
 
 #: pcbnew/drc/drc_provider_misc.cpp:675
 msgid "Checking board outline..."
@@ -67295,29 +66823,20 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/drc/drc_provider_via_stack.cpp:303
-#, fuzzy, c-format
+#, c-format
 msgid "The stackup gives the dielectric between %s and %s as core"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "根据叠层设置, %s 与 %s 之间的介质为芯板"
 
 #: pcbnew/drc/drc_provider_via_stack.cpp:330
-#, fuzzy, c-format
+#, c-format
 msgid "The stackup gives %d dielectrics between %s and %s"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "根据叠层设置, %2$s 与 %3$s 之间有 %1$d 个介质层"
 
 #: pcbnew/drc/drc_provider_via_stack.cpp:381
 #: pcbnew/drc/drc_provider_via_stack.cpp:434
-#, fuzzy, c-format
+#, c-format
 msgid "Aspect ratio %.2f exceeds the %.2f limit"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "深径比 %.2f 超出限值 %.2f"
 
 #: pcbnew/drc/drc_provider_via_stack.cpp:458
 #, fuzzy
@@ -68278,20 +67797,12 @@ msgid "Backdrill stub"
 msgstr "背钻残桩"
 
 #: pcbnew/drill/drill_chart_template.cpp:57
-#, fuzzy
 msgid "ASPECT RATIO"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "深径比"
 
 #: pcbnew/drill/drill_chart_template.cpp:58
-#, fuzzy
 msgid "Aspect ratio"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "深径比"
 
 #: pcbnew/drill/drill_chart_template.cpp:59
 msgid "DESCRIPTION"
@@ -68658,14 +68169,11 @@ msgid "OCC exception creating countersink: %s"
 msgstr "创建埋头孔时发生 OCC 异常: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1771
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Board stackup does not define a board thickness; exporting a %.3f mm board "
 "body."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "电路板叠层中未定义板厚; 将导出厚度为 %.3f mm 的电路板实体。"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1901
 #, c-format
@@ -68843,7 +68351,7 @@ msgstr "无法将临时文件 '%s' 重命名为 '%s'。"
 #: pcbnew/exporters/step/step_pcb_model.cpp:3982
 #, c-format
 msgid "Could not load '%s': %s"
-msgstr "无法载入 '%s': %s"
+msgstr "无法加载 '%s': %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:4021
 msgid "Cannot use VRML models when exporting to non-mesh formats."
@@ -69214,14 +68722,11 @@ msgid ""
 msgstr "从 '%2$s' 导入的封装 '%1$s' 已在导入缓存中重命名为 '%3$s'。"
 
 #: pcbnew/footprint_import_reconciler.cpp:524
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "A footprint library named '%s' is already registered; leaving imported "
 "footprints unresolved."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已注册名为 '%s' 的封装库; 导入的封装仍未解析。"
 
 #: pcbnew/footprint_import_reconciler.cpp:535
 #, fuzzy
@@ -69234,16 +68739,13 @@ msgstr ""
 #: pcbnew/footprint_import_reconciler.cpp:580
 #, c-format
 msgid "Error writing imported footprint cache '%s': %s"
-msgstr "写入导入封装缓存 '%s' 时出错: %s"
+msgstr "写入导入的封装缓存 '%s' 时出错: %s"
 
 #: pcbnew/footprint_import_reconciler.cpp:602
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "A library already exists at '%s'; leaving imported footprints unresolved."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "'%s' 处已存在库; 导入的封装仍未解析。"
 
 #: pcbnew/footprint_import_reconciler.cpp:613
 #, c-format
@@ -69255,14 +68757,10 @@ msgid "Cannot register imported footprint cache: no project library table."
 msgstr "无法注册导入的封装缓存: 缺少工程库表。"
 
 #: pcbnew/footprint_import_reconciler.cpp:660
-#, fuzzy
 msgid ""
 "Error saving project footprint library table; imported footprints left "
 "unresolved."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "保存工程封装库表时出错; 导入的封装仍未解析。"
 
 #: pcbnew/footprint_import_reconciler.cpp:701
 #, fuzzy, c-format
@@ -69356,7 +68854,7 @@ msgstr "没有可导出的封装!"
 
 #: pcbnew/footprint_libraries_utils.cpp:748
 msgid "Update footprints on board to refer to new library?"
-msgstr "更新板上的封装以引用新库?"
+msgstr "是否更新电路板上的封装以引用新库?"
 
 #: pcbnew/footprint_libraries_utils.cpp:752
 msgid "Export Footprints"
@@ -70175,7 +69673,7 @@ msgstr "形状没有点。"
 
 #: pcbnew/microwave/microwave_tool.cpp:89
 msgid "Place microwave feature"
-msgstr "放置微波特征"
+msgstr "放置微波封装"
 
 #: pcbnew/netinfo.h:43
 msgid "<create net>"
@@ -71166,36 +70664,21 @@ msgid "Pad must have a positive size"
 msgstr "焊盘尺寸必须大于 0"
 
 #: pcbnew/pad_utils.cpp:324
-#, fuzzy, c-format
+#, c-format
 msgid "PTH pad hole size must be larger than %s"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "PTH 焊盘的孔径必须大于 %s"
 
 #: pcbnew/pad_utils.cpp:347
-#, fuzzy
 msgid "PTH pad hole leaves no copper"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "PTH 焊盘钻孔后没有剩余铜箔"
 
 #: pcbnew/pad_utils.cpp:359
-#, fuzzy
 msgid "PTH pad hole not fully inside copper"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "PTH 焊盘的孔未完全位于铜箔内"
 
 #: pcbnew/pad_utils.cpp:369
-#, fuzzy
 msgid "pad hole not inside pad shape"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "焊盘孔不在焊盘形状内"
 
 #: pcbnew/pad_utils.cpp:377
 msgid "negative local clearance values have no effect"
@@ -71532,7 +71015,7 @@ msgstr "尺寸界线偏移"
 
 #: pcbnew/pcb_dimension.cpp:2338
 msgid "Text Position"
-msgstr "文字位置"
+msgstr "文本位置"
 
 #: pcbnew/pcb_dimension.cpp:2350
 msgid "Keep Aligned with Dimension"
@@ -71568,9 +71051,8 @@ msgid "Show Totals"
 msgstr "显示总计"
 
 #: pcbnew/pcb_drill_chart.cpp:541
-#, fuzzy
 msgid "Include Holes"
-msgstr "包含填充区 (&Z)"
+msgstr "包含钻孔"
 
 #: pcbnew/pcb_drill_chart.cpp:543
 #, fuzzy
@@ -73137,7 +72619,7 @@ msgstr "EasyEDA (JLCEDA) 专业版工程"
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_v3.cpp:195
 #, c-format
 msgid "Cannot load footprint '%s' from '%s': %s"
-msgstr "无法从 '%2$s' 载入封装 '%1$s': %3$s"
+msgstr "无法从 '%2$s' 加载封装 '%1$s': %3$s"
 
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_v3.cpp:340
 #, c-format
@@ -73724,7 +73206,7 @@ msgstr "封装库 '%s' 是只读的。"
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:172
 #, c-format
 msgid "Loading footprint library '%s' was cancelled."
-msgstr "已取消载入封装库 '%s'。"
+msgstr "已取消加载封装库 '%s'。"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:309
 #, c-format
@@ -74548,9 +74030,9 @@ msgid "Pad Primitives"
 msgstr "焊盘原型"
 
 #: pcbnew/pcb_stackup_table.cpp:42
-#, fuzzy, c-format
+#, c-format
 msgid "Stackup Table (%d rows)"
-msgstr "添加叠层表"
+msgstr "叠层表 (%d 行)"
 
 #: pcbnew/pcb_table.cpp:899
 #, c-format
@@ -75762,7 +75244,7 @@ msgstr "电路板文件未更新\n"
 #: pcbnew/pcbnew_jobs_handler.cpp:3566
 #, c-format
 msgid "Cannot export: footprint '%s' uses a feature %s cannot open.\n"
-msgstr "无法导出: 封装 '%s' 使用了 %s 无法打开的功能。\n"
+msgstr "无法导出: 封装 '%s' 使用了 %s 无法打开的特性。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3665
 #, fuzzy
@@ -75907,13 +75389,10 @@ msgid "Failed to save merged footprint library: %s\n"
 msgstr "保存合并后的封装库失败: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:5624
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Footprint library merge completed with %zu unresolved conflict(s) in %s\n"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review.\n"
+msgstr "封装库合并完成, %2$s 中仍有 %1$zu 个未解决的冲突\n"
 
 #: pcbnew/pcbnew_printout.cpp:106
 msgid "Multiple Layers"
@@ -76610,7 +76089,7 @@ msgid ""
 "if the 'Use Existing Track Width' feature is enabled."
 msgstr ""
 "选择新走线的默认宽度。请注意, 这个宽度可以被电路板的最小走线宽度覆盖; 如果启"
-"用了\"使用现有线路宽度\"功能, 还会被现有走线的宽度覆盖。"
+"用了 '使用现有线路宽度' 特性, 还会被现有走线的宽度覆盖。"
 
 #: pcbnew/toolbars_pcb_editor.cpp:479
 #, fuzzy
@@ -77273,12 +76752,8 @@ msgid "Save the board before comparing against local history."
 msgstr "与本地历史记录进行比较前, 请先保存电路板。"
 
 #: pcbnew/tools/board_inspection_tool.cpp:2234
-#, fuzzy
 msgid "No local history snapshots change this board."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "本地历史记录中没有涉及此电路板更改的快照。"
 
 #: pcbnew/tools/board_inspection_tool.cpp:2434
 msgid "Select a footprint for a footprint associations report."
@@ -77808,7 +77283,7 @@ msgstr "重命名封装出错"
 
 #: pcbnew/tools/footprint_editor_control.cpp:712
 msgid "No footprint to export"
-msgstr "没有可导出的封装。"
+msgstr "没有可导出的封装"
 
 #: pcbnew/tools/footprint_editor_control.cpp:749
 msgid "Select a library to compare against another."
@@ -77835,14 +77310,10 @@ msgid "No footprint problems found."
 msgstr "未发现封装问题。"
 
 #: pcbnew/tools/footprint_editor_control.cpp:1300
-#, fuzzy
 msgid ""
 "Save or discard the changes in all modified footprint tabs before opening "
 "the Footprint Fields Table."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "打开「封装字段表」之前, 请保存或放弃所有已修改的封装选项卡中的更改。"
 
 #: pcbnew/tools/generator_tool.cpp:183
 msgid "Regenerate All"
@@ -78657,33 +78128,24 @@ msgid "Add Stackup Table"
 msgstr "添加叠层表"
 
 #: pcbnew/tools/pcb_actions.cpp:504
-#, fuzzy
 msgid "Add a board stackup table that follows the stackup"
-msgstr "在图形层上添加电路板叠层表"
+msgstr "添加随叠层更改而更新的电路板叠层表"
 
 #: pcbnew/tools/pcb_actions.cpp:511
 msgid "Add Drill Chart"
 msgstr "添加钻孔表"
 
 #: pcbnew/tools/pcb_actions.cpp:512
-#, fuzzy
 msgid "Add a drill chart that tracks the board's holes"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "添加随电路板上的钻孔更改而更新的钻孔表"
 
 #: pcbnew/tools/pcb_actions.cpp:519
 msgid "Add Drill Map"
 msgstr "添加钻孔图"
 
 #: pcbnew/tools/pcb_actions.cpp:520
-#, fuzzy
 msgid "Draw drill symbols at the holes on a documentation layer"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "在文档层的钻孔位置绘制钻孔符号"
 
 #: pcbnew/tools/pcb_actions.cpp:527
 msgid "Drill Groups..."
@@ -79259,7 +78721,7 @@ msgstr "显示封装检查器窗口"
 
 #: pcbnew/tools/pcb_actions.cpp:1391
 msgid "Footprint Users"
-msgstr "封装使用者"
+msgstr "封装使用情况"
 
 #: pcbnew/tools/pcb_actions.cpp:1392
 msgid "Show the symbols that use this footprint"
@@ -79845,7 +79307,7 @@ msgstr "设计规则..."
 
 #: pcbnew/tools/pcb_actions.cpp:2108
 msgid "Edit the design rules in Board Setup"
-msgstr "在 <电路板配置> 中编辑设计规则"
+msgstr "在「电路板配置」中编辑设计规则"
 
 #: pcbnew/tools/pcb_actions.cpp:2116
 msgid "Local Ratsnest"
@@ -80495,12 +79957,8 @@ msgid "Clones placement & routing across multiple identical channels"
 msgstr "克隆多个相同通道的布局和走线"
 
 #: pcbnew/tools/pcb_actions.cpp:3064
-#, fuzzy
 msgid "Copies the selected Rule Area onto the Rule Areas linked to it"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将所选规则域复制到与其关联的各个规则域"
 
 #: pcbnew/tools/pcb_actions.cpp:3070
 #, fuzzy
@@ -80537,12 +79995,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/tools/pcb_actions.cpp:3085
-#, fuzzy
 msgid "Removes the selected Rule Areas from the set of linked layouts"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "从关联布局中移除所选规则域"
 
 #: pcbnew/tools/pcb_actions.cpp:3095
 msgid "Route Single Track"
@@ -80954,12 +80408,9 @@ msgid "Error loading board."
 msgstr "电路板加载出错。"
 
 #: pcbnew/tools/pcb_control.cpp:2446
-#, fuzzy, c-format
+#, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "电路板的铜层数已从 %d 层更改为 %d 层, 已更新叠层。"
 
 #: pcbnew/tools/pcb_control.cpp:2524
 msgid "Append Board"
