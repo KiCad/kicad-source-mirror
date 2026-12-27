@@ -70,6 +70,10 @@ public:
         {
             return { wxString::Format( "(constraint %s (min %sdeg))", code, valueStr ) };
         }
+        else if( IsSigned() )
+        {
+            return { wxString::Format( "(constraint %s (opt %smm))", code, valueStr ) };
+        }
         else
         {
             return { wxString::Format( "(constraint %s (min %smm))", code, valueStr ) };
@@ -89,11 +93,14 @@ public:
 
     virtual bool IsUnitless() const { return false; }
 
+    /// A signed value is an expansion to apply (opt) rather than a limit to check (min).
+    virtual bool IsSigned() const { return false; }
+
     VALIDATION_RESULT Validate() const override
     {
         VALIDATION_RESULT result;
 
-        if( m_numericInputValue <= 0 )
+        if( !IsSigned() && m_numericInputValue <= 0 )
             result.AddError( _( "Numeric input value must be greater than 0" ));
 
         return result;

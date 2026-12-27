@@ -777,6 +777,14 @@ DRC_RULE_LOADER::createConstraintData( DRC_RULE_EDITOR_CONSTRAINT_NAME   aPanel,
                         data->SetNumericInputValue( constraint->GetValue().Max() / 1000.0 );
                     else if( type == MIN_RESOLVED_SPOKES_CONSTRAINT )
                         data->SetNumericInputValue( constraint->GetValue().Min() );
+                    else if( data->IsSigned() )
+                    {
+                        // Only opt has any effect, so rewriting another clause would change the board
+                        if( !constraint->GetValue().HasOpt() )
+                            return makeCustomRuleData( aRule );
+
+                        data->SetNumericInputValue( toMM( constraint->GetValue().Opt() ) );
+                    }
                     else
                         data->SetNumericInputValue( toMM( constraint->GetValue().Min() ) );
 
