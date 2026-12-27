@@ -110,6 +110,9 @@ private:
                              const std::unordered_map<wxString, wxString>&    aPackageRepoIds,
                              const std::unordered_map<wxString, wxString>&    aPackageRepoNames );
 
+    /// Replaces the package state with the pending one if an action is queued for the package
+    void applyPendingState( PACKAGE_VIEW_DATA& aData ) const;
+
     /// Sets repository choice list values
     void setRepositoryListFromPcm();
 
@@ -118,6 +121,12 @@ private:
 
     /// Gets installed packages list from PCM and displays it on installed tab
     void setInstalledPackages();
+
+    /// Creates the package panels of the tab the user is looking at
+    void showSelectedPackages();
+
+    /// Creates the package panels of a newly selected tab
+    void onNotebookPageChanged( wxBookCtrlEvent& aEvent );
 
     /// Reflects new state of the package in all panels where it is displayed
     void updatePackageState( const wxString& aPackageId, const PCM_PACKAGE_STATE aState );

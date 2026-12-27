@@ -191,6 +191,7 @@ DIALOG_PCM::DIALOG_PCM( EDA_BASE_FRAME* parent, std::shared_ptr<PLUGIN_CONTENT_M
                             { wxID_CANCEL, _( "Discard Pending Changes" ) } } );
 
     Bind( wxEVT_CLOSE_WINDOW, &DIALOG_PCM::OnCloseWindow, this );
+    Bind( wxEVT_NOTEBOOK_PAGE_CHANGED, &DIALOG_PCM::onNotebookPageChanged, this );
     m_sdbSizer1Cancel->Bind( wxEVT_UPDATE_UI, &DIALOG_PCM::OnUpdateEventButtons, this );
     m_sdbSizer1Apply->Bind( wxEVT_UPDATE_UI, &DIALOG_PCM::OnUpdateEventButtons, this );
 
@@ -218,6 +219,7 @@ DIALOG_PCM::DIALOG_PCM( EDA_BASE_FRAME* parent, std::shared_ptr<PLUGIN_CONTENT_M
 DIALOG_PCM::~DIALOG_PCM()
 {
     Unbind( wxEVT_CLOSE_WINDOW, &DIALOG_PCM::OnCloseWindow, this );
+    Unbind( wxEVT_NOTEBOOK_PAGE_CHANGED, &DIALOG_PCM::onNotebookPageChanged, this );
     m_sdbSizer1Cancel->Unbind( wxEVT_UPDATE_UI, &DIALOG_PCM::OnUpdateEventButtons, this );
     m_sdbSizer1Apply->Unbind( wxEVT_UPDATE_UI, &DIALOG_PCM::OnUpdateEventButtons, this );
 
@@ -344,6 +346,7 @@ void DIALOG_PCM::setRepositoryListFromPcm()
     else
     {
         m_selectedRepositoryId = "";
+        renderPackageGrids( {}, {}, {} );
     }
 
     if( cfg )
@@ -545,20 +548,7 @@ void DIALOG_PCM::renderPackageGrids( const std::unordered_map<wxString, PCM_PACK
         if( package_data.state == PPS_UPDATE_AVAILABLE )
             package_data.update_version = m_pcm->GetPackageUpdateVersion( best_pkg );
 
-        for( const PENDING_ACTION& action : m_pendingActions )
-        {
-            if( action.package.identifier != pkg_id )
-                continue;
-
-            switch( action.action )
-            {
-            case PPA_INSTALL: package_data.state = PPS_PENDING_INSTALL; break;
-            case PPA_UPDATE: package_data.state = PPS_PENDING_UPDATE; break;
-            case PPA_UNINSTALL: package_data.state = PPS_PENDING_UNINSTALL; break;
-            }
-
-            break;
-        }
+        applyPendingState( package_data );
 
         package_data.repository_id = repo_id;
         package_data.repository_name = repo_name;
@@ -578,6 +568,26 @@ void DIALOG_PCM::renderPackageGrids( const std::unordered_map<wxString, PCM_PACK
     }
 
     m_dialogNotebook->SetPageText( 0, wxString::Format( _( "Repository (%d)" ), totalPackages ) );
+    showSelectedPackages();
+}
+
+
+void DIALOG_PCM::applyPendingState( PACKAGE_VIEW_DATA& aData ) const
+{
+    for( const PENDING_ACTION& action : m_pendingActions )
+    {
+        if( action.package.identifier != aData.package.identifier )
+            continue;
+
+        switch( action.action )
+        {
+        case PPA_INSTALL: aData.state = PPS_PENDING_INSTALL; break;
+        case PPA_UPDATE: aData.state = PPS_PENDING_UPDATE; break;
+        case PPA_UNINSTALL: aData.state = PPS_PENDING_UNINSTALL; break;
+        }
+
+        break;
+    }
 }
 
 
@@ -631,6 +641,7 @@ void DIALOG_PCM::setInstalledPackages()
         if( package_data.state == PPS_UPDATE_AVAILABLE )
             package_data.update_version = m_pcm->GetPackageUpdateVersion( entry.package );
 
+        applyPendingState( package_data );
         package_list.emplace_back( package_data );
     }
 
@@ -638,6 +649,26 @@ void DIALOG_PCM::setInstalledPackages()
 
     m_dialogNotebook->SetPageText( 1, wxString::Format( _( "Installed (%d)" ),
                                                         (int) package_list.size() ) );
+    showSelectedPackages();
+}
+
+
+void DIALOG_PCM::showSelectedPackages()
+{
+    wxWindow* page = m_dialogNotebook->GetCurrentPage();
+
+    // Every package needs several native windows, so hidden tabs wait until they are selected
+    if( page == m_panelInstalledHolder )
+        m_installedPanel->ShowPackages();
+    else if( page == m_panelRepository && m_contentNotebook->GetCurrentPage() )
+        static_cast<PANEL_PACKAGES_VIEW*>( m_contentNotebook->GetCurrentPage() )->ShowPackages();
+}
+
+
+void DIALOG_PCM::onNotebookPageChanged( wxBookCtrlEvent& aEvent )
+{
+    showSelectedPackages();
+    aEvent.Skip();
 }
 
 

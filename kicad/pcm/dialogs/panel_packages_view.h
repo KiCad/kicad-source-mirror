@@ -40,11 +40,14 @@ public:
     ~PANEL_PACKAGES_VIEW();
 
     /**
-     * @brief Recreates package panels and displays data
+     * @brief Replaces the package data. Call ShowPackages() once the view is visible to create the panels
      *
      * @param aPackageData list of package view data
      */
     void SetData( const std::vector<PACKAGE_VIEW_DATA>& aPackageData );
+
+    /// Creates the package panels if the data was replaced since the last call
+    void ShowPackages();
 
     /**
      * @brief Set the state of package
@@ -119,6 +122,7 @@ private:
 private:
     const ActionCallback&                        m_actionCallback;
     const PinCallback&                           m_pinCallback;
+    std::vector<PACKAGE_VIEW_DATA>               m_deferredPackages; ///< Data still without panels
     std::unordered_map<wxString, PANEL_PACKAGE*> m_packagePanels;
     std::vector<wxString>                        m_packageInitialOrder;
     PANEL_PACKAGE*                               m_currentSelected;
