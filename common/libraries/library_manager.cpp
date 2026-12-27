@@ -2260,9 +2260,28 @@ bool LIBRARY_MANAGER_ADAPTER::IsWritable( const wxString& aNickname ) const
 }
 
 
-bool LIBRARY_MANAGER_ADAPTER::CreateLibrary( const wxString& aNickname )
+bool LIBRARY_MANAGER_ADAPTER::CreateLibrary( const wxString& aNickname, LIBRARY_TABLE_SCOPE aScope )
 {
-    if( LIBRARY_RESULT<LIB_DATA*> result = loadIfNeeded( aNickname ); result.has_value() )
+    LIBRARY_RESULT<LIB_DATA*> result;
+
+    switch( aScope )
+    {
+    case LIBRARY_TABLE_SCOPE::PROJECT:
+        result = loadFromScope( aNickname, LIBRARY_TABLE_SCOPE::PROJECT, m_libraries, m_librariesMutex );
+        break;
+
+    case LIBRARY_TABLE_SCOPE::GLOBAL:
+        result = loadFromScope( aNickname, LIBRARY_TABLE_SCOPE::GLOBAL, globalLibs(), globalLibsMutex() );
+        break;
+
+    case LIBRARY_TABLE_SCOPE::BOTH:
+    case LIBRARY_TABLE_SCOPE::UNINITIALIZED:
+    default:
+        result = loadIfNeeded( aNickname );
+        break;
+    }
+
+    if( result.has_value() && *result )
     {
         LIB_DATA* data = *result;
         std::map<std::string, UTF8> options = data->row->GetOptionsMap();

@@ -266,7 +266,8 @@ public:
     virtual bool IsWritable( const wxString& aNickname ) const;
 
     /// Creates the library (i.e. saves to disk) for the given row if it exists
-    bool CreateLibrary( const wxString& aNickname );
+    bool CreateLibrary( const wxString& aNickname,
+                        LIBRARY_TABLE_SCOPE aScope = LIBRARY_TABLE_SCOPE::BOTH );
 
     /**
      * Configuration works from the row itself, so libraries that failed to load or are not yet

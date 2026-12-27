@@ -694,7 +694,7 @@ API_HANDLER_LIBRARIES::handleCreateLibrary( const HANDLER_CONTEXT<CreateLibrary>
         return tl::unexpected( e );
     }
 
-    if( !( *adapter )->CreateLibrary( nickname ) )
+    if( !( *adapter )->CreateLibrary( nickname, scope ) )
     {
         return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR,
                                          wxString::Format( "failed to create library '%s'", nickname ) );
