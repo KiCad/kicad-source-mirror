@@ -123,3 +123,17 @@ message GetPathsResponse
 {
   repeated PathEntry paths = 1;
 }
+
+// Returns the currently selected UI language of KiCad
+// Returns GetLocaleResponse
+// Since: 11.0
+message GetLocale
+{
+}
+
+// Since: 11.0
+message GetLocaleResponse
+{
+  // Language tag such as "en-US" or "de-DE".  Empty if unknown.
+  string locale = 1;
+}

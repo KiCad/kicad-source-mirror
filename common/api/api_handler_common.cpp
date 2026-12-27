@@ -52,6 +52,7 @@ API_HANDLER_COMMON::API_HANDLER_COMMON() :
     registerHandler<GetKiCadBinaryPath, PathResponse>(
             &API_HANDLER_COMMON::handleGetKiCadBinaryPath );
     registerHandler<GetPaths, GetPathsResponse>( &API_HANDLER_COMMON::handleGetPaths );
+    registerHandler<GetLocale, GetLocaleResponse>( &API_HANDLER_COMMON::handleGetLocale );
     registerHandler<GetNetClasses, NetClassesResponse>( &API_HANDLER_COMMON::handleGetNetClasses );
     registerHandler<SetNetClasses, Empty>( &API_HANDLER_COMMON::handleSetNetClasses );
     registerHandler<GetNetClassAssignments, NetClassAssignmentsResponse>(
@@ -707,6 +708,16 @@ HANDLER_RESULT<GetPathsResponse> API_HANDLER_COMMON::handleGetPaths( const HANDL
     addPath( types::PATH_STOCK_DESIGN_BLOCKS, PATHS::GetStockDesignBlocksPath() );
     addPath( types::PATH_STOCK_3DMODELS, PATHS::GetStock3dmodelsPath() );
     addPath( types::PATH_STOCK_TEMPLATES, PATHS::GetStockTemplatesPath() );
+
+    return reply;
+}
+
+
+HANDLER_RESULT<GetLocaleResponse> API_HANDLER_COMMON::handleGetLocale(
+        const HANDLER_CONTEXT<GetLocale>& )
+{
+    GetLocaleResponse reply;
+    reply.set_locale( Pgm().GetLanguageTag().utf8_str() );
 
     return reply;
 }
