@@ -188,9 +188,11 @@ PANEL_DESTINATION_BASE::PANEL_DESTINATION_BASE( wxWindow* parent, wxWindowID id,
 
 	bSizerMain->Add( 0, 2, 0, 0, 5 );
 
-	m_pathInfo = new wxStaticText( this, wxID_ANY, _("path"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_pathInfo = new wxStaticText( this, wxID_ANY, _("path"), wxDefaultPosition, wxDefaultSize, wxST_ELLIPSIZE_MIDDLE|wxST_NO_AUTORESIZE );
 	m_pathInfo->Wrap( -1 );
-	bSizerMain->Add( m_pathInfo, 0, wxRIGHT|wxLEFT, 6 );
+	m_pathInfo->SetMinSize( wxSize( 50,-1 ) );
+
+	bSizerMain->Add( m_pathInfo, 0, wxEXPAND|wxRIGHT|wxLEFT, 6 );
 
 	wxBoxSizer* bSizerButtons;
 	bSizerButtons = new wxBoxSizer( wxHORIZONTAL );

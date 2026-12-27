@@ -257,10 +257,7 @@ public:
 
     void UpdatePathInfo( const wxString& aMsg )
     {
-        wxClientDC dc( this );
-        int        width = GetSize().GetWidth();
-
-        m_pathInfo->SetLabel( wxControl::Ellipsize( aMsg, dc, wxELLIPSIZE_MIDDLE, width ) );
+        m_pathInfo->SetLabel( aMsg );
     }
 
     virtual void OnGenerate( wxCommandEvent& event ) override
