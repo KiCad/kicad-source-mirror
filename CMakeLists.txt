@@ -837,8 +837,8 @@ include_directories( SYSTEM ${CAIRO_INCLUDE_DIR} )
 find_package( Pixman 0.30 REQUIRED )
 include_directories( SYSTEM ${PIXMAN_INCLUDE_DIR} )
 
-# Find libgit2, required
-find_package( libgit2 1.5 REQUIRED )
+# Find libgit2, required.  2.x changes APIs KiCad uses and is not supported yet.
+find_package( libgit2 1.5...<2.0 REQUIRED )
 
 # Set include directories for libgit
 include_directories(${LIBGIT2_INCLUDE_DIRS})
