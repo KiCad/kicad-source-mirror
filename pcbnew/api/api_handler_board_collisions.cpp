@@ -135,6 +135,41 @@ static bool isVisibleField( const BOARD_ITEM* aItem )
 }
 
 
+static LSET itemCopperLayers( const BOARD_ITEM* aItem )
+{
+    LSET layers = aItem->GetLayerSet();
+
+    if( const FOOTPRINT* footprint = dynamic_cast<const FOOTPRINT*>( aItem ) )
+    {
+        for( PAD* pad : footprint->Pads() )
+            layers |= pad->GetLayerSet();
+
+        for( ZONE* zone : footprint->Zones() )
+            layers |= zone->GetLayerSet();
+
+        for( BOARD_ITEM* item : footprint->GraphicalItems() )
+            layers |= item->GetLayerSet();
+
+        for( PCB_FIELD* field : footprint->GetFields() )
+            layers |= field->GetLayerSet();
+    }
+
+    return layers & LSET::AllCuMask();
+}
+
+
+static bool itemsShareLayer( const BOARD_ITEM* aSource, const BOARD_ITEM* aTarget, PCB_LAYER_ID aLayer )
+{
+    if( !aSource->IsOnLayer( aLayer ) && !aTarget->IsOnLayer( aLayer ) )
+        return false;
+
+    LSET sourceCu = itemCopperLayers( aSource );
+    LSET targetCu = itemCopperLayers( aTarget );
+
+    return sourceCu.none() || targetCu.none() || ( sourceCu & targetCu ).any();
+}
+
+
 HANDLER_RESULT<ItemCollisionsResponse>
 API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCollisions>& aCtx )
 {
@@ -377,7 +412,8 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
 
                 auto filter = [&]( const BOARD_ITEM* aTarget ) -> bool
                 {
-                    return !( sourceIsExisting && isSelfOrDescendant( aTarget, source ) );
+                    return !( sourceIsExisting && isSelfOrDescendant( aTarget, source ) )
+                           && itemsShareLayer( source, aTarget, layer );
                 };
 
                 auto visitor = [&]( BOARD_ITEM* aTarget, int aActual, const VECTOR2I& aPos ) -> bool
@@ -473,6 +509,9 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
                     continue;
 
                 if( !isVisibleField( target ) )
+                    continue;
+
+                if( !itemsShareLayer( source, target, layer ) )
                     continue;
 
                 std::shared_ptr<SHAPE> targetShape =
