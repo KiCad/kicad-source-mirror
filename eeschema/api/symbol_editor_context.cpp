@@ -164,7 +164,12 @@ bool SaveSymbolCopyToLibrary( const LIB_SYMBOL& aSymbol, PROJECT& aProject, cons
 
     try
     {
-        std::unique_ptr<LIB_SYMBOL> copy = std::make_unique<LIB_SYMBOL>( aSymbol );
+        std::unique_ptr<LIB_SYMBOL> copy = aSymbol.IsDerived() ? aSymbol.Flatten()
+                                                               : std::make_unique<LIB_SYMBOL>( aSymbol );
+
+        if( !copy )
+            return false;
+
         copy->SetName( symbolName );
         copy->SetLibId( aTargetId );
 
@@ -206,7 +211,13 @@ bool SaveSymbolCopyToFile( const LIB_SYMBOL& aSymbol, const wxString& aFileName,
         if( !fn.FileExists() )
             pi->CreateLibrary( fn.GetFullPath() );
 
-        pi->SaveSymbol( fn.GetFullPath(), std::make_unique<LIB_SYMBOL>( aSymbol ) );
+        std::unique_ptr<LIB_SYMBOL> copy = aSymbol.IsDerived() ? aSymbol.Flatten()
+                                                               : std::make_unique<LIB_SYMBOL>( aSymbol );
+
+        if( !copy )
+            return false;
+
+        pi->SaveSymbol( fn.GetFullPath(), std::move( copy ) );
     }
     catch( const IO_ERROR& )
     {
