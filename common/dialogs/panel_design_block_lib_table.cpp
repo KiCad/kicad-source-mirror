@@ -974,9 +974,7 @@ void PANEL_DESIGN_BLOCK_LIB_TABLE::populateEnvironReadOnlyTable()
         m_path_subs_grid->SetCellValue( row, 0, wxT( "${" ) + evName + wxT( "}" ) );
         m_path_subs_grid->SetCellEditor( row, 0, new GRID_CELL_READONLY_TEXT_EDITOR() );
 
-        wxString evValue;
-        wxGetEnv( evName, &evValue );
-        m_path_subs_grid->SetCellValue( row, 1, evValue );
+        m_path_subs_grid->SetCellValue( row, 1, ResolveEnvVar( evName, m_project ) );
         m_path_subs_grid->SetCellEditor( row, 1, new GRID_CELL_READONLY_TEXT_EDITOR() );
     }
 

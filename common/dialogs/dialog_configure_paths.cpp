@@ -172,21 +172,13 @@ bool DIALOG_CONFIGURE_PATHS::TransferDataToWindow()
     {
         if( envVars.count( envvar ) == 0 && envvar != PROJECT_VAR_NAME )
         {
-            wxString value;
-            bool isExternal = wxGetEnv( envvar, &value );
-
-            // Obsolete versioned vars (e.g. KICAD9_FOOTPRINT_DIR) resolve at runtime but show blank here
-            // Resolve the same way so the row matches what's actually used
-            if( value.IsEmpty() && !isExternal )
-            {
-                wxString token = wxString::Format( wxS( "${%s}" ), envvar );
-                wxString resolved = ExpandEnvVarSubstitutions( token, nullptr );
-
-                if( resolved != token )
-                    value = resolved;
-            }
+            wxString value = ResolveEnvVar( envvar, nullptr );
+            bool     isExternal = wxGetEnv( envvar, nullptr );
 
             AppendEnvVar( envvar, value, isExternal );
+
+            wxGridCellAttrPtr attr = m_EnvVars->GetOrCreateCellAttrPtr( m_EnvVars->GetNumberRows() - 1, TV_NAME_COL );
+            attr->SetClientObject( new wxStringClientData( envvar + wxS( "=" ) + value ) );
         }
     }
 
@@ -229,8 +221,8 @@ bool DIALOG_CONFIGURE_PATHS::TransferDataFromWindow()
     if( !wxDialog::TransferDataFromWindow() )
         return false;
 
-    // Update environment variables
-    ENV_VAR_MAP& envVarMap = Pgm().GetLocalEnvVariables();
+    // Update environment variables, in a copy so that a failed validation changes nothing
+    ENV_VAR_MAP envVarMap = Pgm().GetLocalEnvVariables();
 
     for( int row = 0; row < m_EnvVars->GetNumberRows(); ++row )
     {
@@ -264,6 +256,13 @@ bool DIALOG_CONFIGURE_PATHS::TransferDataFromWindow()
             return false;
         }
 
+        wxGridCellAttrPtr attr = m_EnvVars->GetOrCreateCellAttrPtr( row, TV_NAME_COL );
+        auto*             shown = static_cast<wxStringClientData*>( attr->GetClientObject() );
+
+        // Saving an untouched library table variable would pin it to the path it resolves to now
+        if( shown && shown->GetData() == name + wxS( "=" ) + path )
+            continue;
+
         if( envVarMap.count( name ) )
             envVarMap.at( name ).SetValue( path );
         else
@@ -292,6 +291,7 @@ bool DIALOG_CONFIGURE_PATHS::TransferDataFromWindow()
             it = envVarMap.erase( it );
     }
 
+    Pgm().GetLocalEnvVariables() = std::move( envVarMap );
     Pgm().SetLocalEnvVariables();
 
     return true;

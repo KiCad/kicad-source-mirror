@@ -823,6 +823,27 @@ const wxString ExpandEnvVarSubstitutions( const wxString& aString, const PROJECT
 }
 
 
+wxString ResolveEnvVar( const wxString& aName, const PROJECT* aProject )
+{
+    wxString value;
+
+    if( wxGetEnv( aName, &value ) )
+        return value;
+
+    // Expansion stops at any other character and would resolve only the start of the name
+    if( !std::all_of( aName.begin(), aName.end(),
+                      []( wxUniChar c ) { return wxIsalnum( c ) || c == '_' || c == ':'; } ) )
+    {
+        return wxEmptyString;
+    }
+
+    const wxString token = wxString::Format( wxS( "${%s}" ), aName );
+    const wxString resolved = ExpandEnvVarSubstitutions( token, aProject );
+
+    return resolved == token ? wxString() : resolved;
+}
+
+
 const wxString ResolveUriByEnvVars( const wxString& aUri, const PROJECT* aProject )
 {
     wxString uri = ExpandTextVars( aUri, aProject, FOR_URI );
