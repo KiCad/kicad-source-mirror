@@ -2202,6 +2202,9 @@ void LINE_PLACER::removeAntennas( NODE* aNode, const ITEM* aEndItem, const VECTO
     if( !newRouteAnchored )
         return;
 
+    std::set<ITEM*> anchors;
+    aNode->AllItemsInNet( aEndItem->Net(), anchors, ITEM::SOLID_T | ITEM::VIA_T );
+
     std::vector<std::vector<LINKED_ITEM*>> candidates;
     bool                                   hasAnchoredSide = false;
     int                                    targetSides = 0;
@@ -2239,6 +2242,16 @@ void LINE_PLACER::removeAntennas( NODE* aNode, const ITEM* aEndItem, const VECTO
                 hasAnchoredSide = true;
                 break;
             }
+
+            // A track can end inside a pad or via without sharing its joint
+            auto touchesLink = [&]( const ITEM* aAnchor )
+            {
+                return aAnchor->Parent() && aAnchor->LayersOverlap( link )
+                       && link->Shape( link->Layer() )->Collide( aAnchor->Shape( link->Layer() ) );
+            };
+
+            if( std::ranges::any_of( anchors, touchesLink ) )
+                break;
 
             branch.push_back( link );
             farEnd = link->Anchor( 0 ) == from ? link->Anchor( 1 ) : link->Anchor( 0 );
