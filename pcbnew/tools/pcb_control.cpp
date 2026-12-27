@@ -3658,7 +3658,10 @@ int PCB_CONTROL::ExtractEmbedded3DModels( const TOOL_EVENT& aEvent )
 // clang-format off
 void PCB_CONTROL::setTransitions()
 {
-    Go( &PCB_CONTROL::AddLibrary,           ACTIONS::newLibrary.MakeEvent() );
+    // In the board editor, New Library belongs to the Design Blocks pane.
+    if( IsFootprintEditor() )
+        Go( &PCB_CONTROL::AddLibrary,       ACTIONS::newLibrary.MakeEvent() );
+
     Go( &PCB_CONTROL::AddLibrary,           ACTIONS::addLibrary.MakeEvent() );
     Go( &PCB_CONTROL::Print,                ACTIONS::print.MakeEvent() );
 
