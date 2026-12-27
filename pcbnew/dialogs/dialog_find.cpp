@@ -242,11 +242,15 @@ void DIALOG_FIND::search( bool aDirection )
 
         if( m_includeTexts->GetValue() || m_includeValues->GetValue() || m_includeReferences->GetValue() )
         {
+            // A reference names its footprint whether or not the field itself is shown
+            EDA_SEARCH_DATA referenceData = frd;
+            referenceData.searchAllFields = true;
+
             for( FOOTPRINT* fp : board->Footprints() )
             {
                 bool found = false;
 
-                if( m_includeReferences->GetValue() && fp->Reference().Matches( frd, nullptr ) )
+                if( m_includeReferences->GetValue() && fp->Reference().Matches( referenceData, nullptr ) )
                     found = true;
 
                 if( !found && m_includeValues->GetValue() && fp->Value().Matches( frd, nullptr ) )
