@@ -448,6 +448,7 @@ API_HANDLER_LIBRARIES::handleAddLibraryTableEntry( const HANDLER_CONTEXT<AddLibr
     if( LIBRARY_RESULT<void> saved = ( *table )->Save(); !saved )
     {
         ( *table )->Rows() = backup;
+        manager.ReloadTables( scope, { tableType } );
         return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR, saved.error().message );
     }
 
@@ -535,6 +536,7 @@ API_HANDLER_LIBRARIES::handleUpdateLibraryTableEntry( const HANDLER_CONTEXT<Upda
     if( LIBRARY_RESULT<void> saved = ( *table )->Save(); !saved )
     {
         ( *table )->Rows() = backup;
+        manager.ReloadTables( scope, { tableType } );
         return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR, saved.error().message );
     }
 
@@ -619,6 +621,7 @@ API_HANDLER_LIBRARIES::handleDeleteLibraryTableEntry( const HANDLER_CONTEXT<Dele
     if( LIBRARY_RESULT<void> saved = ( *table )->Save(); !saved )
     {
         ( *table )->Rows() = backup;
+        manager.ReloadTables( scope, { tableType } );
         return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR, saved.error().message );
     }
 
