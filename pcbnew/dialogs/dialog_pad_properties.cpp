@@ -1356,6 +1356,9 @@ void DIALOG_PAD_PROPERTIES::PadTypeSelected( wxCommandEvent& event )
     m_gbSizerHole->Show( hasHole );
     m_staticline71->Show( hasHole );
 
+    // Showing the sizer also shows the Y size, which a round hole does not have
+    m_holeY.Show( hasHole && m_holeShapeCtrl->GetSelection() != CHOICE_SHAPE_CIRCLE );
+
     if( !hasHole )
     {
         m_holeX.ChangeValue( 0 );
