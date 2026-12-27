@@ -285,15 +285,20 @@ bool DRC_PROVIDER_COPPER_CLEARANCE::testItemOnLayerAgainstItem( BOARD_ITEM* aIte
             PCB_TRACK* track = static_cast<PCB_TRACK*>( aItem );
             PCB_TRACK* otherTrack = static_cast<PCB_TRACK*>( aOther );
 
-            SEG trackSeg( track->GetStart(), track->GetEnd() );
-            SEG otherSeg( otherTrack->GetStart(), otherTrack->GetEnd() );
+            SEG          trackSeg( track->GetStart(), track->GetEnd() );
+            SEG          otherSeg( otherTrack->GetStart(), otherTrack->GetEnd() );
+            OPT_VECTOR2I crossing = trackSeg.Intersect( otherSeg );
 
-            if( OPT_VECTOR2I intersection = trackSeg.Intersect( otherSeg ) )
+            if( trackSeg.A == trackSeg.B || otherSeg.A == otherSeg.B )
+            {
+                // Zero-length tracks can intersect, but they can't cross
+            }
+            else if( crossing.has_value() )
             {
                 std::shared_ptr<DRC_ITEM> drcItem = DRC_ITEM::Create( DRCE_TRACKS_CROSSING );
                 drcItem->SetItems( aItem, aOther );
                 drcItem->SetViolatingRule( constraint.GetParentRule() );
-                reportTwoPointGeometry( drcItem, *intersection, *intersection, *intersection, aLayer );
+                reportTwoPointGeometry( drcItem, crossing.value(), crossing.value(), crossing.value(), aLayer );
                 return false;
             }
         }
