@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-26 17:51+0000\n"
+"PO-Revision-Date: 2026-12-27 12:27+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -4904,7 +4904,7 @@ msgstr ""
 #: common/dialogs/dialog_library_source_setup.cpp:1107
 msgid ""
 "Could not put the chosen versions into the file format of their libraries."
-msgstr ""
+msgstr "選んだ版をそのライブラリーのファイル フォーマットに入れられませんでした。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1113
 #, c-format
@@ -4979,6 +4979,8 @@ msgstr "このコンピュータに設定されたチーム ライブラリー:"
 msgid ""
 "The library file changed since you opened %s. Saving replaces those changes."
 msgstr ""
+"あなたが開いた %s からライブラリは変更されています。 保存するとその変更を置き"
+"換えます。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1635
 msgid "Library Changed on Disk"
@@ -5018,6 +5020,8 @@ msgid ""
 "It changed while the two versions were compared. Release it again to compare "
 "them anew."
 msgstr ""
+"2つの版を比較している間に変更されました。 再度リリースしてから、比較しなおし"
+"てください。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1773
 #, c-format
@@ -5031,6 +5035,9 @@ msgid ""
 "could not be updated. Release it again once what stopped the update is "
 "resolved."
 msgstr ""
+"%s は現在あなたのマージを保持しています。 しかし、チームライブラリを更新でき"
+"なかったため、 リリースされなかった。 更新を停止した問題が解決されたら、再度"
+"リリースしてください。"
 
 #: common/dialogs/dialog_library_source_setup.h:300
 msgid "Stopping..."
@@ -5151,6 +5158,8 @@ msgid ""
 "Save every symbol of '%s' in the current file format, and check that in for "
 "the whole team?"
 msgstr ""
+"現在のファイル形式で '%s' の全てのシンボルを保存、そして、チームのためにそれ"
+"をチェックインしますか?"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:295
 msgid "Upgrade Team Library Format"
@@ -5165,7 +5174,7 @@ msgstr ""
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:299
 msgid "Upgrade"
-msgstr ""
+msgstr "アップグレード"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:323
 #: common/dialogs/dialog_mdw_library_checkin.cpp:344
@@ -5180,7 +5189,7 @@ msgstr "アップグレード ライブラリを確認中..."
 #: common/dialogs/dialog_mdw_library_checkin.cpp:349
 #, c-format
 msgid "'%s' already uses the current file format."
-msgstr ""
+msgstr "'%s'はすでに現在のファイル形式を使用しています。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:353
 #, c-format
@@ -5226,15 +5235,15 @@ msgstr "%s に移動した"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:444
 msgid "Formatting only"
-msgstr "フォーマットのみ"
+msgstr "書式設定のみ"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:451
 msgid "not accepted here"
-msgstr ""
+msgstr "ここでは受け入れられない"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:468
 msgid "Changes the library does not accept here stay in your copy."
-msgstr ""
+msgstr "ライブラリが受け付けない変更は、あなたがコピーしておいてください。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:498
 #: common/tool/actions.cpp:791
@@ -5247,7 +5256,7 @@ msgstr "更新"
 #: common/dialogs/dialog_mdw_library_checkin.cpp:503
 #: common/widgets/mdw_workspace_strip.cpp:197
 msgid "Sign In..."
-msgstr ""
+msgstr "サインイン..."
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:513
 msgid "Get Library Updates and Check In Again"
@@ -5911,16 +5920,16 @@ msgstr "このワークスペースの名前"
 
 #: common/dialogs/dialog_workspace_config.cpp:62
 msgid "Server address"
-msgstr ""
+msgstr "サーバー アドレス"
 
 #: common/dialogs/dialog_workspace_config.cpp:63
 msgid "https://odoo.example.com/?db=NAME&project=CODE"
-msgstr ""
+msgstr "https://odoo.example.com/?db=NAME&project=CODE"
 
 #: common/dialogs/dialog_workspace_config.cpp:307
 #: common/dialogs/dialog_workspace_config_base.cpp:39
 msgid "Workspace ID:"
-msgstr ""
+msgstr "ワークスペース ID:"
 
 #: common/dialogs/dialog_workspace_config.cpp:308
 #: common/dialogs/dialog_workspace_config_base.cpp:46
@@ -5957,7 +5966,7 @@ msgstr "先ずはバックエンドを選択してください。"
 
 #: common/dialogs/dialog_workspace_config.cpp:466
 msgid "Product name or code. Leave empty to list them all."
-msgstr ""
+msgstr "プロダクト名またはコード。全てをリストするには空欄にしておいてください。"
 
 #: common/dialogs/dialog_workspace_config.cpp:466
 #: common/dialogs/dialog_workspace_config.cpp:510
@@ -5979,6 +5988,8 @@ msgid ""
 "Could not list products. %s Enter the server address with the product in it "
 "instead."
 msgstr ""
+"プロダクトをリストできませんでした。%s のかわりにそのプロダクトがある"
+"サーバー アドレスを入力してください。"
 
 #: common/dialogs/dialog_workspace_config.cpp:498
 msgid "No product matches."
@@ -6015,7 +6026,7 @@ msgstr "プロダクトを検索..."
 
 #: common/dialogs/dialog_workspace_config_base.cpp:107
 msgid "List the products this server offers, once the connection test passes"
-msgstr ""
+msgstr "接続テストが成功したら、 このサーバーが提供するプロダクトをリストする"
 
 #: common/dialogs/dialog_workspace_config_base.h:76
 msgid "Configure Design Workspace"
@@ -6257,7 +6268,7 @@ msgstr "'%s' のポートは 数値番号ではありません。"
 #: common/dialogs/git/dialog_git_repository.cpp:424
 #, c-format
 msgid "'%s' is not an HTTPS, SSH or folder address."
-msgstr ""
+msgstr "'%s' は HTTPS 、SSH、あるいはフォルダ アドレスではありません。"
 
 #: common/dialogs/git/dialog_git_repository.cpp:436
 msgid "Missing information"
