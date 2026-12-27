@@ -189,8 +189,10 @@ protected:
             }
 
             m_dataModel->UseParentValue( row, col );
+
+            wxGridEvent evt( m_grid->GetId(), wxEVT_GRID_CELL_CHANGED, m_grid, row, col );
+            m_grid->GetEventHandler()->ProcessEvent( evt );
             m_dlg->OnModify();
-            m_grid->ForceRefresh();
         }
         else if( aEvent.GetId() == MYID_SELECT_FOOTPRINT )
         {
