@@ -314,6 +314,10 @@ void PCB_BASE_FRAME::FocusOnItems( const std::vector<BOARD_ITEM*>& aItems, PCB_L
     {
         if( item && item != DELETED_BOARD_ITEM::GetInstance() )
         {
+            // A marker brightened along with its item must not take the focus from it
+            if( item->Type() == PCB_MARKER_T && aItems.size() > 1 )
+                continue;
+
             // Focus on the object's location.  Prefer a visible part of the object to its anchor
             // in order to keep from scrolling around.
 
