@@ -539,6 +539,9 @@ void PANEL_FP_PROPERTIES_3D_MODEL::OnRemove3DModel( wxCommandEvent&  )
 
     m_modelsGrid->ClearSelection();
 
+    // The next model can take this one's row, but must not take its undo history
+    m_previewPane->SetSelectedModel( -1 );
+
     for( int ii = selectedRows.size() - 1; ii >= 0; --ii )
     {
         int row = selectedRows[ii];
@@ -723,6 +726,10 @@ void PANEL_FP_PROPERTIES_3D_MODEL::set3DModelRow( int aRow, const FP_3DMODEL& aM
 {
     wxCHECK_RET( aRow >= 0 && aRow < static_cast<int>( m_shapes3D_list.size() ),
                  wxS( "invalid 3D model row" ) );
+
+    // The preview only knows the row, so a replaced model would keep the old one's undo history
+    if( m_shapes3D_list[aRow].m_Filename != aModel.m_Filename )
+        m_previewPane->SetSelectedModel( -1 );
 
     m_shapes3D_list[aRow] = aModel;
     wxString displayName = aModel.m_Filename;

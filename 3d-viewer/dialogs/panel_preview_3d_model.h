@@ -134,6 +134,9 @@ private:
     void refreshAlignmentView();
     void applyAlignment();
 
+    /// Keep undo from applying one model's transform to another.
+    void resetTransformHistory();
+
     /** Region under the ray, as an index into m_alignRegions. */
     std::optional<size_t> alignmentRegionAt( const RAY& aRay );
 

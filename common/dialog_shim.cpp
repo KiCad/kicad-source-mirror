@@ -1428,25 +1428,38 @@ void DIALOG_SHIM::recordControlChange( wxWindow* aCtrl )
 
 void DIALOG_SHIM::flushPendingControlChanges()
 {
+    // Note this still produces an undo/redo entry per control,
+    // even if changed within a control are combined.
+    // If an event causes a multi-control change, the user will
+    // still have to hit undo multiple times to get back to the
+    // original state.`
     for( wxWindow* const ctrl : m_controlsWithPendingChanges )
+        RecordControlChanges( { ctrl } );
+
+    m_controlsWithPendingChanges.clear();
+}
+
+
+void DIALOG_SHIM::RecordControlChanges( std::initializer_list<wxWindow*> aControls )
+{
+    const unsigned id = ++m_lastUndoStepId;
+
+    for( wxWindow* const ctrl : aControls )
     {
+        // Controls are only tracked once the dialog has been painted
+        if( !m_currentValues.contains( ctrl ) )
+            continue;
+
         wxVariant before = m_currentValues[ctrl];
         wxVariant after = getControlValue( ctrl );
 
         if( before != after )
         {
-            // Note this still produces an undo/redo entry per control,
-            // even if changed within a control are combined.
-            // If an event causes a multi-control change, the user will
-            // still have to hit undo multiple times to get back to the
-            // original state.`
-            m_undoStack.push_back( { ctrl, before, after, ++m_lastUndoStepId } );
+            m_undoStack.push_back( { ctrl, before, after, id } );
             m_redoStack.clear();
             m_currentValues[ctrl] = after;
         }
     }
-
-    m_controlsWithPendingChanges.clear();
 }
 
 
@@ -1521,6 +1534,15 @@ void DIALOG_SHIM::forgetControlHistory( wxWindow* aCtrl )
     m_controlsWithPendingChanges.erase( aCtrl );
     std::erase_if( m_undoStack, targets );
     std::erase_if( m_redoStack, targets );
+}
+
+
+void DIALOG_SHIM::ResetControlHistory( wxWindow* aCtrl )
+{
+    forgetControlHistory( aCtrl );
+
+    if( auto it = m_currentValues.find( aCtrl ); it != m_currentValues.end() )
+        it->second = getControlValue( aCtrl );
 }
 
 
@@ -1761,11 +1783,16 @@ void DIALOG_SHIM::doUndo()
         return;
 
     m_handlingUndoRedo = true;
-    UNDO_STEP step = m_undoStack.back();
-    m_undoStack.pop_back();
-    setControlValue( step.ctrl, step.before );
-    m_currentValues[ step.ctrl ] = step.before;
-    m_redoStack.push_back( step );
+
+    while( !m_undoStack.empty() && m_undoStack.back().id == id )
+    {
+        UNDO_STEP step = m_undoStack.back();
+        m_undoStack.pop_back();
+        setControlValue( step.ctrl, step.before );
+        m_currentValues[ step.ctrl ] = step.before;
+        m_redoStack.push_back( step );
+    }
+
     m_handlingUndoRedo = false;
 }
 
@@ -1783,11 +1810,16 @@ void DIALOG_SHIM::doRedo()
         return;
 
     m_handlingUndoRedo = true;
-    UNDO_STEP step = m_redoStack.back();
-    m_redoStack.pop_back();
-    setControlValue( step.ctrl, step.after );
-    m_currentValues[ step.ctrl ] = step.after;
-    m_undoStack.push_back( step );
+
+    while( !m_redoStack.empty() && m_redoStack.back().id == id )
+    {
+        UNDO_STEP step = m_redoStack.back();
+        m_redoStack.pop_back();
+        setControlValue( step.ctrl, step.after );
+        m_currentValues[ step.ctrl ] = step.after;
+        m_undoStack.push_back( step );
+    }
+
     m_handlingUndoRedo = false;
 }
 

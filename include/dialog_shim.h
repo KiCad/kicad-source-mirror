@@ -25,6 +25,7 @@
 #include <eda_units.h>
 #include <kiway_holder.h>
 #include <wx/dialog.h>
+#include <initializer_list>
 #include <map>
 #include <optional>
 #include <set>
@@ -191,6 +192,19 @@ public:
      * (and which manage their own undo), so such controls must opt out.
      */
     void ExcludeFromControlUndoRedo( wxWindow* aWindow );
+
+    /**
+     * Drop a control's undo/redo steps and take its current value as the starting point.
+     *
+     * For a control that has been switched to showing a different object, whose earlier steps
+     * would otherwise be applied to the new one.
+     */
+    void ResetControlHistory( wxWindow* aCtrl );
+
+    /**
+     * Record the changes made to a set of controls since their last undo step as a single step.
+     */
+    void RecordControlChanges( std::initializer_list<wxWindow*> aControls );
 
     /**
      * Make aCtrl's current text the one Escape restores, so the text it held when it took focus cannot come back.
