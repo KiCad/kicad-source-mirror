@@ -52,7 +52,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-26 19:30+0000\n"
+"PO-Revision-Date: 2026-12-27 16:06+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hans/>\n"
@@ -7287,20 +7287,13 @@ msgstr "放弃操作"
 #: common/dialogs/git/git_commit_pane.cpp:3100
 #: common/dialogs/git/git_commit_pane.cpp:3486
 #: common/dialogs/git/git_commit_pane_base.cpp:132
-#, fuzzy
 msgid "Get Changes"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "获取更改"
 
 #: common/dialogs/git/git_commit_pane.cpp:1493
-#, fuzzy, c-format
+#, c-format
 msgid "Get Changes (%zu)"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "获取更改 (%zu)"
 
 #: common/dialogs/git/git_commit_pane.cpp:1494
 #, fuzzy
