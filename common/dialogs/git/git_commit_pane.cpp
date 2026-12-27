@@ -405,6 +405,10 @@ GIT_COMMIT_PANE::GIT_COMMIT_PANE( wxWindow* aParent, EDA_BASE_FRAME* aFrame ) :
     // Sized by hand, or a long branch name would set the width of the whole row. Wide enough
     // for an ordinary name, with the tooltip carrying the rest when one is longer.
 
+    // A GTK static box measures its children as last laid out, so squeeze them or the pane never gets narrower
+    m_optionsSizer->SetDimension( 0, 0, 1, 1 );
+    m_optionsSizer->GetStaticBox()->InvalidateBestSize();
+
     // Measured while every control is still shown, leaving room for the scrollbar a short dock adds
     m_minDockWidth = GetSizer()->CalcMin().x + wxSystemSettings::GetMetric( wxSYS_VSCROLL_X, this );
 
