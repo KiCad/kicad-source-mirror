@@ -460,7 +460,7 @@ void WX_INFOBAR::doSize()
 
             int      height = txt_v * line_count;
             int      margins = txt_v - 1;
-            SetMinSize( wxSize( GetSize().GetWidth(), height + margins ) );
+            SetMinSize( wxSize( -1, height + margins ) );
 
             textCtrl->Wrap( -1 );
         }
