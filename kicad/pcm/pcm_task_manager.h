@@ -32,7 +32,6 @@
 #include <mutex>
 #include <nlohmann/json-schema.hpp>
 #include <widgets/wx_progress_reporters.h>
-#include <wx/regex.h>
 #include <wx/string.h>
 
 
@@ -151,24 +150,43 @@ private:
                                                        const wxFileName&  aFilePath,
                                                        const bool         isUpdate );
 
+    /// Source and destination paths of files to move
+    typedef std::vector<std::pair<wxString, wxString>> FILE_MOVES;
+
     /**
-     * @brief Extract package archive
+     * @brief Extract package archive into a staging directory
      *
      * @param aFilePath path to the archive
      * @param aPackageId id of the package
+     * @param aStagingPath directory to extract to, with a trailing separator
+     * @param aStagedFiles receives the staged files and their final locations
      * @param isMultiThreaded MUST be set to true if the caller is not running in the main thread
      * @return true if archive was extracted successfuly
      */
-    bool extract( const wxString& aFilePath, const wxString& aPackageId, bool isMultiThreaded );
+    bool extract( const wxString& aFilePath, const wxString& aPackageId, const wxString& aStagingPath,
+                  FILE_MOVES& aStagedFiles, bool isMultiThreaded );
+
+    /**
+     * @brief Install a package archive, replacing the previous version on update
+     *
+     * The package on disk is left as it was if the archive cannot be installed.
+     *
+     * @param aFilePath path to the archive
+     * @param aPackage package metadata
+     * @param aVersion version to be installed
+     * @param isUpdate true if this is an update operation
+     * @param isMultiThreaded MUST be set to true if the caller is not running in the main thread
+     * @return true if the package was installed
+     */
+    bool installArchive( const wxString& aFilePath, const PCM_PACKAGE& aPackage, const PACKAGE_VERSION& aVersion,
+                         bool isUpdate, bool isMultiThreaded );
 
     /**
      * @brief Delete all package files
      *
      * @param aPackageId id of the package
-     * @param aKeep list of regex indicating which files should not be deleted
      */
-    void deletePackageDirectories( const wxString&                   aPackageId,
-                                   const std::forward_list<wxRegEx>& aKeep = {} );
+    void deletePackageDirectories( const wxString& aPackageId );
 
     std::unique_ptr<DIALOG_PCM_PROGRESS>    m_reporter;
     SYNC_QUEUE<PCM_TASK>                    m_download_queue;
