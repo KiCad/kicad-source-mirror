@@ -1737,6 +1737,7 @@ int SCH_EDITOR_CONTROL::HighlightNetCursor( const TOOL_EVENT& aEvent )
 
     picker->SetCursor( KICURSOR::BULLSEYE );
     picker->SetSnapping( false );
+    picker->SetPickAtPress( true );
     picker->ClearHandlers();
 
     picker->SetClickHandler(

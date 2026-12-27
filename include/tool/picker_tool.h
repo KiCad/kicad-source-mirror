@@ -163,15 +163,27 @@ public:
     /// @copydoc TOOL_INTERACTIVE::Reset()
     void Reset( RESET_REASON aReason ) override { }
 
+    /**
+     * Pick where the left button went down, even if the pointer moves far enough to start a drag.
+     *
+     * Without this a drag is ignored.
+     */
+    void SetPickAtPress( bool aPickAtPress ) { m_pickAtPress = aPickAtPress; }
+
     /// Main event loop.
     int Main( const TOOL_EVENT& aEvent );
 
 protected:
+    /// @copydoc PICKER_TOOL_BASE::reset()
+    void reset() override;
+
     /// Applies the requested VIEW_CONTROLS settings.
     void setControls();
 
     /// @copydoc TOOL_INTERACTIVE::setTransitions();
     void setTransitions() override;
+
+    bool m_pickAtPress = false;
 };
 
 #endif /* PICKER_TOOL_H */

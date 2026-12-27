@@ -70,10 +70,18 @@ bool PICKER_TOOL::Init()
 }
 
 
+void PICKER_TOOL::reset()
+{
+    m_pickAtPress = false;
+    PICKER_TOOL_BASE::reset();
+}
+
+
 int PICKER_TOOL::Main( const TOOL_EVENT& aEvent )
 {
     KIGFX::VIEW_CONTROLS* controls = getViewControls();
     int finalize_state = WAIT_CANCEL;
+    std::optional<VECTOR2D> pressPos;
 
     wxCHECK_MSG( aEvent.Parameter<const TOOL_EVENT*>(), -1,
                  wxT( "PICKER_TOOL::Main() called without a source event" ) );
@@ -99,6 +107,9 @@ int PICKER_TOOL::Main( const TOOL_EVENT& aEvent )
         setCursor();
         VECTOR2D cursorPos = controls->GetCursorPosition( m_snap && m_frame->IsGridVisible() );
         m_modifiers = aEvent.Modifier();
+
+        if( m_pickAtPress && evt->IsMouseDown( BUT_LEFT ) )
+            pressPos = evt->Position();
 
         if( evt->IsCancelInteractive() || evt->IsActivate() )
         {
@@ -127,11 +138,14 @@ int PICKER_TOOL::Main( const TOOL_EVENT& aEvent )
 
             break;
         }
-        else if( evt->IsClick( BUT_LEFT ) || evt->IsAction( &ACTIONS::cursorClick ) )
+        else if( evt->IsClick( BUT_LEFT )
+                || evt->IsAction( &ACTIONS::cursorClick )
+                || ( pressPos && evt->IsMouseUp( BUT_LEFT ) ) )
         {
             bool getNext = false;
 
-            m_picked = cursorPos;
+            m_picked = pressPos.value_or( cursorPos );
+            pressPos.reset();
 
             if( m_clickHandler )
             {
