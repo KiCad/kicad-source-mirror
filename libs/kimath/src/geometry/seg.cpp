@@ -285,6 +285,15 @@ bool SEG::intersects( const SEG& aSeg, bool aIgnoreEndpoints, bool aLines, VECTO
         {
             return false;
         }
+
+        if( aSeg.A == aSeg.B && this->A == this->B && this->A != aSeg.A )
+            return false;
+
+        if( aSeg.A == aSeg.B && !this->Contains( aSeg.A ) )
+            return false;
+
+        if( this->A == this->B && !aSeg.Contains( this->A ) )
+            return false;
     }
 
     // Calculate direction vectors and offset vector using VECTOR2 operations

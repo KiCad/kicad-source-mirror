@@ -1367,6 +1367,19 @@ BOOST_AUTO_TEST_CASE( IntersectZeroLengthSegments )
     auto intersection6 = pointOnLine.Intersect( lineSeg, false, true );
     BOOST_CHECK( intersection6.has_value() );  // Point on infinite line
     BOOST_CHECK_EQUAL( *intersection6, VECTOR2I( 100, 100 ) );
+
+    // Test case from Alex's OOTB experience list
+    //
+    //         /
+    //     X  /
+    //       /
+    //      /
+    //     /
+    //
+    SEG alexPoint( { 56800000, 84576000 }, { 56800000, 84576000 } );
+    SEG alexSeg( { 57985600, 84350400 }, { 56800000, 85536000 } );
+    auto intersection7 = alexPoint.Intersect( alexSeg, false, false );
+    BOOST_CHECK( !intersection7.has_value() );  // alexPoint is not on alexSeg
 }
 
 
