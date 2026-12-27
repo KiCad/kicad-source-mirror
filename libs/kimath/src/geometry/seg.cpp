@@ -690,25 +690,60 @@ int SEG::Distance( const VECTOR2I& aP ) const
 
 SEG::ecoord SEG::SquaredDistance( const VECTOR2I& aP ) const
 {
-    VECTOR2<ecoord> ab( ecoord( B.x ) - A.x, ecoord( B.y ) - A.y );
-    VECTOR2<ecoord> ap( ecoord( aP.x ) - A.x, ecoord( aP.y ) - A.y );
+    // Avoid all projection work for the common endpoint cases.
+    if( aP == A || aP == B )
+        return 0;
 
-    ecoord e = ap.Dot( ab );
+    const ecoord abX = ecoord( B.x ) - A.x;
+    const ecoord abY = ecoord( B.y ) - A.y;
+    const ecoord apX = ecoord( aP.x ) - A.x;
+    const ecoord apY = ecoord( aP.y ) - A.y;
+
+    // Axis-aligned segments need only one coordinate for the projection.
+    if( abY == 0 )
+    {
+        const ecoord dx = aP.x <= std::min( A.x, B.x )   ? ( A.x <= B.x ? apX : ecoord( aP.x ) - B.x )
+                          : aP.x >= std::max( A.x, B.x ) ? ( A.x >= B.x ? apX : ecoord( aP.x ) - B.x )
+                                                         : 0;
+
+        return dx * dx + apY * apY;
+    }
+
+    if( abX == 0 )
+    {
+        const ecoord dy = aP.y <= std::min( A.y, B.y )   ? ( A.y <= B.y ? apY : ecoord( aP.y ) - B.y )
+                          : aP.y >= std::max( A.y, B.y ) ? ( A.y >= B.y ? apY : ecoord( aP.y ) - B.y )
+                                                         : 0;
+
+        return apX * apX + dy * dy;
+    }
+
+    // Projection of AP onto AB.
+    const ecoord e = apX * abX + apY * abY;
 
     if( e <= 0 )
-        return ap.SquaredEuclideanNorm();
+        return apX * apX + apY * apY;
 
-    ecoord f = ab.SquaredEuclideanNorm();
+    // Squared length of AB.
+    const ecoord f = abX * abX + abY * abY;
 
     if( e >= f )
     {
-        VECTOR2<ecoord> bp( ecoord( aP.x ) - B.x, ecoord( aP.y ) - B.y );
+        const ecoord bpX = ecoord( aP.x ) - B.x;
+        const ecoord bpY = ecoord( aP.y ) - B.y;
 
-        return bp.Dot( bp );
+        return bpX * bpX + bpY * bpY;
     }
 
     // Lagrange identity keeps the small result free of cancellation
-    const double cross = ToDouble( CrossWide( ab, ap ) );
+    const KI_INT128 crossWide = CrossWide( VECTOR2L( abX, abY ), VECTOR2L( apX, apY ) );
+
+    if( crossWide == 0 )
+        return 0;
+
+    const double cross = ToDouble( crossWide );
+
+    // Squared length of the perpendicular from aP to the line through AB.
     const double g = cross * cross / double( f );
 
     if( !( g >= 0 ) || g > static_cast<double>( std::numeric_limits<ecoord>::max() ) )
