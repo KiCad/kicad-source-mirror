@@ -52,7 +52,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-27 16:06+0000\n"
+"PO-Revision-Date: 2026-12-27 16:47+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hans/>\n"
@@ -3452,7 +3452,6 @@ msgid "The target supports variants. All variants are exported."
 msgstr "目标版本支持变体。将导出所有变体。"
 
 #: common/dialogs/dialog_export_older_version.cpp:92
-#, fuzzy
 msgid "Choose the variant to flatten into the exported design."
 msgstr ""
 "请勿提交任何未经人工审核的 LLM 内容!!!\n"
