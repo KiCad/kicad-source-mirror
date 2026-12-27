@@ -3631,8 +3631,22 @@ HANDLER_RESULT<PlaceFromLibraryResponse> API_HANDLER_SCH::handlePlaceSymbolFromL
     std::unique_ptr<SCH_SYMBOL> symbol(
             std::make_unique<SCH_SYMBOL>( *libSymbol, libId, &targetPath, unit, 0, position ) );
 
-    if( aCtx.Request.has_orientation() )
-        symbol->SetOrientationProp(  FromProtoEnum<SYMBOL_ORIENTATION_PROP>( aCtx.Request.orientation() ) );
+    if( aCtx.Request.has_orientation() || aCtx.Request.mirror_x() || aCtx.Request.mirror_y() )
+    {
+        SYMBOL_ORIENTATION_PROP angle = aCtx.Request.has_orientation()
+                                                ? FromProtoEnum<SYMBOL_ORIENTATION_PROP>( aCtx.Request.orientation() )
+                                                : symbol->GetOrientationProp();
+
+        int orientation = static_cast<int>( angle );
+
+        if( aCtx.Request.mirror_x() )
+            orientation |= SYM_MIRROR_X;
+
+        if( aCtx.Request.mirror_y() )
+            orientation |= SYM_MIRROR_Y;
+
+        symbol->SetOrientation( orientation );
+    }
 
     if( !aCtx.Request.reference().empty() )
     {

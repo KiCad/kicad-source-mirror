@@ -79,4 +79,10 @@ message PlaceSymbolFromLibrary
   // If unspecified, KiCad will either leave the symbol unannotated or automatically annotate it
   // depending on the user's current auto-annotation preference.
   optional string reference = 6;
+
+  // If unspecified, will not mirror the symbol about the X axis
+  optional bool mirror_x = 7;
+
+  // If unspecified, will not mirror the symbol about the Y axis
+  optional bool mirror_y = 8;
 }
