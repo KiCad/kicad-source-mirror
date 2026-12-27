@@ -409,6 +409,7 @@ bool ChangeSheetFile( SCHEMATIC& aSchematic, const SCH_SHEET_PATH& aParentPath, 
     bool        renameFile = false;
     bool        loadFromFile = false;
     bool        isExistingSheet = false;
+    bool        oldScreenHeld = false;
     SCH_SCREEN* useScreen = nullptr;
     SCH_SCREEN* oldScreen = nullptr;
 
@@ -493,7 +494,15 @@ bool ChangeSheetFile( SCHEMATIC& aSchematic, const SCH_SHEET_PATH& aParentPath, 
                 }
 
                 if( loadFromFile )
+                {
+                    if( oldScreen )
+                    {
+                        oldScreen->IncRefCount();
+                        oldScreenHeld = true;
+                    }
+
                     aSheet->SetScreen( nullptr );
+                }
             }
             else
             {
@@ -607,6 +616,16 @@ bool ChangeSheetFile( SCHEMATIC& aSchematic, const SCH_SHEET_PATH& aParentPath, 
                 if( oldScreen )
                     aSheet->SetScreen( oldScreen );
 
+                if( oldScreenHeld )
+                {
+                    oldScreen->DecRefCount();
+
+                    if( oldScreen->GetRefCount() == 0 )
+                        delete oldScreen;
+
+                    oldScreenHeld = false;
+                }
+
                 currentSheet.LastScreen()->Append( aSheet );
             }
 
@@ -615,6 +634,16 @@ bool ChangeSheetFile( SCHEMATIC& aSchematic, const SCH_SHEET_PATH& aParentPath, 
 
         if( restoreSheet )
             currentSheet.LastScreen()->Append( aSheet );
+
+        if( oldScreenHeld )
+        {
+            oldScreen->DecRefCount();
+
+            if( oldScreen->GetRefCount() == 0 )
+                delete oldScreen;
+
+            oldScreenHeld = false;
+        }
     }
 
     if( wasFileless && !aSheet->IsNew() )
