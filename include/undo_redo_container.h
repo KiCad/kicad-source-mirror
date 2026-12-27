@@ -81,6 +81,14 @@ public:
     EDA_ITEM* GetItem() const { return m_pickedItem; }
     void SetItem( EDA_ITEM* aItem );
 
+    KICAD_T GetItemType() const { return m_pickedItemType; }
+    const KIID& GetItemId() const { return m_pickedItemId; }
+
+    /**
+     * Point at the item now holding the picked id, keeping the recorded group state.
+     */
+    void RebindItem( EDA_ITEM* aItem ) { m_pickedItem = aItem; }
+
     void SetStatus( UNDO_REDO aStatus ) { m_undoRedoStatus = aStatus; }
     UNDO_REDO GetStatus() const { return m_undoRedoStatus; }
 
@@ -112,6 +120,7 @@ private:
                                         * (picked), or in undo redo commands, the copy of an
                                         * edited item. */
     KICAD_T        m_pickedItemType;   /* type of schematic or board item that is concerned */
+    KIID           m_pickedItemId;     /* id of the item, readable after the item is deleted */
 
     EDA_ITEM*      m_link;             /* Pointer on another item. Used in undo redo command
                                         * used when a duplicate exists i.e. when an item is

@@ -58,11 +58,13 @@ void ITEM_PICKER::SetItem( EDA_ITEM* aItem )
 {
     m_pickedItem = nullptr;
     m_pickedItemType = TYPE_NOT_INIT;
+    m_pickedItemId = niluuid;
 
     if( aItem )
     {
         m_pickedItem = aItem;
         m_pickedItemType = aItem->Type();
+        m_pickedItemId = aItem->m_Uuid;
 
         if( EDA_GROUP* group = dynamic_cast<EDA_GROUP*>( aItem ) )
             m_groupMembers = group->GetGroupMemberIds();

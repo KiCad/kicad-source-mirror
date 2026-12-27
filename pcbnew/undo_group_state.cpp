@@ -37,12 +37,12 @@ UNDO_GROUP_STATE::UNDO_GROUP_STATE( BOARD& aBoard, const PICKED_ITEMS_LIST& aLis
             continue;
 
         // A swap such as ExchangeFootprint can leave the picker holding a replaced item
-        BOARD_ITEM* item = m_board.ResolveItem( wrapper.GetItem()->m_Uuid, true );
+        BOARD_ITEM* item = m_board.ResolveItem( wrapper.GetItemId(), true );
 
         if( !item )
             continue;
 
-        STATE& state = m_captured[wrapper.GetItem()];
+        STATE& state = m_captured[item];
         state.m_groupId = item->GetParentGroupId();
 
         if( PCB_GROUP* group = dynamic_cast<PCB_GROUP*>( item ) )
@@ -64,7 +64,7 @@ void UNDO_GROUP_STATE::Restore( PICKED_ITEMS_LIST& aList )
         if( wrapper.GetStatus() == UNDO_REDO::DELETED )
             continue;
 
-        BOARD_ITEM* item = m_board.ResolveItem( wrapper.GetItem()->m_Uuid, true );
+        BOARD_ITEM* item = m_board.ResolveItem( wrapper.GetItemId(), true );
 
         if( !item || !restored.insert( item ).second )
             continue;

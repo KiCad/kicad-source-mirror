@@ -205,7 +205,7 @@ static bool undoListContainsShapesOrFootprints( const PICKED_ITEMS_LIST* aList )
 {
     for( unsigned ii = 0; ii < aList->GetCount(); ++ii )
     {
-        switch( aList->GetPickedItem( ii )->Type() )
+        switch( aList->GetItemWrapper( ii ).GetItemType() )
         {
         case PCB_SHAPE_T:
         case PCB_FOOTPRINT_T:
@@ -227,11 +227,8 @@ static bool undoListContainsDrillMap( const PICKED_ITEMS_LIST* aList )
 {
     for( unsigned ii = 0; ii < aList->GetCount(); ++ii )
     {
-        if( EDA_ITEM* item = aList->GetPickedItem( ii ) )
-        {
-            if( item->Type() == PCB_DRILL_MAP_T )
-                return true;
-        }
+        if( aList->GetItemWrapper( ii ).GetItemType() == PCB_DRILL_MAP_T )
+            return true;
     }
 
     return false;
@@ -486,7 +483,7 @@ void PCB_BASE_EDIT_FRAME::PutDataInPreviousState( PICKED_ITEMS_LIST* aList, bool
     // Restore changes in reverse order
     for( int ii = (int) aList->GetCount() - 1; ii >= 0 ; ii-- )
     {
-        EDA_ITEM* eda_item = aList->GetPickedItem( (unsigned) ii );
+        ITEM_PICKER& picker = aList->GetItemWrapper( (unsigned) ii );
 
         /* Test for existence of item on board.
          * It could be deleted, and no more on board:
@@ -495,7 +492,7 @@ void PCB_BASE_EDIT_FRAME::PutDataInPreviousState( PICKED_ITEMS_LIST* aList, bool
          * This test avoids a Pcbnew crash
          * Obviously, this test is not made for deleted items
          */
-        UNDO_REDO status = aList->GetPickedItemStatus( ii );
+        UNDO_REDO status = picker.GetStatus();
 
         if( status != UNDO_REDO::DELETED
                 && status != UNDO_REDO::DRILLORIGIN     // origin markers never on board
@@ -503,7 +500,12 @@ void PCB_BASE_EDIT_FRAME::PutDataInPreviousState( PICKED_ITEMS_LIST* aList, bool
                 && status != UNDO_REDO::PAGESETTINGS     // nor are page settings proxy items
                 && status != UNDO_REDO::EMBEDDED_FILES )
         {
-            if( !GetBoard()->ResolveItem( eda_item->m_Uuid, true ) )
+            // Undoing a footprint change swaps its children with the image's, which can since be deleted
+            if( BOARD_ITEM* item = GetBoard()->ResolveItem( picker.GetItemId(), true ) )
+            {
+                picker.RebindItem( item );
+            }
+            else
             {
                 // Remove this non existent item
                 aList->RemovePicker( ii );
@@ -515,6 +517,8 @@ void PCB_BASE_EDIT_FRAME::PutDataInPreviousState( PICKED_ITEMS_LIST* aList, bool
                 continue;
             }
         }
+
+        EDA_ITEM* eda_item = picker.GetItem();
 
         connectivityUpdate.NoteItem( eda_item );
 
@@ -554,11 +558,6 @@ void PCB_BASE_EDIT_FRAME::PutDataInPreviousState( PICKED_ITEMS_LIST* aList, bool
                 BOARD_ITEM*           item = static_cast<BOARD_ITEM*>( eda_item );
                 BOARD_ITEM*           image = static_cast<BOARD_ITEM*>( aList->GetPickedItemLink( ii ) );
                 BOARD_ITEM_CONTAINER* parent = GetBoard();
-
-                // The stored pointer can be stale if a swap (e.g. ExchangeFootprint)
-                // replaced the live item earlier. Resolve by UUID to find the current one.
-                if( BOARD_ITEM* resolved = GetBoard()->ResolveItem( item->m_Uuid, true ) )
-                    item = resolved;
 
                 if( item->GetParentFootprint() )
                     parent = item->GetParentFootprint();
