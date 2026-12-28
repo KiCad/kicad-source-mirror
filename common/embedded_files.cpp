@@ -677,6 +677,17 @@ wxFileName EMBEDDED_FILES::GetTemporaryFileName( const wxString& aName, bool aAl
     cacheFile.SetName( "kicad_embedded_" + it->second->data_hash );
     cacheFile.SetExt( ext );
 
+    // Don't use a cache hit when the execution permissions don't match
+    if( cacheFile.FileExists() && aAllowExecute != cacheFile.IsFileExecutable() )
+    {
+        if( !wxRemoveFile( cacheFile.GetFullPath() ) )
+        {
+            // If removal failed, don't leak file with execute permissions set
+            if( !aAllowExecute )
+                return wxFileName();
+        }
+    }
+
     if( cacheFile.FileExists() && cacheFile.IsFileReadable() )
         return cacheFile;
 
@@ -690,8 +701,11 @@ wxFileName EMBEDDED_FILES::GetTemporaryFileName( const wxString& aName, bool aAl
 
     out.Write( it->second->decompressedData.data(), it->second->decompressedData.size() );
 
-    if( !aAllowExecute )
-        KIPLATFORM::IO::DisableFileExecution( cacheFile.GetFullPath() );
+    if( !aAllowExecute && !KIPLATFORM::IO::DisableFileExecution( cacheFile.GetFullPath() ) )
+    {
+        // If we couldn't disable permissions, then refuse to return it at all
+        return wxFileName();
+    }
 
     return cacheFile;
 }
