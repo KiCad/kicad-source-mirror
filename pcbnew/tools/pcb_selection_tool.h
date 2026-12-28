@@ -313,6 +313,36 @@ public:
                                    STOP_CONDITION                            aStopCondition );
 
     /**
+     * Turn off the locked item filter for as long as it is in scope.
+     *
+     * A lock protects an item where it sits on this board. Items that an append or a paste is
+     * still placing have no such position yet, so their locks, which describe the source they
+     * came from, must not block the placement.
+     */
+    class SCOPED_LOCK_FILTER_SUPPRESSION
+    {
+    public:
+        SCOPED_LOCK_FILTER_SUPPRESSION( PCB_SELECTION_TOOL* aTool ) :
+                m_tool( aTool )
+        {
+            if( m_tool )
+                m_tool->m_suppressLockFilter = true;
+        }
+
+        ~SCOPED_LOCK_FILTER_SUPPRESSION()
+        {
+            if( m_tool )
+                m_tool->m_suppressLockFilter = false;
+        }
+
+        SCOPED_LOCK_FILTER_SUPPRESSION( const SCOPED_LOCK_FILTER_SUPPRESSION& ) = delete;
+        SCOPED_LOCK_FILTER_SUPPRESSION& operator=( const SCOPED_LOCK_FILTER_SUPPRESSION& ) = delete;
+
+    private:
+        PCB_SELECTION_TOOL* m_tool;
+    };
+
+    /**
      * In the PCB editor strip out any locked items unless the OverrideLocks checkbox is set.
      */
     void FilterCollectorForLockedItems( GENERAL_COLLECTOR& aCollector );
@@ -679,6 +709,7 @@ private:
     KIGFX::VIEW_GROUP        m_enteredGroupOverlay;  ///< Overlay for the entered group's frame.
 
     bool                     m_lockedItemsFiltered;
+    bool                     m_suppressLockFilter;
 
     PCB_TABLECELL*           m_previousFirstCell;    ///< Anchor cell for shift+click range selection in a PCB_TABLE.
 

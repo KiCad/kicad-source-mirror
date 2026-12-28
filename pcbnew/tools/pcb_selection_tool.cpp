@@ -233,6 +233,7 @@ PCB_SELECTION_TOOL::PCB_SELECTION_TOOL() :
         m_isFootprintEditor( false ),
         m_enteredGroup( nullptr ),
         m_lockedItemsFiltered( false ),
+        m_suppressLockFilter( false ),
         m_previousFirstCell( nullptr ),
         m_priv( std::make_unique<PRIV>() )
 {
@@ -5284,6 +5285,9 @@ bool PCB_SELECTION_TOOL::itemIsSelectableAsConnected( const BOARD_ITEM& aItem, c
 void PCB_SELECTION_TOOL::FilterCollectorForLockedItems( GENERAL_COLLECTOR& aCollector )
 {
     m_lockedItemsFiltered = false;
+
+    if( m_suppressLockFilter )
+        return;
 
     if( m_frame && m_frame->IsType( FRAME_PCB_EDITOR ) && !m_frame->GetOverrideLocks() )
     {
