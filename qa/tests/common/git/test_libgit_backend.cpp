@@ -3674,6 +3674,20 @@ BOOST_AUTO_TEST_CASE( Sha256RepositoryKeepsWholeIds )
     BOOST_CHECK_EQUAL( backend->SetReference( repo.get(), "refs/heads/side", *head, "", "side" ), GIT_OK );
     BOOST_CHECK_NE( backend->SetReference( repo.get(), "refs/heads/cut", head->substr( 0, 40 ), "", "cut" ), GIT_OK );
 }
+#else
+BOOST_AUTO_TEST_CASE( Sha256RepositoryRefusalIsExplained )
+{
+    const wxString path = tempBase() + wxFileName::GetPathSeparator() + wxS( "sha256" );
+    wxString       error;
+
+    KI_TEST::InitGitRepository( path );
+    KI_TEST::WriteGitFile( path, wxS( ".git/config" ),
+                           "[core]\n\trepositoryformatversion = 1\n[extensions]\n\tobjectformat = sha256\n" );
+
+    KIGIT::GitRepositoryPtr opened( KIGIT::PROJECT_GIT_UTILS::GetRepositoryForFile( path.utf8_str(), &error ) );
+    BOOST_CHECK( !opened );
+    BOOST_CHECK( error.Contains( wxS( "SHA-256" ) ) );
+}
 #endif
 
 

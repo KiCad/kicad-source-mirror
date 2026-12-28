@@ -2925,6 +2925,11 @@ git_repository* LIBGIT_BACKEND::GetRepositoryForFile( const char* aFilename, wxS
                     *aTrustCommand = refusal.trustCommand;
             }
         }
+        else if( aError && KIGIT_COMMON::GetLastGitError().Contains( wxS( "object format 'sha256'" ) ) )
+        {
+            *aError = _( "The git repository holding this project uses SHA-256 object names. KiCad needs to be "
+                         "built with libgit2 2.0 or newer to use it." );
+        }
 
         return nullptr;
     }
