@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-28 23:44+0000\n"
+"PO-Revision-Date: 2026-12-28 23:50+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -20466,7 +20466,7 @@ msgstr "エラー: 用紙の名前の重複。続けますか？"
 #: eeschema/picksymbol.cpp:129
 #, c-format
 msgid "Symbol unit '%s' is already placed (on sheet '%s')"
-msgstr "シンボルユニット ’%s’ はすでに配置済みです(シート '%s' 上)"
+msgstr "シンボルユニット ’%s’ はすでに配置済みです(用紙 '%s' 上)"
 
 #: eeschema/picksymbol.cpp:132
 msgid "Unit Already Placed"
@@ -21138,7 +21138,7 @@ msgstr "ページに移動: %s (%s)"
 
 #: eeschema/sch_field.cpp:1019
 msgid "Back to Previous Selected Sheet"
-msgstr "前に選択したシートに戻る"
+msgstr "前に選択した用紙に戻る"
 
 #: eeschema/sch_field.cpp:1753
 msgid "Show Field Name"
@@ -21185,8 +21185,8 @@ msgid ""
 "The file name for sheet %s is undefined, this is probably an Altium signal "
 "harness that got converted to a sheet."
 msgstr ""
-"シート %s のファイル名が指定されていません。これはおそらくAltiumの信号ハーネ"
-"スがシートに変換されたものです。"
+"用紙 %s のファイル名が指定されていません。これはおそらくAltiumの信号ハーネス"
+"が用紙に変換されたものです。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1435
 #, c-format
@@ -21224,8 +21224,8 @@ msgstr "不明または予期しないレコード ID %dが %s で見つかり�
 #, c-format
 msgid "Symbol '%s' in sheet '%s' at index %d replaced with symbol \"%s\"."
 msgstr ""
-"シンボル '%s' (シート '%s' 中のインデックス %d 内) はシンボル \"%s\" に置き換"
-"えられました。"
+"シンボル '%s' (用紙 '%s' 中のインデックス %d 内) はシンボル \"%s\" に置き換え"
+"られました。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:2165
 #: eeschema/sch_io/altium/sch_io_altium.cpp:4337
@@ -21391,8 +21391,7 @@ msgstr ""
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:616
 msgid "The CADSTAR schematic might be corrupt: there is no root sheet."
-msgstr ""
-"CADSTAR の回路図が壊れている可能性があります: ルート シートがありません。"
+msgstr "CADSTAR の回路図が壊れている可能性があります: ルート 用紙がありません。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:690
 #, c-format
@@ -21500,8 +21499,8 @@ msgid ""
 "Symbol '%s' references sheet ID '%s' which does not exist in the design. The "
 "symbol was not loaded."
 msgstr ""
-"シンボル '%s' は、デザインに存在しないシート ID '%s' を参照しています。シンボ"
-"ルは読み込まれませんでした。"
+"シンボル '%s' は、デザインに存在しない用紙 ID '%s' を参照しています。シンボル"
+"は読み込まれませんでした。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:2447
 #, c-format
@@ -21519,9 +21518,9 @@ msgid ""
 "to another sheet in the design. KiCad requires all sheet symbols to be "
 "associated to a sheet, so the block was not loaded."
 msgstr ""
-"ブロック ID %s (ブロック名: '%s') はシート '%s' に描画されますが、デザイン内"
-"の別のシートにはリンクされていません。KiCad では、すべてのシートシンボルを"
-"シートに関連付ける必要があるため、ブロックは読み込まれませんでした。"
+"ブロック ID %s (ブロック名: '%s') は用紙 '%s' に描画されますが、設計内の別の"
+"用紙にはリンクされていません。KiCad では、すべての用紙シンボルを用紙に関連付"
+"ける必要があるため、ブロックは読み込まれませんでした。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:2735
 #, c-format
@@ -21529,8 +21528,8 @@ msgid ""
 "The CADSTAR schematic might be corrupt: Block %s references a child sheet "
 "but has no Figure defined."
 msgstr ""
-"CADSTAR の回路図が壊れている可能性があります: ブロック %s は子シートを参照し"
-"ていますが、図は定義されていません。"
+"CADSTAR の回路図が壊れている可能性があります: ブロック %s は子用紙を参照して"
+"いますが、図は定義されていません。"
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.cpp:227
 msgid ""
@@ -21891,8 +21890,8 @@ msgid ""
 "Could not load sheet '%s' because it already appears as a direct ancestor in "
 "the schematic hierarchy."
 msgstr ""
-"シート '%s' を読み込みできませんでした。これは回路図の階層で直接の先祖として"
-"すでに表示されているためです。"
+"用紙 '%s' を読み込みできませんでした。これは回路図の階層で直接の先祖としてす"
+"でに表示されているためです。"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:364
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:308
@@ -22099,7 +22098,7 @@ msgstr "不正なタイトル ブロックのコメント番号"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2478
 msgid "Invalid sheet pin name"
-msgstr "不正なシートピン名"
+msgstr "不正な用紙ピン名"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2965
 msgid "Schematic polyline has too few points"
@@ -22125,7 +22124,7 @@ msgstr "用紙の名前プロパティがありません"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4035
 msgid "Missing sheet file property"
-msgstr "シートファイルプロパティがありません"
+msgstr "用紙ファイルプロパティがありません"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:5129
 msgid "Invalid table: no cells defined"
