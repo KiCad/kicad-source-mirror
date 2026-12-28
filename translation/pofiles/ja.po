@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-28 23:50+0000\n"
+"PO-Revision-Date: 2026-12-28 23:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -22298,11 +22298,11 @@ msgstr "トライステート"
 
 #: eeschema/sch_label.cpp:222
 msgid "Sheet References"
-msgstr "シートのリファレンス"
+msgstr "用紙のリファレンス"
 
 #: eeschema/sch_label.cpp:1402
 msgid "Hierarchical Sheet Pin"
-msgstr "階層シートピン"
+msgstr "階層用紙ピン"
 
 #: eeschema/sch_label.cpp:1415 eeschema/sch_tablecell.cpp:366
 #: eeschema/sch_text.cpp:638 eeschema/sch_textbox.cpp:467
