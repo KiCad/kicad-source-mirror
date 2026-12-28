@@ -123,6 +123,7 @@ PCB_SELECTION_TOOL::PCB_SELECTION_TOOL() :
         m_nonModifiedCursor( KICURSOR::ARROW ),
         m_enteredGroup( nullptr ),
         m_lockedItemsFiltered( false ),
+        m_suppressLockFilter( false ),
         m_previousFirstCell( nullptr ),
         m_priv( std::make_unique<PRIV>() )
 {
@@ -4673,6 +4674,9 @@ bool PCB_SELECTION_TOOL::isWithinEnteredGroup( BOARD_ITEM* aItem, PCB_GROUP* aEn
 void PCB_SELECTION_TOOL::FilterCollectorForLockedItems( GENERAL_COLLECTOR& aCollector )
 {
     m_lockedItemsFiltered = false;
+
+    if( m_suppressLockFilter )
+        return;
 
     if( m_frame && m_frame->IsType( FRAME_PCB_EDITOR ) && !m_frame->GetOverrideLocks() )
     {

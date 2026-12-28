@@ -2106,7 +2106,11 @@ bool PCB_CONTROL::placeBoardItems( BOARD_COMMIT* aCommit, std::vector<BOARD_ITEM
         m_toolMgr->ProcessEvent( EVENTS::SelectedEvent );
 
         if( !aSkipMove )
+        {
+            PCB_SELECTION_TOOL::SCOPED_LOCK_FILTER_SUPPRESSION suppressLocks( selectionTool );
+
             return m_toolMgr->RunSynchronousAction( PCB_ACTIONS::move, aCommit );
+        }
     }
 
     return true;
