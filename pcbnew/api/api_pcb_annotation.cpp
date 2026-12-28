@@ -151,7 +151,6 @@ bool ApplyNetlist( PCB_CONTEXT& aContext, NETLIST& aNetlist,
 
     updater->SetReporter( &aReporter );
     updater->SetIsDryRun( aSettings.dry_run() );
-    updater->SetWillDrag( false );
     updater->SetLookupByTimestamp( lookupByTimestamp );
     updater->SetDeleteUnusedFootprints( aSettings.delete_extra_footprints() );
     updater->SetReplaceFootprints( aSettings.update_footprints() );

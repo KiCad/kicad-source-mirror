@@ -1045,10 +1045,6 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
 
             for( PAD* pad : footprint->Pads() )
                 sel_items.push_back( pad );
-
-            // Clear this flag here; it will be set by the netlist updater if the footprint is new
-            // so that it was skipped in the initial connectivity update in OnNetlistChanged
-            footprint->SetAttributes( footprint->GetAttributes() & ~FP_JUST_ADDED );
         }
     }
 

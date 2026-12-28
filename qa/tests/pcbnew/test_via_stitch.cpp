@@ -1151,7 +1151,6 @@ BOOST_FIXTURE_TEST_CASE( SchematicRenameRebindsStitch, STITCH_NETLIST_FIXTURE )
 
     BOARD_NETLIST_UPDATER updater( &m_toolMgr, m_board.get() );
     updater.SetIsDryRun( false );
-    updater.SetWillDrag( false );
     updater.SetLookupByTimestamp( false );
     updater.SetReplaceFootprints( false );
     updater.SetDeleteUnusedFootprints( false );

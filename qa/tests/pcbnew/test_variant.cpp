@@ -1407,7 +1407,6 @@ BOOST_AUTO_TEST_CASE( Issue23298_BaseFootprintHiddenInNonDefaultVariant )
 
     BOARD_NETLIST_UPDATER updater( &toolMgr, board.get() );
     updater.SetIsDryRun( false );
-    updater.SetWillDrag( false );
     updater.SetReplaceFootprints( false );
     updater.SetDeleteUnusedFootprints( false );
 

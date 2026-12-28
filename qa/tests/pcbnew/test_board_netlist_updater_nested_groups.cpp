@@ -161,7 +161,6 @@ BOOST_AUTO_TEST_CASE( NestedSchematicGroupNestsOnBoard )
 
     BOARD_NETLIST_UPDATER updater( &toolMgr, board.get() );
     updater.SetIsDryRun( false );
-    updater.SetWillDrag( false );
     updater.SetTransferGroups( true );
     updater.SetReplaceFootprints( false );
     updater.SetDeleteUnusedFootprints( false );
@@ -209,7 +208,6 @@ BOOST_AUTO_TEST_CASE( RootSheetNestedGroupNestsOnBoard )
 
     BOARD_NETLIST_UPDATER updater( &toolMgr, board.get() );
     updater.SetIsDryRun( false );
-    updater.SetWillDrag( false );
     updater.SetTransferGroups( true );
     updater.SetReplaceFootprints( false );
     updater.SetDeleteUnusedFootprints( false );
@@ -269,7 +267,6 @@ BOOST_AUTO_TEST_CASE( UnnestedSchematicGroupUnnestsOnBoard )
     {
         BOARD_NETLIST_UPDATER updater( &toolMgr, board.get() );
         updater.SetIsDryRun( false );
-        updater.SetWillDrag( false );
         updater.SetTransferGroups( true );
         updater.SetReplaceFootprints( false );
         updater.SetDeleteUnusedFootprints( false );
@@ -345,7 +342,6 @@ BOOST_AUTO_TEST_CASE( SchematicParentHoldingOnlyGroupsIsCreatedOnBoard )
     {
         BOARD_NETLIST_UPDATER updater( &toolMgr, board.get() );
         updater.SetIsDryRun( false );
-        updater.SetWillDrag( false );
         updater.SetTransferGroups( true );
         updater.SetReplaceFootprints( false );
         updater.SetDeleteUnusedFootprints( false );
@@ -410,7 +406,6 @@ BOOST_AUTO_TEST_CASE( DryRunDoesNotCreateTheMissingParent )
     {
         BOARD_NETLIST_UPDATER updater( &toolMgr, board.get() );
         updater.SetIsDryRun( aDryRun );
-        updater.SetWillDrag( false );
         updater.SetTransferGroups( true );
         updater.SetReplaceFootprints( false );
         updater.SetDeleteUnusedFootprints( false );
