@@ -1884,6 +1884,8 @@ void OPENGL_GAL::drawTriangulatedPolyset( const SHAPE_POLY_SET& aPolySet,
         }
     }
 
+    GAL_SCOPED_ATTRS attrs( *this, GAL_SCOPED_ATTRS::STROKE_COLOR | GAL_SCOPED_ATTRS::LAYER_DEPTH );
+
     if( ADVANCED_CFG::GetCfg().m_DrawTriangulationOutlines )
     {
         aStrokeTriangulation = true;
@@ -1892,7 +1894,6 @@ void OPENGL_GAL::drawTriangulatedPolyset( const SHAPE_POLY_SET& aPolySet,
 
     if( aStrokeTriangulation )
     {
-        GAL_SCOPED_ATTRS( *this, GAL_SCOPED_ATTRS::STROKE_COLOR | GAL_SCOPED_ATTRS::LAYER_DEPTH );
         SetLayerDepth( m_layerDepth - 1 );
 
         for( unsigned int j = 0; j < aPolySet.TriangulatedPolyCount(); ++j )
