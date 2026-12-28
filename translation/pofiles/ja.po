@@ -30498,7 +30498,7 @@ msgstr ""
 #: eeschema/eeschema_jobs_handler.cpp:3604
 #, c-format
 msgid "Cannot flatten sub-sheets with duplicate basename '%s'\n"
-msgstr "ベース名 '%s' が重複しているサブ用紙をフラット化できません\n"
+msgstr "ベース名 '%s' が重複している子用紙をフラット化できません\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3661
 #, c-format
