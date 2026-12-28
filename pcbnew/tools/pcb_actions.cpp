@@ -3439,7 +3439,7 @@ TOOL_ACTION PCB_ACTIONS::showDiffPhaseSkew( TOOL_ACTION_ARGS()
         .ToolbarState( TOOLBAR_STATE::TOGGLE )
         .FriendlyName( _( "Differential Phase Visualizer" ) )
         .Tooltip( _( "Show relative skew of diff pair tracks" ) )
-        .Icon( BITMAPS::tune_diff_pair_skew_legend ) );
+        .Icon( BITMAPS::diff_phase_skew ) );
 
 
 /// Grid Item

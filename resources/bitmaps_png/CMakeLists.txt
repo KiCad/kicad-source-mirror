@@ -270,6 +270,7 @@ set( BMAPS_MID
     delete_cursor
     delete_gerber
     delete_sheet
+    diff_phase_skew
     directory
     directory_browser
     directory_open

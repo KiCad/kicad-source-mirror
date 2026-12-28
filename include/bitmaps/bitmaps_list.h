@@ -170,6 +170,7 @@ enum class BITMAPS : unsigned int
     delete_gerber,
     delete_sheet,
     dialog_warning,
+    diff_phase_skew,
     directory,
     directory_browser,
     directory_open,
