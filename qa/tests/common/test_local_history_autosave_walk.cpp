@@ -156,4 +156,22 @@ BOOST_AUTO_TEST_CASE( RootEscapeSymlinkIgnored )
 }
 
 
+// Callers delete the autosave half of each pair, so a project file must never be listed.
+BOOST_AUTO_TEST_CASE( ProjectFilesAreNotAutosaves )
+{
+    const ScratchRoot scratch( "project_files" );
+    const wxString    root = FromFsPath( scratch.path );
+
+    std::ofstream( scratch.path / "board.kicad_pcb" ) << "x";
+    std::ofstream( scratch.path / "_autosave-board.kicad_pcb" ) << "x";
+
+    std::vector<std::pair<wxString, wxString>> pairs =
+            LOCAL_HISTORY::CollectAutosaveFilePairs( root, root, BACKUP_LOCATION::PROJECT_DIR );
+
+    BOOST_REQUIRE_EQUAL( pairs.size(), 1 );
+    BOOST_CHECK( pairs[0].first.EndsWith( wxS( "_autosave-board.kicad_pcb" ) ) );
+    BOOST_CHECK( wxFileName( pairs[0].second ).GetFullName() == wxS( "board.kicad_pcb" ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

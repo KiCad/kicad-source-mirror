@@ -100,8 +100,6 @@ static wxString joinHistoryDestination( const wxString& aHistoryRoot,
 }
 
 
-static const wxString AUTOSAVE_PREFIX( FILEEXT::AutoSaveFilePrefix );
-
 // Loose bytes that trigger a background compaction when the history has no size limit
 static const size_t UNLIMITED_HISTORY_LOOSE_BYTES = 25 * 1024 * 1024;
 
@@ -256,7 +254,7 @@ static wxString resolveAutosaveDestination( const wxString& aAutosaveRoot,
         dst.AppendDir( d );
 
     if( aLocation == BACKUP_LOCATION::PROJECT_DIR )
-        dst.SetFullName( AUTOSAVE_PREFIX + rel.GetFullName() );
+        dst.SetFullName( FILEEXT::AutoSaveFilePrefix + rel.GetFullName() );
     else
         dst.SetFullName( rel.GetFullName() );
 
@@ -278,10 +276,10 @@ static wxString sourceForAutosaveFile( const wxString& aAutosavePath,
     {
         wxString name = autosave.GetFullName();
 
-        if( !name.StartsWith( AUTOSAVE_PREFIX ) )
+        if( !name.StartsWith( FILEEXT::AutoSaveFilePrefix ) )
             return wxEmptyString;
 
-        autosave.SetFullName( name.Mid( AUTOSAVE_PREFIX.length() ) );
+        autosave.SetFullName( name.Mid( FILEEXT::AutoSaveFilePrefix.length() ) );
         return autosave.GetFullPath();
     }
 
@@ -725,7 +723,7 @@ LOCAL_HISTORY::CollectAutosaveFilePairs( const wxString& aAutosaveRoot, const wx
                             walk( fullPath );
                     }
                     else if( aLocation != BACKUP_LOCATION::PROJECT_DIR
-                             || fn.GetFullName().StartsWith( AUTOSAVE_PREFIX ) )
+                             || fn.GetFullName().StartsWith( FILEEXT::AutoSaveFilePrefix ) )
                     {
                         wxString src = sourceForAutosaveFile( fullPath, aProjectPath, aAutosaveRoot,
                                                              aLocation );
