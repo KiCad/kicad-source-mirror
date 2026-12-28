@@ -3704,8 +3704,13 @@ static bool repairImportedShape( const TopoDS_Shape& aShape )
     {
         const TopoDS_Face& face = TopoDS::Face( faces.Current() );
 
+        Handle( Geom_Surface ) surface = BRep_Tool::Surface( face );
+
+        if( surface.IsNull() )
+            continue;
+
         // A plane projects a fresh pcurve on every query and never stores one
-        if( BRep_Tool::Surface( face )->IsKind( STANDARD_TYPE( Geom_Plane ) ) )
+        if( surface->IsKind( STANDARD_TYPE( Geom_Plane ) ) )
             continue;
 
         for( TopExp_Explorer edges( face, TopAbs_EDGE ); edges.More(); edges.Next() )
