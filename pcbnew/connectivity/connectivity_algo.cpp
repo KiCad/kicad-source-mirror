@@ -143,9 +143,6 @@ bool CN_CONNECTIVITY_ALGO::Add( BOARD_ITEM* aItem )
 
     case PCB_FOOTPRINT_T:
     {
-        if( static_cast<FOOTPRINT*>( aItem )->GetAttributes() & FP_JUST_ADDED )
-            return false;
-
         for( PAD* pad : static_cast<FOOTPRINT*>( aItem )->Pads() )
         {
             if( alreadyAdded( pad ) )
@@ -159,12 +156,6 @@ bool CN_CONNECTIVITY_ALGO::Add( BOARD_ITEM* aItem )
 
     case PCB_PAD_T:
     {
-        if( FOOTPRINT* fp = aItem->GetParentFootprint() )
-        {
-            if( fp->GetAttributes() & FP_JUST_ADDED )
-                return false;
-        }
-
         if( alreadyAdded( aItem ) )
             return false;
 
