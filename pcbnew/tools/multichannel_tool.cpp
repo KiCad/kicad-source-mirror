@@ -1447,6 +1447,9 @@ bool MULTICHANNEL_TOOL::copyRuleAreaContents( RULE_AREA* aRefArea, RULE_AREA* aT
             }
         }
 
+        // A design block owns exactly what it placed, so it goes by group membership instead of by net
+        const bool blockScope = aRefArea->m_sourceType == PLACEMENT_SOURCE_T::DESIGN_BLOCK;
+
         for( BOARD_CONNECTED_ITEM* item : targetRouting )
         {
             // Never remove pads as part of routing copy.
@@ -1456,15 +1459,21 @@ bool MULTICHANNEL_TOOL::copyRuleAreaContents( RULE_AREA* aRefArea, RULE_AREA* aT
             if( aRefArea->m_designBlockItems.count( item ) )
                 continue;
 
-            // Design block apply: replace only the group's own routing and loose routing on the
-            // group's nets. Other groups' routing belongs to stacked instances (issue 24767).
-            // Everything else is unrelated and just sits inside the block's area (issue 24944).
+            // Replace only the group's own routing. Other groups' routing belongs to stacked
+            // instances (issue 24767), and everything else is unrelated copper that merely sits
+            // inside the block's area (issue 24944).
             if( aTargetArea->m_group && item->GetParentGroup() != aTargetArea->m_group )
             {
                 if( item->GetParentGroup() )
                     continue;
 
                 if( item->IsLocked() )
+                    continue;
+
+                // A design block replaces only what it placed. Loose copper belongs to the user even on
+                // the block's own nets: a route out of the block that has not reached its destination
+                // is indistinguishable from stale internal routing by net alone (helpdesk #93008).
+                if( blockScope )
                     continue;
 
                 if( item->GetNetCode() <= 0 || !targetGroupNets.contains( item->GetNetCode() ) )
