@@ -34499,9 +34499,9 @@ msgid ""
 "'%s' contains a complete OrCAD Capture design and cannot be loaded as a "
 "hierarchical sheet. Use File > Import > Non-KiCad Schematic... instead."
 msgstr ""
-"'%s' に OrCAD Captureデザインが含まれているため階層用紙として読み込むことがで"
-"きません。かわりに [ファイル] -> [インポート] -> [KiCad以外の回路図] を使用し"
-"てください。"
+"'%s' に OrCAD Capture設計が含まれているため階層用紙として読み込むことができま"
+"せん。かわりに [ファイル] -> [インポート] -> [KiCad以外の回路図] を使用してく"
+"ださい。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:460
 msgid "The OrCAD file could not be read."
@@ -34770,7 +34770,7 @@ msgstr "トライステート"
 
 #: eeschema/sch_label.cpp:247
 msgid "Sheet References"
-msgstr "シートのリファレンス"
+msgstr "用紙のリファレンス"
 
 #: eeschema/sch_label.cpp:1435
 msgid "Hierarchical Sheet Pin"
