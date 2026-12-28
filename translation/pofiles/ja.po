@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-27 04:52+0000\n"
+"PO-Revision-Date: 2026-12-28 23:14+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -3379,7 +3379,7 @@ msgstr "カスタム用紙の幅."
 #: common/dialogs/dialog_page_settings_base.cpp:369
 #: common/dialogs/dialog_page_settings_base.cpp:381
 msgid "Export to other sheets"
-msgstr "他のシートへエクスポート"
+msgstr "他の用紙へエクスポート"
 
 #: common/dialogs/dialog_page_settings_base.cpp:148 common/rc_item.cpp:529
 #: eeschema/erc/erc_item.cpp:461 eeschema/sch_marker.cpp:387
@@ -3405,7 +3405,7 @@ msgstr "タイトル ブロックのパラメーター"
 #: common/dialogs/dialog_page_settings_base.cpp:196
 #, c-format
 msgid "Number of sheets: %d"
-msgstr "シートの数: %d"
+msgstr "用紙の数: %d"
 
 #: common/dialogs/dialog_page_settings_base.cpp:203
 #, c-format
@@ -12899,7 +12899,7 @@ msgstr "回路図全体"
 #: eeschema/dialogs/dialog_annotate_base.cpp:46
 #: eeschema/dialogs/dialog_increment_annotations_base.cpp:50
 msgid "Current sheet only"
-msgstr "現在のシートのみ"
+msgstr "現在の用紙のみ"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:49
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:187
@@ -12908,7 +12908,7 @@ msgstr "選択"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:52
 msgid "Recurse into subsheets"
-msgstr "シートの最後まで進みます"
+msgstr "子用紙に再帰的に進む"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:60
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:49
@@ -12950,12 +12950,12 @@ msgstr "以降の最初の空き番号から使用:"
 #: eeschema/dialogs/dialog_annotate_base.cpp:120
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:107
 msgid "First free after sheet number X 100"
-msgstr "シート番号 X 100 以降の最初の空き番号"
+msgstr "用紙番号 X 100 以降の最初の空き番号"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:123
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:110
 msgid "First free after sheet number X 1000"
-msgstr "シート番号 X 1000 以降の最初の空き番号"
+msgstr "用紙番号 X 1000 以降の最初の空き番号"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:146
 msgid "Clear Annotation"
@@ -14066,7 +14066,7 @@ msgstr "ユニット:"
 
 #: eeschema/dialogs/dialog_field_properties_base.cpp:97
 msgid "Sheet filename can only be modified in Sheet Properties dialog."
-msgstr "シートのファイル名はシートのプロパティダイアログでのみ変更できます。"
+msgstr "用紙のファイル名は用紙のプロパティ ダイアログでのみ変更できます。"
 
 #: eeschema/dialogs/dialog_field_properties_base.cpp:113
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:316
@@ -14487,7 +14487,7 @@ msgstr "増加量:"
 
 #: eeschema/dialogs/dialog_increment_annotations_base.cpp:54
 msgid "All sheets"
-msgstr "すべてのシート"
+msgstr "すべての用紙"
 
 #: eeschema/dialogs/dialog_increment_annotations_base.h:49
 msgid "Increment Annotations From"
@@ -16603,7 +16603,7 @@ msgstr "パス"
 
 #: eeschema/dialogs/dialog_sheet_properties_base.h:89
 msgid "Sheet Properties"
-msgstr "シートのプロパティ"
+msgstr "用紙のプロパティ"
 
 #: eeschema/dialogs/dialog_sim_command.cpp:273
 msgid "A DC source must be specified."
@@ -27970,7 +27970,7 @@ msgstr "フィールド'%s'を編集"
 
 #: eeschema/tools/sch_edit_tool.cpp:2818
 msgid "Edit Sheet Properties"
-msgstr "シートのプロパティを編集"
+msgstr "用紙のプロパティを編集"
 
 #: eeschema/tools/sch_edit_tool.cpp:2939
 #: pcbnew/dialogs/dialog_rule_area_properties_base.h:64
