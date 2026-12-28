@@ -349,7 +349,19 @@ void DIFF_PHASE_SKEW_TOOL::buildLengthDelayItems( const PNS::ITEM_SET& aPath, co
     aItems = m_iface->GetLengthDelayCalculationItems( aPath, aNet->GetNetClass() );
     wxASSERT( aItems.size() == static_cast<size_t>( aPath.Size() ) );
 
+    const PAD* startPad = dynamic_cast<PAD*>( aStartPad->BoardItem() );
+    const PAD* endPad = dynamic_cast<PAD*>( aEndPad->BoardItem() );
+    splitAndMeasureItems( *m_board->GetLengthCalculation(), startPad, endPad, aItems, aItemDetails );
+}
+
+
+void DIFF_PHASE_SKEW_TOOL::splitAndMeasureItems( const LENGTH_DELAY_CALCULATION& aCalculation, const PAD* aStartPad,
+                                                 const PAD*                                  aEndPad,
+                                                 std::vector<LENGTH_DELAY_CALCULATION_ITEM>& aItems,
+                                                 LENGTH_DELAY_ITEM_DETAILS&                  aItemDetails )
+{
     // The router returns compound lines - we need to split them in to their constituent segments / arcs
+    const std::vector<LENGTH_DELAY_CALCULATION_ITEM> pathItems = aItems;
     splitLengthItems( aItems );
 
     // Get the per-item length / delay statistics
@@ -357,13 +369,12 @@ void DIFF_PHASE_SKEW_TOOL::buildLengthDelayItems( const PNS::ITEM_SET& aPath, co
         .OptimiseVias = false, .MergeTracks = false, .OptimiseTracesInPads = false, .InferViaInPad = true
     };
 
-    const PAD* startPad = dynamic_cast<PAD*>( aStartPad->BoardItem() );
-    const PAD* endPad = dynamic_cast<PAD*>( aEndPad->BoardItem() );
     aItemDetails = LENGTH_DELAY_ITEM_DETAILS{};
-    m_board->GetLengthCalculation()->CalculateLengthDetails(
-            aItems, opts, startPad, endPad, LENGTH_DELAY_LAYER_OPT::NO_LAYER_DETAIL,
-            LENGTH_DELAY_DOMAIN_OPT::WITH_DELAY_DETAIL, &aItemDetails );
+    aCalculation.CalculateLengthDetails( aItems, opts, aStartPad, aEndPad, LENGTH_DELAY_LAYER_OPT::NO_LAYER_DETAIL,
+                                         LENGTH_DELAY_DOMAIN_OPT::WITH_DELAY_DETAIL, &aItemDetails );
     wxASSERT( aItemDetails.LengthsAndDelays.size() == aItems.size() );
+
+    applyArcLengths( pathItems, aItemDetails );
 }
 
 
@@ -431,11 +442,6 @@ void DIFF_PHASE_SKEW_TOOL::buildKnownRelativePoints( const std::vector<PARALLEL_
     m_selectedKnownPoints.clear();
     m_coupledKnownPoints.clear();
 
-    const double padLenDiff =
-            static_cast<double>( m_selectedStartEndDetails.StartPadLength - m_coupledStartEndDetails.StartPadLength );
-    const double padDelayDiff =
-            static_cast<double>( m_selectedStartEndDetails.StartPadDelay - m_coupledStartEndDetails.StartPadDelay );
-
     struct RELATIVE_PAIR
     {
         double len;
@@ -462,10 +468,9 @@ void DIFF_PHASE_SKEW_TOOL::buildKnownRelativePoints( const std::vector<PARALLEL_
         const double s0B = segStartB + r.tb0 * segLenB;
         const double s1B = segStartB + r.tb1 * segLenB;
 
-        const RELATIVE_PAIR startRel{ ( r.startLenA - r.startLenB ) + padLenDiff,
-                                      ( r.startDelayA - r.startDelayB ) + padDelayDiff };
-        const RELATIVE_PAIR endRel{ ( r.endLenA - r.endLenB ) + padLenDiff,
-                                    ( r.endDelayA - r.endDelayB ) + padDelayDiff };
+        // The run values already include the start pads
+        const RELATIVE_PAIR startRel{ r.startLenA - r.startLenB, r.startDelayA - r.startDelayB };
+        const RELATIVE_PAIR endRel{ r.endLenA - r.endLenB, r.endDelayA - r.endDelayB };
         const RELATIVE_PAIR startRelB = opposite( startRel );
         const RELATIVE_PAIR endRelB = opposite( endRel );
 
@@ -674,6 +679,9 @@ COLOR4D DIFF_PHASE_SKEW_TOOL::interpolateColours( const COLOR4D& aColour1, const
 
 void DIFF_PHASE_SKEW_TOOL::buildDiffOverlaySegments( const double aTargetSubsegmentSize )
 {
+    // The hovered index belongs to the previous overlay and can be past the end of this one
+    m_segmentForStatisticsDisplay = { std::numeric_limits<std::size_t>::max(), false };
+
     m_selectedDiffs = buildDiffOverlaySegmentsImpl( m_selectedCumulative, m_selectedLengthDelayItems,
                                                     m_selectedKnownPoints, aTargetSubsegmentSize );
     m_coupledDiffs = buildDiffOverlaySegmentsImpl( m_coupledCumulative, m_coupledLengthDelayItems, m_coupledKnownPoints,
@@ -1181,7 +1189,9 @@ std::vector<PARALLEL_RUN> DIFF_PHASE_SKEW_TOOL::findParallelRuns() const
     // Find parallel segments with start separation if needed
     const std::size_t firstSegA = minSelected.segA;
     const std::size_t lastSegA = maxSelected.segA;
-    const std::size_t firstSegB = minCoupled.segA;
+
+    // This index counts selected track items, which can outnumber those of the coupled track
+    const std::size_t firstSegB = std::min( minCoupled.segA, m_coupledCumulative.size() );
     const std::size_t lastSegB = maxCoupled.segA;
 
     // Assume that tracks start in parallel from pads that are wider than the diff pair spacing. Use the pad separation
@@ -1328,6 +1338,65 @@ void DIFF_PHASE_SKEW_TOOL::splitLengthItems( std::vector<LENGTH_DELAY_CALCULATIO
     }
 
     aItems = std::move( splitItems );
+}
+
+
+void DIFF_PHASE_SKEW_TOOL::applyArcLengths( const std::vector<LENGTH_DELAY_CALCULATION_ITEM>& aPathItems,
+                                            LENGTH_DELAY_ITEM_DETAILS&                        aSplitDetails )
+{
+    std::vector<std::pair<int64_t, int64_t>>& details = aSplitDetails.LengthsAndDelays;
+    std::size_t                               splitIdx = 0;
+
+    for( const LENGTH_DELAY_CALCULATION_ITEM& item : aPathItems )
+    {
+        if( item.Type() != LENGTH_DELAY_CALCULATION_ITEM::TYPE::LINE )
+        {
+            ++splitIdx;
+            continue;
+        }
+
+        const SHAPE_LINE_CHAIN& line = item.GetLine();
+        int                     segIdx = 0;
+
+        while( segIdx < line.SegmentCount() )
+        {
+            if( !line.IsArcSegment( segIdx ) )
+            {
+                ++segIdx;
+                ++splitIdx;
+                continue;
+            }
+
+            const ssize_t     arcIdx = line.ArcIndex( segIdx );
+            const std::size_t firstChord = splitIdx;
+            int64_t           chordLength = 0;
+
+            while( line.IsArcSegment( segIdx ) && line.ArcIndex( segIdx ) == arcIdx )
+            {
+                chordLength += details[splitIdx].first;
+                ++segIdx;
+                ++splitIdx;
+            }
+
+            // Chords this short all measure zero and leave nothing to scale
+            if( chordLength == 0 )
+                continue;
+
+            // Chord ends sit outside the arc, so the chords add up to more than the track length
+            const int64_t arcLength = static_cast<int64_t>( line.Arc( arcIdx ).GetLength() );
+            const double  scale = static_cast<double>( arcLength ) / static_cast<double>( chordLength );
+            int64_t       chordEnd = 0;
+
+            for( std::size_t i = firstChord; i < splitIdx; ++i )
+            {
+                // Round positions and not lengths, or the rounding adds up along the arc
+                const int64_t arcStart = std::llround( chordEnd * scale );
+                chordEnd += details[i].first;
+                details[i].first = std::llround( chordEnd * scale ) - arcStart;
+                details[i].second = std::llround( details[i].second * scale );
+            }
+        }
+    }
 }
 
 

@@ -329,6 +329,16 @@ protected:
     /// Splits the calculation items from compound segments in to individual items
     static void splitLengthItems( std::vector<LENGTH_DELAY_CALCULATION_ITEM>& aItems );
 
+    /// Splits the calculation items and gets the length and delay of each, with arcs measured along the curve
+    static void splitAndMeasureItems( const LENGTH_DELAY_CALCULATION& aCalculation, const PAD* aStartPad,
+                                      const PAD* aEndPad, std::vector<LENGTH_DELAY_CALCULATION_ITEM>& aItems,
+                                      LENGTH_DELAY_ITEM_DETAILS& aItemDetails );
+
+    /// Scales the measured chords of each arc so that they add up to the arc length and delay
+    /// @param aPathItems the calculation items before they were split
+    static void applyArcLengths( const std::vector<LENGTH_DELAY_CALCULATION_ITEM>& aPathItems,
+                                 LENGTH_DELAY_ITEM_DETAILS&                        aSplitDetails );
+
     /// Finds all parallel segment runs in the selected and coupled tracks
     std::vector<PARALLEL_RUN> findParallelRuns() const;
 
