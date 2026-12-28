@@ -158,6 +158,7 @@ void EDA_DRAW_PANEL_GAL::releaseCachedNativeWindowHandle()
         RhiMetalDetachHostView( m_cachedNativeHandle.nativeHandle );
 #endif
 
+    KIPLATFORM::UI::ReleaseNativeWindowHandles( this );
     m_cachedNativeHandle = {};
     m_nativeHandleValid = false;
 }
@@ -191,9 +192,10 @@ void EDA_DRAW_PANEL_GAL::presentFrame()
                                   static_cast<uint32_t>( cs.y ),
                                   dpiScale );
     }
-    else if( IsShown() && !m_refreshTimer.IsRunning() )
+    else if( IsShown() && nativeHandle.displayType != RHI_DISPLAY_TYPE::WAYLAND && !m_refreshTimer.IsRunning() )
     {
         // A timer rather than an idle refresh, so a surface that never maps cannot spin
+        // Wayland needs neither, since GTK always paints a canvas it maps
         m_refreshTimer.StartOnce( 100 );
     }
 }

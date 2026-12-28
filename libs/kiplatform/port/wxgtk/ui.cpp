@@ -994,6 +994,7 @@ void KIPLATFORM::UI::CancelPendingScroll( wxDataViewCtrl* aCtrl )
 
 static bool                               s_wl_initialized = false;
 static struct wl_compositor*              s_wl_compositor = NULL;
+static struct wl_subcompositor*           s_wl_subcompositor = NULL;
 static struct zwp_pointer_constraints_v1* s_wl_pointer_constraints = NULL;
 static struct zwp_confined_pointer_v1*    s_wl_confined_pointer = NULL;
 static struct wl_region*                  s_wl_confinement_region = NULL;
@@ -1007,8 +1008,15 @@ static void handle_global( void* data, struct wl_registry* registry, uint32_t na
 
     if( strcmp( interface, wl_compositor_interface.name ) == 0 )
     {
+        // An event newer than the client library ends the connection
         s_wl_compositor = static_cast<wl_compositor*>(
-                wl_registry_bind( registry, name, &wl_compositor_interface, version ) );
+                wl_registry_bind( registry, name, &wl_compositor_interface,
+                                  std::min<uint32_t>( version, wl_compositor_interface.version ) ) );
+    }
+    else if( strcmp( interface, wl_subcompositor_interface.name ) == 0 )
+    {
+        s_wl_subcompositor = static_cast<wl_subcompositor*>(
+                wl_registry_bind( registry, name, &wl_subcompositor_interface, 1 ) );
     }
     else if( strcmp( interface, zwp_pointer_constraints_v1_interface.name ) == 0 )
     {
@@ -1061,7 +1069,7 @@ static const struct zwp_locked_pointer_v1_listener locked_pointer_listener = {
 
 
 /**
- * Initializes `compositor` and `pointer_constraints` global variables.
+ * Initializes `compositor`, `subcompositor` and `pointer_constraints` global variables.
  */
 static void initialize_wayland( wl_display* wldisp )
 {
@@ -1075,6 +1083,126 @@ static void initialize_wayland( wl_display* wldisp )
     wl_display_roundtrip( wldisp );
     s_wl_initialized = true;
 }
+
+
+// The surface the GPU presents to, kept over its widget as a subsurface of the frame
+// GDK has no native child windows on Wayland and would make one a separate toplevel window
+class GPU_SUBSURFACE
+{
+public:
+    static GPU_SUBSURFACE* Ensure( GtkWidget* aWidget )
+    {
+        auto* self = static_cast<GPU_SUBSURFACE*>( g_object_get_data( G_OBJECT( aWidget ), DATA_KEY ) );
+
+        if( !self )
+        {
+            self = new GPU_SUBSURFACE( aWidget );
+            g_object_set_data_full( G_OBJECT( aWidget ), DATA_KEY, self,
+                                    []( gpointer aSelf )
+                                    {
+                                        delete static_cast<GPU_SUBSURFACE*>( aSelf );
+                                    } );
+        }
+
+        return self;
+    }
+
+    static void Release( GtkWidget* aWidget ) { g_object_set_data( G_OBJECT( aWidget ), DATA_KEY, nullptr ); }
+
+    // Null until the frame has a surface to attach to
+    wl_surface* GetSurface()
+    {
+        if( !m_subsurface )
+        {
+            place();
+
+            // The frame has to commit before the compositor applies the new position
+            gtk_widget_queue_draw( m_widget );
+        }
+
+        return m_subsurface ? m_surface : nullptr;
+    }
+
+private:
+    static constexpr char DATA_KEY[] = "kicad-gpu-subsurface";
+
+    GPU_SUBSURFACE( GtkWidget* aWidget ) :
+            m_widget( aWidget )
+    {
+        initialize_wayland( gdk_wayland_display_get_wl_display( gtk_widget_get_display( aWidget ) ) );
+
+        if( !s_wl_compositor || !s_wl_subcompositor )
+            return;
+
+        m_surface = wl_compositor_create_surface( s_wl_compositor );
+
+        // Input stays with the widget underneath
+        wl_region* noInput = wl_compositor_create_region( s_wl_compositor );
+        wl_surface_set_input_region( m_surface, noInput );
+        wl_region_destroy( noInput );
+
+        // GTK draws a widget whenever it moves, and commits the frame right after
+        g_signal_connect( aWidget, "draw", G_CALLBACK( onDraw ), this );
+        g_signal_connect( aWidget, "unmap", G_CALLBACK( onUnmap ), this );
+    }
+
+    ~GPU_SUBSURFACE()
+    {
+        g_signal_handlers_disconnect_by_data( m_widget, this );
+        detach();
+
+        if( m_surface )
+            wl_surface_destroy( m_surface );
+    }
+
+    static gboolean onDraw( GtkWidget*, cairo_t*, gpointer aSelf )
+    {
+        static_cast<GPU_SUBSURFACE*>( aSelf )->place();
+        return FALSE;
+    }
+
+    // GDK destroys the surface of a frame it hides
+    static void onUnmap( GtkWidget*, gpointer aSelf ) { static_cast<GPU_SUBSURFACE*>( aSelf )->detach(); }
+
+    void place()
+    {
+        if( !m_surface || !gtk_widget_get_mapped( m_widget ) )
+            return;
+
+        GtkWidget* toplevel = gtk_widget_get_toplevel( m_widget );
+
+        if( !m_subsurface )
+        {
+            wl_surface* parent = gdk_wayland_window_get_wl_surface( gtk_widget_get_window( toplevel ) );
+
+            if( !parent )
+                return;
+
+            m_subsurface = wl_subcompositor_get_subsurface( s_wl_subcompositor, m_surface, parent );
+            wl_subsurface_set_desync( m_subsurface );
+
+            // Below the other subsurfaces, such as the infobar overlay
+            wl_subsurface_place_above( m_subsurface, parent );
+        }
+
+        int x = 0;
+        int y = 0;
+        gtk_widget_translate_coordinates( m_widget, toplevel, 0, 0, &x, &y );
+        wl_subsurface_set_position( m_subsurface, x, y );
+    }
+
+    void detach()
+    {
+        if( m_subsurface )
+            wl_subsurface_destroy( m_subsurface );
+
+        m_subsurface = nullptr;
+    }
+
+    GtkWidget*     m_widget;
+    wl_surface*    m_surface = nullptr;
+    wl_subsurface* m_subsurface = nullptr;
+};
 
 
 struct zwp_locked_pointer_v1* s_wl_locked_pointer = NULL;
@@ -1303,6 +1431,29 @@ void KIPLATFORM::UI::GetNativeWindowHandles( wxWindow* aWindow, void** aHandle, 
     if( !gdkWindow )
         return;
 
+#ifdef GDK_WINDOWING_WAYLAND
+    if( GDK_IS_WAYLAND_WINDOW( gdkWindow ) )
+    {
+#ifdef KICAD_WAYLAND
+        *aHandle = GPU_SUBSURFACE::Ensure( gtkWidget )->GetSurface();
+#else
+        *aHandle = gdk_wayland_window_get_wl_surface( gdkWindow );
+#endif
+        *aDisplay = gdk_wayland_display_get_wl_display( gtk_widget_get_display( gtkWidget ) );
+
+        if( aDisplayType )
+            *aDisplayType = NATIVE_DISPLAY_TYPE::DISPLAY_WAYLAND;
+
+        wxLogTrace( traceRhi, wxS( "GetNativeWindowHandles: Wayland widget=%p window=%p "
+                                    "surface=%p display=%p" ),
+                    static_cast<void*>( gtkWidget ),
+                    static_cast<void*>( gdkWindow ),
+                    *aHandle,
+                    *aDisplay );
+        return;
+    }
+#endif
+
     if( !gdk_window_ensure_native( gdkWindow ) )
     {
         wxLogTrace( traceRhi, wxS( "GetNativeWindowHandles: gdk_window_ensure_native failed "
@@ -1363,24 +1514,14 @@ void KIPLATFORM::UI::GetNativeWindowHandles( wxWindow* aWindow, void** aHandle, 
         return;
     }
 #endif
+}
 
-#ifdef GDK_WINDOWING_WAYLAND
-    if( GDK_IS_WAYLAND_DISPLAY( gdkDisplay ) )
-    {
-        *aHandle = gdk_wayland_window_get_wl_surface( gdkWindow );
-        *aDisplay = gdk_wayland_display_get_wl_display( gdkDisplay );
 
-        if( aDisplayType )
-            *aDisplayType = NATIVE_DISPLAY_TYPE::DISPLAY_WAYLAND;
-
-        wxLogTrace( traceRhi, wxS( "GetNativeWindowHandles: Wayland widget=%p window=%p "
-                                    "surface=%p display=%p" ),
-                    static_cast<void*>( gtkWidget ),
-                    static_cast<void*>( gdkWindow ),
-                    *aHandle,
-                    *aDisplay );
-        return;
-    }
+void KIPLATFORM::UI::ReleaseNativeWindowHandles( wxWindow* aWindow )
+{
+#if defined( GDK_WINDOWING_WAYLAND ) && defined( KICAD_WAYLAND )
+    if( GtkWidget* widget = static_cast<GtkWidget*>( aWindow->GetHandle() ) )
+        GPU_SUBSURFACE::Release( widget );
 #endif
 }
 

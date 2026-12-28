@@ -44,6 +44,7 @@
 #include <core/profile.h>
 
 #include <array>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 
@@ -656,7 +657,7 @@ private:
     struct SurfaceAllocation
     {
         VkSurfaceKHR       surface         = VK_NULL_HANDLE;
-        bool               wayland         = false;
+        struct wl_surface* wlSurface       = nullptr;   // set on Wayland only
 #ifdef VK_USE_PLATFORM_XLIB_KHR
         X11_CONNECTION_OWNER x11Owner;
 #endif
@@ -708,6 +709,10 @@ private:
     VkPresentModeKHR ChoosePresentMode( const SurfaceAllocation& aSurface );
     bool CreateSwapchainResources( SwapchainAllocation& swa );
     void DestroySwapchainResources( SwapchainAllocation& swa, bool aKeepSwapchain = false );
+
+    // Tell a Wayland compositor how many backing pixels make up a logical one
+    // Only safe between swapchains, since a buffer that is not a multiple of the scale is a fatal error
+    void setBufferScale( const SurfaceAllocation& aSurface, float aDpiScale );
 
     // Destroy everything a swapchain owns, the sync objects included
     void destroySwapchainObjects( SwapchainAllocation& aSwa );
@@ -4419,7 +4424,7 @@ void RHI_VULKAN_DEVICE::DestroyPresentBlit()
 VkPresentModeKHR RHI_VULKAN_DEVICE::ChoosePresentMode( const SurfaceAllocation& aSurface )
 {
     std::vector<RHI_PRESENT_MODE> offered;
-    bool                          composited = aSurface.wayland;
+    bool                          composited = aSurface.wlSurface != nullptr;
 
 #ifdef VK_USE_PLATFORM_XLIB_KHR
     // Asked on every swapchain build since a compositing manager can start or stop at any time
@@ -4612,7 +4617,7 @@ RHI_SurfaceHandle RHI_VULKAN_DEVICE::CreateSurface( const RHI_SURFACE_DESC& desc
         return {};
 
     VkSurfaceKHR vkSurface      = VK_NULL_HANDLE;
-    bool         waylandSurface = false;
+    wl_surface*  waylandSurface = nullptr;
 #ifdef VK_USE_PLATFORM_XLIB_KHR
     X11_CONNECTION_OWNER ownedX11;
 
@@ -4709,7 +4714,10 @@ RHI_SurfaceHandle RHI_VULKAN_DEVICE::CreateSurface( const RHI_SURFACE_DESC& desc
 
         VkResult waylandResult =
                 m_vk.CreateWaylandSurfaceKHR( m_instance, &waylandInfo, nullptr, &vkSurface );
-        waylandSurface = vkSurface != VK_NULL_HANDLE;
+
+        if( vkSurface != VK_NULL_HANDLE )
+            waylandSurface = waylandInfo.surface;
+
         wxLogTrace( traceRhi, wxS( "VulkanDevice: CreateWaylandSurface display=%p surface=%p "
                                     "result=%d vkSurface=%p" ),
                     desc.window.nativeDisplay, desc.window.nativeHandle,
@@ -4780,7 +4788,7 @@ RHI_SurfaceHandle RHI_VULKAN_DEVICE::CreateSurface( const RHI_SURFACE_DESC& desc
 
     SurfaceAllocation& sa = m_surfaces[RhiHandleIndex( handle )];
     sa.surface = vkSurface;
-    sa.wayland = waylandSurface;
+    sa.wlSurface = waylandSurface;
 #ifdef VK_USE_PLATFORM_XLIB_KHR
     sa.x11Owner = ownedX11;
 #endif
@@ -4811,6 +4819,15 @@ void RHI_VULKAN_DEVICE::DestroySurface( RHI_SurfaceHandle handle )
 
     m_surfaces.erase( it );
     m_surfacePool.Release( handle );
+}
+
+
+void RHI_VULKAN_DEVICE::setBufferScale( const SurfaceAllocation& aSurface, float aDpiScale )
+{
+#ifdef VK_USE_PLATFORM_WAYLAND_KHR
+    if( aSurface.wlSurface )
+        wl_surface_set_buffer_scale( aSurface.wlSurface, std::max( 1, static_cast<int>( std::lround( aDpiScale ) ) ) );
+#endif
 }
 
 
@@ -5063,6 +5080,8 @@ RHI_SwapchainHandle RHI_VULKAN_DEVICE::CreateSwapchain( const RHI_SWAPCHAIN_DESC
         return {};
     }
 
+    setBufferScale( surfIt->second, desc.dpiScale );
+
     VkSwapchainKHR vkSwapchain = made.swapchain;
 
     wxLogTrace( traceRhi, wxS( "VulkanDevice: swapchain created %ux%u format=%d images=%u "
@@ -5193,6 +5212,7 @@ bool RHI_VULKAN_DEVICE::ResizeSwapchain( RHI_SwapchainHandle handle, uint32_t wi
     }
 
     m_vk.DestroySwapchainKHR( m_device, oldSwapchain, nullptr );
+    setBufferScale( surfIt->second, dpiScale );
 
     swa.swapchain = made.swapchain;
     swa.presentMode = made.presentMode;

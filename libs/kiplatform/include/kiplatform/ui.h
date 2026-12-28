@@ -384,6 +384,14 @@ namespace KIPLATFORM
                                      int* aDisplayType = nullptr );
 
         /**
+         * Release what GetNativeWindowHandles() created for \a aWindow, once nothing presents to it.
+         *
+         * On native Wayland this removes the subsurface that holds the GPU output. Other platforms
+         * need nothing.
+         */
+        void ReleaseNativeWindowHandles( wxWindow* aWindow );
+
+        /**
          * Prepare a realized widget for Vulkan or Metal rendering, before its first present.
          *
          * On GTK3/X11 this stops GTK's double-buffer blit from overwriting the GPU output. Other
