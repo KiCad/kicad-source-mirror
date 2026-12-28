@@ -690,7 +690,7 @@ static bool isPointOnOvalEnd( const VECTOR2I& aPoint, const VECTOR2I& aPadPos,
 {
     // Transform point to pad-local coordinates (unrotated)
     VECTOR2I localPt = aPoint - aPadPos;
-    RotatePoint( localPt, aRotation );
+    RotatePoint( localPt, -aRotation );
 
     int halfW = aPadSize.x / 2;
     int halfH = aPadSize.y / 2;
@@ -728,7 +728,7 @@ static bool isPointOnOvalEnd( const VECTOR2I& aPoint, const VECTOR2I& aPadPos,
     }
 
     // Transform arc center back to board coordinates
-    RotatePoint( aArcCenter, -aRotation );
+    RotatePoint( aArcCenter, aRotation );
     aArcCenter += aPadPos;
 
     return true;
@@ -753,7 +753,7 @@ static bool isPointOnRoundedCorner( const VECTOR2I& aPoint, const VECTOR2I& aPad
 {
     // Transform point to pad-local coordinates (unrotated)
     VECTOR2I localPt = aPoint - aPadPos;
-    RotatePoint( localPt, aRotation );
+    RotatePoint( localPt, -aRotation );
 
     // Half-sizes minus corner radius define the inner rectangle
     int halfW = aPadSize.x / 2;
@@ -775,7 +775,7 @@ static bool isPointOnRoundedCorner( const VECTOR2I& aPoint, const VECTOR2I& aPad
     aCornerCenter = VECTOR2I( cornerX, cornerY );
 
     // Transform corner center back to board coordinates
-    RotatePoint( aCornerCenter, -aRotation );
+    RotatePoint( aCornerCenter, aRotation );
     aCornerCenter += aPadPos;
 
     return true;
