@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-28 23:14+0000\n"
+"PO-Revision-Date: 2026-12-28 23:15+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -19742,8 +19742,8 @@ msgid ""
 "The entire schematic could not be loaded.  Errors occurred attempting to "
 "load hierarchical sheets."
 msgstr ""
-"回路図全体を読み込めませんでした。  階層シートを読み込もうとしたところ、エ"
-"ラーが発生しました。"
+"回路図全体を読み込めませんでした。  階層用紙を読み込もうとしたところ、エラー"
+"が発生しました。"
 
 #: eeschema/files-io.cpp:390 eeschema/files-io.cpp:399
 #: eeschema/files-io.cpp:1636 eeschema/sheet.cpp:474
@@ -20929,7 +20929,7 @@ msgstr "デザイン ブロックを保存するライブラリを選択して�
 #: eeschema/sch_design_block_utils.cpp:277
 #: eeschema/sch_design_block_utils.cpp:488
 msgid "Design blocks with nested sheets are not supported."
-msgstr "入れ子になったシートを含むデザイン ブロックは対応していない。"
+msgstr "入れ子になった用紙を含むデザイン ブロックは対応していない。"
 
 #: eeschema/sch_design_block_utils.cpp:126
 #: eeschema/sch_design_block_utils.cpp:217
