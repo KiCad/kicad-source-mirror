@@ -39,6 +39,7 @@
 #include <pad.h>
 #include <pcb_group.h>
 #include <pcb_track.h>
+#include <spread_footprints.h>
 #include <zone.h>
 #include <string_utils.h>
 #include <pcbnew_settings.h>
@@ -116,16 +117,29 @@ VECTOR2I BOARD_NETLIST_UPDATER::estimateFootprintInsertionPosition()
 {
     VECTOR2I bestPosition;
 
-    if( !m_board->IsEmpty() )
-    {
-        // Position new components below any existing board features.
-        BOX2I bbox = m_board->GetBoardEdgesBoundingBox();
+    // The outline, plus everything that can carry a net, whatever layer it is on and whether or
+    // not that layer is visible. New footprints go below all of it.
+    BOX2I occupied = m_board->GetBoardEdgesBoundingBox();
 
-        if( bbox.GetWidth() || bbox.GetHeight() )
-        {
-            bestPosition.x = bbox.Centre().x;
-            bestPosition.y = bbox.GetBottom() + pcbIUScale.mmToIU( 10 );
-        }
+    for( PCB_TRACK* track : m_board->Tracks() )
+        occupied.Merge( track->GetBoundingBox() );
+
+    for( ZONE* zone : m_board->Zones() )
+        occupied.Merge( zone->GetBoundingBox() );
+
+    for( FOOTPRINT* footprint : m_board->Footprints() )
+        occupied.Merge( footprint->GetBoundingBox() );
+
+    for( BOARD_ITEM* item : m_board->Drawings() )
+    {
+        if( item->IsOnCopperLayer() )
+            occupied.Merge( item->GetBoundingBox() );
+    }
+
+    if( occupied.GetWidth() || occupied.GetHeight() )
+    {
+        bestPosition.x = occupied.GetLeft();
+        bestPosition.y = occupied.GetBottom() + pcbIUScale.mmToIU( 10 );
     }
     else
     {
@@ -2587,6 +2601,8 @@ bool BOARD_NETLIST_UPDATER::UpdateNetlist( NETLIST& aNetlist )
             if( !updatedVariantNames.empty() )
                 m_board->SetVariantNames( updatedVariantNames );
         }
+
+        SpreadFootprints( &m_addedFootprints, estimateFootprintInsertionPosition(), true );
 
         // When new footprints are added, the automatic zone refill is disabled because:
         // * it creates crashes when calculating dynamic ratsnests if auto refill is enabled.

@@ -41,7 +41,6 @@ using namespace std::placeholders;
 #include <footprint.h>
 #include <pad.h>
 #include <pcb_track.h>
-#include <spread_footprints.h>
 #include <ratsnest/ratsnest_data.h>
 #include <pcb_io/pcb_io_mgr.h>
 #include "board_netlist_updater.h"
@@ -141,12 +140,9 @@ void PCB_EDIT_FRAME::OnNetlistChanged( BOARD_NETLIST_UPDATER& aUpdater, bool* aR
                 return 0;
             } );
 
-    // Spread new footprints.
     std::vector<FOOTPRINT*> newFootprints = aUpdater.GetAddedFootprints();
 
     GetToolManager()->RunAction( ACTIONS::selectionClear );
-
-    SpreadFootprints( &newFootprints, { 0, 0 }, true );
 
     // Start drag command for new footprints
     if( !newFootprints.empty() )
