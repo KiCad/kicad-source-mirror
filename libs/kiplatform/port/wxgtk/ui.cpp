@@ -1205,6 +1205,13 @@ private:
 };
 
 
+// The protocol is optional, and a hidden window has no surface nor a touch-only seat a pointer
+static bool can_constrain_pointer( wl_surface* aSurface, wl_pointer* aPointer )
+{
+    return s_wl_pointer_constraints && aSurface && aPointer;
+}
+
+
 struct zwp_locked_pointer_v1* s_wl_locked_pointer = NULL;
 
 static int s_after_paint_handler_id = 0;
@@ -1235,6 +1242,9 @@ static void on_frame_clock_after_paint( GdkFrameClock* clock, GtkWidget* widget 
             wl_surface* wlsurf = gdk_wayland_window_get_wl_surface( window );
             wl_pointer* wlptr = gdk_wayland_device_get_wl_pointer( ptrdev );
 
+            if( !can_constrain_pointer( wlsurf, wlptr ) )
+                return;
+
             s_wl_confined_pointer = zwp_pointer_constraints_v1_confine_pointer(
                     s_wl_pointer_constraints, wlsurf, wlptr, s_wl_confinement_region,
                     ZWP_POINTER_CONSTRAINTS_V1_LIFETIME_ONESHOT );
@@ -1252,8 +1262,6 @@ static bool wayland_warp_pointer( GtkWidget* aWidget, GdkDisplay* aDisplay, GdkW
                                   GdkDevice* aPtrDev, int aX, int aY )
 {
     wl_display* wldisp = gdk_wayland_display_get_wl_display( aDisplay );
-    wl_surface* wlsurf = gdk_wayland_window_get_wl_surface( aWindow );
-    wl_pointer* wlptr = gdk_wayland_device_get_wl_pointer( aPtrDev );
 
     if( s_after_paint_handler_id )
     {
@@ -1263,6 +1271,16 @@ static bool wayland_warp_pointer( GtkWidget* aWidget, GdkDisplay* aDisplay, GdkW
     }
 
     initialize_wayland( wldisp );
+
+    // Fetch after the roundtrip, which can dispatch the removal of the pointer
+    wl_surface* wlsurf = gdk_wayland_window_get_wl_surface( aWindow );
+    wl_pointer* wlptr = gdk_wayland_device_get_wl_pointer( aPtrDev );
+
+    if( !can_constrain_pointer( wlsurf, wlptr ) )
+    {
+        wxLogTrace( traceWayland, wxS( "Not warping: pointer cannot be locked" ) );
+        return false;
+    }
 
     if( s_wl_locked_pointer )
     {
@@ -1283,7 +1301,6 @@ static bool wayland_warp_pointer( GtkWidget* aWidget, GdkDisplay* aDisplay, GdkW
     if( s_wl_confinement_region && s_wl_confined_pointer )
     {
         zwp_confined_pointer_v1_destroy( s_wl_confined_pointer );
-        wl_display_roundtrip( wldisp );
         s_wl_confined_pointer = NULL;
     }
 
@@ -1326,10 +1343,17 @@ bool KIPLATFORM::UI::InfiniteDragPrepareWindow( wxWindow* aWindow )
         GdkWindow* win = aWindow->GTKGetDrawingWindow();
 
         wl_display* wldisp = gdk_wayland_display_get_wl_display( disp );
+
+        initialize_wayland( wldisp );
+
         wl_surface* wlsurf = gdk_wayland_window_get_wl_surface( win );
         wl_pointer* wlptr = gdk_wayland_device_get_wl_pointer( ptrdev );
 
-        initialize_wayland( wldisp );
+        if( !can_constrain_pointer( wlsurf, wlptr ) )
+        {
+            wxLogTrace( traceWayland, wxS( "Not confining: pointer cannot be constrained" ) );
+            return false;
+        }
 
         gint x, y, width, height;
         gdk_window_get_geometry( gdk_window_get_toplevel( win ), &x, &y, &width, &height );
