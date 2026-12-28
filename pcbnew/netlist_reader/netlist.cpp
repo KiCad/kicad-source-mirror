@@ -36,7 +36,6 @@ using namespace std::placeholders;
 #include <footprint.h>
 #include <pad.h>
 #include <pcb_track.h>
-#include <spread_footprints.h>
 #include "board_netlist_updater.h"
 #include <tool/tool_manager.h>
 #include <tools/drc_tool.h>
@@ -135,13 +134,10 @@ void PCB_EDIT_FRAME::OnNetlistChanged( BOARD_NETLIST_UPDATER& aUpdater, bool* aD
                 return 0;
             } );
 
-    // Spread new footprints.
     std::vector<FOOTPRINT*> newFootprints = aUpdater.GetAddedFootprints();
 
     if( aInteractive )
         GetToolManager()->RunAction( ACTIONS::selectionClear );
-
-    SpreadFootprints( &newFootprints, { 0, 0 }, true );
 
     // Start drag command for new footprints
     if( aInteractive && !newFootprints.empty() )
