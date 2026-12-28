@@ -18,6 +18,7 @@
  */
 
 #include <sim/sim_signal_utils.h>
+#include <sim/smith_math.h>
 
 #include <algorithm>
 #include <set>
@@ -519,6 +520,40 @@ wxString DeviceVoltageExpression( const std::vector<std::string>& aModelPins,
         return wxString::Format( wxS( "-V(%s)" ), netB );
 
     return wxString::Format( wxS( "V(%s) - V(%s)" ), netA, netB );
+}
+
+
+wxString StripSavedSuffix( const wxString& aSignal, const std::set<wxString>& aUserSignals )
+{
+    // An expression such as V(out) * (2) was also saved without a suffix
+    if( aUserSignals.contains( aSignal ) )
+        return aSignal;
+
+    size_t open = aSignal.rfind( '(' );
+
+    if( open == wxString::npos || open == 0 || !aSignal.EndsWith( wxS( ")" ) )
+        || aSignal.find( ')', open ) != aSignal.length() - 1 )
+    {
+        return aSignal;
+    }
+
+    wxString signal = aSignal.Left( open );
+
+    if( signal.EndsWith( wxS( " " ) ) && !aUserSignals.contains( signal ) )
+        signal.RemoveLast();
+
+    long response;
+    long drive;
+
+    // The Bulgarian catalog has no space, and V(out) alone must stay whole
+    if( aSignal[open - 1] != ' ' && aSignal[open - 1] != ')' && !aUserSignals.contains( signal )
+        && !SMITH_MATH::ParseSParamPorts( signal, &response, &drive ) )
+    {
+        return aSignal;
+    }
+
+    // Some versions added another suffix each time the workbook was loaded and saved
+    return StripSavedSuffix( signal, aUserSignals );
 }
 
 

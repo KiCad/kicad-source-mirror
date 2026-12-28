@@ -144,4 +144,25 @@ BOOST_AUTO_TEST_CASE( DerivedVectorsAreExactNames )
 }
 
 
+BOOST_AUTO_TEST_CASE( SavedSuffixIsStrippedInAnyLanguage )
+{
+    BOOST_CHECK_EQUAL( StripSavedSuffix( wxS( "V(out) (gain)" ) ), wxS( "V(out)" ) );
+    BOOST_CHECK_EQUAL( StripSavedSuffix( wxS( "V(/a (b)) (Verstärkung)" ) ), wxS( "V(/a (b))" ) );
+    BOOST_CHECK_EQUAL( StripSavedSuffix( wxS( "V(out)(усилване)" ) ), wxS( "V(out)" ) );
+    BOOST_CHECK_EQUAL( StripSavedSuffix( wxS( "S_2_1(фаза)" ) ), wxS( "S_2_1" ) );
+    BOOST_CHECK_EQUAL( StripSavedSuffix( wxS( "V(out) (hệ số khuếch đại)" ) ), wxS( "V(out)" ) );
+
+    BOOST_CHECK_EQUAL( StripSavedSuffix( wxS( "V(out)" ) ), wxS( "V(out)" ) );
+    BOOST_CHECK_EQUAL( StripSavedSuffix( wxS( "V(/a (b))" ) ), wxS( "V(/a (b))" ) );
+
+    const std::set<wxString> userSignals = { wxS( "V(out) * (2)" ), wxS( "V(out)*2" ), wxS( "V(out)*3 " ) };
+
+    BOOST_CHECK_EQUAL( StripSavedSuffix( wxS( "V(out) * (2)" ), userSignals ), wxS( "V(out) * (2)" ) );
+    BOOST_CHECK_EQUAL( StripSavedSuffix( wxS( "V(out) * (2) (gain)" ), userSignals ), wxS( "V(out) * (2)" ) );
+    BOOST_CHECK_EQUAL( StripSavedSuffix( wxS( "V(out)*2(усилване)" ), userSignals ), wxS( "V(out)*2" ) );
+    BOOST_CHECK_EQUAL( StripSavedSuffix( wxS( "V(out)*3  (gain)" ), userSignals ), wxS( "V(out)*3 " ) );
+    BOOST_CHECK_EQUAL( StripSavedSuffix( wxS( "V(out) (gain) (Verstärkung)" ) ), wxS( "V(out)" ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

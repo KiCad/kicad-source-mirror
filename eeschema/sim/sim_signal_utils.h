@@ -21,6 +21,7 @@
 #define SIM_SIGNAL_UTILS_H
 
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 #include <wx/arrstr.h> // wxbase exports std::vector<wxString>, so MSVC needs this to avoid LNK2005
@@ -54,6 +55,16 @@ bool IsSingleVoltageRef( const wxString& aExpression );
 
 /// @return true if a .meas function takes \a aSignal as it is: a vector name or a V(), VDB(), ..., I() reference.
 bool IsMeasVector( const wxString& aSignal );
+
+/**
+ * Remove the trailing " (gain)" or " (phase)" that workbooks before version 9 saved with AC trace names.
+ *
+ * The suffix was saved in the user's language, so this drops any last parenthesized word that follows a space
+ * or another parenthesis.
+ *
+ * @param aUserSignals the workbook's user-defined expressions, which may end in a parenthesis of their own.
+ */
+wxString StripSavedSuffix( const wxString& aSignal, const std::set<wxString>& aUserSignals = {} );
 
 /**
  * Build the signal a measurement should read so it matches what is plotted.

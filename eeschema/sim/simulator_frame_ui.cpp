@@ -844,6 +844,13 @@ void SIMULATOR_FRAME_UI::DeleteCursor()
         if( !plotTab )
             continue;
 
+        // Leaving the Smith chart would bring it back
+        std::erase_if( plotTab->SmithStashedCursors(),
+                       [doomed]( const SMITH_STASHED_CURSOR& aCursor )
+                       {
+                           return aCursor.id == doomed;
+                       } );
+
         for( const auto& [name, trace] : plotTab->GetTraces() )
         {
             if( trace->HasCursor( doomed ) )
@@ -2016,6 +2023,16 @@ wxString SIMULATOR_FRAME_UI::vectorNameFromSignalName( SIM_PLOT_TAB* aPlotTab, c
                 *aTraceType = SPT_CURRENT;
             else if( firstChar == 'P' )
                 *aTraceType = SPT_POWER;
+        }
+    }
+
+    // Workbooks give the plain name, where a last (gain) belongs to the expression
+    if( !aTraceType )
+    {
+        for( const auto& [id, signal] : m_userDefinedSignals )
+        {
+            if( aSignalName == signal )
+                return vectorNameFromSignalId( id );
         }
     }
 
@@ -4116,6 +4133,17 @@ void SIMULATOR_FRAME_UI::applyTuners()
         DisplayErrorMessage( this, _( "Could not apply tuned value(s):" ) + wxS( "\n" ) + reporter.GetMessages() );
 }
 
+
+// The cursor grid keeps the difference row between cursor 2 and the custom cursors
+static int cursorFormatSlot( int aCursorId )
+{
+    if( aCursorId == -1 )
+        return 2; // we are a "cursorD"
+
+    return aCursorId < 3 ? aCursorId - 1 : aCursorId;
+}
+
+
 bool SIMULATOR_FRAME_UI::LoadWorkbook( const wxString& aPath )
 {
     wxTextFile file( aPath );
@@ -4178,6 +4206,7 @@ bool SIMULATOR_FRAME_UI::loadJsonWorkbook( const wxString& aPath )
     try
     {
         nlohmann::json js = nlohmann::json::parse( fstream, nullptr, true, true );
+        int            version = js.value( "version", 0 );
 
         std::map<SIM_PLOT_TAB*, nlohmann::json> traceInfo;
 
@@ -4407,14 +4436,7 @@ bool SIMULATOR_FRAME_UI::loadJsonWorkbook( const wxString& aPath )
 
             wxString xFormat( aCursor_js.value( "x_format", "" ) );
             wxString yFormat( aCursor_js.value( "y_format", "" ) );
-            int      formatSlot;
-
-            if( aCursorId == -1 )
-                formatSlot = 2; // we are a "cursorD"
-            else if( aCursorId < 3 )
-                formatSlot = aCursorId - 1;
-            else
-                formatSlot = aCursorId;
+            int      formatSlot = cursorFormatSlot( aCursorId );
 
             if( !xFormat.IsEmpty() )
                 m_cursorFormatsDyn[formatSlot][0].FromString( xFormat );
@@ -4426,6 +4448,11 @@ bool SIMULATOR_FRAME_UI::loadJsonWorkbook( const wxString& aPath )
         // Component voltages resolve only after the netlist has been walked.
         rebuildDeviceVoltages();
 
+        std::set<wxString> userSignals;
+
+        for( const auto& [id, signal] : m_userDefinedSignals )
+            userSignals.insert( signal );
+
         for( const auto& [plotTab, traces_js] : traceInfo )
         {
             for( const nlohmann::json& trace_js : traces_js )
@@ -4435,6 +4462,9 @@ bool SIMULATOR_FRAME_UI::loadJsonWorkbook( const wxString& aPath )
 
                 if( signalName.IsEmpty() || traceType == SPT_UNKNOWN )
                     continue;
+
+                if( version < 9 && ( traceType & ( SPT_AC_GAIN | SPT_AC_PHASE ) ) )
+                    signalName = SIM_SIGNAL::StripSavedSuffix( signalName, userSignals );
 
                 wxString vectorName = vectorNameFromSignalName( plotTab, signalName, nullptr );
 
@@ -4449,12 +4479,7 @@ bool SIMULATOR_FRAME_UI::loadJsonWorkbook( const wxString& aPath )
                 if( trace )
                 {
                     // The trace adds the " (gain)" / " (phase)" suffix itself.
-                    wxString traceName = signalName;
-
-                    if( traceType & ( SPT_AC_GAIN | SPT_AC_PHASE ) )
-                        traceName = SimSignalBaseName( signalName );
-
-                    trace->SetName( traceName );
+                    trace->SetName( signalName );
 
                     int yScaleIndex = trace_js.contains( "yScaleView" ) ? (int) trace_js["yScaleView"]
                                                                         : viewIndex;
@@ -4463,7 +4488,7 @@ bool SIMULATOR_FRAME_UI::loadJsonWorkbook( const wxString& aPath )
                         trace->SetYScaleView( yScaleView );
 
                     if( trace_js.contains( "cursorD" ) )
-                        addCursor( plotTab, trace, signalName, -1, trace_js["cursorD"] );
+                        addCursor( plotTab, trace, trace->GetDisplayName(), -1, trace_js["cursorD"] );
 
                     std::vector<const char*> aVec;
                     aVec.clear();
@@ -4474,7 +4499,7 @@ bool SIMULATOR_FRAME_UI::loadJsonWorkbook( const wxString& aPath )
                         aVec.emplace_back( str.c_str() );
 
                         if( trace_js.contains( aVec[i - 1] ) )
-                            addCursor( plotTab, trace, signalName, i, trace_js[aVec[i - 1]] );
+                            addCursor( plotTab, trace, trace->GetDisplayName(), i, trace_js[aVec[i - 1]] );
                     }
 
                     if( trace_js.contains( "color" ) )
@@ -4523,19 +4548,16 @@ bool SIMULATOR_FRAME_UI::loadJsonWorkbook( const wxString& aPath )
     return true;
 }
 
+
 void SIMULATOR_FRAME_UI::SaveCursorToWorkbook( nlohmann::json& aTraceJs, TRACE* aTrace, int aCursorId )
 {
-    int cursorIdAfterD = aCursorId;
-
-    if( aCursorId > 3 )
-        cursorIdAfterD = cursorIdAfterD - 1;
-
+    int formatSlot = cursorFormatSlot( aCursorId );
 
     if( CURSOR* cursor = aTrace->GetCursor( aCursorId ) )
     {
         nlohmann::json cursor_js =
-                nlohmann::json( { { "x_format", m_cursorFormatsDyn[cursorIdAfterD][0].ToString() },
-                                  { "y_format", m_cursorFormatsDyn[cursorIdAfterD][1].ToString() } } );
+                nlohmann::json( { { "x_format", m_cursorFormatsDyn[formatSlot][0].ToString() },
+                                  { "y_format", m_cursorFormatsDyn[formatSlot][1].ToString() } } );
 
         // json serializes a non-finite double as null, which would poison the load,
         // leave the position out instead and the loader keeps its default placement
@@ -4547,7 +4569,7 @@ void SIMULATOR_FRAME_UI::SaveCursorToWorkbook( nlohmann::json& aTraceJs, TRACE* 
         aTraceJs["cursor" + wxString( "" ) << aCursorId] = cursor_js;
     }
 
-    if( cursorIdAfterD < 3 && ( aTrace->GetCursor( 1 ) || aTrace->GetCursor( 2 ) ) )
+    if( aCursorId < 3 && ( aTrace->GetCursor( 1 ) || aTrace->GetCursor( 2 ) ) )
     {
         aTraceJs["cursorD"] = nlohmann::json( { { "x_format", m_cursorFormatsDyn[2][0].ToString() },
                                                 { "y_format", m_cursorFormatsDyn[2][1].ToString() } } );
@@ -4610,12 +4632,12 @@ bool SIMULATOR_FRAME_UI::SaveWorkbook( const wxString& aPath )
             {
                 nlohmann::json trace_js =
                         nlohmann::json( { { "trace_type", (int) trace->GetType() },
-                                          { "signal", signalNameFromVectorName( trace->GetDisplayName() ) },
+                                          { "signal", signalNameFromVectorName( trace->GetName() ) },
                                           { "color", COLOR4D( trace->GetTraceColour() ).ToCSSString() },
                                           { "view", plotTab->GetViewIndex( trace->GetView() ) },
                                           { "yScaleView", plotTab->GetViewIndex( trace->GetYScaleView() ) } } );
 
-                for( int ii = 1; ii <= m_customCursorsCnt; ii++ )
+                for( int ii = 1; ii < m_customCursorsCnt; ii++ )
                     SaveCursorToWorkbook( trace_js, trace, ii );
 
                 if( trace->GetCursor( 1 ) || trace->GetCursor( 2 ) )
@@ -4737,7 +4759,7 @@ bool SIMULATOR_FRAME_UI::SaveWorkbook( const wxString& aPath )
         userDefinedSignals_js.push_back( signal );
 
     // clang-format off
-    nlohmann::json js = nlohmann::json( { { "version",              8 },
+    nlohmann::json js = nlohmann::json( { { "version",              9 },
                                           { "tabs",                 tabs_js },
                                           { "user_defined_signals", userDefinedSignals_js },
                                           { "custom_cursors",       m_customCursorsCnt - 1 } } ); // Since we start +1 on init
