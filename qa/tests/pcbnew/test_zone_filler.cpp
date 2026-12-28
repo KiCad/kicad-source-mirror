@@ -1499,6 +1499,39 @@ BOOST_FIXTURE_TEST_CASE( OvalPadTeardropGeometry, ZONE_FILL_TEST_FIXTURE )
 }
 
 
+BOOST_FIXTURE_TEST_CASE( RotatedPadTeardropGeometry, ZONE_FILL_TEST_FIXTURE )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "oval_teardrop", m_board );
+
+    TOOL_MANAGER toolMgr;
+    toolMgr.SetEnvironment( m_board.get(), nullptr, nullptr, nullptr, nullptr );
+
+    auto buildTeardrop = [&]() -> SHAPE_POLY_SET
+    {
+        BOARD_COMMIT commit( &toolMgr );
+        TEARDROP_MANAGER( m_board.get(), &toolMgr ).UpdateTeardrops( commit, nullptr, nullptr, true );
+        commit.Push( wxEmptyString, SKIP_UNDO | SKIP_SET_DIRTY );
+
+        BOOST_REQUIRE_EQUAL( m_board->Zones().size(), 1 );
+        return *m_board->Zones().front()->Outline();
+    };
+
+    PAD* pad = m_board->Footprints().front()->Pads().front();
+    pad->SetShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::ROUNDRECT );
+
+    SHAPE_POLY_SET expected = buildTeardrop();
+    expected.Rotate( ANGLE_45 );
+
+    pad->Rotate( VECTOR2I(), ANGLE_45 );
+    m_board->Tracks().front()->Rotate( VECTOR2I(), ANGLE_45 );
+
+    SHAPE_POLY_SET difference = buildTeardrop();
+    difference.BooleanXor( expected );
+
+    BOOST_CHECK_LT( difference.Area(), expected.Area() * 0.01 );
+}
+
+
 /**
  * Test that teardrops connecting to large circular pads maintain proper tangent contact.
  *
