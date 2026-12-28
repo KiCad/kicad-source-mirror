@@ -2295,50 +2295,115 @@ const std::optional<SHAPE_LINE_CHAIN::INTERSECTION> SHAPE_LINE_CHAIN::SelfInters
         return std::optional<INTERSECTION>();
 
     // Index of the second endpoint of segment i, handling the closed-chain wrap
-    auto endIdx =
-            [ptCount]( int i )
+    auto endIdx = [ptCount]( int i )
+    {
+        int next = i + 1;
+        return next < ptCount ? next : 0;
+    };
+
+    auto makeIntersection = []( int aOur, int aTheir, const VECTOR2I& aPoint )
+    {
+        INTERSECTION result;
+        result.index_our = aOur;
+        result.index_their = aTheir;
+        result.p = aPoint;
+        return result;
+    };
+
+    // Avoid bounds allocation for small chains.
+    const int c_directChainLimit = 16;
+
+    if( segCount <= c_directChainLimit )
+    {
+        for( int s1 = 0; s1 < segCount; s1++ )
+        {
+            const VECTOR2I& a1 = m_points[s1];
+            const VECTOR2I& b1 = m_points[endIdx( s1 )];
+            // Expand by 2 to account for Contains() tolerance.
+            const int s1MinX = std::min( a1.x, b1.x ) - 2;
+            const int s1MaxX = std::max( a1.x, b1.x ) + 2;
+            const int s1MinY = std::min( a1.y, b1.y ) - 2;
+            const int s1MaxY = std::max( a1.y, b1.y ) + 2;
+            const SEG seg1( a1, b1, s1 );
+
+            for( int s2 = s1 + 1; s2 < segCount; s2++ )
             {
-                int next = i + 1;
-                return next < ptCount ? next : 0;
-            };
+                const VECTOR2I& a2 = m_points[s2];
+                const VECTOR2I& b2 = m_points[endIdx( s2 )];
+
+                if( s1MaxX < std::min( a2.x, b2.x ) || std::max( a2.x, b2.x ) < s1MinX
+                    || s1MaxY < std::min( a2.y, b2.y ) || std::max( a2.y, b2.y ) < s1MinY )
+                {
+                    continue;
+                }
+
+                if( s1 + 1 != s2 && seg1.Contains( a2 ) )
+                    return makeIntersection( s1, s2, a2 );
+
+                if( seg1.Contains( b2 ) && !( closed && s1 == 0 && s2 == segCount - 1 ) )
+                    return makeIntersection( s1, s2, b2 );
+
+                OPT_VECTOR2I p = seg1.Intersect( SEG( a2, b2, s2 ), true );
+
+                if( p )
+                    return makeIntersection( s1, s2, *p );
+            }
+        }
+
+        return std::nullopt;
+    }
+
+    struct SEGMENT_RANGE
+    {
+        int min;
+        int max;
+    };
+
+    // Keep axes separate so x-rejected pairs need neither y ranges nor endpoints.
+    std::vector<SEGMENT_RANGE> xRanges;
+    std::vector<SEGMENT_RANGE> yRanges;
+    xRanges.reserve( segCount );
+    yRanges.reserve( segCount );
+
+    for( int i = 0; i < segCount; i++ )
+    {
+        const VECTOR2I& a = m_points[i];
+        const VECTOR2I& b = m_points[endIdx( i )];
+
+        xRanges.push_back( { std::min( a.x, b.x ), std::max( a.x, b.x ) } );
+        yRanges.push_back( { std::min( a.y, b.y ), std::max( a.y, b.y ) } );
+    }
 
     for( int s1 = 0; s1 < segCount; s1++ )
     {
-        const VECTOR2I& a1 = m_points[s1];
-        const VECTOR2I& b1 = m_points[endIdx( s1 )];
-
         // Expand by 2 to account for Contains() tolerance (SquaredDistance <= 3)
-        const int s1MinX = std::min( a1.x, b1.x ) - 2;
-        const int s1MaxX = std::max( a1.x, b1.x ) + 2;
-        const int s1MinY = std::min( a1.y, b1.y ) - 2;
-        const int s1MaxY = std::max( a1.y, b1.y ) + 2;
+        const int s1MinX = xRanges[s1].min - 2;
+        const int s1MaxX = xRanges[s1].max + 2;
+        const int s1MinY = yRanges[s1].min - 2;
+        const int s1MaxY = yRanges[s1].max + 2;
+
+        const SEG seg1( m_points[s1], m_points[endIdx( s1 )], s1 );
 
         for( int s2 = s1 + 1; s2 < segCount; s2++ )
         {
-            const VECTOR2I& a2 = m_points[s2];
-            const VECTOR2I& b2 = m_points[endIdx( s2 )];
-
-            const int s2MinX = std::min( a2.x, b2.x );
-            const int s2MaxX = std::max( a2.x, b2.x );
+            const int s2MinX = xRanges[s2].min;
+            const int s2MaxX = xRanges[s2].max;
 
             if( s1MaxX < s2MinX || s2MaxX < s1MinX )
                 continue;
 
-            const int s2MinY = std::min( a2.y, b2.y );
-            const int s2MaxY = std::max( a2.y, b2.y );
+            const int s2MinY = yRanges[s2].min;
+            const int s2MaxY = yRanges[s2].max;
 
             if( s1MaxY < s2MinY || s2MaxY < s1MinY )
                 continue;
 
-            const SEG seg1( a1, b1, s1 );
+            const VECTOR2I& a2 = m_points[s2];
+            const VECTOR2I& b2 = m_points[endIdx( s2 )];
 
             if( s1 + 1 != s2 && seg1.Contains( a2 ) )
             {
-                INTERSECTION is;
-                is.index_our = s1;
-                is.index_their = s2;
-                is.p = a2;
-                return is;
+                return makeIntersection( s1, s2, a2 );
             }
             else if( seg1.Contains( b2 )
                      // for closed polylines, the ending point of the
@@ -2346,24 +2411,14 @@ const std::optional<SHAPE_LINE_CHAIN::INTERSECTION> SHAPE_LINE_CHAIN::SelfInters
                      // this is a normal case, not self intersecting case
                      && !( closed && s1 == 0 && s2 == segCount - 1 ) )
             {
-                INTERSECTION is;
-                is.index_our = s1;
-                is.index_their = s2;
-                is.p = b2;
-                return is;
+                return makeIntersection( s1, s2, b2 );
             }
             else
             {
                 OPT_VECTOR2I p = seg1.Intersect( SEG( a2, b2, s2 ), true );
 
                 if( p )
-                {
-                    INTERSECTION is;
-                    is.index_our = s1;
-                    is.index_their = s2;
-                    is.p = *p;
-                    return is;
-                }
+                    return makeIntersection( s1, s2, *p );
             }
         }
     }
