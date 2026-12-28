@@ -768,7 +768,7 @@ int SCH_EDITOR_CONTROL::ExportSymbolsToLibrary( const TOOL_EVENT& aEvent )
             msg.Printf( _( "Error saving symbol %s to library '%s'." ), newSymName, row->Nickname() );
             msg += wxS( "\n\n" ) + ioe.What();
             wxLogWarning( msg );
-            return 0;
+            break;
         }
 
         if( map )
@@ -804,7 +804,7 @@ int SCH_EDITOR_CONTROL::ExportSymbolsToLibrary( const TOOL_EVENT& aEvent )
             }
         }
 
-        commit.Push( wxS( "Update Library Identifiers" ) );
+        commit.Push( _( "Update Library Identifiers" ) );
     }
 
     if( anySaved )

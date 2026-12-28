@@ -37,6 +37,7 @@
 #include <tool/tool_manager.h>
 #include <tools/pcb_actions.h>
 #include <tools/board_editor_control.h>
+#include <board_commit.h>
 #include <footprint.h>
 #include <zone.h>
 #include <pcb_group.h>
@@ -760,6 +761,7 @@ void PCB_EDIT_FRAME::ExportFootprintsToLibrary( bool aStoreInNewLib )
 
     wxArrayString refused;
     bool          anySaved = false;
+    BOARD_COMMIT  commit( this );
 
     for( FOOTPRINT* footprint : GetBoard()->Footprints() )
     {
@@ -808,9 +810,13 @@ void PCB_EDIT_FRAME::ExportFootprintsToLibrary( bool aStoreInNewLib )
         {
             LIB_ID id = footprint->GetFPID();
             id.SetLibNickname( nickname );
+            commit.Modify( footprint );
             footprint->SetFPID( id );
         }
     }
+
+    if( !commit.Empty() )
+        commit.Push( _( "Update Library Identifiers" ), SKIP_TEARDROPS );
 
     if( anySaved )
     {
