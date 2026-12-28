@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-28 23:15+0000\n"
+"PO-Revision-Date: 2026-12-28 23:26+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -3410,7 +3410,7 @@ msgstr "用紙の数: %d"
 #: common/dialogs/dialog_page_settings_base.cpp:203
 #, c-format
 msgid "Sheet number: %d"
-msgstr "シート番号: %d"
+msgstr "用紙番号: %d"
 
 #: common/dialogs/dialog_page_settings_base.cpp:216
 msgid "Issue Date:"
@@ -7091,12 +7091,12 @@ msgstr "ピン"
 
 #: common/eda_item.cpp:495 eeschema/sch_sheet_pin.h:87
 msgid "Sheet Pin"
-msgstr "シートピン"
+msgstr "用紙ピン"
 
 #: common/eda_item.cpp:496 eeschema/dialogs/dialog_migrate_buses.cpp:110
 #: pcbnew/tools/pcb_actions.cpp:2450
 msgid "Sheet"
-msgstr "シート"
+msgstr "用紙"
 
 #: common/eda_item.cpp:504
 msgid "SCH Screen"
@@ -9071,7 +9071,7 @@ msgstr "シンボルのフィールド"
 
 #: common/layer_id.cpp:84
 msgid "Sheet references"
-msgstr "シート リファレンス"
+msgstr "用紙リファレンス"
 
 #: common/layer_id.cpp:85
 msgid "Net class references"
@@ -9113,11 +9113,11 @@ msgstr "ピン"
 
 #: common/layer_id.cpp:94
 msgid "Sheet borders"
-msgstr "シートの図枠"
+msgstr "用紙の図枠"
 
 #: common/layer_id.cpp:95
 msgid "Sheet backgrounds"
-msgstr "シートの背景"
+msgstr "用紙の背景"
 
 #: common/layer_id.cpp:96
 msgid "Sheet names"
@@ -9125,7 +9125,7 @@ msgstr "用紙の名前"
 
 #: common/layer_id.cpp:97
 msgid "Sheet fields"
-msgstr "シートのフィールド"
+msgstr "用紙のフィールド"
 
 #: common/layer_id.cpp:98
 msgid "Sheet file names"
@@ -17495,11 +17495,11 @@ msgstr "プロジェクト全体"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:210
 msgid "Current Sheet Only"
-msgstr "現在のシートのみ"
+msgstr "現在の用紙のみ"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:210
 msgid "Current Sheet and Down"
-msgstr "現在のシートとその下"
+msgstr "現在の用紙とその下"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:269
 msgid "Edit"
@@ -22487,7 +22487,7 @@ msgstr "ピン名"
 
 #: eeschema/sch_plotter.cpp:117
 msgid "No sheets to plot."
-msgstr "プロットするシートがありません。"
+msgstr "プロットする用紙がありません。"
 
 #: eeschema/sch_plotter.cpp:227 pcbnew/pcbnew_jobs_handler.cpp:1441
 #, c-format
@@ -23704,8 +23704,8 @@ msgid ""
 "the sheet '%s' or one of its subsheets as a parent somewhere in the "
 "schematic hierarchy."
 msgstr ""
-"シートの変更ができません。保存先のシートは、回路図の階層のどこかに既にシート "
-"'%s' を持っているか、そのサブシートの一つを親として持っています。"
+"用紙の変更ができません。保存先の用紙は、回路図の階層のどこかに既に用紙 '%s' "
+"を持っているか、その子用紙の一つを親として持っています。"
 
 #: eeschema/sheet.cpp:105
 #, c-format
@@ -23805,11 +23805,12 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
-"読み込まれた回路図ファイルには古い版数の階層シートが含まれているため、 シンボ"
-"ル インスタンス データが欠落しています。  このため、回路図内の読み込まれたす"
-"べてのシンボルに既定のインスタンス設定を使用するか、ライブラリのシンボルの設"
-"定にフォールバックします。  この回路図ファイルを使用するプロジェクトを読み込"
-"み、最新のファイル 版数に保存すると、この問題は解決します。\n"
+"読み込まれた回路図ファイルには古い版数の階層用紙が含まれているため、 "
+"シンボル インスタンス データが欠落しています。  このため、回路図内の読み込ま"
+"れたすべてのシンボルに既定のインスタンス設定を使用するか、ライブラリの"
+"シンボルの設定にフォールバックします。  この回路図ファイルを使用する"
+"プロジェクトを読み込み、最新のファイル 版数に保存すると、この問題は解決します"
+"。\n"
 "\n"
 "続けますか?"
 
@@ -26604,7 +26605,7 @@ msgstr "階層ラベルを配置"
 
 #: eeschema/tools/sch_actions.cpp:581
 msgid "Draw Hierarchical Sheets"
-msgstr "階層シートを描画"
+msgstr "階層用紙を描画"
 
 #: eeschema/tools/sch_actions.cpp:590
 msgid "Draw Sheet from File"
@@ -27347,7 +27348,7 @@ msgstr "上の階層に移動"
 
 #: eeschema/tools/sch_actions.cpp:1432
 msgid "Navigate up one sheet in the hierarchy"
-msgstr "この階層内でひとつ上のシートにナビゲート"
+msgstr "この階層内でひとつ上の用紙にナビゲート"
 
 #: eeschema/tools/sch_actions.cpp:1439
 msgid "Navigate Back"
@@ -28010,7 +28011,7 @@ msgstr "ネットクラスを編集..."
 #: eeschema/tools/sch_editor_control.cpp:467
 #, c-format
 msgid "Revert '%s' (and all sub-sheets) to last version saved?"
-msgstr "'%s' （およびサブシート）を最後に保存したバージョンへ戻しますか?"
+msgstr "'%s' （および子用紙）を最後に保存した版へ戻しますか?"
 
 #: eeschema/tools/sch_editor_control.cpp:661
 msgid "Export Symbols"
@@ -28068,9 +28069,9 @@ msgid ""
 "was dropped because the destination already has the sheet or one of its "
 "subsheets as a parent."
 msgstr ""
-"貼り付けたシート '%s'\n"
-"は貼り付け先にすでにそのシートがあるか、親としてサブシートの一つになっている"
-"ため削除されました。"
+"貼り付けた用紙 '%s'\n"
+"は貼り付け先にすでにその用紙があるか、親として子用紙の一つになっているため削"
+"除されました。"
 
 #: eeschema/tools/sch_editor_control.cpp:2884
 msgid "Symbols with broken library symbol links cannot be edited."
@@ -28414,15 +28415,15 @@ msgstr "この回路図向けに新規プロジェクトを作成"
 
 #: eeschema/widgets/filedlg_hook_save_project.h:40
 msgid "Do not copy subsheets"
-msgstr "サブシートをコピーしない"
+msgstr "子用紙をコピーしない"
 
 #: eeschema/widgets/filedlg_hook_save_project.h:41
 msgid "Copy internal subsheets only"
-msgstr "中のサブシートのみコピー"
+msgstr "中の子用紙のみコピー"
 
 #: eeschema/widgets/filedlg_hook_save_project.h:42
 msgid "Copy all subsheets"
-msgstr "すべてのサブシートをコピー"
+msgstr "すべての子用紙をコピー"
 
 #: eeschema/widgets/hierarchy_pane.cpp:531
 msgid "Edit Page Number"
@@ -41844,7 +41845,7 @@ msgstr "コンポーネントクラス"
 
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas_base.cpp:27
 msgid "Sheets"
-msgstr "シート"
+msgstr "用紙"
 
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas_base.cpp:42
 msgid "Replace existing placement rule areas"
@@ -57434,8 +57435,8 @@ msgid ""
 "Cannot auto-generate any placement areas because the schematic has only one "
 "or no hierarchical sheets, groups, or component classes."
 msgstr ""
-"回路図に階層シート/コンポーネント/グループが 1 つあるいは全く無いため、配置領"
-"域を自動生成できません。"
+"回路図に階層用紙/コンポーネント/グループが 1 つあるいは全く無いため、配置領域"
+"を自動生成できません。"
 
 #: pcbnew/tools/multichannel_tool.cpp:2567
 msgid "Auto-generate placement rule areas"
