@@ -789,6 +789,7 @@ void SCH_SELECTION_TOOL::Reset( RESET_REASON aReason )
         // Remove pointers to the selected items from containers without changing their
         // properties (as they are already deleted while a new sheet is loaded)
         m_selection.Clear();
+        m_previous_first_cell = nullptr;
 
         if( m_grid )
             m_grid->FullReset();
@@ -938,12 +939,8 @@ int SCH_SELECTION_TOOL::Main( const TOOL_EVENT& aEvent )
                     && collector.GetCount() == 1
                     && dynamic_cast<SCH_TABLECELL*>( collector[0] ) )
             {
-                SCH_TABLECELL* firstCell = static_cast<SCH_TABLECELL*>( m_selection.GetItem( 0 ) );
                 SCH_TABLECELL* clickedCell = static_cast<SCH_TABLECELL*>( collector[0] );
                 bool allCellsFromSameTable = true;
-
-                if( m_previous_first_cell == nullptr || m_selection.GetSize() == 1 )
-                    m_previous_first_cell = firstCell;
 
                 for( EDA_ITEM* selection : m_selection )
                 {
@@ -954,8 +951,14 @@ int SCH_SELECTION_TOOL::Main( const TOOL_EVENT& aEvent )
                     }
                 }
 
-                if( m_previous_first_cell && clickedCell && allCellsFromSameTable )
+                if( allCellsFromSameTable )
                 {
+                    if( !m_selection.Contains( m_previous_first_cell ) )
+                    {
+                        m_previous_first_cell =
+                                static_cast<SCH_TABLECELL*>( m_selection.GetItemsSortedBySelectionOrder().front() );
+                    }
+
                     for( EDA_ITEM* selection : m_selection )
                         selection->ClearSelected();
 
@@ -1113,6 +1116,9 @@ int SCH_SELECTION_TOOL::Main( const TOOL_EVENT& aEvent )
                      && ( collector[0]->GetParent()->GetParentGroup() == nullptr
                           || collector[0]->GetParent()->GetParentGroup() == m_enteredGroup ) )
             {
+                if( !hasModifier() )
+                    m_previous_first_cell = static_cast<SCH_TABLECELL*>( collector[0] );
+
                 selectTableCells( static_cast<SCH_TABLE*>( collector[0]->GetParent() ) );
             }
             else if( hasModifier() || drag_action == MOUSE_DRAG_ACTION::SELECT )
@@ -4030,6 +4036,7 @@ void SCH_SELECTION_TOOL::SyncSelection( const std::optional<SCH_SHEET_PATH>& tar
 void SCH_SELECTION_TOOL::RebuildSelection()
 {
     m_selection.Clear();
+    m_previous_first_cell = nullptr;
 
     bool enteredGroupFound = false;
 
@@ -4225,6 +4232,7 @@ void SCH_SELECTION_TOOL::ClearSelection( bool aQuietMode )
 {
     // A missed hover pick leaves the flag set on an empty selection
     m_selection.SetIsHover( false );
+    m_previous_first_cell = nullptr;
 
     if( m_selection.Empty() )
         return;
