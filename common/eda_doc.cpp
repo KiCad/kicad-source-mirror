@@ -64,6 +64,7 @@ bool GetAssociatedDocument( wxWindow* aParent, const wxString& aDocName, PROJECT
     wxString      fullfilename;
     wxString      msg;
     wxString      command;
+    bool          embedded = false;
     bool          success = false;
 
     // Replace before resolving as we might have a URL in a variable
@@ -117,6 +118,7 @@ bool GetAssociatedDocument( wxWindow* aParent, const wxString& aDocName, PROJECT
                             temp_file.GetFullPath() );
 
                 docname = temp_file.GetFullPath();
+                embedded = true;
             }
         }
     }
@@ -184,7 +186,12 @@ bool GetAssociatedDocument( wxWindow* aParent, const wxString& aDocName, PROJECT
 
         if( !IsOK( aParent, wxString::Format( _( "Run '%s'?" ), currentFileName.GetFullName() ) ) )
         {
-            KIPLATFORM::IO::DisableFileExecution( currentFileName.GetFullPath() );
+            if( embedded )
+            {
+                // For hygeine, don't leave executable file in embedded file cache
+                KIPLATFORM::IO::DisableFileExecution( currentFileName.GetFullPath() );
+            }
+
             return false;
         }
     }
