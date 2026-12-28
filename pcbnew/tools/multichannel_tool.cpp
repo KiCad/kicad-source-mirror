@@ -3277,9 +3277,13 @@ void MULTICHANNEL_TOOL::copyRuleAreaContents( RULE_AREA* aRefArea, RULE_AREA* aT
         }
 
         // A channel made from a selection or a link replaces loose routing only on its own nets; buses
-        // and rails it shares stay. A design block replaces it on every net of the group
+        // and rails it shares stay.
         const bool    channelScope = aRefArea->m_fromSelection || linkedChannelGroup( board(), aTargetArea );
         std::set<int> targetChannelNets;
+
+        // A design block owns exactly what it placed, so it goes by group membership instead of by net
+        const bool blockScope =
+                aRefArea->m_sourceType == PLACEMENT_SOURCE_T::DESIGN_BLOCK && !aRefArea->m_fromSelection;
 
         for( int net : targetGroupNets )
         {
@@ -3310,15 +3314,21 @@ void MULTICHANNEL_TOOL::copyRuleAreaContents( RULE_AREA* aRefArea, RULE_AREA* aT
             if( aRefArea->m_designBlockItems.count( item ) )
                 continue;
 
-            // Design block apply: replace only the group's own routing, nested groups included, and
-            // loose routing on the group's nets. Other groups' routing belongs to stacked instances (issue 24767).
-            // Everything else is unrelated and just sits inside the block's area (issue 24944).
+            // Replace only the group's own routing, nested groups included. Other groups' routing
+            // belongs to stacked instances (issue 24767), and everything else is unrelated copper that
+            // merely sits inside the block's area (issue 24944).
             if( aTargetArea->m_group && !aTargetArea->m_group->ContainsItem( item ) )
             {
                 if( item->GetParentGroup() )
                     continue;
 
                 if( item->IsLocked() )
+                    continue;
+
+                // A design block replaces only what it placed. Loose copper belongs to the user even on
+                // the block's own nets: a route out of the block that has not reached its destination
+                // is indistinguishable from stale internal routing by net alone (helpdesk #93008).
+                if( blockScope )
                     continue;
 
                 if( item->GetNetCode() <= 0 || !targetChannelNets.contains( item->GetNetCode() ) )

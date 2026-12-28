@@ -2377,8 +2377,8 @@ BOOST_FIXTURE_TEST_CASE( ApplyDesignBlockLayoutKeepsOtherGroupRouting, MULTICHAN
 
 /**
  * Applying a design block layout must not rip up unrelated circuitry that merely sits inside the
- * group's bounding area (issue 24944). Only routing owned by the target group or loose routing on
- * the group's own nets is replaced. Locked bystander tracks are never removed.
+ * group's bounding area (issue 24944). Only routing owned by the target group is replaced. Locked
+ * bystander tracks are never removed.
  */
 BOOST_FIXTURE_TEST_CASE( ApplyDesignBlockLayoutKeepsUnrelatedRouting, MULTICHANNEL_TEST_FIXTURE )
 {
@@ -2428,7 +2428,8 @@ BOOST_FIXTURE_TEST_CASE( ApplyDesignBlockLayoutKeepsUnrelatedRouting, MULTICHANN
     PCB_TRACK* lockedTrack = addTrack( 46, 51.5, 48, 51.5, net1 );
     lockedTrack->SetLocked( true );
 
-    // Loose routing on the group's own net, a stale user tweak, which still gets replaced.
+    // Loose routing on the group's own net. The block did not place it, so it is left alone: by net
+    // alone this is indistinguishable from a route out of the block that has not landed yet.
     addTrack( 46, 53, 48, 53, net1 );
 
     RULE_AREA dbRA;
@@ -2511,10 +2512,9 @@ BOOST_FIXTURE_TEST_CASE( ApplyDesignBlockLayoutKeepsUnrelatedRouting, MULTICHANN
     BOOST_CHECK_MESSAGE(
             prevTracks == 0,
             wxString::Format( "The group's own routing should be replaced: found %d, expected 0", prevTracks ) );
-    BOOST_CHECK_MESSAGE( staleTweakTracks == 0,
-                         wxString::Format( "Loose routing on the group's nets should be replaced: found %d, "
-                                           "expected 0",
-                                           staleTweakTracks ) );
+    BOOST_CHECK_MESSAGE( staleTweakTracks == 1, wxString::Format( "Loose routing the block did not place was deleted "
+                                                                  "(helpdesk #93008): found %d, expected 1",
+                                                                  staleTweakTracks ) );
     BOOST_CHECK_MESSAGE( copiedTracks == 1,
                          wxString::Format( "Block routing was not copied into the target area: found %d, expected 1",
                                            copiedTracks ) );
