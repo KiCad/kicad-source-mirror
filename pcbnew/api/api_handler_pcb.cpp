@@ -804,6 +804,12 @@ HANDLER_RESULT<BoardEnabledLayersResponse> API_HANDLER_PCB::handleSetBoardEnable
             modified |= board->RemoveAllItemsOnLayer( layer_id );
     }
 
+    if( frame() && changedLayers.any() )
+    {
+        frame()->GetCanvas()->GetView()->UpdateAllItemsConditionally( KIGFX::LAYERS,
+                &KIGFX::PCB_VIEW::DependsOnEnabledLayers );
+    }
+
     if( enabled != previousEnabled || modified )
         onModified();
 

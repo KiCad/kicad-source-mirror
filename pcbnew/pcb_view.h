@@ -48,6 +48,12 @@ public:
     virtual void Update( const VIEW_ITEM* aItem ) const override;
 
     /**
+     * Return true for items that take a view layer per enabled copper layer when they are added.
+     * They need KIGFX::LAYERS after the enabled layers change.
+     */
+    static bool DependsOnEnabledLayers( const VIEW_ITEM* aItem );
+
+    /**
      * Sets the KIGFX::REPAINT on all items matching \a aTypes which intersect \a aStaleAreas.
      */
     void UpdateCollidingItems( const std::vector<BOX2I>& aStaleAreas,

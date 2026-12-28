@@ -119,6 +119,17 @@ void PCB_VIEW::Update( const KIGFX::VIEW_ITEM* aItem ) const
 }
 
 
+bool PCB_VIEW::DependsOnEnabledLayers( const VIEW_ITEM* aItem )
+{
+    if( !aItem->IsBOARD_ITEM() )
+        return false;
+
+    const KICAD_T type = static_cast<const BOARD_ITEM*>( aItem )->Type();
+
+    return type == PCB_PAD_T || type == PCB_VIA_T || type == PCB_GENERATOR_T;
+}
+
+
 void PCB_VIEW::UpdateCollidingItems( const std::vector<BOX2I>& aStaleAreas,
                                      std::initializer_list<KICAD_T> aTypes )
 {

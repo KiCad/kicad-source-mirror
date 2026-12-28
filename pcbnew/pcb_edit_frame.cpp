@@ -2002,6 +2002,9 @@ void PCB_EDIT_FRAME::RefreshProjectSettings()
 
                 BOARD_ITEM* item = static_cast<BOARD_ITEM*>( aItem );
 
+                if( KIGFX::PCB_VIEW::DependsOnEnabledLayers( item ) )
+                    flags |= KIGFX::LAYERS;
+
                 if( item->Type() == PCB_VIA_T || item->Type() == PCB_PAD_T )
                 {
                     // Note: KIGFX::REPAINT isn't enough for things that go from invisible
