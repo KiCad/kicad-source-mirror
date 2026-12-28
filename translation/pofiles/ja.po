@@ -19574,7 +19574,7 @@ msgstr ""
 
 #: eeschema/erc/erc_item.cpp:147
 msgid "Conflict between bus alias definitions across schematic sheets"
-msgstr "回路図シート間でのバス エイリアス定義の競合"
+msgstr "回路図用紙間でのバス エイリアス定義の競合"
 
 #: eeschema/erc/erc_item.cpp:151
 msgid "More than one name given to this bus or net"
