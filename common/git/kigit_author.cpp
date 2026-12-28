@@ -18,6 +18,7 @@
  */
 
 #include <git/git_config_handler.h>
+#include <git/kicad_git_compat.h>
 #include <git/kicad_git_memory.h>
 
 #include <git2.h>
@@ -75,11 +76,8 @@ void KIGIT::ReadAuthorConfig( git_repository* aRepo, GitUserConfig& aLocal, GitU
 
     readLevel( config, GIT_CONFIG_LEVEL_LOCAL, aLocal );
 
-    for( git_config_level_t level : { GIT_CONFIG_LEVEL_GLOBAL, GIT_CONFIG_LEVEL_XDG, GIT_CONFIG_LEVEL_SYSTEM,
-                                      GIT_CONFIG_LEVEL_PROGRAMDATA } )
-    {
+    for( git_config_level_t level : KIGIT_GLOBAL_CONFIG_LEVELS )
         readLevel( config, level, aGlobal );
-    }
 }
 
 

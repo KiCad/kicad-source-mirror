@@ -21,6 +21,7 @@
 #define QA_GIT_TEST_FIXTURE_H
 
 #include <boost/test/unit_test.hpp>
+#include <git/kicad_git_compat.h>
 #include <git/kicad_git_memory.h>
 #include <qa_utils/file_utils.h>
 #include <qa_utils/scoped_git_backend.h>
@@ -43,8 +44,7 @@ class SCOPED_GIT_CONFIG_SEARCH_PATH
 public:
     explicit SCOPED_GIT_CONFIG_SEARCH_PATH( const std::string& aPath )
     {
-        for( git_config_level_t level :
-             { GIT_CONFIG_LEVEL_PROGRAMDATA, GIT_CONFIG_LEVEL_SYSTEM, GIT_CONFIG_LEVEL_XDG, GIT_CONFIG_LEVEL_GLOBAL } )
+        for( git_config_level_t level : KIGIT_GLOBAL_CONFIG_LEVELS )
         {
             git_buf previous = GIT_BUF_INIT;
             BOOST_REQUIRE_EQUAL( git_libgit2_opts( GIT_OPT_GET_SEARCH_PATH, level, &previous ), GIT_OK );

@@ -25,6 +25,7 @@
 
 #include <git/git_backend.h>
 #include <git/kicad_git_common.h>
+#include <git/kicad_git_compat.h>
 #include <git/kicad_git_memory.h>
 #include <git/kigit_lock_retry.h>
 #include <git/kigit_remote_url.h>
@@ -1893,6 +1894,7 @@ bool unchanged( git_repository* aRepo )
     git_status_list*   list = nullptr;
 
     git_status_options_init( &options, GIT_STATUS_OPTIONS_VERSION );
+    KIGIT_KeepIndexUntouched( options );
     options.flags = GIT_STATUS_OPT_INCLUDE_UNTRACKED | GIT_STATUS_OPT_RECURSE_UNTRACKED_DIRS;
 
     if( git_status_list_new( &list, aRepo, &options ) != 0 )

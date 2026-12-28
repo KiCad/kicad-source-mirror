@@ -1273,6 +1273,7 @@ std::map<wxString, FileStatus> LIBGIT_BACKEND::GetFileStatus( GIT_STATUS_HANDLER
 
     git_status_options status_options;
     git_status_init_options( &status_options, GIT_STATUS_OPTIONS_VERSION );
+    KIGIT_KeepIndexUntouched( status_options );
     status_options.show = GIT_STATUS_SHOW_INDEX_AND_WORKDIR;
     status_options.flags = GIT_STATUS_OPT_INCLUDE_UNTRACKED | GIT_STATUS_OPT_RECURSE_UNTRACKED_DIRS;
 
@@ -1934,6 +1935,7 @@ static std::vector<std::string> changedPaths( git_repository* aRepo )
 
     git_status_options statusOpts;
     git_status_init_options( &statusOpts, GIT_STATUS_OPTIONS_VERSION );
+    KIGIT_KeepIndexUntouched( statusOpts );
     statusOpts.show = GIT_STATUS_SHOW_INDEX_AND_WORKDIR;
 
     git_status_list* statusList = nullptr;
@@ -1963,6 +1965,7 @@ static TREE_STATE trackedTreeState( git_repository* aRepo, git_status_show_t aSh
 {
     git_status_options statusOpts;
     git_status_init_options( &statusOpts, GIT_STATUS_OPTIONS_VERSION );
+    KIGIT_KeepIndexUntouched( statusOpts );
     statusOpts.show = aShow;
 
     git_status_list* statusList = nullptr;
@@ -1982,6 +1985,7 @@ static bool untrackedFilesOverwrittenBy( git_repository* aRepo, git_tree* aIncom
 {
     git_status_options statusOpts;
     git_status_init_options( &statusOpts, GIT_STATUS_OPTIONS_VERSION );
+    KIGIT_KeepIndexUntouched( statusOpts );
     statusOpts.show = GIT_STATUS_SHOW_WORKDIR_ONLY;
     statusOpts.flags = GIT_STATUS_OPT_INCLUDE_UNTRACKED | GIT_STATUS_OPT_RECURSE_UNTRACKED_DIRS;
 
@@ -2060,6 +2064,7 @@ static bool dirtyFilesChangedBy( git_repository* aRepo, git_tree* aBase, git_tre
 {
     git_status_options statusOpts;
     git_status_init_options( &statusOpts, GIT_STATUS_OPTIONS_VERSION );
+    KIGIT_KeepIndexUntouched( statusOpts );
     statusOpts.show = GIT_STATUS_SHOW_INDEX_AND_WORKDIR;
 
     git_status_list* statusList = nullptr;
@@ -2924,6 +2929,19 @@ git_repository* LIBGIT_BACKEND::GetRepositoryForFile( const char* aFilename, wxS
         return nullptr;
     }
 
+    if( KIGIT_IsSha256Repository( repo ) )
+    {
+        git_repository_free( repo );
+
+        if( aError )
+        {
+            *aError = _( "The git repository holding this project uses SHA-256 object names, which KiCad "
+                         "does not support." );
+        }
+
+        return nullptr;
+    }
+
     KIGIT::PROJECT_GIT_UTILS::AttachLongPaths( repo );
     return repo;
 }
@@ -3646,6 +3664,7 @@ RestoreResult LIBGIT_BACKEND::RestoreVersion( KIGIT_COMMON& aCommon, const wxStr
     {
         git_status_options statusOpts;
         git_status_init_options( &statusOpts, GIT_STATUS_OPTIONS_VERSION );
+        KIGIT_KeepIndexUntouched( statusOpts );
         statusOpts.show = GIT_STATUS_SHOW_INDEX_AND_WORKDIR;
         statusOpts.flags = GIT_STATUS_OPT_INCLUDE_UNTRACKED | GIT_STATUS_OPT_RECURSE_UNTRACKED_DIRS;
 

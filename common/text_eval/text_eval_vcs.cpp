@@ -22,6 +22,7 @@
 #include <git/project_git_utils.h>
 #include <git/git_backend.h>
 #include <git/kicad_git_common.h>
+#include <git/kicad_git_compat.h>
 #include <git/kicad_git_memory.h>
 #include <string_utils.h>
 #include <wx/filename.h>
@@ -503,6 +504,7 @@ static bool ReadIsDirty( bool aIncludeUntracked )
     git_status_list*   status = nullptr;
     git_status_options statusOpts;
     git_status_options_init( &statusOpts, GIT_STATUS_OPTIONS_VERSION );
+    KIGIT_KeepIndexUntouched( statusOpts );
 
     statusOpts.show = GIT_STATUS_SHOW_INDEX_AND_WORKDIR;
     statusOpts.flags = aIncludeUntracked ? GIT_STATUS_OPT_INCLUDE_UNTRACKED : GIT_STATUS_OPT_EXCLUDE_SUBMODULES;

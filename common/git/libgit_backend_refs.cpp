@@ -245,6 +245,12 @@ git_repository* LIBGIT_BACKEND::OpenRepositoryAt( const std::string& aPath )
     if( git_repository_open_ext( &repo, aPath.c_str(), GIT_REPOSITORY_OPEN_NO_SEARCH, nullptr ) != GIT_OK )
         return nullptr;
 
+    if( KIGIT_IsSha256Repository( repo ) )
+    {
+        git_repository_free( repo );
+        return nullptr;
+    }
+
     KIGIT::PROJECT_GIT_UTILS::AttachLongPaths( repo );
     return repo;
 }
@@ -257,10 +263,19 @@ int LIBGIT_BACKEND::FindRepository( const std::string& aPath, git_repository*& a
     // A mount inside a working tree is still that tree
     int rc = git_repository_open_ext( &aRepo, aPath.c_str(), GIT_REPOSITORY_OPEN_CROSS_FS, nullptr );
 
-    if( rc == GIT_OK )
-        KIGIT::PROJECT_GIT_UTILS::AttachLongPaths( aRepo );
+    if( rc != GIT_OK )
+        return rc;
 
-    return rc;
+    if( KIGIT_IsSha256Repository( aRepo ) )
+    {
+        git_repository_free( aRepo );
+        aRepo = nullptr;
+        git_error_set_str( GIT_ERROR_REPOSITORY, "SHA-256 repositories are not supported" );
+        return GIT_ERROR;
+    }
+
+    KIGIT::PROJECT_GIT_UTILS::AttachLongPaths( aRepo );
+    return GIT_OK;
 }
 
 

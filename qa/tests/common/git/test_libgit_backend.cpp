@@ -2573,6 +2573,45 @@ BOOST_AUTO_TEST_CASE( GetFileStatusReportsTypeChangeAsModified )
 #endif
 
 
+// Rewriting the index takes index.lock, which would fail a git command running at the same time
+BOOST_AUTO_TEST_CASE( ReadingStatusLeavesTheIndexAlone )
+{
+    BOOST_TEST_REQUIRE( ready() );
+
+    git_repository* repo = openRepo();
+    BOOST_TEST_REQUIRE( repo );
+
+    createCommit( repo, wxT( "board.txt" ), wxT( "committed\n" ), wxT( "Add board" ) );
+
+    const std::filesystem::path indexPath = std::filesystem::path( git_repository_path( repo ) ) / "index";
+
+    auto readIndex = [&]()
+    {
+        std::ifstream f( indexPath, std::ios::binary );
+        return std::string( std::istreambuf_iterator<char>( f ), {} );
+    };
+
+    // Same content under a new time, so the index entry is out of date
+    wxFileName board( wxString::FromUTF8( git_repository_workdir( repo ) ), wxT( "board.txt" ) );
+    wxDateTime stamp( 1, wxDateTime::Jan, 2020 );
+    BOOST_REQUIRE( board.SetTimes( nullptr, &stamp, nullptr ) );
+
+    KIGIT_COMMON       common( repo );
+    GIT_STATUS_HANDLER handler( &common );
+    const std::string  before = readIndex();
+
+    BOOST_REQUIRE( !before.empty() );
+
+    common.GetWorkingTreeLineStats( { wxT( "board.txt" ) } );
+    BOOST_CHECK_MESSAGE( readIndex() == before, "counting changed lines rewrote the index" );
+
+    handler.GetFileStatus( wxEmptyString, true );
+    BOOST_CHECK_MESSAGE( readIndex() == before, "reading the file status rewrote the index" );
+
+    git_repository_free( repo );
+}
+
+
 // The panel can only say the remote moved on if the session can tell.
 BOOST_AUTO_TEST_CASE( UpstreamStatusSeesTheRemoteMoveOn )
 {
@@ -3601,6 +3640,33 @@ BOOST_AUTO_TEST_CASE( ProjectGitCommon_AttachOutsideRepositoryFails )
 
     BOOST_CHECK( !project->AttachGitRepository() );
     BOOST_CHECK( project->GetGitCommon()->GetRepo() == nullptr );
+}
+
+
+BOOST_AUTO_TEST_CASE( Sha256RepositoryIsRefused )
+{
+    const wxString    path = tempBase() + wxFileName::GetPathSeparator() + wxS( "sha256" );
+    const std::string pathUtf8 = path.utf8_string();
+    git_repository*   raw = nullptr;
+    git_config*       config = nullptr;
+
+    BOOST_REQUIRE_EQUAL( git_repository_init( &raw, pathUtf8.c_str(), 0 ), GIT_OK );
+    KIGIT::GitRepositoryPtr repo( raw );
+    BOOST_REQUIRE_EQUAL( git_repository_config( &config, raw ), GIT_OK );
+    KIGIT::GitConfigPtr configPtr( config );
+    BOOST_REQUIRE_EQUAL( git_config_set_int32( config, "core.repositoryformatversion", 1 ), GIT_OK );
+    BOOST_REQUIRE_EQUAL( git_config_set_string( config, "extensions.objectformat", "sha256" ), GIT_OK );
+
+    git_repository* found = nullptr;
+    BOOST_CHECK_NE( GetGitBackend()->FindRepository( pathUtf8, found ), GIT_OK );
+    BOOST_CHECK( !found );
+    git_repository_free( found );
+
+    KIGIT::GitRepositoryPtr opened( GetGitBackend()->OpenRepositoryAt( pathUtf8 ) );
+    BOOST_CHECK( !opened );
+
+    KIGIT::GitRepositoryPtr attached( KIGIT::PROJECT_GIT_UTILS::GetRepositoryForFile( pathUtf8.c_str() ) );
+    BOOST_CHECK( !attached );
 }
 
 

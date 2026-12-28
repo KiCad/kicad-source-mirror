@@ -529,7 +529,8 @@ namespace
     }
 
 
-    extern "C" void checkoutCb( const char* aPath, size_t aDone, size_t aTotal, void* aPayload )
+    extern "C" KIGIT_CHECKOUT_PROGRESS_RESULT checkoutCb( const char* aPath, size_t aDone, size_t aTotal,
+                                                          void* aPayload )
     {
         STATE& state = *static_cast<STATE*>( aPayload );
 
@@ -543,6 +544,8 @@ namespace
             state.session->UpdateStep( TRANSFER_STEP::CHECKOUT, aDone, aTotal );
             state.session->UpdateProgress( aDone, aTotal, wxString( aPath ) );
         }
+
+        return KIGIT_CHECKOUT_PROGRESS_CONTINUE;
     }
 
 
@@ -1178,6 +1181,12 @@ int REMOTE_TRANSPORT::Clone( const wxString& aUrl, const wxString& aPath, git_re
         removeClone( aPath, existed );
         return failed;
     };
+
+    if( KIGIT_IsSha256Repository( *aRepo ) )
+    {
+        git_error_set_str( GIT_ERROR_REPOSITORY, "SHA-256 repositories are not supported" );
+        return abandon( GIT_ERROR );
+    }
 
     if( aPrepare )
     {

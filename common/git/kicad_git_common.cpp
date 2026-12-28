@@ -408,6 +408,7 @@ bool KIGIT_COMMON::HasUncommittedTrackedChanges( bool* aReadOk ) const
 
     git_status_options statusOpts;
     git_status_init_options( &statusOpts, GIT_STATUS_OPTIONS_VERSION );
+    KIGIT_KeepIndexUntouched( statusOpts );
     statusOpts.show = GIT_STATUS_SHOW_INDEX_AND_WORKDIR;
 
     git_status_list* statusList = nullptr;
@@ -641,6 +642,7 @@ std::pair<int, int> KIGIT_COMMON::GetWorkingTreeLineStats( const std::set<wxStri
 
     git_diff_options opts;
     git_diff_options_init( &opts, GIT_DIFF_OPTIONS_VERSION );
+    KIGIT_KeepIndexUntouched( opts );
     opts.flags = GIT_DIFF_INCLUDE_UNTRACKED | GIT_DIFF_RECURSE_UNTRACKED_DIRS | GIT_DIFF_SHOW_UNTRACKED_CONTENT;
 
     git_diff* diff = nullptr;

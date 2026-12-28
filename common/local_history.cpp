@@ -32,6 +32,7 @@
 #include <wildcards_and_files_ext.h>
 #include <confirm.h>
 #include <git/kicad_git_common.h>
+#include <git/kicad_git_compat.h>
 #include <notifications_manager.h>
 #include <ui_events.h>
 #include <widgets/kistatusbar.h>
@@ -1950,7 +1951,7 @@ static void pruneLooseObjects( const wxString& aObjectsPath, const wxString& aPa
     if( git_odb_new( &packOdb ) != 0 )
         return;
 
-    if( git_odb_backend_one_pack( &backend, aPackIndex.utf8_string().c_str() ) != 0 )
+    if( KIGIT_OdbBackendOnePack( &backend, aPackIndex.utf8_string().c_str() ) != 0 )
     {
         git_odb_free( packOdb );
         return;
