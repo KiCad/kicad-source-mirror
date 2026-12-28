@@ -4088,6 +4088,8 @@ void PCB_SELECTION_TOOL::RebuildSelection()
     // pointer is no longer guaranteed to be valid.
     m_previousFirstCell = nullptr;
 
+    const std::deque<EDA_ITEM*> previous = m_selection.GetItems();
+
     m_selection.Clear();
 
     bool enteredGroupFound = false;
@@ -4131,6 +4133,15 @@ void PCB_SELECTION_TOOL::RebuildSelection()
         m_enteredGroup = nullptr;
 
         SetGroupEditModeActive( false );
+    }
+
+    for( EDA_ITEM* item : previous )
+    {
+        if( !m_selection.Contains( item ) )
+        {
+            m_toolMgr->PostEvent( EVENTS::UnselectedEvent );
+            break;
+        }
     }
 }
 
