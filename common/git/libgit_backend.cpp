@@ -285,7 +285,7 @@ static git_index* openIndexOnDisk( git_index* aRepoIndex )
 
     git_index* fresh = nullptr;
 
-    if( git_index_open( &fresh, indexPath ) != GIT_OK )
+    if( KIGIT_OpenIndex( &fresh, git_index_owner( aRepoIndex ), indexPath ) != GIT_OK )
         return nullptr;
 
     int rc = git_index_read( fresh, 1 );
@@ -2929,19 +2929,6 @@ git_repository* LIBGIT_BACKEND::GetRepositoryForFile( const char* aFilename, wxS
         return nullptr;
     }
 
-    if( KIGIT_IsSha256Repository( repo ) )
-    {
-        git_repository_free( repo );
-
-        if( aError )
-        {
-            *aError = _( "The git repository holding this project uses SHA-256 object names, which KiCad "
-                         "does not support." );
-        }
-
-        return nullptr;
-    }
-
     KIGIT::PROJECT_GIT_UTILS::AttachLongPaths( repo );
     return repo;
 }
@@ -3262,7 +3249,7 @@ bool remergeInMemory( git_repository* aRepo, const wxString& aPinnedTheirsOid, K
     if( !aPinnedTheirsOid.IsEmpty() )
     {
         // The exact commit the conflicts came from, since the background fetch can move FETCH_HEAD.
-        if( git_oid_fromstr( &theirsOid, aPinnedTheirsOid.utf8_string().c_str() ) != GIT_OK )
+        if( KIGIT_ParseOid( &theirsOid, aRepo, aPinnedTheirsOid.utf8_string() ) != GIT_OK )
         {
             aError = _( "Could not find the fetched remote commit." );
             return false;
@@ -4057,11 +4044,7 @@ bool LIBGIT_BACKEND::GetMergeConflicts( git_repository* aRepo, const wxString& a
     if( !remergeInMemory( aRepo, wxEmptyString, mergedIndex, ours, theirs, aError ) )
         return false;
 
-    {
-        char theirsStr[GIT_OID_HEXSZ + 1] = { 0 };
-        git_oid_tostr( theirsStr, sizeof( theirsStr ), git_commit_id( theirs.get() ) );
-        aTheirsOid = wxString::FromUTF8( theirsStr );
-    }
+    aTheirsOid = wxString::FromUTF8( git_oid_tostr_s( git_commit_id( theirs.get() ) ) );
 
     if( !git_index_has_conflicts( mergedIndex.get() ) )
     {
@@ -4075,9 +4058,7 @@ bool LIBGIT_BACKEND::GetMergeConflicts( git_repository* aRepo, const wxString& a
         return false;
     }
 
-    char oidStr[GIT_OID_HEXSZ + 1] = { 0 };
-    git_oid_tostr( oidStr, sizeof( oidStr ), git_commit_id( ours.get() ) );
-    aHeadOid = wxString::FromUTF8( oidStr );
+    aHeadOid = wxString::FromUTF8( git_oid_tostr_s( git_commit_id( ours.get() ) ) );
 
     git_index_conflict_iterator* iter = nullptr;
 
@@ -4147,11 +4128,8 @@ MergeCommitResult LIBGIT_BACKEND::CreateMergedCommit( git_repository* aRepo, con
     if( !remergeInMemory( aRepo, aTheirsOid, mergedIndex, ours, theirs, aError.details ) )
         return MergeCommitResult::FailedCleanly;
 
-    char oidStr[GIT_OID_HEXSZ + 1] = { 0 };
-    git_oid_tostr( oidStr, sizeof( oidStr ), git_commit_id( ours.get() ) );
-
     // The resolutions were made against this head. If the branch moved, they no longer apply.
-    if( aExpectedHeadOid != wxString::FromUTF8( oidStr ) )
+    if( aExpectedHeadOid != wxString::FromUTF8( git_oid_tostr_s( git_commit_id( ours.get() ) ) ) )
     {
         aError.details = _( "The repository changed while resolving. Get changes again." );
         return MergeCommitResult::FailedCleanly;

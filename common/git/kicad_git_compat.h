@@ -22,6 +22,8 @@
 
 #include <git2.h>
 
+#include <string>
+
 // GIT_BUF_INIT was added in libgit2 1.4
 #ifndef GIT_BUF_INIT
 #define GIT_BUF_INIT { NULL, 0, 0 }
@@ -81,13 +83,27 @@ void KIGIT_KeepIndexUntouched( [[maybe_unused]] OPTIONS& aOptions )
 }
 
 
-/// KiCad keeps object ids as 40 characters, too few for SHA-256. libgit2 before 2.0 refuses to open such a repository
-inline bool KIGIT_IsSha256Repository( git_repository* aRepo )
+/// Read a whole or shortened object id, of the kind aRepo uses
+inline int KIGIT_ParseOid( git_oid* aOid, git_repository* aRepo, const std::string& aText )
 {
 #if LIBGIT2_VER_MAJOR >= 2
-    return git_repository_oid_type( aRepo ) == GIT_OID_SHA256;
+    return git_oid_from_prefix( aOid, aText.c_str(), aText.size(), git_repository_oid_type( aRepo ) );
 #else
-    return false;
+    return git_oid_fromstrn( aOid, aText.c_str(), aText.size() );
+#endif
+}
+
+
+/// Open an index for aRepo, in memory when aPath is null
+inline int KIGIT_OpenIndex( git_index** aIndex, git_repository* aRepo, const char* aPath )
+{
+#if LIBGIT2_VER_MAJOR >= 2
+    git_index_options options = GIT_INDEX_OPTIONS_INIT;
+    options.oid_type = git_repository_oid_type( aRepo );
+
+    return aPath ? git_index_open_ext( aIndex, aPath, &options ) : git_index_new_ext( aIndex, &options );
+#else
+    return aPath ? git_index_open( aIndex, aPath ) : git_index_new( aIndex );
 #endif
 }
 

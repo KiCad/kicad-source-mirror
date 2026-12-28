@@ -18,6 +18,7 @@
  */
 
 #include "libgit_backend.h"
+#include "kicad_git_compat.h"
 #include "kicad_git_memory.h"
 
 #include <git2.h>
@@ -44,9 +45,9 @@ KIGIT::GitCommitPtr lookupCommit( git_repository* aRepo, const std::string& aOid
     git_object* object = nullptr;
     git_object* peeled = nullptr;
 
-    if( !aRepo || aOid.size() < GIT_OID_MINPREFIXLEN || aOid.size() > GIT_OID_HEXSZ
+    if( !aRepo || aOid.size() < GIT_OID_MINPREFIXLEN
         || aOid.find_first_not_of( "0123456789abcdef" ) != std::string::npos
-        || git_oid_fromstrn( &oid, aOid.c_str(), aOid.size() ) != GIT_OK
+        || KIGIT_ParseOid( &oid, aRepo, aOid ) != GIT_OK
         || git_object_lookup_prefix( &object, aRepo, &oid, aOid.size(), GIT_OBJECT_ANY ) != GIT_OK )
     {
         return KIGIT::GitCommitPtr( nullptr );
@@ -597,7 +598,7 @@ std::optional<std::string> LIBGIT_BACKEND::ReadBlob( git_repository* aRepo, cons
     git_oid   oid;
     git_blob* blob = nullptr;
 
-    if( !aRepo || git_oid_fromstrn( &oid, aOid.c_str(), aOid.size() ) != GIT_OK
+    if( !aRepo || KIGIT_ParseOid( &oid, aRepo, aOid ) != GIT_OK
         || git_blob_lookup_prefix( &blob, aRepo, &oid, aOid.size() ) != GIT_OK )
     {
         return std::nullopt;
@@ -812,7 +813,7 @@ LIBGIT_BACKEND::FilterTextsAt( git_repository* aRepo, const std::string& aCommit
 
     KIGIT::GitRepositoryPtr viewPtr( view );
 
-    if( git_index_new( &index ) != GIT_OK )
+    if( KIGIT_OpenIndex( &index, aRepo, nullptr ) != GIT_OK )
         return result;
 
     KIGIT::GitIndexPtr indexPtr( index );

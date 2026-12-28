@@ -71,6 +71,7 @@
 #include <diff_merge/diff_scene.h>
 #include <reporter.h>
 #include <git/kicad_git_common.h>
+#include <git/kicad_git_compat.h>
 #include <git/kigit_ignore.h>
 #include <git/project_git_utils.h>
 #include <git/git_branch_handler.h>
@@ -2279,8 +2280,11 @@ void GIT_COMMIT_PANE::onUndoCommit( wxCommandEvent& aEvent )
     std::shared_ptr<KIGIT_COMMON> common = m_frame->Prj().GetGitCommon();
     git_oid                       expectedHead;
 
-    if( !common->GetRepo() || git_oid_fromstr( &expectedHead, m_undoHead.second.utf8_string().c_str() ) != GIT_OK )
+    if( !common->GetRepo()
+        || KIGIT_ParseOid( &expectedHead, common->GetRepo(), m_undoHead.second.utf8_string() ) != GIT_OK )
+    {
         return;
+    }
 
     UndoCommitResult    result = UndoCommitResult::Error;
     KIGIT_ERROR_MESSAGE error;

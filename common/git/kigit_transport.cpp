@@ -1182,12 +1182,6 @@ int REMOTE_TRANSPORT::Clone( const wxString& aUrl, const wxString& aPath, git_re
         return failed;
     };
 
-    if( KIGIT_IsSha256Repository( *aRepo ) )
-    {
-        git_error_set_str( GIT_ERROR_REPOSITORY, "SHA-256 repositories are not supported" );
-        return abandon( GIT_ERROR );
-    }
-
     if( aPrepare )
     {
         if( int rc = aPrepare( *aRepo ) )

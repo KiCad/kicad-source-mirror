@@ -45,10 +45,10 @@ KICOMMON_API TEXT_EVAL::ENVIRONMENT::VCS_VALUE ReadSource( const TEXT_EVAL::ENVI
  * Get the current HEAD commit identifier (hash).
  *
  * @param aPath Optional file path for file-specific queries. Defaults to "." for repo HEAD.
- * @param aLength Optional hash length (4-40). Defaults to 40 for full SHA-1.
+ * @param aLength Optional hash length, at least 4. Defaults to the whole hash.
  * @return Commit hash as hex string, or empty if not in a VCS repository.
  */
-std::string GetCommitHash( const std::string& aPath = ".", int aLength = 40 );
+std::string GetCommitHash( const std::string& aPath = ".", int aLength = 64 );
 
 /**
  * Get the nearest tag/label from HEAD.

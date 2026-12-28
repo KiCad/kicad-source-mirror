@@ -18,6 +18,7 @@
  */
 
 #include <git/project_git_utils.h>
+#include <git/kicad_git_compat.h>
 #include <git/kicad_git_memory.h>
 
 #include <text_eval/text_eval_environment.h>
@@ -41,9 +42,7 @@ git_oid PROJECT_GIT_UTILS::GetCapturedHeadOid( git_repository* aRepo )
         if( git_reference_name_to_id( &oid, aRepo, "HEAD" ) != 0 )
             return {};
 
-        char hash[GIT_OID_HEXSZ + 1];
-        git_oid_tostr( hash, sizeof( hash ), &oid );
-        return { hash };
+        return { git_oid_tostr_s( &oid ) };
     };
     auto* environment = ENVIRONMENT::Current();
     const char* path = git_repository_path( aRepo );
@@ -52,7 +51,7 @@ git_oid PROJECT_GIT_UTILS::GetCapturedHeadOid( git_repository* aRepo )
             : read();
     git_oid oid{};
 
-    if( value.text.empty() || git_oid_fromstr( &oid, value.text.c_str() ) != 0 )
+    if( value.text.empty() || KIGIT_ParseOid( &oid, aRepo, value.text ) != 0 )
         return {};
 
     return oid;
@@ -69,9 +68,7 @@ wxString PROJECT_GIT_UTILS::GetCurrentHash( const wxString& aProjectFile, bool a
         if( git_oid_is_zero( &oid ) )
             return wxString( "no hash" );
 
-        char hash[GIT_OID_HEXSZ + 1];
-        git_oid_tostr( hash, sizeof( hash ), &oid );
-        return wxString::FromUTF8( hash );
+        return wxString::FromUTF8( git_oid_tostr_s( &oid ) );
     };
     auto*          environment = TEXT_EVAL::ENVIRONMENT::Current();
     const wxString hash = environment ? environment->GitHash( aProjectFile, read ) : read();

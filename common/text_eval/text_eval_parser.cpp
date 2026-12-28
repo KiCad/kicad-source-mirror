@@ -744,7 +744,7 @@ RESULT<VALUE> EVAL_VISITOR::evaluateFunction( const FUNC_DATA& aFunc ) const
 
     if( name == "vcsidentifier" && argc <= 1 )
     {
-        int length = 40; // Full identifier by default
+        int length = 64; // Full identifier by default
 
         if( argc == 1 )
         {
@@ -864,7 +864,7 @@ RESULT<VALUE> EVAL_VISITOR::evaluateFunction( const FUNC_DATA& aFunc ) const
     else if( name == "vcsfileidentifier" && argc >= 1 && argc <= 2 )
     {
         const std::string& filePath = VALUE_UTILS::ToString( argValues[0] );
-        int                length = 40;
+        int                length = 64;
 
         if( argc == 2 )
         {

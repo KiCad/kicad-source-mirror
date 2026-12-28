@@ -262,7 +262,7 @@ int EditIndexLocked( git_repository* aRepo, const std::function<int( git_index* 
         git_index*          copy = nullptr;
         const std::u8string scratchUtf8 = scratch.path.u8string();
 
-        if( int rc = git_index_open( &copy, reinterpret_cast<const char*>( scratchUtf8.c_str() ) ) )
+        if( int rc = KIGIT_OpenIndex( &copy, aRepo, reinterpret_cast<const char*>( scratchUtf8.c_str() ) ) )
             return rc;
 
         std::unique_ptr<git_index, decltype( &git_index_free )> copyPtr( copy, &git_index_free );

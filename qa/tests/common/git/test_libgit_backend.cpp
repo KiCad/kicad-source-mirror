@@ -3643,31 +3643,38 @@ BOOST_AUTO_TEST_CASE( ProjectGitCommon_AttachOutsideRepositoryFails )
 }
 
 
-BOOST_AUTO_TEST_CASE( Sha256RepositoryIsRefused )
+#if LIBGIT2_VER_MAJOR >= 2
+BOOST_AUTO_TEST_CASE( Sha256RepositoryKeepsWholeIds )
 {
-    const wxString    path = tempBase() + wxFileName::GetPathSeparator() + wxS( "sha256" );
-    const std::string pathUtf8 = path.utf8_string();
-    git_repository*   raw = nullptr;
-    git_config*       config = nullptr;
+    const wxString          path = tempBase() + wxFileName::GetPathSeparator() + wxS( "sha256" );
+    KIGIT::GitRepositoryPtr repo(
+            KI_TEST::InitGitRepository( path, "main", TEST_AUTHOR_NAME, TEST_AUTHOR_EMAIL, true ) );
 
-    BOOST_REQUIRE_EQUAL( git_repository_init( &raw, pathUtf8.c_str(), 0 ), GIT_OK );
-    KIGIT::GitRepositoryPtr repo( raw );
-    BOOST_REQUIRE_EQUAL( git_repository_config( &config, raw ), GIT_OK );
-    KIGIT::GitConfigPtr configPtr( config );
-    BOOST_REQUIRE_EQUAL( git_config_set_int32( config, "core.repositoryformatversion", 1 ), GIT_OK );
-    BOOST_REQUIRE_EQUAL( git_config_set_string( config, "extensions.objectformat", "sha256" ), GIT_OK );
+    KI_TEST::WriteGitFile( path, wxS( "file.txt" ), "one\n" );
 
-    git_repository* found = nullptr;
-    BOOST_CHECK_NE( GetGitBackend()->FindRepository( pathUtf8, found ), GIT_OK );
-    BOOST_CHECK( !found );
-    git_repository_free( found );
+    GIT_COMMIT_HANDLER handler( repo.get() );
+    CommitResult       result =
+            handler.PerformCommit( { wxS( "file.txt" ) }, wxS( "First" ), TEST_AUTHOR_NAME, TEST_AUTHOR_EMAIL );
+    BOOST_REQUIRE_MESSAGE( result == CommitResult::Success, handler.GetErrorString() );
 
-    KIGIT::GitRepositoryPtr opened( GetGitBackend()->OpenRepositoryAt( pathUtf8 ) );
-    BOOST_CHECK( !opened );
+    LIBGIT_BACKEND*                  backend = Backend();
+    const std::optional<std::string> head = backend->ReadReference( repo.get(), "HEAD" );
+    BOOST_REQUIRE( head );
+    BOOST_CHECK_EQUAL( head->size(), 64u );
+    BOOST_CHECK_EQUAL( KIGIT::PROJECT_GIT_UTILS::GetCurrentHash( path + wxS( "/file.txt" ), false ), *head );
 
-    KIGIT::GitRepositoryPtr attached( KIGIT::PROJECT_GIT_UTILS::GetRepositoryForFile( pathUtf8.c_str() ) );
-    BOOST_CHECK( !attached );
+    const std::optional<KIGIT_COMMIT_RECORD> commit = backend->ReadCommit( repo.get(), head->substr( 0, 12 ) );
+    BOOST_REQUIRE( commit );
+    BOOST_CHECK_EQUAL( commit->oid, *head );
+
+    KI_TEST::WriteGitFile( path, wxS( "file.txt" ), "two\n" );
+    result = handler.PerformCommit( { wxS( "file.txt" ) }, wxS( "Second" ), TEST_AUTHOR_NAME, TEST_AUTHOR_EMAIL );
+    BOOST_CHECK_MESSAGE( result == CommitResult::Success, handler.GetErrorString() );
+
+    BOOST_CHECK_EQUAL( backend->SetReference( repo.get(), "refs/heads/side", *head, "", "side" ), GIT_OK );
+    BOOST_CHECK_NE( backend->SetReference( repo.get(), "refs/heads/cut", head->substr( 0, 40 ), "", "cut" ), GIT_OK );
 }
+#endif
 
 
 BOOST_AUTO_TEST_CASE( ProjectGitCommon_AttachHonorsDisabledSetting )

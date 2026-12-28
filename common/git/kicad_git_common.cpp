@@ -524,7 +524,7 @@ KIGIT_STASH_DETAIL KIGIT_COMMON::GetStashDetail( const wxString& aId ) const
 
     git_oid oid;
 
-    if( git_oid_fromstr( &oid, aId.utf8_string().c_str() ) != GIT_OK )
+    if( KIGIT_ParseOid( &oid, m_repo, aId.utf8_string() ) != GIT_OK )
         return detail;
 
     git_commit* commit = nullptr;
@@ -1469,9 +1469,7 @@ int collectStash( size_t aIndex, const char* aMessage, const git_oid* aStashId, 
     info.index = aIndex;
     info.message = KIGIT::DecodeRepoText( aMessage );
 
-    char hash[GIT_OID_HEXSZ + 1] = { 0 };
-    git_oid_tostr( hash, sizeof( hash ), aStashId );
-    info.id = wxString::FromUTF8( hash );
+    info.id = wxString::FromUTF8( git_oid_tostr_s( aStashId ) );
 
     git_commit* commit = nullptr;
 

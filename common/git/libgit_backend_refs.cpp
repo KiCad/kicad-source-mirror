@@ -23,15 +23,16 @@
 #include "project_git_utils.h"
 #include "kigit_lock_retry.h"
 
+#include <cstring>
 #include <git2.h>
 
 
 namespace
 {
 
-bool parseOid( git_oid& aOid, const std::string& aText )
+bool parseOid( git_oid& aOid, git_repository* aRepo, const std::string& aText )
 {
-    return aText.size() == GIT_OID_HEXSZ && git_oid_fromstr( &aOid, aText.c_str() ) == GIT_OK;
+    return KIGIT_ParseOid( &aOid, aRepo, aText ) == GIT_OK && aText.size() == strlen( git_oid_tostr_s( &aOid ) );
 }
 
 } // namespace
@@ -68,8 +69,11 @@ int LIBGIT_BACKEND::SetReference( git_repository* aRepo, const std::string& aNam
     git_oid oid;
     git_oid expected = {};
 
-    if( !aRepo || !parseOid( oid, aOid ) || ( aExpected && !aExpected->empty() && !parseOid( expected, *aExpected ) ) )
+    if( !aRepo || !parseOid( oid, aRepo, aOid )
+        || ( aExpected && !aExpected->empty() && !parseOid( expected, aRepo, *aExpected ) ) )
+    {
         return GIT_EINVALIDSPEC;
+    }
 
     git_reference* ref = nullptr;
     int            rc = 0;
@@ -177,7 +181,7 @@ int LIBGIT_BACKEND::CreateAnnotatedTag( git_repository* aRepo, const std::string
     git_object* target = nullptr;
     int         valid = 0;
 
-    if( !aRepo || !parseOid( targetOid, aTarget ) || git_tag_name_is_valid( &valid, aName.c_str() ) || !valid )
+    if( !aRepo || !parseOid( targetOid, aRepo, aTarget ) || git_tag_name_is_valid( &valid, aName.c_str() ) || !valid )
         return GIT_EINVALIDSPEC;
 
     if( int rc = git_object_lookup( &target, aRepo, &targetOid, GIT_OBJECT_COMMIT ) )
@@ -245,12 +249,6 @@ git_repository* LIBGIT_BACKEND::OpenRepositoryAt( const std::string& aPath )
     if( git_repository_open_ext( &repo, aPath.c_str(), GIT_REPOSITORY_OPEN_NO_SEARCH, nullptr ) != GIT_OK )
         return nullptr;
 
-    if( KIGIT_IsSha256Repository( repo ) )
-    {
-        git_repository_free( repo );
-        return nullptr;
-    }
-
     KIGIT::PROJECT_GIT_UTILS::AttachLongPaths( repo );
     return repo;
 }
@@ -263,19 +261,10 @@ int LIBGIT_BACKEND::FindRepository( const std::string& aPath, git_repository*& a
     // A mount inside a working tree is still that tree
     int rc = git_repository_open_ext( &aRepo, aPath.c_str(), GIT_REPOSITORY_OPEN_CROSS_FS, nullptr );
 
-    if( rc != GIT_OK )
-        return rc;
+    if( rc == GIT_OK )
+        KIGIT::PROJECT_GIT_UTILS::AttachLongPaths( aRepo );
 
-    if( KIGIT_IsSha256Repository( aRepo ) )
-    {
-        git_repository_free( aRepo );
-        aRepo = nullptr;
-        git_error_set_str( GIT_ERROR_REPOSITORY, "SHA-256 repositories are not supported" );
-        return GIT_ERROR;
-    }
-
-    KIGIT::PROJECT_GIT_UTILS::AttachLongPaths( aRepo );
-    return GIT_OK;
+    return rc;
 }
 
 
@@ -313,7 +302,7 @@ int LIBGIT_BACKEND::CheckoutCommit( git_repository* aRepo, const std::string& aC
     git_oid     oid;
     git_commit* commit = nullptr;
 
-    if( !aRepo || !parseOid( oid, aCommit ) )
+    if( !aRepo || !parseOid( oid, aRepo, aCommit ) )
         return GIT_EINVALIDSPEC;
 
     if( int rc = git_commit_lookup( &commit, aRepo, &oid ) )
@@ -394,7 +383,7 @@ int LIBGIT_BACKEND::ResetIndex( git_repository* aRepo, const std::string& aCommi
 {
     git_oid oid;
 
-    if( !aRepo || !parseOid( oid, aCommit ) )
+    if( !aRepo || !parseOid( oid, aRepo, aCommit ) )
         return GIT_EINVALIDSPEC;
 
     return readIntoIndex( aRepo, oid );
@@ -455,7 +444,7 @@ int LIBGIT_BACKEND::CommitFiles( git_repository* aRepo, const std::string& aBran
     git_commit* parent = nullptr;
     git_tree*   parentTree = nullptr;
 
-    if( !aRepo || aBranch.empty() || !parseOid( parentOid, aParent ) )
+    if( !aRepo || aBranch.empty() || !parseOid( parentOid, aRepo, aParent ) )
         return GIT_EINVALIDSPEC;
 
     if( int rc = git_commit_lookup( &parent, aRepo, &parentOid ) )
@@ -548,7 +537,7 @@ int LIBGIT_BACKEND::MoveStaging( git_repository* aRepo, const std::string& aFrom
     git_tree*   fromTree = nullptr;
     git_tree*   toTree = nullptr;
 
-    if( !aRepo || !parseOid( fromOid, aFrom ) || !parseOid( toOid, aTo ) )
+    if( !aRepo || !parseOid( fromOid, aRepo, aFrom ) || !parseOid( toOid, aRepo, aTo ) )
         return GIT_EINVALIDSPEC;
 
     if( int rc = git_commit_lookup( &from, aRepo, &fromOid ) )

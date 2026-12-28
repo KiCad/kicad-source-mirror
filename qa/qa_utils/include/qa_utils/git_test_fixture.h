@@ -115,11 +115,15 @@ private:
 /// Pin the branch and author so repository setup does not depend on the user's Git config.
 inline KIGIT::GitRepositoryPtr InitGitRepository( const wxString& aPath, const char* aBranch = "main",
                                                   const char* aAuthorName = "QA Test",
-                                                  const char* aAuthorEmail = "qa@example.com" )
+                                                  const char* aAuthorEmail = "qa@example.com", bool aSha256 = false )
 {
     git_repository_init_options options = GIT_REPOSITORY_INIT_OPTIONS_INIT;
     options.flags = GIT_REPOSITORY_INIT_MKPATH;
     options.initial_head = aBranch;
+
+#if LIBGIT2_VER_MAJOR >= 2
+    options.oid_type = aSha256 ? GIT_OID_SHA256 : GIT_OID_SHA1;
+#endif
 
     git_repository*         repo = nullptr;
     int                     result = git_repository_init_ext( &repo, aPath.utf8_str(), &options );

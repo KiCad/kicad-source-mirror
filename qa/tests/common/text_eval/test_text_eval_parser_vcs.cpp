@@ -112,6 +112,23 @@ BOOST_AUTO_TEST_CASE( VcsIdentifierFormatting )
     }
 }
 
+#if LIBGIT2_VER_MAJOR >= 2
+BOOST_AUTO_TEST_CASE( VcsIdentifierIsWholeInSha256Repository )
+{
+    const wxString          path = tempDir() + wxS( "/sha256" );
+    KIGIT::GitRepositoryPtr repo(
+            KI_TEST::InitGitRepository( path, "main", TEST_AUTHOR_NAME, TEST_AUTHOR_EMAIL, true ) );
+    KI_TEST::WriteGitFile( path, "test.txt", "test content\n" );
+    KI_TEST::CommitGitFile( repo.get(), "test.txt", TEST_COMMIT_MSG );
+
+    TEXT_EVAL_VCS::CONTEXT_PATH_SCOPE context( path );
+    EXPRESSION_EVALUATOR              evaluator;
+
+    BOOST_CHECK_EQUAL( evaluator.Evaluate( "@{vcsidentifier()}" ).length(), 64u );
+    BOOST_CHECK_EQUAL( evaluator.Evaluate( "@{vcsfileidentifier(\"test.txt\")}" ).length(), 64u );
+}
+#endif
+
 /**
  * Test VCS branch and author information against known fixture values
  */
