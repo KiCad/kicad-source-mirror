@@ -58,7 +58,7 @@ void ApplyAltiumProjectVariantsToBoard( BOARD* aBoard,
         // channels share one id across footprints, so collect all of them to detect ambiguity.
         const KIID_PATH& path = fp->GetPath();
 
-        if( path.size() >= 2 )
+        if( path.size() )
             fpByUid[path.back()].push_back( fp );
     }
 
