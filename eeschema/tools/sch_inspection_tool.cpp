@@ -87,19 +87,6 @@ bool SCH_INSPECTION_TOOL::Init()
 }
 
 
-void SCH_INSPECTION_TOOL::Reset( RESET_REASON aReason )
-{
-    SCH_TOOL_BASE::Reset( aReason );
-
-    if( aReason == SUPERMODEL_RELOAD || aReason == RESET_REASON::SHUTDOWN )
-    {
-        wxCommandEvent* evt = new wxCommandEvent( EDA_EVT_CLOSE_ERC_DIALOG, wxID_ANY );
-
-        wxQueueEvent( m_frame, evt );
-    }
-}
-
-
 int SCH_INSPECTION_TOOL::RunERC( const TOOL_EVENT& aEvent )
 {
     ShowERCDialog();

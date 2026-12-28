@@ -1147,14 +1147,17 @@ private:
     void broadcastSchematicChanged();
 
     /**
-     * Make the symbol fields table let go of the schematic before it is freed.
+     * Destroy the modeless dialogs that hold pointers into the schematic, before it is freed or loses its project.
      *
-     * The table is destroyed with any unsaved edits, as on a project change.
+     * The symbol fields table is destroyed with any unsaved edits, as on a project change.
      */
     void releaseSchematic();
 
     /// Destroy the symbol fields table, which holds pointers into the schematic, discarding unsaved edits.
     void destroySymbolFieldsTable();
+
+    /// Destroy the ERC dialog, whose rows point at markers owned by the schematic.
+    void destroyErcDialog();
 
     /**
      * Verify that the symbol library links \a aSheet and all of its child sheets have

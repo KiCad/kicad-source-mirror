@@ -79,6 +79,10 @@ static std::vector<std::pair<wxString, int>> g_lastERCIgnored;
 
 static SCH_MARKER* findMarker( SCHEMATIC* aSchematic, const std::shared_ptr<RC_ITEM>& aItem )
 {
+    // A reload during a popup's nested event loop detaches the dialog
+    if( !aSchematic )
+        return nullptr;
+
     SCH_SCREENS screens( aSchematic->Root() );
 
     for( SCH_SCREEN* screen = screens.GetFirst(); screen; screen = screens.GetNext() )
@@ -341,6 +345,16 @@ void DIALOG_ERC::UpdateData()
 {
     m_markerTreeModel->Update( m_markerProvider, getSeverities() );
     updateDisplayedCounts();
+}
+
+
+void DIALOG_ERC::DetachFromSchematic()
+{
+    m_markerTreeModel->Update( nullptr, getSeverities() );
+    m_markerProvider.reset();
+
+    // The destructor saves this to recognise the schematic, and a new one can reuse the freed address
+    m_currentSchematic = nullptr;
 }
 
 

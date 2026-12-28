@@ -1187,9 +1187,22 @@ void SCH_EDIT_FRAME::destroySymbolFieldsTable()
 }
 
 
+void SCH_EDIT_FRAME::destroyErcDialog()
+{
+    if( !m_ercDialog )
+        return;
+
+    // A progress dialog can repaint the marker list before a queued close runs
+    m_ercDialog->DetachFromSchematic();
+    m_ercDialog->Destroy();
+    m_ercDialog = nullptr;
+}
+
+
 void SCH_EDIT_FRAME::releaseSchematic()
 {
     destroySymbolFieldsTable();
+    destroyErcDialog();
 }
 
 
@@ -1392,13 +1405,7 @@ void SCH_EDIT_FRAME::doCloseWindow()
         m_diffSymbolDialog = nullptr;
     }
 
-    if( m_ercDialog )
-    {
-        m_ercDialog->Destroy();
-        m_ercDialog = nullptr;
-    }
-
-    destroySymbolFieldsTable();
+    releaseSchematic();
 
     // Make sure local settings are persisted
     if( Prj().GetLocalSettings().ShouldAutoSave() )

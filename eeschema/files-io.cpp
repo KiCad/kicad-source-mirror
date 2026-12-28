@@ -90,7 +90,6 @@
 #include <wx/log.h>
 #include <wx/richmsgdlg.h>
 #include <wx/stdpaths.h>
-#include <tools/sch_inspection_tool.h>
 #include <tools/sch_selection_tool.h>
 #include <paths.h>
 #include <wx_filename.h>  // For ::ResolvePossibleSymlinks
@@ -256,8 +255,7 @@ bool SCH_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
         ClearUndoRedoList();
         ClearRepeatItemsList();
         SetScreen( nullptr );
-        m_toolManager->GetTool<SCH_INSPECTION_TOOL>()->Reset( TOOL_BASE::SUPERMODEL_RELOAD );
-        destroySymbolFieldsTable();
+        releaseSchematic();
     }
 
     SetStatusText( wxEmptyString );
@@ -1076,6 +1074,7 @@ void SCH_EDIT_FRAME::OnImportProject()
 
     if( setProject )
     {
+        releaseSchematic();
         Schematic().SetProject( nullptr );
         GetSettingsManager()->UnloadProject( &Prj(), false );
 
@@ -1084,8 +1083,6 @@ void SCH_EDIT_FRAME::OnImportProject()
 
         // Tools must let go of the hierarchy before it is freed
         m_toolManager->ResetTools( TOOL_BASE::SUPERMODEL_RELOAD );
-
-        releaseSchematic();
         Schematic().Reset();
 
         wxFileName projectFn( dlg.GetPath() );

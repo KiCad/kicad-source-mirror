@@ -73,6 +73,9 @@ public:
     void UpdateData();
     void UpdateAnnotationWarning();
 
+    /// The schematic is about to be freed, so drop the markers and rows before the deferred destruction.
+    void DetachFromSchematic();
+
 private:
     int getSeverities();
 
