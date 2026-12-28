@@ -995,6 +995,13 @@ static const std::vector<SEG_SEG_INTERSECT_CASE> seg_intersect_cases = {
         false, false, false,
         { 0, 0 }
     },
+    {
+        "Zero-length inside a vertical segment, ignoring endpoints",
+        { { 5, 5 }, { 5, 5 } },
+        { { 5, 0 }, { 5, 10 } },
+        true, false, true,
+        { 5, 5 }
+    },
 
     // Diagonal intersection cases
     {
