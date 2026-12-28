@@ -412,9 +412,11 @@ void WX_VIEW_CONTROLS::onMotion( wxMouseEvent& aEvent )
             {
                 if( !justWarped )
                 {
-                    KIPLATFORM::UI::WarpPointer( m_parentPanel, x, y + warpY );
-                    m_dragStartPoint += VECTOR2D( 0, warpY );
-                    justWarped = true;
+                    if( KIPLATFORM::UI::WarpPointer( m_parentPanel, x, y + warpY ) )
+                    {
+                        m_dragStartPoint += VECTOR2D( 0, warpY );
+                        justWarped = true;
+                    }
                 }
                 else
                     justWarped = false;
