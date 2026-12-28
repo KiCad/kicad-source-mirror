@@ -2913,6 +2913,17 @@ void SCH_SELECTION_TOOL::SelectMultiple( KIGFX::PREVIEW::SELECTION_AREA& aArea, 
                 }
             }
         }
+        else if( SCH_LABEL_BASE* label = dynamic_cast<SCH_LABEL_BASE*>( item ) )
+        {
+            for( SCH_FIELD& field : label->GetFields() )
+            {
+                if( field.IsVisible()
+                    && ( boxMode ? field.HitTest( selectionRect, false ) : field.HitTest( aArea.GetPoly(), false ) ) )
+                {
+                    uniqueCandidates.insert( &field );
+                }
+            }
+        }
     }
 
     SCH_COLLECTOR       collector;

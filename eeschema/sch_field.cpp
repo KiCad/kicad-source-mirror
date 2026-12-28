@@ -1374,16 +1374,18 @@ bool SCH_FIELD::HitTest( const BOX2I& aRect, bool aContained, int aAccuracy ) co
 
     rect.Inflate( aAccuracy );
 
+    BOX2I bbox = GetBoundingBox();
+
     if( GetParent() && GetParent()->Type() == SCH_GLOBAL_LABEL_T )
     {
         SCH_GLOBALLABEL* label = static_cast<SCH_GLOBALLABEL*>( GetParent() );
-        rect.Offset( label->GetSchematicTextOffset( nullptr ) );
+        bbox.Offset( label->GetSchematicTextOffset( nullptr ) );
     }
 
     if( aContained )
-        return rect.Contains( GetBoundingBox() );
+        return rect.Contains( bbox );
 
-    return rect.Intersects( GetBoundingBox() );
+    return rect.Intersects( bbox );
 }
 
 

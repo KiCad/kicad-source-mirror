@@ -25,6 +25,7 @@
 #include <sch_commit.h>
 #include <sch_edit_frame.h>
 #include <sch_item.h>
+#include <sch_label.h>
 #include <sch_selection.h>
 #include <sch_selection_tool.h>
 #include <sch_symbol.h>
@@ -127,6 +128,13 @@ size_t SCH_ALIGN_TOOL::GetSelections( std::vector<ITEM_BOX>& aItemsToAlign,
 
         BOX2I bbox = schItem->GetBoundingBox();
 
+        if( schItem->Type() == SCH_FIELD_T && schItem->GetParent()
+            && schItem->GetParent()->Type() == SCH_GLOBAL_LABEL_T )
+        {
+            SCH_GLOBALLABEL* label = static_cast<SCH_GLOBALLABEL*>( schItem->GetParent() );
+            bbox.Offset( label->GetSchematicTextOffset( nullptr ) );
+        }
+
         if( schItem->IsLocked() )
             aLockedItems.emplace_back( schItem, bbox );
         else
@@ -157,6 +165,15 @@ void SCH_ALIGN_TOOL::moveItem( SCH_ITEM* aItem, const VECTOR2I& aDelta, SCH_COMM
     }
 
     aCommit.Modify( aItem, m_frame->GetScreen(), RECURSE_MODE::RECURSE );
+
+    if( aItem->Type() == SCH_FIELD_T )
+    {
+        if( SCH_ITEM* parent = dynamic_cast<SCH_ITEM*>( aItem->GetParent() ); parent && !parent->IsSelected() )
+        {
+            parent->SetFieldsAutoplaced( AUTOPLACE_NONE );
+        }
+    }
+
     aItem->Move( delta );
     aItem->ClearFlags( IS_MOVING );
     updateItem( aItem, true );
