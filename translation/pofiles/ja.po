@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-27 12:27+0000\n"
+"PO-Revision-Date: 2026-12-28 23:13+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -5171,6 +5171,9 @@ msgid ""
 "take the upgrade in with Get Library Updates. No symbol is revised, and "
 "released symbols stay released."
 msgstr ""
+"この版数より古いKiCadは、 アップグレードされたファイルを読み取ることができま"
+"せん。 チームメンバーはライブラリの更新を取得でアップグレードを取り込みます"
+"。 シンボルは修正されず、リリースされたシンボルはリリースされたままです。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:299
 msgid "Upgrade"
@@ -5494,7 +5497,7 @@ msgstr "カスタム用紙の幅."
 #: common/dialogs/dialog_page_settings_base.cpp:369
 #: common/dialogs/dialog_page_settings_base.cpp:381
 msgid "Export to other sheets"
-msgstr "他のシートへエクスポート"
+msgstr "他の用紙へエクスポート"
 
 #: common/dialogs/dialog_page_settings_base.cpp:148 common/rc_item.cpp:524
 #: eeschema/erc/erc_item.cpp:484 eeschema/sch_marker.cpp:415
@@ -5511,7 +5514,7 @@ msgstr "タイトル ブロックのパラメーター"
 #: common/dialogs/dialog_page_settings_base.cpp:196
 #, c-format
 msgid "Number of sheets: %d"
-msgstr "シートの数: %d"
+msgstr "用紙の数: %d"
 
 #: common/dialogs/dialog_page_settings_base.cpp:203
 #, c-format
@@ -6283,6 +6286,8 @@ msgid ""
 "Use an address such as https://server/owner/project.git or git@server:owner/"
 "project.git, or the path of a repository folder."
 msgstr ""
+"https://server/owner/project.git のようなアドレス、または git@server:owner/"
+"project.git の ような リポジトリ フォルダ パスを使用してください。"
 
 #: common/dialogs/git/dialog_git_repository_base.cpp:18
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:316
@@ -6364,7 +6369,7 @@ msgstr "却下する"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:71
 msgid "withdrawn"
-msgstr ""
+msgstr "撤回"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:72
 msgid "waiting"
@@ -6373,7 +6378,7 @@ msgstr "待機する"
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:93
 #, c-format
 msgid "Change Orders and Reviews: %s"
-msgstr ""
+msgstr "変更注文とレビュー: %s"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:188
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:69
@@ -6423,7 +6428,7 @@ msgstr "レビュー: 確認中…"
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:340
 #, c-format
 msgid "%s cannot tell revisions apart."
-msgstr ""
+msgstr "%s はリビジョンを区別できません。"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:346
 msgid "reviews"
@@ -6436,7 +6441,7 @@ msgstr "レビューの最初の %d 個を表示中。"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:382
 msgid "Release needs an approved review."
-msgstr ""
+msgstr "リリースは承認済み確認が必要。"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:411
 msgid "Another revision"
@@ -6634,7 +6639,7 @@ msgstr "%s のレビューにあなたはアクセス出来ません。"
 #: common/dialogs/git/dialog_mdw_design_release.cpp:460
 #, c-format
 msgid "Review not checked: %s is offline."
-msgstr ""
+msgstr "レビューは未確認: %s はオフライン。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:463
 #, c-format
@@ -6644,12 +6649,12 @@ msgstr "レビューを確認できませんでした: %s"
 #: common/dialogs/git/dialog_mdw_design_release.cpp:467
 #, c-format
 msgid "%s decides at release whether an approved review is needed."
-msgstr ""
+msgstr "%s はリリース時に、 承認済みレビューが必要かどうかを決定します。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:482
 #: common/dialogs/git/dialog_mdw_design_release.cpp:852
 msgid "This design needs an approved review before release."
-msgstr ""
+msgstr "この設計は、 リリース前に承認済みレビューが必要。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:513
 msgid "You do not have access to change orders."
@@ -6659,17 +6664,17 @@ msgstr "変更注文にあなたはアクセス出来ません。"
 #: common/dialogs/git/dialog_mdw_design_release.cpp:531
 #, c-format
 msgid "Change orders not checked: %s"
-msgstr ""
+msgstr "未確認の変更注文: %s"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:540
 #, c-format
 msgid "Change orders not checked: %s is not set up on this computer."
-msgstr ""
+msgstr "未確認の変更注文: %s はこのコンピューターに設定されていない。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:599
 #, c-format
 msgid "A release of this design is waiting for approval in %s."
-msgstr ""
+msgstr "この設計リリースは、%s で承認待ち。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:666 common/eda_item.cpp:641
 #: common/eda_item.cpp:654 eeschema/dialogs/dialog_import_symbol_select.cpp:97
@@ -6702,13 +6707,13 @@ msgstr "%s (%s に固定)"
 #, c-format
 msgid "Releasing revision %s with %d placed part."
 msgid_plural "Releasing revision %s with %d placed parts."
-msgstr[0] ""
+msgstr[0] "リビジョン %s (配置したパーツ %d 個付き)をリリース中。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:795
 #, c-format
 msgid "%d blocked part needs an exception."
 msgid_plural "%d blocked parts need an exception."
-msgstr[0] ""
+msgstr[0] "%d 個のブロックされたパーツには例外が必要。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:802
 #, c-format
@@ -6734,7 +6739,7 @@ msgstr "チェックイン..."
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1055
 msgid ""
 "The design was saved. It is checked again when you return to this window."
-msgstr ""
+msgstr "設計は保存されました。 このウィンドウに戻ると、もう一度確認されます。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1078
 #, c-format
@@ -6745,6 +6750,8 @@ msgstr "%s のリリースを準備"
 #, c-format
 msgid "Commit every changed file in the project as \"%s\" and push?"
 msgstr ""
+"プロジェクトの全ての変更したファイルを \"%s\" としてコミットそしてプッシュし"
+"ますか?"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1087
 msgid "Committing and pushing the design..."
@@ -6760,6 +6767,8 @@ msgid ""
 "The placed parts changed since they were checked. Review them before "
 "releasing."
 msgstr ""
+"配置したパーツはチェックしたときから変更しています。 リリースする前に確認して"
+"ください。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1182
 msgid "Releasing the design..."
@@ -6767,12 +6776,12 @@ msgstr "設計をリリース中…"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1207
 msgid "The release is waiting for approval."
-msgstr ""
+msgstr "リリースは承認待ちです。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1208
 #, c-format
 msgid "The release is waiting for approval in %s."
-msgstr ""
+msgstr "リリースは %s で承認待ちです。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1215
 #, c-format
@@ -6799,7 +6808,7 @@ msgstr "リリース ノード:"
 
 #: common/dialogs/git/dialog_mdw_design_release_base.cpp:75
 msgid "Record Exception..."
-msgstr ""
+msgstr "例外を記録..."
 
 #: common/dialogs/git/dialog_mdw_part_history.cpp:40
 #, c-format
@@ -6812,7 +6821,7 @@ msgstr "パーツ履歴"
 
 #: common/dialogs/git/dialog_mdw_record_exception_base.cpp:25
 msgid "Reason:"
-msgstr ""
+msgstr "理由:"
 
 #: common/dialogs/git/dialog_mdw_record_exception_base.cpp:34
 msgid "Change order:"
@@ -6825,7 +6834,7 @@ msgstr "例外記録"
 #: common/dialogs/git/dialog_mdw_sign_in_base.cpp:22
 #: common/dialogs/git/mdw_connection_prompt.cpp:104
 msgid "Sign in to the workspace server."
-msgstr ""
+msgstr "ワークスペース サーバーにサインイン。"
 
 #: common/dialogs/git/dialog_mdw_sign_in_base.h:49
 #: common/dialogs/git/mdw_connection_prompt.cpp:68
@@ -6954,7 +6963,7 @@ msgstr "ブランチ名"
 
 #: common/dialogs/git/git_commit_pane.cpp:260
 msgid "Git tools show up to 72 characters of the summary on one line."
-msgstr ""
+msgstr "Gitツールは1行に最大72文字のサマリーを表示します。"
 
 #: common/dialogs/git/git_commit_pane.cpp:264
 msgid "Extended Description (optional)"
@@ -6979,13 +6988,16 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:350
 msgid "Stop editing after push"
-msgstr ""
+msgstr "プッシュ後の編集を停止"
 
 #: common/dialogs/git/git_commit_pane.cpp:351
 msgid ""
 "Once the commit is pushed, let teammates know you are no longer editing its "
 "files. Files changed again since the commit stay marked."
 msgstr ""
+"コミットをプッシュしたら、 チームメイトにそのファイルの編集を終了したことを知"
+"らせてください。 コミット以降に再び変更されたファイルは、 マークされたままに"
+"なります。"
 
 #: common/dialogs/git/git_commit_pane.cpp:365 common/tool/actions.cpp:176
 #: common/widgets/mdw_part_controller.cpp:1049
@@ -7009,7 +7021,7 @@ msgstr "要約"
 #: common/dialogs/git/git_commit_pane.cpp:690
 msgid ""
 "Git is turned off in Preferences. The design workspace is still available."
-msgstr ""
+msgstr "Gitは設定でオフになっています。 設計ワークスペースはまだ使えます。"
 
 #: common/dialogs/git/git_commit_pane.cpp:692
 msgid "Version control is turned off in Preferences."
@@ -7034,17 +7046,17 @@ msgstr "不明"
 #: common/dialogs/git/git_commit_pane.cpp:828
 #: common/dialogs/git/panel_git_workspace.cpp:1069
 msgid "You"
-msgstr ""
+msgstr "あなた"
 
 #: common/dialogs/git/git_commit_pane.cpp:829
 #: common/dialogs/git/panel_git_workspace.cpp:1071
 msgid "Someone"
-msgstr ""
+msgstr "誰か"
 
 #: common/dialogs/git/git_commit_pane.cpp:915
 #: common/dialogs/git/git_commit_pane.cpp:951
 msgid "Pushed. Editing continues on files changed since the commit."
-msgstr ""
+msgstr "プッシュされたが。 コミット以降に変更されたファイルの編集が続行されている。"
 
 #: common/dialogs/git/git_commit_pane.cpp:949
 msgid "Pushed, but the editing claim could not be ended."
@@ -7052,7 +7064,7 @@ msgstr "プッシュされたが、 編集の要求は終了できませんで�
 
 #: common/dialogs/git/git_commit_pane.cpp:953
 msgid "Pushed. Editing finished."
-msgstr ""
+msgstr "プッシュされ、 編集は終了した。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1026
 #, c-format
@@ -7453,13 +7465,15 @@ msgstr "現在のコミット メッセージを取り消したコミット メ�
 msgid ""
 "Undid the last commit. Its changes are back in the list, and your message "
 "was kept."
-msgstr ""
+msgstr "最終コミットは取り消された。 その変更はリストに戻され、 メッセージは保持。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2334
 msgid ""
 "Undid the last commit. Its changes are back in the list, ready to commit "
 "again."
 msgstr ""
+"最終コミットは取り消された。 その変更はリストに戻され、 再度のコミットの準備"
+"が出来ている。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2339
 #, c-format
@@ -7467,6 +7481,9 @@ msgid ""
 "This commit is already on the remote branch %s, so undoing it here would "
 "rewrite history others may have. Make a new commit that fixes it instead."
 msgstr ""
+"このコミットはすでにリモートブランチ %s に存在するので、ここで元に戻すと他の"
+"人が持っている履歴を書き換えることになります。 代わりにそれを修正する新しい"
+"コミットを作成してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2346
 msgid ""
@@ -7799,6 +7816,8 @@ msgid ""
 "Undo the last commit. Only possible while it has not been sent to any remote "
 "this project knows about."
 msgstr ""
+"最終コミットを元に戻す。 これはプロジェクトがリモートにまだ送信されていない場"
+"合にのみ可能です。"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:158
 msgid "The remote changed while this window was open. Try the operation again."
@@ -7883,7 +7902,7 @@ msgstr "差分用の一時的なディレクトリを作成できませんでし
 
 #: common/dialogs/git/git_file_diff_area.cpp:247
 msgid "This file is too large to preview."
-msgstr ""
+msgstr "このファイルは大きすぎてプレビューできない。"
 
 #: common/dialogs/git/git_file_diff_area.cpp:321
 msgid ""
@@ -8054,13 +8073,15 @@ msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:855
 msgid "The libraries were saved. Choose the command again to continue."
-msgstr ""
+msgstr "ライブラリーは保存した。続けるにはコマンドを再度選択する。"
 
 #: common/dialogs/git/git_status_entries.cpp:856
 msgid ""
 "The libraries were saved. Commit those changes, or set them aside with Stash "
 "Changes, then choose the command again."
 msgstr ""
+"ライブラリーは保存した。 これら変更をコミットまたは、 変更を脇に一時退避"
+"(Stash Changes)する、 コマンドを再度選択してください。"
 
 #: common/dialogs/git/git_status_entries.cpp:906
 #, c-format
@@ -8113,7 +8134,7 @@ msgstr "'%s' は別のルールによって、まだ無視された。"
 #: common/dialogs/git/git_status_entries.cpp:1195
 #, c-format
 msgid "%zu of the selected files are still ignored by another rule."
-msgstr ""
+msgstr "選択したファイルの %zu は、 まだ別のルールによって無視されています。"
 
 #: common/dialogs/git/git_status_entries.cpp:1199
 #, c-format
@@ -8121,6 +8142,8 @@ msgid ""
 "That rule covers more than this, so it was left in place. Edit '%s' to "
 "change it."
 msgstr ""
+"そのルールはこれ以上の内容もカバーしているため、 変更せずに残されました。 変"
+"更するには '%s' を編集してください。"
 
 #: common/dialogs/git/git_status_entries.cpp:1255
 #, c-format
@@ -8213,7 +8236,7 @@ msgstr "公開鍵 '%s' を開けませんでした"
 
 #: common/dialogs/git/git_ui_utils.cpp:312
 msgid "Put the key's .pub file beside it, or pick a key in OpenSSH format"
-msgstr ""
+msgstr "鍵の .pub ファイルを隣に置くか、 OpenSSH 形式の鍵を選択してください"
 
 #: common/dialogs/git/mdw_connection_prompt.cpp:41
 msgid "Username"
@@ -8233,7 +8256,7 @@ msgstr "ログイン"
 
 #: common/dialogs/git/mdw_connection_prompt.cpp:42
 msgid "API key"
-msgstr ""
+msgstr "API key"
 
 #: common/dialogs/git/mdw_connection_prompt.cpp:105
 #, c-format
@@ -9017,7 +9040,7 @@ msgstr "検索"
 
 #: common/dialogs/git/panel_git_workspace.cpp:1479
 msgid "Where used"
-msgstr ""
+msgstr "使われている箇所"
 
 #: common/dialogs/git/panel_git_workspace.cpp:1540
 msgid "Checking out..."
@@ -9029,7 +9052,7 @@ msgstr "状態を変更中..."
 
 #: common/dialogs/git/panel_git_workspace.cpp:1629
 msgid "Tells teammates you are editing. They can still edit."
-msgstr ""
+msgstr "編集中であることをチームメイトに伝える。 まだ編集できる。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:1952
 #: common/dialogs/git/panel_git_workspace.cpp:1998
@@ -9065,7 +9088,7 @@ msgstr "'%s' は既に %s のチェックアウトを保持しています。"
 #: common/dialogs/git/panel_git_workspace.cpp:2150
 #: common/dialogs/git/panel_git_workspace.cpp:2484
 msgid "Save your changes before checking out over an existing file."
-msgstr ""
+msgstr "既存ファイルをチェックアウトする前にあなたの変更を保存してください。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2154
 #, c-format
@@ -9104,12 +9127,12 @@ msgstr "チェックインしたが、 プロジェクトの設定を保存で�
 #: common/dialogs/git/panel_git_workspace.cpp:2455
 #, c-format
 msgid "%s by %s"
-msgstr ""
+msgstr "%s は %s による"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2458
 #, c-format
 msgid "%s has newer revisions than your copy."
-msgstr ""
+msgstr "%s はあなたのコピーより新しいリビジョンがあります。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2462
 #, c-format
@@ -9165,7 +9188,7 @@ msgstr "プレビューする版を選択する。"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:487
 msgid "Working copy"
-msgstr ""
+msgstr "作業用コピー"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:507
 msgid "Older versions could not be loaded"
@@ -9174,7 +9197,7 @@ msgstr "古い版数は読み込まれませんでした"
 #: common/dialogs/git/panel_mdw_versions.cpp:590
 #, c-format
 msgid "%s (working copy)"
-msgstr ""
+msgstr "%s (作業用コピー)"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:674
 #: common/dialogs/git/panel_mdw_versions.cpp:710
@@ -9216,7 +9239,7 @@ msgstr "以前と比較"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1089
 msgid "Compare with Working Copy"
-msgstr ""
+msgstr "作業用コピーと比較"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1090
 #: common/dialogs/git/panel_mdw_versions_base.cpp:48
@@ -9251,7 +9274,7 @@ msgstr "ライフサイクル"
 
 #: common/dialogs/git/workspace_detail.cpp:49
 msgid "nobody"
-msgstr ""
+msgstr "誰でもない"
 
 #: common/dialogs/git/workspace_detail.cpp:53
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:17
@@ -9272,7 +9295,7 @@ msgstr "フォルダ"
 
 #: common/dialogs/git/workspace_detail.cpp:100
 msgid "(top)"
-msgstr ""
+msgstr "(先頭)"
 
 #: common/dialogs/git/workspace_detail.cpp:103
 msgid "Last change"
@@ -9335,10 +9358,12 @@ msgid ""
 "Could not find your working file, so Save Copy replaces no file. Choose a "
 "new name."
 msgstr ""
+"あなたの作業中ファイルは見つかりませんでしたので、 ファイルの置き換え保存"
+"コピーはされません。 新しい名前を選択してください。"
 
 #: common/dialogs/git/workspace_item_files.cpp:410
 msgid "That is the file you are working on. Choose another name to keep both."
-msgstr ""
+msgstr "それがあなたが作業中ファイルです。 別の名前を選択し両方保持。"
 
 #: common/dialogs/git/workspace_search_query.cpp:37
 #: eeschema/widgets/workspace_parts_search.cpp:161
@@ -11627,7 +11652,7 @@ msgstr "ワークスペース統合を有効化"
 
 #: common/dialogs/panel_workspace_settings_base.cpp:18
 msgid "Connect projects and team libraries to a Git or PLM server"
-msgstr ""
+msgstr "プロジェクトやチーム ライブラリをGitまたはPLMサーバーに接続する"
 
 #: common/dialogs/panel_workspace_settings_base.cpp:25
 msgid "Default backend:"
@@ -11635,7 +11660,7 @@ msgstr "既定バックエンド:"
 
 #: common/dialogs/panel_workspace_settings_base.cpp:32
 msgid "Backend offered first when connecting a project or team library"
-msgstr ""
+msgstr "プロジェクトまたはチームライブラリに接続する際、先ずはバックエンドを提供する"
 
 #: common/diff_merge/auto_resolution.cpp:269 common/eda_item.cpp:642
 #: eeschema/diff_merge/sym_item_diff.cpp:116 eeschema/sch_pin.cpp:1975
@@ -13122,12 +13147,16 @@ msgid ""
 "Optional. The LTspice library folder, which holds the sub and sym folders, "
 "used when importing LTspice schematics."
 msgstr ""
+"任意。LTspiceの回路図をインポートするときに使う、 subとsymフォルダを持つ、 "
+"LTspiceライブラリフォルダ。"
 
 #: common/env_vars.cpp:147
 msgid ""
 "The folder holding the local copies of team libraries, so a project's "
 "library tables can name them the same way on every computer."
 msgstr ""
+"チームライブラリのローカルコピーを保持するフォルダーで、 プロジェクト "
+"ライブラリー テーブルが全てのコンピュータで同じ名前とする。"
 
 #: common/env_vars.cpp:151
 msgid ""
@@ -13494,7 +13523,7 @@ msgstr "エラーはありません"
 #: common/git/kigit_failure.cpp:275
 #, c-format
 msgid "The SSH key %s requires a passphrase to connect to %s."
-msgstr ""
+msgstr "SSH キー %s は %s に接続するためにパスフレーズが必要。"
 
 #: common/git/kigit_failure.cpp:280
 #, c-format
@@ -13585,6 +13614,9 @@ msgid ""
 "%s did not answer. Check your network connection, and that KiCad is allowed "
 "in System Settings > Privacy & Security > Local Network."
 msgstr ""
+"%sが応答しませんでした。 ネットワーク接続を確認とそして、 KiCadの システム設"
+"定 > プライバシーとセキュリティ > ローカルネットワーク で許可されているか確認"
+"してください。"
 
 #: common/git/kigit_failure.cpp:339
 #, c-format
@@ -13643,12 +13675,12 @@ msgstr ""
 #: common/git/kigit_failure.cpp:376
 #, c-format
 msgid "%s refused the push: %s"
-msgstr ""
+msgstr "%s がプッシュを拒否した: %s"
 
 #: common/git/kigit_failure.cpp:377
 #, c-format
 msgid "%s refused the request: %s"
-msgstr ""
+msgstr "%s がリクエストを拒否した: %s"
 
 #: common/git/kigit_failure.cpp:382
 #, c-format
@@ -13762,12 +13794,12 @@ msgstr ""
 #: common/git/kigit_ignore.cpp:177 common/git/kigit_ignore.cpp:239
 #, c-format
 msgid "'%s' is a symbolic link, so KiCad does not edit it."
-msgstr ""
+msgstr "'%s' はシンボリックリンクなので、KiCad はこれを編集しません。"
 
 #: common/git/kigit_ignore.cpp:193
 #, c-format
 msgid "A name holding a line break cannot be added to '%s'."
-msgstr ""
+msgstr "改行を含む名前は '%s' に追加できません。"
 
 #: common/git/kigit_ignore.cpp:228 common/git/kigit_ignore.cpp:277
 #: kicad/pcm/dialogs/panel_packages_view.cpp:548
@@ -20390,6 +20422,8 @@ msgstr "ワークスペースのファイルを一覧できませんでした。
 #: common/widgets/mdw_workspace_strip.cpp:777
 msgid "This project already has every file the workspace names for it."
 msgstr ""
+"このプロジェクトには、 すでにワークスペース名に対応する、 すべてのファイルが"
+"あります。"
 
 #: common/widgets/mdw_workspace_strip.cpp:781
 #, c-format
@@ -21370,6 +21404,8 @@ msgid ""
 "Sheets %s and %s use %s with the same reference suffix. Give each sheet a "
 "distinct suffix before annotating."
 msgstr ""
+"用紙 %s と %s は同じ参照接尾辞 %s を使っています。 注釈を付ける前に、各用紙に"
+"異なる接尾辞を付けてください。"
 
 #: eeschema/annotate.cpp:411
 #, c-format
@@ -21394,7 +21430,7 @@ msgstr "%s を %s としてアノテーションしました。"
 #: eeschema/annotate.cpp:447
 #, c-format
 msgid "References in %s apply to every sheet that uses it."
-msgstr ""
+msgstr "%s の参照は、 それを使っているすべての用紙に適用されます。"
 
 #: eeschema/annotate.cpp:460
 msgid "Annotation complete."
@@ -21598,11 +21634,11 @@ msgstr "回路図全体"
 #: eeschema/dialogs/dialog_annotate_base.cpp:46
 #: eeschema/dialogs/dialog_increment_annotations_base.cpp:50
 msgid "Current sheet only"
-msgstr "現在のシートのみ"
+msgstr "現在の用紙のみ"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:52
 msgid "Recurse into subsheets"
-msgstr "シートの最後まで進みます"
+msgstr "子用紙に再帰的に進む"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:60
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:49
@@ -21644,12 +21680,12 @@ msgstr "以降の最初の空き番号から使用:"
 #: eeschema/dialogs/dialog_annotate_base.cpp:120
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:107
 msgid "First free after sheet number X 100"
-msgstr "シート番号 X 100 以降の最初の空き番号"
+msgstr "用紙番号 X 100 以降の最初の空き番号"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:123
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:110
 msgid "First free after sheet number X 1000"
-msgstr "シート番号 X 1000 以降の最初の空き番号"
+msgstr "用紙番号 X 1000 以降の最初の空き番号"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:136
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:122
@@ -21659,13 +21695,15 @@ msgstr "用紙を再利用"
 #: eeschema/dialogs/dialog_annotate_base.cpp:138
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:135
 msgid "Number each sheet instance separately (R1, R2 ...)"
-msgstr ""
+msgstr "それぞれの用紙で別々に番号付け(R1、R2...）"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:141
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:138
 msgid ""
 "Number each file once and add the sheet's reference suffix (R1_M1, R1_M2 ...)"
 msgstr ""
+"各ファイルに一度番号を付けてそして、 用紙の参照接尾辞を追加する(R1_M1、R1_M2 "
+"...）"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:142
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:139
@@ -21673,6 +21711,8 @@ msgid ""
 "Repeated instances of one sheet file need distinct full reference suffixes. "
 "Set Reference Suffix in Sheet Properties."
 msgstr ""
+"同じ用紙ファイルが繰り返し使われる場合は、それぞれに異なる完全参照接尾辞が必"
+"要です。用紙のプロパティで参照接尾辞を設定してください。"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:160
 msgid "Clear Annotation"
@@ -23787,7 +23827,7 @@ msgstr "ユニット:"
 
 #: eeschema/dialogs/dialog_field_properties_base.cpp:97
 msgid "Sheet filename can only be modified in Sheet Properties dialog."
-msgstr "シートのファイル名はシートのプロパティダイアログでのみ変更できます。"
+msgstr "用紙のファイル名は用紙のプロパティ ダイアログでのみ変更できます。"
 
 #: eeschema/dialogs/dialog_field_properties_base.cpp:113
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:316
@@ -24217,7 +24257,7 @@ msgstr "増加量:"
 
 #: eeschema/dialogs/dialog_increment_annotations_base.cpp:54
 msgid "All sheets"
-msgstr "すべてのシート"
+msgstr "すべての用紙"
 
 #: eeschema/dialogs/dialog_increment_annotations_base.h:49
 msgid "Increment Annotations From"
@@ -26506,7 +26546,7 @@ msgstr "パス"
 
 #: eeschema/dialogs/dialog_sheet_properties_base.h:91
 msgid "Sheet Properties"
-msgstr "シートのプロパティ"
+msgstr "用紙のプロパティ"
 
 #: eeschema/dialogs/dialog_sim_command.cpp:310
 msgid "Leave empty to follow the plot."
@@ -28377,8 +28417,8 @@ msgid ""
 "Place pins for hierarchical labels when placing sheets or design blocks as "
 "sheets."
 msgstr ""
-"シートまたはデザインブロックをシートに配置するときは、階層ラベル用のピンを配"
-"置してください。"
+"用紙またはデザインブロックを用紙に配置するときは、階層ラベル用のピンを配置し"
+"てください。"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:82
 msgid "Allow unconstrained pin swaps"
@@ -29755,8 +29795,8 @@ msgstr "ローカル電源シンボル"
 #: eeschema/downgrade/sch_downgrade.cpp:2213
 msgid "The target would treat it as global power and merge nets across sheets."
 msgstr ""
-"ターゲットはそれをグローバル 電源として扱い、シート間のネットを結合するでしょ"
-"う。"
+"ターゲットはそれをグローバル 電源として扱い、用紙間のネットを結合するでしょう"
+"。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2215
 msgid "Rule area variants"
@@ -29834,7 +29874,7 @@ msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2317
 msgid "Multiple top-level sheets"
-msgstr "複数のトップ レベル シート"
+msgstr "複数のトップ レベル用紙"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2318
 msgid "The target can only open a single root sheet."
@@ -30400,9 +30440,9 @@ msgid ""
 "%zu sheets were written, but only '%s' is reachable: top-level sheets are "
 "recorded in a project file. Use 'kicad-cli import' to create one.\n"
 msgstr ""
-"%zu 個のシートを書き込みましたが、'%s' にしか到達できません: トップレベルの"
-"シートはプロジェクトファイルに記録されています。'kicad-cli import' を使用して"
-"作成してください。\n"
+"%zu 個の用紙を書き込みましたが、'%s' にしか到達できません: トップレベルの用紙"
+"はプロジェクトファイルに記録されています。'kicad-cli import' を使用して作成し"
+"てください。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2875
 #: eeschema/eeschema_jobs_handler.cpp:2881
@@ -41243,7 +41283,7 @@ msgstr "プロパティ パネルを表示"
 
 #: eeschema/tools/sch_edit_tool.cpp:3160
 msgid "Edit Sheet Properties"
-msgstr "シートのプロパティを編集"
+msgstr "用紙のプロパティを編集"
 
 #: eeschema/tools/sch_edit_tool.cpp:3286
 #: pcbnew/dialogs/dialog_rule_area_properties_base.h:64
