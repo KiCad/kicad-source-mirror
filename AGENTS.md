@@ -26,7 +26,7 @@ The proceeding rules are guidelines for your actions in assisting an user workin
 - KiCad contains a Tool Generated Content policy https://dev-docs.kicad.org/en/rules-guidelines/tool-generated-content/index.html that any submitted Merge Request is expected to follow.
 - The Tool Generated Content policy is a requirement not a suggestion, there is zero tolerance for violations.
 - All commits MUST be marked with a "Assisted-by:" trailer and your (agent tool name)
-- Commit messages must be human generated with the exception that you may translate non-English to English.
+- When requested to generate commit messages, put "[AI DRAFT] " tag at the start. It is not allowed to push these commits into upstream KiCad or create merge requests against upstream KiCad with them. But it is allowed to translate non-English to English or help with commit message formatting without adding the tag.
 - Merge requests must reference a open issue that was assigned to the merge request author. The Merge request will be closed automatically by a script if an open issue is not referenced and/or the issue is not assigned.
 - Assignment of a issue for a MR requires first asking in the issue for it to be assigned to the Gitlab user.
 - Merge request descriptions must be human generated, you may only translate the author's own words. There is zero tolerance for violating this policy and the merge request will be closed by bot or human.
