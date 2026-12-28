@@ -44,7 +44,6 @@
 #include "pns_dragger.h"
 #include "pns_multi_dragger.h"
 #include "pns_block_dragger.h"
-#include "pns_component_dragger.h"
 #include "pns_topology.h"
 #include "pns_diff_pair_placer.h"
 #include "pns_meander_placer.h"
@@ -283,14 +282,9 @@ bool ROUTER::StartDragging( const VECTOR2I& aP, ITEM_SET aStartItems, int aDragM
         useMultidragger = hasDiffPairMembers( aStartItems );
     }
 
-    if( aDragMode & DM_BLOCK )
+    if( ( aDragMode & DM_BLOCK ) || aStartItems.Count( ITEM::SOLID_T ) > 0 )
     {
         m_dragger = std::make_unique<BLOCK_DRAGGER>( this );
-        m_state = DRAG_COMPONENT;
-    }
-    else if( aStartItems.Count( ITEM::SOLID_T ) > 0 )
-    {
-        m_dragger = std::make_unique<COMPONENT_DRAGGER>( this );
         m_state = DRAG_COMPONENT;
     }
     // more than 1 track segment or arc to drag? launch the multisegment dragger

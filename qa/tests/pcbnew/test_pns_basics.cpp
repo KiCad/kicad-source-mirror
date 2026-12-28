@@ -37,7 +37,6 @@
 #include <geometry/shape_arc.h>
 #include <geometry/eda_angle.h>
 #include <router/pns_block_dragger.h>
-#include <router/pns_component_dragger.h>
 #include <router/pns_dragger.h>
 #include <router/pns_routing_settings.h>
 #include <router/pns_arc.h>
@@ -363,6 +362,7 @@ struct PNS_TEST_FIXTURE
         m_router = new PNS::ROUTER;
         m_iface = new MOCK_PNS_KICAD_IFACE( this );
         m_router->SetInterface( m_iface );
+        m_router->LoadSettings( &m_routingSettings );
     }
 
     ~PNS_TEST_FIXTURE()
@@ -372,6 +372,7 @@ struct PNS_TEST_FIXTURE
     }
 
     SETTINGS_MANAGER      m_settingsManager;
+    PNS::ROUTING_SETTINGS m_routingSettings{ nullptr, "" };
     PNS::ROUTER*          m_router;
     MOCK_RULE_RESOLVER    m_ruleResolver;
     MOCK_PNS_KICAD_IFACE* m_iface;
@@ -1592,8 +1593,46 @@ BOOST_FIXTURE_TEST_CASE( PNSBlockDraggerCarriesCopperAcrossAWidthChange, PNS_TES
 }
 
 
+// A component drag reports its collisions, unless the settings allow them.
+BOOST_FIXTURE_TEST_CASE( PNSComponentDraggerReportsCollisions, PNS_TEST_FIXTURE )
+{
+    std::unique_ptr<PNS::NODE> world = makeTestWorld( &m_ruleResolver );
+    VECTOR2I                   obstaclePos( 5000000, 0 );
+    PNS::SOLID*                pad = makeTestPad( VECTOR2I( 0, 0 ), (PNS::NET_HANDLE) 1 );
+    world->AddRaw( pad );
+    world->AddRaw( makeTestTrack( obstaclePos, obstaclePos + VECTOR2I( 1000000, 0 ), (PNS::NET_HANDLE) 2 ) );
+
+    m_routingSettings.SetMode( PNS::RM_MarkObstacles );
+    m_routingSettings.SetAllowDRCViolations( false );
+
+    PNS::BLOCK_DRAGGER dragger( m_router );
+    dragger.SetMode( PNS::DM_ANY );
+    dragger.SetWorld( world.get() );
+
+    PNS::ITEM_SET items;
+    items.Add( pad );
+    BOOST_REQUIRE( dragger.Start( VECTOR2I( 0, 0 ), items ) );
+
+    bool status = false;
+    BOOST_REQUIRE( dragger.Drag( VECTOR2I( 0, 5000000 ) ) );
+    BOOST_CHECK( dragger.GetForceMarkObstaclesMode( &status ) );
+    BOOST_CHECK( status );
+
+    BOOST_REQUIRE( dragger.Drag( obstaclePos ) );
+    BOOST_CHECK( dragger.GetForceMarkObstaclesMode( &status ) );
+    BOOST_CHECK( !status );
+
+    m_routingSettings.SetAllowDRCViolations( true );
+    BOOST_REQUIRE( dragger.Drag( obstaclePos ) );
+    BOOST_CHECK( dragger.GetForceMarkObstaclesMode( &status ) );
+    BOOST_CHECK( status );
+
+    world->KillChildren();
+}
+
+
 /**
- * Test that COMPONENT_DRAGGER works correctly with basic solid dragging.
+ * Test that the shared dragger works correctly with basic component dragging.
  *
  * Regression test for https://gitlab.com/kicad/code/kicad/-/issues/23851
  * Exercises the component dragger Start() and multiple Drag() calls to ensure
@@ -1625,7 +1664,8 @@ BOOST_FIXTURE_TEST_CASE( PNSComponentDraggerBasicDrag, PNS_TEST_FIXTURE )
     world->AddRaw( pad1 );
     world->AddRaw( trace );
 
-    PNS::COMPONENT_DRAGGER dragger( m_router );
+    PNS::BLOCK_DRAGGER dragger( m_router );
+    dragger.SetMode( PNS::DM_ANY );
     dragger.SetWorld( world.get() );
 
     PNS::ITEM_SET itemsToDrag;

@@ -35,7 +35,7 @@ class ROUTER;
 /**
  * BLOCK_DRAGGER
  *
- * Drags a mixed selection of pads, vias, segments and arcs as one block.
+ * Drags components or a mixed selection of pads, vias, segments and arcs as one block.
  *
  * Start() sorts everything into four groups:
  *  - rigid: selected pads and vias, displaced as they are

@@ -470,7 +470,7 @@ bool BLOCK_DRAGGER::Drag( const VECTOR2I& aP )
         m_currentNode->Add( l_new, true );
     }
 
-    m_dragStatus = !m_currentNode->CheckColliding( m_draggedItems );
+    m_dragStatus = Settings().AllowDRCViolations() || !m_currentNode->CheckColliding( m_draggedItems );
 
     return true;
 }

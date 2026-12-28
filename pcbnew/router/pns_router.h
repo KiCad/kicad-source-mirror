@@ -84,7 +84,6 @@ enum DRAG_MODE
     DM_FREE_ANGLE = 0x8,
     DM_ARC = 0x10,
     DM_ANY = 0x17,
-    DM_COMPONENT = 0x20,
     DM_BLOCK = 0x40
 };
 /**
@@ -240,7 +239,7 @@ public:
     const ITEM_SET QueryHoverItems( const VECTOR2I& aP, int aSlopRadius = 0 );
 
     bool StartDragging( const VECTOR2I& aP, ITEM* aItem, int aDragMode = DM_ANY );
-    bool StartDragging( const VECTOR2I& aP, ITEM_SET aItems, int aDragMode = DM_COMPONENT );
+    bool StartDragging( const VECTOR2I& aP, ITEM_SET aItems, int aDragMode = DM_ANY );
 
     void SetIterLimit( int aX ) { m_iterLimit = aX; }
     int GetIterLimit() const { return m_iterLimit; };
