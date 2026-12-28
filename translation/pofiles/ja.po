@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-28 23:26+0000\n"
+"PO-Revision-Date: 2026-12-28 23:43+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -15867,7 +15867,7 @@ msgstr "用紙の図枠"
 
 #: common/layer_id.cpp:96
 msgid "Sheet backgrounds"
-msgstr "シートの背景"
+msgstr "用紙の背景"
 
 #: common/layer_id.cpp:97
 msgid "Sheet names"
@@ -15875,16 +15875,16 @@ msgstr "用紙の名前"
 
 #: common/layer_id.cpp:98
 msgid "Sheet fields"
-msgstr "シートのフィールド"
+msgstr "用紙のフィールド"
 
 #: common/layer_id.cpp:99
 msgid "Sheet file names"
-msgstr "シート ファイル名"
+msgstr "用紙ファイル名"
 
 #: common/layer_id.cpp:100
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:63
 msgid "Sheet pins"
-msgstr "シートピン"
+msgstr "用紙ピン"
 
 #: common/layer_id.cpp:101
 msgid "No-connect symbols"
@@ -19360,11 +19360,11 @@ msgstr "信号名には空白文字を含めることはできません"
 
 #: common/validators.cpp:307
 msgid "A sheet must have a name."
-msgstr "シートは名前を持つ必要があります。"
+msgstr "用紙は名前を持つ必要があります。"
 
 #: common/validators.cpp:308
 msgid "A sheet must have a file specified."
-msgstr "シートは指定されたファイルを持つ必要があります。"
+msgstr "用紙は指定されたファイルを持つ必要があります。"
 
 #: common/validators.cpp:309
 msgid "The value of the field cannot be empty."
@@ -19422,7 +19422,7 @@ msgstr "用紙の名前は %s 文字を含むことができません。"
 #: common/validators.cpp:381
 #, c-format
 msgid "The sheet filename cannot contain %s character(s)."
-msgstr "シート ファイル名は %s 文字を含むことができません。"
+msgstr "用紙ファイル名は %s 文字を含むことができません。"
 
 #: common/validators.cpp:385
 #, c-format
@@ -21531,17 +21531,17 @@ msgstr "バス エントリーまでの未接続の配線"
 msgid ""
 "Hierarchical label '%s' in root sheet cannot be connected to non-existent "
 "parent sheet"
-msgstr "ルートシートの階層ラベルl '%s' を存在しない親シートに接続できません"
+msgstr "ルート用紙の階層ラベル '%s' を存在しない親用紙に接続できません"
 
 #: eeschema/connection_graph.cpp:5260 eeschema/erc/erc.cpp:2689
 #, c-format
 msgid "Sheet pin %s has no matching hierarchical label inside the sheet"
-msgstr "シートピン %s に対応する階層ラベルがシート内にありません"
+msgstr "用紙ピン %s に対応する階層ラベルが用紙内にありません"
 
 #: eeschema/connection_graph.cpp:5277 eeschema/erc/erc.cpp:2695
 #, c-format
 msgid "Hierarchical label %s has no matching sheet pin in the parent sheet"
-msgstr "階層ラベル %s と対応するシートピンが親シートにありません"
+msgstr "階層ラベル %s と対応する用紙ピンが親用紙にありません"
 
 #: eeschema/connectivity/conn_presentation.cpp:58
 #: eeschema/sch_connection.cpp:503
@@ -22551,7 +22551,7 @@ msgstr "データシート"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:227
 msgid "data sheet"
-msgstr "データ シート"
+msgstr "データシート"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:303
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:304
@@ -23668,12 +23668,12 @@ msgstr "SPICE形式でネットリストをエクスポート"
 #: eeschema/dialogs/dialog_export_netlist.cpp:354
 #: eeschema/dialogs/dialog_export_netlist.cpp:399
 msgid "Use current sheet as root"
-msgstr "現在のシートをルートとして使用する"
+msgstr "現在の用紙をルートとして使用する"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:355
 #: eeschema/dialogs/dialog_export_netlist.cpp:400
 msgid "Export netlist only for the current sheet"
-msgstr "現在のシートのネットリストのみをエクスポートする"
+msgstr "現在の用紙のネットリストのみをエクスポートする"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:358
 #: eeschema/dialogs/dialog_sim_command_base.cpp:661
@@ -23815,7 +23815,7 @@ msgid ""
 "Intersheet reference visibility is controlled globally from Schematic Setup "
 "> General > Formatting"
 msgstr ""
-"全体的なシート間リファレンスの表示の設定は [回路図の設定...] > [一般設定] > "
+"全体的な用紙間参照の表示の設定は [回路図の設定...] > [一般設定] > "
 "[フォーマット] から制御できます"
 
 #: eeschema/dialogs/dialog_field_properties_base.cpp:85
@@ -24015,15 +24015,15 @@ msgstr "ラベルのフィールド"
 
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:57
 msgid "Sheet titles"
-msgstr "シート タイトル"
+msgstr "用紙タイトル"
 
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:60
 msgid "Other sheet fields"
-msgstr "その他のシート フィールド"
+msgstr "その他の用紙フィールド"
 
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:66
 msgid "Sheet borders && backgrounds"
-msgstr "シートの図枠と背景"
+msgstr "用紙の図枠と背景"
 
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:79
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias_base.cpp:77
@@ -24316,7 +24316,7 @@ msgstr "指示ラベルのプロパティ"
 
 #: eeschema/dialogs/dialog_label_properties.cpp:110
 msgid "Hierarchical Sheet Pin Properties"
-msgstr "階層シートピンのプロパティ"
+msgstr "階層用紙ピンのプロパティ"
 
 #: eeschema/dialogs/dialog_label_properties.cpp:505
 msgid "Label can not be empty."
@@ -25115,7 +25115,7 @@ msgstr "ローカル電源シンボルとして定義"
 msgid ""
 "Local power symbols create labels that are limited to the sheet in which "
 "they are used"
-msgstr "ローカル電源シンボルは、使用されているシートに限定されたラベルを作成"
+msgstr "ローカル電源シンボルは、使用されている用紙に限定されたラベルを作成"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:194
 msgid "Pin Text Options"
@@ -26130,7 +26130,7 @@ msgstr "非表示フィールドを含める(&H)"
 
 #: eeschema/dialogs/dialog_sch_find_base.cpp:99
 msgid "Search the current &sheet only"
-msgstr "現在のシートのみを検索 (&s)"
+msgstr "現在の用紙のみを検索 (&s)"
 
 #: eeschema/dialogs/dialog_sch_find_base.cpp:102
 msgid "Search the current selection &only"
@@ -26451,25 +26451,25 @@ msgstr "用紙の名前からファイル名を導き出す"
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:130
 msgid "Sheet pin name can not be empty."
-msgstr "シートピン名を空欄にはできません。"
+msgstr "用紙ピン名を空欄にはできません。"
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:163
 msgid "Edit Sheet Pin Properties"
-msgstr "シートピンのプロパティを編集する"
+msgstr "用紙ピンのプロパティを編集する"
 
 #: eeschema/dialogs/dialog_sheet_pin_properties_base.h:84
 msgid "Sheet Pin Properties"
-msgstr "シートピンのプロパティ"
+msgstr "用紙ピンのプロパティ"
 
 #: eeschema/dialogs/dialog_sheet_properties.cpp:292
 #: eeschema/dialogs/dialog_sheet_properties.cpp:314
 #: eeschema/widgets/sch_properties_panel.cpp:578
 msgid "A sheet must have a valid file name."
-msgstr "シートは有効なファイル名を持つ必要があります。"
+msgstr "用紙は有効なファイル名を持つ必要があります。"
 
 #: eeschema/dialogs/dialog_sheet_properties.cpp:350
 msgid "Use relative path for sheet file?"
-msgstr "シート ファイルに相対パスを使用しますか？"
+msgstr "用紙ファイルに相対パスを使用しますか？"
 
 #: eeschema/dialogs/dialog_sheet_properties.cpp:351
 msgid "Sheet File Path"
@@ -26481,9 +26481,9 @@ msgid ""
 "portability across systems and platforms.  Using absolute paths can result "
 "in portability issues."
 msgstr ""
-"階層シートのファイル名に相対パスを使用すると、システムおよびプラットフォーム"
-"間での回路図の移植性が向上します。   絶対パスを使用すると、移植性の問題が発生"
-"する可能性があります。"
+"階層用紙のファイル名に相対パスを使用すると、システムおよびプラットフォーム間"
+"での回路図の移植性が向上します。   絶対パスを使用すると、移植性の問題が発生す"
+"る可能性があります。"
 
 #: eeschema/dialogs/dialog_sheet_properties.cpp:357
 msgid "Use Relative Path"
@@ -26495,7 +26495,7 @@ msgstr "絶対パスを使用"
 
 #: eeschema/dialogs/dialog_sheet_properties.cpp:399
 msgid "Untitled Sheet"
-msgstr "名称未設定シート"
+msgstr "名称未設定用紙"
 
 #: eeschema/dialogs/dialog_sheet_properties.cpp:510
 msgid "Note: item colors are overridden in the current color theme."
@@ -27882,7 +27882,7 @@ msgstr "テキスト ボックスのプロパティ"
 
 #: eeschema/dialogs/dialog_text_properties.cpp:178 eeschema/schematic.cpp:2014
 msgid "<root sheet>"
-msgstr "<ルート シート>"
+msgstr "<ルート 用紙>"
 
 #: eeschema/dialogs/dialog_text_properties.cpp:182
 #, c-format
@@ -28194,7 +28194,7 @@ msgstr "色のプレビュー"
 
 #: eeschema/dialogs/panel_eeschema_color_settings.cpp:447
 msgid "/path/to/sheet"
-msgstr "/シート/への/パス"
+msgstr "/用紙/への/パス"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:33
 #: pcbnew/dialogs/panel_display_options_base.cpp:158
@@ -28410,7 +28410,7 @@ msgstr "シンボルの自動アノテーション"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:77
 msgid "Automatically place sheet pins"
-msgstr "シートピンを自動配置"
+msgstr "用紙ピンを自動配置"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:78
 msgid ""
@@ -28439,11 +28439,11 @@ msgstr "新規オブジェクトの既定値"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:106
 msgid "Sheet border:"
-msgstr "シートの枠線:"
+msgstr "用紙の枠線:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:115
 msgid "Sheet background:"
-msgstr "シート背景:"
+msgstr "用紙背景:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:124
 msgid "Power symbols:"
@@ -28745,11 +28745,11 @@ msgstr "接続グリッド:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:196
 msgid "Inter-sheet References"
-msgstr "シート間のリファレンス"
+msgstr "用紙間のリファレンス"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:206
 msgid "Show inter-sheet references"
-msgstr "シート間のリファレンスを表示"
+msgstr "用紙間のリファレンスを表示"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:215
 msgid "Show own page reference"
@@ -29878,7 +29878,7 @@ msgstr "複数のトップ レベル用紙"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2318
 msgid "The target can only open a single root sheet."
-msgstr "ターゲットはひとつのシングル ルート シートしか開けません。"
+msgstr "ターゲットはひとつのシングル ルート 用紙しか開けません。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2335
 msgid "Unrepresentable alternate variant symbols"
@@ -29924,15 +29924,13 @@ msgstr "代替シンボル '%s' は解決できず、基底シンボルに対し
 #, c-format
 msgid ""
 "Shared symbol '%s' has different effective values between sheet instances."
-msgstr ""
-"共有されたシンボル '%s' はシートインスタンスの間で有効な値 が異なります。"
+msgstr "共有されたシンボル '%s' は用紙インスタンスの間で有効な値 が異なります。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2749
 #, c-format
 msgid ""
 "Shared sheet '%s' has different effective values between sheet instances."
-msgstr ""
-"共有されたシート '%s' はシートインスタンスの間で有効な値 が異なります。"
+msgstr "共有された用紙 '%s' は用紙インスタンスの間で有効な値 が異なります。"
 
 #: eeschema/eeschema.cpp:892 eeschema/eeschema.cpp:940
 #: eeschema/libraries/legacy_symbol_library.cpp:499
@@ -29945,8 +29943,8 @@ msgstr "シンボル ライブラリを読み込み中"
 msgid ""
 "Cannot copy file '%s' as it will be overwritten by the new root sheet file."
 msgstr ""
-"新しいルートシートファイルで上書きされるため、ファイル '%s' をコピーすること"
-"ができません。"
+"新しいルート用紙ファイルで上書きされるため、ファイル '%s' をコピーすることが"
+"できません。"
 
 #: eeschema/eeschema_config.cpp:203
 msgid ""
@@ -29980,7 +29978,7 @@ msgstr "図面用紙 '%s' の保存に失敗しました: %s"
 #: eeschema/eeschema_helpers.cpp:166
 #, c-format
 msgid "Schematic '%s' has a malformed root sheet instance path."
-msgstr "回路図 ’%s’ の親シートパスが正しくない。"
+msgstr "回路図 ’%s’ の親用紙パスが正しくない。"
 
 #: eeschema/eeschema_helpers.cpp:192
 #, c-format
@@ -30329,9 +30327,7 @@ msgstr ""
 #: eeschema/eeschema_jobs_handler.cpp:2274
 #, c-format
 msgid "Cannot export: sheet '%s' lies outside the project folder.\n"
-msgstr ""
-"エクスポートできません: シート '%s' がプロジェクト フォルダの外側にありま"
-"す。\n"
+msgstr "エクスポートできません: 用紙 '%s' がプロジェクト フォルダの外側にあります。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2193
 msgid "The library output path is not accessible.\n"
@@ -30940,7 +30936,7 @@ msgstr "ピン間の衝突問題"
 
 #: eeschema/erc/erc_item.cpp:87
 msgid "Mismatch between hierarchical labels and sheet pins"
-msgstr "階層ラベルとシートピンの不一致"
+msgstr "階層ラベルと用紙ピンの不一致"
 
 #: eeschema/erc/erc_item.cpp:91
 msgid "Four connection points are joined together"
@@ -31846,7 +31842,7 @@ msgstr "シンボル '%s' ピン '%s'"
 #: eeschema/net_navigator.cpp:112
 #, c-format
 msgid "Sheet '%s' pin '%s'"
-msgstr "シート '%s' ピン '%s'"
+msgstr "用紙 '%s' ピン '%s'"
 
 #: eeschema/net_navigator.cpp:123
 #, c-format
