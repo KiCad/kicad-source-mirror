@@ -158,6 +158,9 @@ bool BLOCK_DRAGGER::isBlockBoundary( const JOINT* aJoint ) const
     if( m_carriedJoints.count( aJoint ) )
         return true;
 
+    if( isHeldByBlock( aJoint ) )
+        return true;
+
     for( ITEM* link : aJoint->LinkList() )
     {
         if( !link->IsVirtual() && ( m_selectedLinks.count( link ) || m_rigidItems.count( link ) ) )
@@ -345,21 +348,19 @@ void BLOCK_DRAGGER::scanRigidItem( ITEM* aItem )
 
     scanJoint( m_world->FindJoint( solid->Pos(), solid ) );
 
-    // A track ending on the pad away from its centre follows too
+    // Tracks connected inside the pad away from its centre follow too.
     std::vector<JOINT*> joints;
     m_world->QueryJoints( solid->Hull().BBox(), joints, solid->Layers(), ITEM::SEGMENT_T | ITEM::ARC_T );
 
     for( JOINT* joint : joints )
     {
-        if( joint->Net() != solid->Net() || joint->LinkCount() != 1 )
+        if( joint->Net() != solid->Net() )
             continue;
-
-        LINKED_ITEM* link = static_cast<LINKED_ITEM*>( joint->LinkList().front() );
 
         if( const SHAPE* padShape = solid->Shape( solid->Layer() ) )
         {
             if( padShape->Collide( joint->Pos() ) )
-                classifyNeighbour( joint, link );
+                scanJoint( joint );
         }
     }
 }
