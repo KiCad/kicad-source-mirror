@@ -146,6 +146,23 @@ void PCB_EDIT_FRAME::OnNetlistChanged( BOARD_NETLIST_UPDATER& aUpdater, bool* aD
         std::copy( newFootprints.begin(), newFootprints.end(), std::back_inserter( items ) );
         GetToolManager()->RunAction<EDA_ITEMS*>( ACTIONS::selectItems, &items );
 
+        PCB_SELECTION& selection = GetToolManager()->GetTool<PCB_SELECTION_TOOL>()->GetSelection();
+
+        if( selection.Size() > 0 )
+        {
+            VECTOR2I anchor = newFootprints.front()->GetPosition();
+
+            for( FOOTPRINT* footprint : newFootprints )
+            {
+                VECTOR2I pos = footprint->GetPosition();
+
+                if( pos.x < anchor.x || ( pos.x == anchor.x && pos.y < anchor.y ) )
+                    anchor = pos;
+            }
+
+            selection.SetReferencePoint( anchor );
+        }
+
         *aDidRunDragCommand = true;
     }
 
