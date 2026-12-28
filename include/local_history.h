@@ -263,19 +263,11 @@ public:
     /** Cancel a running compaction, then wait for it and any pending save.  Safe to call more than once. */
     void StopBackgroundWork();
 
-    /** True while a background compaction started by autosave is still running. */
+    /** True while a background compaction started by a save is still running. */
     bool IsCompacting() const;
-
-    /** Run EnforceSizeLimit without a reporter on a background thread, after any running
-     *  compaction.  Compaction only packs, so it never trims history down to the limit. */
-    void EnforceSizeLimitInBackground( const wxString& aProjectPath, size_t aMaxBytes );
 
 private:
     std::vector<LOCAL_HISTORY_SNAPSHOT_INFO> LoadSnapshots( const wxString& aProjectPath );
-
-    /** EnforceSizeLimit with the history directory already resolved, so it can run off the UI thread. */
-    bool enforceSizeLimit( const wxString& aProjectPath, const wxString& aHistoryPath, size_t aMaxBytes,
-                           PROGRESS_REPORTER* aReporter );
 
     /** Execute file writes and git commit on a background thread. */
     SNAPSHOT_COMMIT_RESULT commitInBackground( const wxString& aProjectPath, const wxString& aTitle,
@@ -320,6 +312,8 @@ private:
 
     std::mutex         m_reportMutex;
     std::set<wxString> m_reportedFailures; ///< Projects already reported since their last good snapshot
+
+    std::mutex        m_installMutex; ///< Held to commit a snapshot or to install a finished pack
     std::future<bool> m_pendingFuture;
 
     std::atomic<bool> m_cancelCompaction{ false };
