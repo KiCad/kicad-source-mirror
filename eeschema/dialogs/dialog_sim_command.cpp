@@ -101,6 +101,15 @@ DIALOG_SIM_COMMAND::DIALOG_SIM_COMMAND( SIMULATOR_FRAME* aParent,
 
     m_inputSignalsFilter->SetDescriptiveText( _( "Filter" ) );
 
+    // SPICE keywords the code compares with, so they stay out of the form where they would be translated
+    for( wxChoice* sourceType : { m_dcSourceType1, m_dcSourceType2 } )
+    {
+        for( const wxChar* keyword : { wxS( "V" ), wxS( "I" ), wxS( "R" ), wxS( "TEMP" ) } )
+            sourceType->Append( keyword );
+
+        sourceType->SetSelection( 0 );
+    }
+
     wxChar type1 = getStringSelection( m_dcSourceType1 ).Upper().GetChar( 0 );
     updateDCSources( type1, m_dcSource1 );
 

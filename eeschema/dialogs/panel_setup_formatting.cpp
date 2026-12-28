@@ -26,6 +26,23 @@
 #include <schematic_settings.h>
 #include <project/project_file.h>
 #include <project/net_settings.h>
+#include <sim/spice_value.h>
+
+
+/// Entry 0 is the translated "Auto" from the form
+static void appendRanges( wxChoice* aChoice, const wxString& aUnits )
+{
+    const std::vector<wxString> ranges = SPICE_VALUE_FORMAT::Ranges( aUnits );
+
+    for( size_t ii = 1; ii < ranges.size(); ++ii )
+        aChoice->Append( SPICE_VALUE_FORMAT::RangeLabel( ranges[ii] ) );
+}
+
+
+static wxString selectedRange( const wxChoice* aChoice, const wxString& aUnits )
+{
+    return SPICE_VALUE_FORMAT::Ranges( aUnits )[std::max( 0, aChoice->GetSelection() )];
+}
 
 
 PANEL_SETUP_FORMATTING::PANEL_SETUP_FORMATTING( wxWindow* aWindow, SCH_EDIT_FRAME* aFrame  ) :
@@ -41,6 +58,9 @@ PANEL_SETUP_FORMATTING::PANEL_SETUP_FORMATTING( wxWindow* aWindow, SCH_EDIT_FRAM
 
     m_dashLengthCtrl->SetMinSize( wxSize( minWidth, minSize.GetHeight() ) );
     m_gapLengthCtrl->SetMinSize( wxSize( minWidth, minSize.GetHeight() ) );
+
+    appendRanges( m_vRangeCtrl, wxS( "V" ) );
+    appendRanges( m_iRangeCtrl, wxS( "A" ) );
 
     m_dashedLineHelp->SetFont( KIUI::GetSmallInfoFont( this ).Italic() );
 }
@@ -89,9 +109,9 @@ void PANEL_SETUP_FORMATTING::transferSettingsToWindow( SCHEMATIC_SETTINGS& aSett
 #undef SET_VALUE
 
     m_vPrecisionCtrl->SetValue( aSettings.m_OPO_VPrecision );
-    m_vRangeCtrl->SetStringSelection( aSettings.m_OPO_VRange );
+    m_vRangeCtrl->SetSelection( SPICE_VALUE_FORMAT::RangeIndex( aSettings.m_OPO_VRange, wxS( "V" ) ) );
     m_iPrecisionCtrl->SetValue( aSettings.m_OPO_IPrecision );
-    m_iRangeCtrl->SetStringSelection( aSettings.m_OPO_IRange );
+    m_iRangeCtrl->SetSelection( SPICE_VALUE_FORMAT::RangeIndex( aSettings.m_OPO_IRange, wxS( "A" ) ) );
 }
 
 
@@ -149,18 +169,9 @@ bool PANEL_SETUP_FORMATTING::TransferDataFromWindow()
 #undef GET_VALUE
 
     settings.m_OPO_VPrecision = m_vPrecisionCtrl->GetValue();
-
-    if( m_vRangeCtrl->GetSelection() == 0 )
-        settings.m_OPO_VRange = wxS( "~V" );
-    else
-        settings.m_OPO_VRange = m_vRangeCtrl->GetStringSelection();
-
+    settings.m_OPO_VRange = selectedRange( m_vRangeCtrl, wxS( "V" ) );
     settings.m_OPO_IPrecision = m_iPrecisionCtrl->GetValue();
-
-    if( m_iRangeCtrl->GetSelection() == 0 )
-        settings.m_OPO_IRange = wxS( "~A" );
-    else
-        settings.m_OPO_IRange = m_iRangeCtrl->GetStringSelection();
+    settings.m_OPO_IRange = selectedRange( m_iRangeCtrl, wxS( "A" ) );
 
     return true;
 }

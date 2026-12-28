@@ -28,71 +28,45 @@ DIALOG_SIM_FORMAT_VALUE::DIALOG_SIM_FORMAT_VALUE( wxWindow* aParent, SPICE_VALUE
 {
     OptOut( this );
 
-    if( aFormat->Range.EndsWith( wxS( "V" ) ) )
-    {
-        m_units = aFormat->Range.Right( 1 );
-        SetTitle( wxString::Format( GetTitle(), _( "Voltage" ) ) );
-    }
-    else if( aFormat->Range.EndsWith( wxS( "A" ) ) )
-    {
-        m_units = aFormat->Range.Right( 1 );
-        SetTitle( wxString::Format( GetTitle(), _( "Current" ) ) );
-    }
-    else if( aFormat->Range.EndsWith( wxS( "s" ) ) )
-    {
-        m_units = aFormat->Range.Right( 1 );
-        SetTitle( wxString::Format( GetTitle(), _( "Time" ) ) );
-    }
-    else if( aFormat->Range.EndsWith( wxS( "Hz" ) ) )
-    {
-        m_units = aFormat->Range.Right( 2 );
-        SetTitle( wxString::Format( GetTitle(), _( "Frequency" ) ) );
-    }
-    else if( aFormat->Range.EndsWith( wxS( "dB" ) ) )
-    {
-        m_units = aFormat->Range.Right( 3 );
-        SetTitle( wxString::Format( GetTitle(), _( "Gain" ) ) );
-    }
-    else if( aFormat->Range.EndsWith( wxS( "°" ) ) )
-    {
-        m_units = aFormat->Range.Right( 1 );
-        SetTitle( wxString::Format( GetTitle(), _( "Phase" ) ) );
-    }
-    else if( aFormat->Range.StartsWith( wxS( "~" ), &m_units ) )
-    {
-        // m_units set as remainder in StartsWith() call....
-        SetTitle( wxString::Format( GetTitle(), _( "Value" ) ) );
-    }
-    else
-    {
-        if( SPICE_VALUE::ParseSIPrefix( aFormat->Range.GetChar( 0 ) ) != SPICE_VALUE::PFX_NONE )
-            m_units = aFormat->Range.Right( aFormat->Range.Length() - 1 );
-        else
-            m_units = aFormat->Range;
+    m_units = aFormat->Range;
 
-        SetTitle( wxString::Format( GetTitle(), _( "Value" ) ) );
+    if( !m_units.IsEmpty()
+        && ( m_units[0] == '~' || SPICE_VALUE::ParseSIPrefix( m_units[0] ) != SPICE_VALUE::PFX_NONE ) )
+    {
+        m_units = m_units.Mid( 1 );
     }
+
+    if( m_units == wxS( "V" ) )
+        SetTitle( wxString::Format( GetTitle(), _( "Voltage" ) ) );
+    else if( m_units == wxS( "A" ) )
+        SetTitle( wxString::Format( GetTitle(), _( "Current" ) ) );
+    else if( m_units == wxS( "s" ) )
+        SetTitle( wxString::Format( GetTitle(), _( "Time" ) ) );
+    else if( m_units == wxS( "Hz" ) )
+        SetTitle( wxString::Format( GetTitle(), _( "Frequency" ) ) );
+    else if( m_units == wxS( "dB" ) )
+        SetTitle( wxString::Format( GetTitle(), _( "Gain" ) ) );
+    else if( m_units == wxS( "°" ) )
+        SetTitle( wxString::Format( GetTitle(), _( "Phase" ) ) );
+    else
+        SetTitle( wxString::Format( GetTitle(), _( "Value" ) ) );
 
     m_precisionCtrl->SetValue( aFormat->Precision );
 
-    for( int ii = 1; ii < (int) m_rangeCtrl->GetCount(); ++ii )
-        m_rangeCtrl->SetString( ii, m_rangeCtrl->GetString( ii ) + m_units );
+    const std::vector<wxString> ranges = SPICE_VALUE_FORMAT::Ranges( m_units );
 
-    if( aFormat->Range.GetChar( 0 ) == '~' )
-        m_rangeCtrl->SetSelection( 0 );
-    else
-        m_rangeCtrl->SetStringSelection( aFormat->Range );
+    // Entry 0 is the translated "Auto" from the form
+    for( size_t ii = 1; ii < ranges.size(); ++ii )
+        m_rangeCtrl->Append( SPICE_VALUE_FORMAT::RangeLabel( ranges[ii] ) );
+
+    m_rangeCtrl->SetSelection( SPICE_VALUE_FORMAT::RangeIndex( aFormat->Range, m_units ) );
 }
 
 
 bool DIALOG_SIM_FORMAT_VALUE::TransferDataFromWindow()
 {
     m_format->Precision = std::clamp( m_precisionCtrl->GetValue(), 1, 9 );
-
-    if( m_rangeCtrl->GetSelection() == 0 )
-        m_format->Range = wxS( "~" ) + m_units;
-    else
-        m_format->Range = m_rangeCtrl->GetStringSelection();
+    m_format->Range = SPICE_VALUE_FORMAT::Ranges( m_units )[std::max( 0, m_rangeCtrl->GetSelection() )];
 
     return true;
 }

@@ -19,6 +19,7 @@
 
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
+#include <schematic_settings.h>
 #include <sim/spice_value.h>
 
 
@@ -54,6 +55,54 @@ BOOST_AUTO_TEST_CASE( RoundingUpPicksNextPrefix )
     BOOST_CHECK_EQUAL( SPICE_VALUE( -0.99995 ).ToString( format ), wxS( "-1.00V" ) );
     BOOST_CHECK_EQUAL( SPICE_VALUE( 999.96e-6 ).ToString( format ), wxS( "1.00mV" ) );
     BOOST_CHECK_EQUAL( SPICE_VALUE( 0.0 ).ToString( format ), wxS( "0.00V" ) );
+}
+
+
+BOOST_AUTO_TEST_CASE( FixedRangesScale )
+{
+    auto show = []( double aValue, const wxString& aRange )
+    {
+        return SPICE_VALUE( aValue ).ToString( SPICE_VALUE_FORMAT{ 3, aRange } );
+    };
+
+    BOOST_CHECK_EQUAL( show( 1500.0, wxS( "KV" ) ), wxS( "1.50kV" ) );
+    BOOST_CHECK_EQUAL( show( 1500.0, wxS( "~V" ) ), wxS( "1.50kV" ) );
+    BOOST_CHECK_EQUAL( show( 2.5e15, wxS( "PV" ) ), wxS( "2.50PV" ) );
+
+    // Every range on offer must be readable, and show one of itself as one
+    const std::vector<wxString> ranges = SPICE_VALUE_FORMAT::Ranges( wxS( "V" ) );
+    double                      scale = 1e-15;
+
+    for( size_t ii = 1; ii < ranges.size(); ++ii, scale *= 1000.0 )
+        BOOST_CHECK_EQUAL( show( scale, ranges[ii] ), wxS( "1.00" ) + SPICE_VALUE_FORMAT::RangeLabel( ranges[ii] ) );
+}
+
+
+// Older versions saved the translated text of the range choice in projects and workbooks
+BOOST_AUTO_TEST_CASE( TranslatedRangesAreRead )
+{
+    SCHEMATIC_SETTINGS settings( nullptr, "" );
+
+    auto load = [&]( const wxString& aVoltage, const wxString& aCurrent )
+    {
+        settings.Set<wxString>( "drawing.operating_point_overlay_v_range", aVoltage );
+        settings.Set<wxString>( "drawing.operating_point_overlay_i_range", aCurrent );
+        settings.Load();
+        return settings.m_OPO_VRange + wxS( " " ) + settings.m_OPO_IRange;
+    };
+
+    BOOST_CHECK_EQUAL( load( wxS( "kV" ), wxS( "\u03BCA" ) ), wxS( "KV uA" ) );
+    BOOST_CHECK_EQUAL( load( wxS( "\u00B5V" ), wxS( "\u03BA\u0391" ) ), wxS( "uV KA" ) );
+    BOOST_CHECK_EQUAL( load( wxS( "мкВ" ), wxS( "мА" ) ), wxS( "uV mA" ) );
+    BOOST_CHECK_EQUAL( load( wxS( "გვ" ), wxS( "ไมโครแอมป์" ) ), wxS( "GV uA" ) );
+    BOOST_CHECK_EQUAL( load( wxS( "~V" ), wxS( "~A" ) ), wxS( "~V ~A" ) );
+
+    for( const wxString& range : SPICE_VALUE_FORMAT::Ranges( wxS( "V" ) ) )
+        BOOST_CHECK_EQUAL( load( range, wxS( "A" ) ), range + wxS( " A" ) );
+
+    SPICE_VALUE_FORMAT format;
+    format.FromString( wxS( "3kHz" ) );
+    BOOST_CHECK_EQUAL( format.ToString(), wxS( "3KHz" ) );
 }
 
 

@@ -32,6 +32,7 @@
 #include <settings/settings_manager.h>
 #include <settings/bom_settings.h>
 #include <sim/spice_settings.h>
+#include <sim/spice_value.h>
 
 
 // Lists containing the scaling factors to apply for the junction/hop over sizes
@@ -130,14 +131,24 @@ SCHEMATIC_SETTINGS::SCHEMATIC_SETTINGS( JSON_SETTINGS* aParent, const std::strin
     m_params.emplace_back( new PARAM<int>( "drawing.operating_point_overlay_v_precision",
             &m_OPO_VPrecision, 3 ) );
 
-    m_params.emplace_back( new PARAM<wxString>( "drawing.operating_point_overlay_v_range",
-            &m_OPO_VRange, wxS( "~V" ) ) );
+    m_params.emplace_back( new PARAM_LAMBDA<std::string>( "drawing.operating_point_overlay_v_range",
+            [this]() { return m_OPO_VRange.utf8_string(); },
+            [this]( const std::string& aRange )
+            {
+                m_OPO_VRange = SPICE_VALUE_FORMAT::CanonicalRange( wxString::FromUTF8( aRange ), wxS( "V" ) );
+            },
+            "~V" ) );
 
     m_params.emplace_back( new PARAM<int>( "drawing.operating_point_overlay_i_precision",
             &m_OPO_IPrecision, 3 ) );
 
-    m_params.emplace_back( new PARAM<wxString>( "drawing.operating_point_overlay_i_range",
-            &m_OPO_IRange, wxS( "~A" ) ) );
+    m_params.emplace_back( new PARAM_LAMBDA<std::string>( "drawing.operating_point_overlay_i_range",
+            [this]() { return m_OPO_IRange.utf8_string(); },
+            [this]( const std::string& aRange )
+            {
+                m_OPO_IRange = SPICE_VALUE_FORMAT::CanonicalRange( wxString::FromUTF8( aRange ), wxS( "A" ) );
+            },
+            "~A" ) );
 
     m_params.emplace_back( new PARAM_SCALED<int>( "drawing.default_line_thickness",
             &m_DefaultLineWidth, schIUScale.MilsToIU( defaultLineThickness ),

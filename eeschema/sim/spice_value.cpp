@@ -46,7 +46,7 @@ void SPICE_VALUE_FORMAT::FromString( const wxString& aString )
         long val;
         aString.Left( 1 ).ToLong( &val );
         Precision = static_cast<int>( val );
-        Range = aString.Right( aString.Length() - 1 );
+        Range = CanonicalRange( aString.Right( aString.Length() - 1 ) );
     }
 }
 
@@ -65,6 +65,98 @@ void SPICE_VALUE_FORMAT::UpdateUnits( const wxString& aUnits )
         Range = Range.Left( 1 ) + aUnits;
     else
         Range = aUnits;
+}
+
+
+std::vector<wxString> SPICE_VALUE_FORMAT::Ranges( const wxString& aUnits )
+{
+    std::vector<wxString> ranges;
+
+    for( const wxChar* prefix : { wxS( "~" ), wxS( "f" ), wxS( "p" ), wxS( "n" ), wxS( "u" ), wxS( "m" ), wxS( "" ),
+                                  wxS( "K" ), wxS( "M" ), wxS( "G" ), wxS( "T" ), wxS( "P" ) } )
+    {
+        ranges.push_back( prefix + aUnits );
+    }
+
+    return ranges;
+}
+
+
+int SPICE_VALUE_FORMAT::RangeIndex( const wxString& aRange, const wxString& aUnits )
+{
+    const std::vector<wxString> ranges = Ranges( aUnits );
+    auto                        it = std::find( ranges.begin(), ranges.end(), aRange );
+
+    return it == ranges.end() ? 0 : static_cast<int>( it - ranges.begin() );
+}
+
+
+wxString SPICE_VALUE_FORMAT::RangeLabel( const wxString& aRange )
+{
+    wxString units;
+
+    if( aRange.StartsWith( wxS( "K" ), &units ) )
+        return wxS( "k" ) + units;
+
+    return aRange;
+}
+
+
+wxString SPICE_VALUE_FORMAT::CanonicalRange( const wxString& aRange, const wxString& aUnits )
+{
+    // Spellings from past translations, longest first so micro is not read as milli
+    static const std::vector<std::pair<wxString, wxString>> translatedPrefixes = {
+        { wxS( "мк" ), wxS( "u" ) },
+        { wxS( "\u00B5" ), wxS( "u" ) }, // micro sign
+        { wxS( "\u03BC" ), wxS( "u" ) }, // Greek small mu
+        { wxS( "k" ), wxS( "K" ) },
+        { wxS( "\u03BA" ), wxS( "K" ) }, // Greek small kappa
+        { wxS( "\u039C" ), wxS( "M" ) }, // Greek capital mu
+        { wxS( "ф" ), wxS( "f" ) },
+        { wxS( "п" ), wxS( "p" ) },
+        { wxS( "н" ), wxS( "n" ) },
+        { wxS( "м" ), wxS( "m" ) },
+        { wxS( "к" ), wxS( "K" ) },
+        { wxS( "М" ), wxS( "M" ) },
+        { wxS( "Г" ), wxS( "G" ) },
+        { wxS( "Т" ), wxS( "T" ) },
+        { wxS( "П" ), wxS( "P" ) },
+        { wxS( "ไมโคร" ), wxS( "u" ) },
+        { wxS( "ს" ), wxS( "M" ) },
+        { wxS( "გიგა" ), wxS( "G" ) },
+        { wxS( "ტერა" ), wxS( "T" ) },
+        { wxS( "ფ" ), wxS( "f" ) },
+        { wxS( "პ" ), wxS( "p" ) }, // Also peta, but the old menus picked the first match
+        { wxS( "ნ" ), wxS( "n" ) },
+        { wxS( "მ" ), wxS( "m" ) }, // Also mega
+        { wxS( "კ" ), wxS( "K" ) },
+        { wxS( "გ" ), wxS( "G" ) },
+        { wxS( "ტ" ), wxS( "T" ) }
+    };
+
+    if( aRange.IsEmpty() )
+        return aRange;
+
+    wxString prefix;
+    wxString units = aRange;
+
+    for( const auto& [translated, canonical] : translatedPrefixes )
+    {
+        if( aRange.StartsWith( translated, &units ) )
+        {
+            prefix = canonical;
+            break;
+        }
+    }
+
+    if( prefix.IsEmpty()
+        && ( aRange[0] == '~' || SPICE_VALUE::ParseSIPrefix( aRange[0] ) != SPICE_VALUE::PFX_NONE ) )
+    {
+        prefix = aRange.Left( 1 );
+        units = aRange.Mid( 1 );
+    }
+
+    return prefix + ( aUnits.IsEmpty() ? units : aUnits );
 }
 
 
@@ -152,6 +244,7 @@ wxString spice_prefix( SPICE_VALUE::UNIT_PREFIX aPrefix )
     case SPICE_VALUE::PFX_MEGA:  return wxT( "Meg" );
     case SPICE_VALUE::PFX_GIGA:  return wxT( "G" );
     case SPICE_VALUE::PFX_TERA:  return wxT( "T" );
+    case SPICE_VALUE::PFX_PETA:  return wxT( "e15" ); // ngspice reads P as pico
     }
 
     return wxEmptyString;
@@ -168,10 +261,11 @@ wxString si_prefix( SPICE_VALUE::UNIT_PREFIX aPrefix )
     case SPICE_VALUE::PFX_MICRO: return wxT( "u" );
     case SPICE_VALUE::PFX_MILI:  return wxT( "m" );
     case SPICE_VALUE::PFX_NONE:  return wxEmptyString;
-    case SPICE_VALUE::PFX_KILO:  return wxT( "K" );
+    case SPICE_VALUE::PFX_KILO:  return wxT( "k" );
     case SPICE_VALUE::PFX_MEGA:  return wxT( "M" );
     case SPICE_VALUE::PFX_GIGA:  return wxT( "G" );
     case SPICE_VALUE::PFX_TERA:  return wxT( "T" );
+    case SPICE_VALUE::PFX_PETA:  return wxT( "P" );
     }
 
     return wxEmptyString;
@@ -191,6 +285,7 @@ SPICE_VALUE::UNIT_PREFIX SPICE_VALUE::ParseSIPrefix( wxChar c )
     case 'M': return SPICE_VALUE::PFX_MEGA;
     case 'G': return SPICE_VALUE::PFX_GIGA;
     case 'T': return SPICE_VALUE::PFX_TERA;
+    case 'P': return SPICE_VALUE::PFX_PETA;
     default:  return SPICE_VALUE::PFX_NONE;
     }
 }
@@ -235,7 +330,8 @@ wxString SPICE_VALUE::ToString( const SPICE_VALUE_FORMAT& aFormat )
         return wxString::FromCDouble( angle.AsDegrees(), aFormat.Precision ) + wxS( "°" );
     }
 
-    bool autoRange = range.StartsWith( wxS( "~" ) );
+    bool   autoRange = range.StartsWith( wxS( "~" ) );
+    double mantissa;
 
     if( autoRange )
     {
@@ -248,16 +344,15 @@ wxString SPICE_VALUE::ToString( const SPICE_VALUE_FORMAT& aFormat )
 
         Normalize();
         range = si_prefix( m_prefix ) + range.Right( range.Length() - 1 );
+        mantissa = m_base;
     }
     else
     {
-        SPICE_VALUE::UNIT_PREFIX rangePrefix = ParseSIPrefix( range[0] );
-        m_base = m_base * std::pow( 10, m_prefix - rangePrefix );
-        m_prefix = rangePrefix;
+        mantissa = m_base * std::pow( 10, m_prefix - ParseSIPrefix( range[0] ) );
+        range = SPICE_VALUE_FORMAT::RangeLabel( range );
     }
 
-    double mantissa = m_base;
-    int    scale = 0;
+    int scale = 0;
 
     while( std::fabs( mantissa ) >= 10.0 )
     {

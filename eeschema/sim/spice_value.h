@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include <vector>
+
 #include <wx/string.h>
 #include <wx/valtext.h>
 
@@ -40,6 +42,32 @@ struct SPICE_VALUE_FORMAT
     wxString ToString() const;
 
     void UpdateUnits( const wxString& aUnits );
+
+    /**
+     * Return the ranges a user can pick, in menu order, as they are written to files.
+     *
+     * The first entry is auto-range.  Files hold these exact strings in every language.
+     */
+    static std::vector<wxString> Ranges( const wxString& aUnits );
+
+    /**
+     * Return the position of a range in Ranges(), or 0 for auto-range if it is not there.
+     */
+    static int RangeIndex( const wxString& aRange, const wxString& aUnits );
+
+    /**
+     * Return the text to show for a range, which uses the correct SI symbol for kilo.
+     */
+    static wxString RangeLabel( const wxString& aRange );
+
+    /**
+     * Convert a range to the spelling returned by Ranges().
+     *
+     * Older versions saved the range in the user's language, for instance "kV" or "мкВ".
+     *
+     * @param aUnits replaces the units in \a aRange, or is empty to keep them.
+     */
+    static wxString CanonicalRange( const wxString& aRange, const wxString& aUnits = wxEmptyString );
 
     int      Precision;
     wxString Range;
@@ -61,7 +89,8 @@ public:
         PFX_KILO    = 3,
         PFX_MEGA    = 6,
         PFX_GIGA    = 9,
-        PFX_TERA    = 12
+        PFX_TERA    = 12,
+        PFX_PETA    = 15    ///< Only for showing values, ngspice has no such prefix
     };
 
     SPICE_VALUE() :
