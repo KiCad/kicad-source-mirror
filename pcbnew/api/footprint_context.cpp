@@ -64,6 +64,24 @@ public:
         return m_frame->GetLoadedFPID();
     }
 
+    bool IsContentModified() const override
+    {
+        return m_frame->IsContentModified();
+    }
+
+    void SetContentModified( bool aModified = true ) override
+    {
+        if( aModified )
+        {
+            if( m_frame->GetScreen() )
+                m_frame->GetScreen()->SetContentModified( true );
+        }
+        else
+        {
+            m_frame->ClearModify();
+        }
+    }
+
     bool SaveFootprint( FOOTPRINT* aFootprint ) override
     {
         MDW_SILENT_SAVE silent;

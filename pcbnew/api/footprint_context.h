@@ -35,6 +35,10 @@ class FOOTPRINT_CONTEXT : public BOARD_CONTEXT
 public:
     virtual LIB_ID GetLoadedFPID() const = 0;
 
+    virtual bool IsContentModified() const = 0;
+
+    virtual void SetContentModified( bool aModified = true ) = 0;
+
     virtual bool SaveFootprint( FOOTPRINT* aFootprint ) = 0;
 
     virtual bool SaveFootprintInLibrary( FOOTPRINT* aFootprint, const wxString& aLibraryName,

@@ -55,6 +55,11 @@ private:
             const HANDLER_CONTEXT<commands::GetItems>& aCtx );
 
 protected:
+    void onModified() override;
+
+    HANDLER_RESULT<commands::GetDocumentModifiedStateResponse>
+    handleGetDocumentModifiedState( const HANDLER_CONTEXT<commands::GetDocumentModifiedState>& aCtx ) override;
+
     kiapi::common::types::DocumentType thisDocumentType() const override
     {
         return kiapi::common::types::DOCTYPE_FOOTPRINT;

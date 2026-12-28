@@ -72,6 +72,32 @@ FOOTPRINT_EDIT_FRAME* API_HANDLER_FOOTPRINT::frame() const
 }
 
 
+void API_HANDLER_FOOTPRINT::onModified()
+{
+    footprintContext()->SetContentModified();
+
+    if( FOOTPRINT_EDIT_FRAME* f = frame() )
+    {
+        f->Refresh();
+        f->OnModify();
+        f->UpdateUserInterface();
+    }
+}
+
+
+HANDLER_RESULT<GetDocumentModifiedStateResponse>
+API_HANDLER_FOOTPRINT::handleGetDocumentModifiedState( const HANDLER_CONTEXT<GetDocumentModifiedState>& aCtx )
+{
+    if( HANDLER_RESULT<bool> documentValidation = validateDocument( aCtx.Request.document() ); !documentValidation )
+        return tl::unexpected( documentValidation.error() );
+
+    GetDocumentModifiedStateResponse response;
+    response.set_state( footprintContext()->IsContentModified() ? DocumentModifiedState::DMS_MODIFIED
+                                                                : DocumentModifiedState::DMS_UNMODIFIED );
+    return response;
+}
+
+
 tl::expected<bool, ApiResponseStatus> API_HANDLER_FOOTPRINT::validateDocumentInternal( const DocumentSpecifier& aDocument ) const
 {
     if( aDocument.type() != DocumentType::DOCTYPE_FOOTPRINT )
@@ -250,6 +276,8 @@ HANDLER_RESULT<Empty> API_HANDLER_FOOTPRINT::handleSaveDocument(
         e.set_error_message( "failed to save footprint" );
         return tl::unexpected( e );
     }
+
+    footprintContext()->SetContentModified( false );
 
     return Empty();
 }

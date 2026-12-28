@@ -1465,6 +1465,14 @@ bool IFACE::handleOpenSymbol( const wxString& aProjectPath, const wxString& aLib
         return false;
     }
 
+    if( m_openSymbolContext && m_openSymbolContext->IsContentModified() )
+    {
+        if( aError )
+            *aError = wxS( "The current symbol has unsaved changes; save or revert it first" );
+
+        return false;
+    }
+
     SETTINGS_MANAGER& settingsManager = Pgm().GetSettingsManager();
     PROJECT* project = &settingsManager.Prj();
 

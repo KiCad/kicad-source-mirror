@@ -1122,6 +1122,14 @@ bool IFACE::handleOpenFootprint( const wxString& aProjectPath, const wxString& a
         return false;
     }
 
+    if( m_openFpContext && m_openFpContext->IsContentModified() )
+    {
+        if( aError )
+            *aError = wxS( "The current footprint has unsaved changes; save or revert it first" );
+
+        return false;
+    }
+
     SETTINGS_MANAGER& settingsManager = Pgm().GetSettingsManager();
     PROJECT* project = &settingsManager.Prj();
 
@@ -1306,6 +1314,14 @@ bool IFACE::handleCreateFootprint( const wxString& aProjectPath, const LIB_ID& a
     {
         if( aError )
             *aError = wxS( "A valid library identifier is required to create a footprint" );
+
+        return false;
+    }
+
+    if( m_openFpContext && m_openFpContext->IsContentModified() )
+    {
+        if( aError )
+            *aError = wxS( "The current footprint has unsaved changes; save or revert it first" );
 
         return false;
     }
