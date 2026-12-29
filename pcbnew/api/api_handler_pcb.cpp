@@ -285,7 +285,6 @@ HANDLER_RESULT<Empty> API_HANDLER_PCB::handleRevertDocument(
 
     wxFileName fn = frame()->Prj().AbsolutePath( frame()->GetBoard()->GetFileName() );
 
-    frame()->GetScreen()->SetContentModified( false );
     frame()->ReleaseFile();
     frame()->OpenProjectFiles( std::vector<wxString>( 1, fn.GetFullPath() ), KICTL_REVERT );
 
