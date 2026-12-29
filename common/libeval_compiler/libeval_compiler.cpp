@@ -540,7 +540,7 @@ bool COMPILER::lexDefault( T_TOKEN& aToken )
         retval.token = G_VALUE;
 
         if( siScaler != 1.0 )
-            current = wxString::Format( wxT( "%.10f" ), wxAtof( current ) * siScaler );
+            current = wxString::Format( wxT( "%.17f" ), wxAtof( current ) * siScaler );
 
         retval.value.str = new wxString( current );
     }
