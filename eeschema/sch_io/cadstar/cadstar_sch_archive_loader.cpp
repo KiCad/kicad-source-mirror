@@ -142,7 +142,7 @@ CADSTAR_SCH_ARCHIVE_LOADER::loadLibPart( const CADSTAR_PART_ENTRY& aPart )
 
         if( (int)sym.m_Pins.size() != kiSymDef->GetPinCount() )
         {
-            m_reporter->Report( wxString::Format( _( "Inconsistent pin numbers in symbol %s "
+            m_reporter->Report( wxString::Format( _( "Inconsistent pin count in symbol %s "
                                                      "compared to the one defined in part %s. The "
                                                      "part was not loaded." ),
                                                   generateLibName( sym.m_SymbolName, alternateName ),

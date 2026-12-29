@@ -589,7 +589,7 @@ LTSPICE_SCHEMATIC::ORIENTATION LTSPICE_SCHEMATIC::getSymbolRotationOrMirror( con
     rotationMirrorMap["M270"] = ORIENTATION::M270;
 
     if( rotationMirrorMap.find( aValue.Upper() ) == rotationMirrorMap.end() )
-        THROW_IO_ERROR( _( "Expecting R0, R90, R18, R270, M0, M90, M180 or M270" ) );
+        THROW_IO_ERROR( _( "Expecting R0, R90, R180, R270, M0, M90, M180 or M270" ) );
 
     return rotationMirrorMap[ aValue.Upper() ];
 }

@@ -1311,7 +1311,7 @@ void PROJECT_TREE_PANE::showContextMenu()
 
             for( size_t ii = 0; ii < m_gitMenuBranches.size(); ++ii )
             {
-                wxString msg = _( "Switch to branch " ) + m_gitMenuBranches[ii];
+                wxString msg = wxString::Format( _( "Switch to branch %s" ), m_gitMenuBranches[ii] );
                 vcs_menuitem = branch_submenu->Append( ID_GIT_SWITCH_QUICK1 + ii, m_gitMenuBranches[ii], msg );
                 vcs_menuitem->Enable( vcs_can_switch );
             }

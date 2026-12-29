@@ -429,7 +429,7 @@ int ALIGN_DISTRIBUTE_TOOL::AlignCenterX( const TOOL_EVENT& aEvent )
         item->Move( VECTOR2I( difference, 0 ) );
     }
 
-    commit.Push( _( "Align to Middle" ) );
+    commit.Push( _( "Align to Horizontal Center" ) );
     return 0;
 }
 
@@ -468,7 +468,7 @@ int ALIGN_DISTRIBUTE_TOOL::AlignCenterY( const TOOL_EVENT& aEvent )
         item->Move( VECTOR2I( 0, difference ) );
     }
 
-    commit.Push( _( "Align to Center" ) );
+    commit.Push( _( "Align to Vertical Center" ) );
     return 0;
 }
 

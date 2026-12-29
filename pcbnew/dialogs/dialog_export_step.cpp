@@ -567,7 +567,7 @@ void DIALOG_EXPORT_STEP::onExportButton( wxCommandEvent& aEvent )
 
         if( fn.FileExists() && !m_cbOverwriteFile->GetValue() )
         {
-            msg.Printf( _( "File '%s' already exists. Do you want overwrite this file?" ), fn.GetFullPath() );
+            msg.Printf( _( "File '%s' already exists. Do you want to overwrite this file?" ), fn.GetFullPath() );
 
             if( wxMessageBox( msg, _( "STEP/GLTF Export" ), wxYES_NO | wxICON_QUESTION, this ) != wxYES )
                 return;

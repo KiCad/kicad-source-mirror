@@ -112,7 +112,7 @@ DIALOG_EXPORT_STEP_BASE::DIALOG_EXPORT_STEP_BASE( wxWindow* parent, wxWindowID i
 
 	m_txtComponentFilter = new wxTextCtrl( sbBoardOptions->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
 	m_txtComponentFilter->Enable( false );
-	m_txtComponentFilter->SetToolTip( _("A list of comma-selected reference designators to export (wildcards are supported)") );
+	m_txtComponentFilter->SetToolTip( _("A list of comma-separated reference designators to export (wildcards are supported)") );
 
 	bSizer51->Add( m_txtComponentFilter, 0, wxALL|wxEXPAND, 5 );
 

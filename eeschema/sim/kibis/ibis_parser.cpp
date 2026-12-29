@@ -35,6 +35,7 @@
 #include <sstream>
 #include <cstring> //for memcmp
 #include <iterator>
+#include <fmt/printf.h>
 #include <locale_io.h> // KiCad header
 #include <wx/log.h>
 
@@ -160,13 +161,12 @@ bool IbisComponentPin::Check()
 
     if( !m_dummy )
     {
-        std::stringstream message;
-        message << _( "Checking pin " ) << m_pinName;
+        const std::string message = fmt::sprintf( _( "Checking pin %s" ), m_pinName );
 
         if( m_pinName.empty() )
         {
             if( status )
-                Report( message.str(), RPT_SEVERITY_ACTION );
+                Report( message, RPT_SEVERITY_ACTION );
 
             Report( _( "Pin name cannot be empty." ), RPT_SEVERITY_ERROR );
             status = false;
@@ -175,7 +175,7 @@ bool IbisComponentPin::Check()
         if( m_signalName.empty() )
         {
             if( status )
-                Report( message.str(), RPT_SEVERITY_ACTION );
+                Report( message, RPT_SEVERITY_ACTION );
 
             Report( _( "Signal name cannot be empty." ), RPT_SEVERITY_ERROR );
             status = false;
@@ -184,7 +184,7 @@ bool IbisComponentPin::Check()
         if( m_modelName.empty() )
         {
             if( status )
-                Report( message.str(), RPT_SEVERITY_ACTION );
+                Report( message, RPT_SEVERITY_ACTION );
 
             Report( _( "Model name cannot be empty." ), RPT_SEVERITY_ERROR );
             status = false;
@@ -193,7 +193,7 @@ bool IbisComponentPin::Check()
         if( std::isnan( m_Rpin ) && !isNumberNA( m_Rpin ) )
         {
             if( status )
-                Report( message.str(), RPT_SEVERITY_ACTION );
+                Report( message, RPT_SEVERITY_ACTION );
 
            Report( _( "Rpin is not valid." ), RPT_SEVERITY_ERROR );
            status = false;
@@ -202,7 +202,7 @@ bool IbisComponentPin::Check()
         if( std::isnan( m_Lpin )&& !isNumberNA( m_Lpin )  )
         {
             if( status )
-                Report( message.str(), RPT_SEVERITY_ACTION );
+                Report( message, RPT_SEVERITY_ACTION );
 
             Report( _( "Lpin is not valid." ), RPT_SEVERITY_ERROR );
             status = false;
@@ -211,7 +211,7 @@ bool IbisComponentPin::Check()
         if( std::isnan( m_Cpin )&& !isNumberNA( m_Cpin ) )
         {
             if( status )
-                Report( message.str(), RPT_SEVERITY_ACTION );
+                Report( message, RPT_SEVERITY_ACTION );
 
             Report( _( "Cpin is not valid." ), RPT_SEVERITY_ERROR );
             status = false;
@@ -226,13 +226,12 @@ bool IbisComponent::Check()
 {
     bool status = true;
 
-    std::stringstream message;
-    message << _( "Checking component " ) << m_name;
+    const std::string message = fmt::sprintf( _( "Checking component %s" ), m_name );
 
     if( m_name.empty() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Component: name cannot be empty." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -241,7 +240,7 @@ bool IbisComponent::Check()
     if( m_manufacturer.empty() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Component: manufacturer cannot be empty." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -250,7 +249,7 @@ bool IbisComponent::Check()
     if( !m_package.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Component: invalid package." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -259,7 +258,7 @@ bool IbisComponent::Check()
     if( m_pins.size() < 1 )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Component: no pin" ), RPT_SEVERITY_ERROR );
         status = false;
@@ -471,13 +470,12 @@ bool IbisModel::Check()
         status = false;
     }
 
-    std::stringstream message;
-    message << _( "Checking model " ) << m_name;
+    const std::string message = fmt::sprintf( _( "Checking model %s" ), m_name );
 
     if( m_type == IBIS_MODEL_TYPE::UNDEFINED)
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Undefined model type." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -486,7 +484,7 @@ bool IbisModel::Check()
     if( std::isnan( m_vinh ) && !isNumberNA( m_vinh ) )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Invalid Vinh value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -495,7 +493,7 @@ bool IbisModel::Check()
     if( std::isnan( m_vinl ) && !isNumberNA( m_vinl ) )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Invalid Vinl value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -504,7 +502,7 @@ bool IbisModel::Check()
     if( std::isnan( m_rref ) && !isNumberNA( m_rref ) )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Invalid R_ref value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -513,7 +511,7 @@ bool IbisModel::Check()
     if( std::isnan( m_cref ) && !isNumberNA( m_cref ) )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Invalid C_ref value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -522,7 +520,7 @@ bool IbisModel::Check()
     if( std::isnan( m_vref ) && !isNumberNA( m_vref ) )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Invalid V_ref value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -531,7 +529,7 @@ bool IbisModel::Check()
     if( std::isnan( m_vmeas ) && !isNumberNA( m_vmeas ) )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Invalid V_meas value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -540,7 +538,7 @@ bool IbisModel::Check()
     if( !m_C_comp.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid C_comp value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -549,7 +547,7 @@ bool IbisModel::Check()
     if( !m_C_comp_gnd_clamp.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid C_comp_gnd_clamp value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -558,7 +556,7 @@ bool IbisModel::Check()
     if( !m_C_comp_power_clamp.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid C_comp_power_clamp value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -567,7 +565,7 @@ bool IbisModel::Check()
     if( !m_C_comp_pullup.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid C_comp_pullup value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -576,7 +574,7 @@ bool IbisModel::Check()
     if( !m_C_comp_pulldown.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid C_comp_pulldown value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -586,7 +584,7 @@ bool IbisModel::Check()
         && m_C_comp_pullup.isNA() && m_C_comp_pulldown.isNA() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "No C_comp values are available." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -595,7 +593,7 @@ bool IbisModel::Check()
     if( !m_temperatureRange.Check() || m_temperatureRange.isNA() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid Temperature Range value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -604,7 +602,7 @@ bool IbisModel::Check()
     if( !m_voltageRange.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid Voltage Range value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -613,7 +611,7 @@ bool IbisModel::Check()
     if( !m_pullupReference.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid Pullup Reference value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -622,7 +620,7 @@ bool IbisModel::Check()
     if( !m_pulldownReference.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid Pulldown Reference value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -631,7 +629,7 @@ bool IbisModel::Check()
     if( !m_GNDClampReference.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid GND Clamp Reference value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -640,7 +638,7 @@ bool IbisModel::Check()
     if( !m_POWERClampReference.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid POWER Clamp Reference value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -650,7 +648,7 @@ bool IbisModel::Check()
                                  || m_GNDClampReference.isNA() || m_POWERClampReference.isNA() ) )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Voltage Range or Reference is missing." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -792,13 +790,12 @@ bool IbisSubmodel::Check()
         status = false;
     }
 
-    std::stringstream message;
-    message << _( "Checking submodel " ) << m_name;
+    const std::string message = fmt::sprintf( _( "Checking submodel %s" ), m_name );
 
     if( m_type == IBIS_SUBMODEL_TYPE::UNDEFINED )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "The submodel has no type." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -807,7 +804,7 @@ bool IbisSubmodel::Check()
     if( !m_VtriggerR.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid V_trigger_r value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -815,7 +812,7 @@ bool IbisSubmodel::Check()
     if( !m_VtriggerF.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid V_trigger_f value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -823,7 +820,7 @@ bool IbisSubmodel::Check()
     if( !m_offDelay.Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing or invalid Off_delay value." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -865,15 +862,16 @@ bool IbisSubmodel::Check()
     }
     if( m_type != IBIS_SUBMODEL_TYPE::DYNAMIC_CLAMP )
     {
-        std::stringstream err_msg;
+        std::string typeName;
+
         switch( m_type )
         {
-        case IBIS_SUBMODEL_TYPE::BUS_HOLD: err_msg << "Bus Hold"; break;
-        case IBIS_SUBMODEL_TYPE::FALL_BACK: err_msg << "Fall Back"; break;
+        case IBIS_SUBMODEL_TYPE::BUS_HOLD: typeName = "Bus Hold"; break;
+        case IBIS_SUBMODEL_TYPE::FALL_BACK: typeName = "Fall Back"; break;
         default: wxLogMessage( "Invalid submodel type: %i", (int) m_type ); return false;
         }
-        err_msg << _( " submodels are not yet supported." );
-        Report( err_msg.str(), RPT_SEVERITY_ERROR );
+
+        Report( fmt::sprintf( _( "%s submodels are not yet supported." ), typeName ), RPT_SEVERITY_ERROR );
         status = false;
     }
     else if( !m_VtriggerR.isNA() || !m_VtriggerF.isNA() )
@@ -889,13 +887,12 @@ bool IbisHeader::Check()
 {
     bool status = true;
 
-    std::stringstream message;
-    message << _( "Checking Header..." );
+    const std::string message = _( "Checking Header..." );
 
     if( m_ibisVersion == -1 )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing [IBIS Ver]" ), RPT_SEVERITY_ERROR );
         status = false;
@@ -904,7 +901,7 @@ bool IbisHeader::Check()
     if( m_ibisVersion > IBIS_MAX_VERSION )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "The parser does not handle this IBIS version" ), RPT_SEVERITY_ERROR );
         status = false;
@@ -913,7 +910,7 @@ bool IbisHeader::Check()
     if( m_fileRevision == -1 )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing [File Rev]" ), RPT_SEVERITY_ERROR );
         status = false;
@@ -922,7 +919,7 @@ bool IbisHeader::Check()
     if( m_fileName.empty() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Missing [File Name]" ), RPT_SEVERITY_ERROR );
         status = false;
@@ -934,7 +931,7 @@ bool IbisHeader::Check()
            || !strcmp( ext.c_str(), ".ebd" ) || !strcmp( ext.c_str(), ".ims" ) ) )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( "Invalid file extension in [File Name]", RPT_SEVERITY_ERROR );
         status = false;
@@ -953,13 +950,12 @@ bool IbisPackageModel::Check()
         status = false;
     }
 
-    std::stringstream message;
-    message << _( "Checking package model " ) << m_name;
+    const std::string message = fmt::sprintf( _( "Checking package model %s" ), m_name );
 
     if( m_manufacturer.empty() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Manufacturer cannot be empty." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -968,7 +964,7 @@ bool IbisPackageModel::Check()
     if( m_OEM.empty() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "OEM cannot be empty." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -977,7 +973,7 @@ bool IbisPackageModel::Check()
     if( m_numberOfPins < 0 )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Negative number of pins." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -986,7 +982,7 @@ bool IbisPackageModel::Check()
     if( (int)m_pins.size() != m_numberOfPins )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( "Number of pins does not match [Pin Numbers] size.", RPT_SEVERITY_ERROR );
         status = false;
@@ -997,7 +993,7 @@ bool IbisPackageModel::Check()
     if( !( m_resistanceMatrix )->Check() )
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Resistance matrix is incorrect." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -1008,7 +1004,7 @@ bool IbisPackageModel::Check()
         if( m_capacitanceMatrix->m_type == IBIS_MATRIX_TYPE::UNDEFINED )
         {
             if( status )
-                Report( message.str(), RPT_SEVERITY_ACTION );
+                Report( message, RPT_SEVERITY_ACTION );
 
             Report( _( "Capacitance matrix is undefined." ), RPT_SEVERITY_ERROR );
             status = false;
@@ -1017,7 +1013,7 @@ bool IbisPackageModel::Check()
         if( !m_capacitanceMatrix->Check() )
         {
             if( status )
-                Report( message.str(), RPT_SEVERITY_ACTION );
+                Report( message, RPT_SEVERITY_ACTION );
 
             Report( _( "Capacitance matrix is incorrect." ), RPT_SEVERITY_ERROR );
             status = false;
@@ -1026,7 +1022,7 @@ bool IbisPackageModel::Check()
     else
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Capacitance matrix is nullptr." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -1037,7 +1033,7 @@ bool IbisPackageModel::Check()
         if( m_inductanceMatrix->m_type == IBIS_MATRIX_TYPE::UNDEFINED )
         {
             if( status )
-                Report( message.str(), RPT_SEVERITY_ACTION );
+                Report( message, RPT_SEVERITY_ACTION );
 
             Report( _( "Inductance matrix is undefined." ), RPT_SEVERITY_ERROR );
             status = false;
@@ -1046,7 +1042,7 @@ bool IbisPackageModel::Check()
         if( !m_inductanceMatrix->Check() )
         {
             if( status )
-                Report( message.str(), RPT_SEVERITY_ACTION );
+                Report( message, RPT_SEVERITY_ACTION );
 
             Report( _( "Inductance matrix is incorrect." ), RPT_SEVERITY_ERROR );
             status = false;
@@ -1055,7 +1051,7 @@ bool IbisPackageModel::Check()
     else
     {
         if( status )
-            Report( message.str(), RPT_SEVERITY_ACTION );
+            Report( message, RPT_SEVERITY_ACTION );
 
         Report( _( "Inductance matrix is nullptr." ), RPT_SEVERITY_ERROR );
         status = false;
@@ -1066,15 +1062,12 @@ bool IbisPackageModel::Check()
 
 bool IbisParser::ParseFile( const std::string& aFileName )
 {
-    std::stringstream err_msg;
-
     std::ifstream ibisFile;
     ibisFile.open( aFileName );
 
     if( !ibisFile.is_open() )
     {
-        err_msg << _( "Cannot open file " ) << aFileName;
-        Report( err_msg.str(), RPT_SEVERITY_ERROR );
+        Report( fmt::sprintf( _( "Cannot open file %s" ), aFileName ), RPT_SEVERITY_ERROR );
         return false;
     }
 
@@ -1106,9 +1099,7 @@ bool IbisParser::ParseFile( const std::string& aFileName )
 
         if( status && !onNewLine() )
         {
-            err_msg.clear();
-            err_msg << _( "Error on line " ) << std::to_string( m_lineCounter );
-            Report( err_msg.str(), RPT_SEVERITY_ERROR );
+            Report( fmt::sprintf( _( "Error on line %s" ), std::to_string( m_lineCounter ) ), RPT_SEVERITY_ERROR );
             status = false;
         }
 
@@ -1124,9 +1115,7 @@ bool IbisParser::ParseFile( const std::string& aFileName )
             {
                 if( m_ibisFile.m_submodels.count( submodel.m_name ) == 0 )
                 {
-                    err_msg.clear();
-                    err_msg << submodel.m_name << _( " submodel not found." );
-                    Report( err_msg.str(), RPT_SEVERITY_ERROR );
+                    Report( fmt::sprintf( _( "%s submodel not found." ), submodel.m_name ), RPT_SEVERITY_ERROR );
                     status = false;
                     goto done;
                 }
@@ -1213,9 +1202,7 @@ bool IbisParser::readDvdt( dvdt& aDest )
     {
         if( !parseDvdt( aDest, str ) )
         {
-            std::stringstream message;
-            message << str << _( " is not a valid dV/dt value." );
-            Report( message.str(), RPT_SEVERITY_WARNING );
+            Report( fmt::sprintf( _( "%s is not a valid dV/dt value." ), str ), RPT_SEVERITY_WARNING );
             status = false;
         }
     }
@@ -1611,9 +1598,7 @@ bool IbisParser::changeContext( std::string& aKeyword )
 
             if( !success )
             {
-                std::stringstream message;
-                message << _( "Submodel name is not unique: " ) << model.m_name;
-                Report( message.str(), RPT_SEVERITY_ERROR );
+                Report( fmt::sprintf( _( "Submodel name is not unique: %s" ), model.m_name ), RPT_SEVERITY_ERROR );
                 status = false;
             }
 
@@ -1663,9 +1648,8 @@ bool IbisParser::changeContext( std::string& aKeyword )
             default:                                          context_string += "???";                      break;
             }
 
-            std::stringstream message;
-            message << _( "Unknown keyword in " ) << context_string << _( " context: " ) << aKeyword;
-            Report( message.str(), RPT_SEVERITY_ERROR );
+            Report( fmt::sprintf( _( "Unknown keyword in %s context: %s" ), context_string, aKeyword ),
+                    RPT_SEVERITY_ERROR );
         }
     }
     else
@@ -1873,9 +1857,7 @@ bool IbisParser::readAddSubmodel()
         }
         else
         {
-            std::stringstream message;
-            message << str << _( " is not a recognised submodel mode." );
-            Report( message.str(), RPT_SEVERITY_WARNING );
+            Report( fmt::sprintf( _( "%s is not a recognised submodel mode." ), str ), RPT_SEVERITY_WARNING );
             return false;
         }
 
@@ -1999,9 +1981,8 @@ bool IbisParser::readSubmodelSpec()
             status = readTypMinMaxValue( m_currentSubmodel->m_VtriggerF );
         else
         {
-            std::stringstream message;
-            message << subparam << _( " is not a recognised Submodel Spec subparameter." );
-            Report( message.str(), RPT_SEVERITY_ERROR );
+            Report( fmt::sprintf( _( "%s is not a recognised Submodel Spec subparameter." ), subparam ),
+                    RPT_SEVERITY_ERROR );
             status = false;
         }
     }
@@ -2103,9 +2084,7 @@ bool IbisParser::readMatrixType( std::shared_ptr<IBIS_MATRIX>& aDest )
     }
     else
     {
-        std::stringstream message;
-        message << str << _( " is not a recognised matrix type." );
-        Report( str, RPT_SEVERITY_WARNING );
+        Report( fmt::sprintf( _( "%s is not a recognised matrix type." ), str ), RPT_SEVERITY_WARNING );
         return false;
     }
 
@@ -2466,9 +2445,7 @@ bool IbisParser::readModel()
                         m_currentModel->m_type = IBIS_MODEL_TYPE::SERIES_SWITCH;
                     else
                     {
-                        std::stringstream message;
-                        message << _( "Unknown Model_type " ) << subparam;
-                        Report( message.str(), RPT_SEVERITY_ERROR );
+                        Report( fmt::sprintf( _( "Unknown Model_type %s" ), subparam ), RPT_SEVERITY_ERROR );
                         status = false;
                     }
                 }
@@ -2488,9 +2465,7 @@ bool IbisParser::readModel()
                         m_currentModel->m_enable = IBIS_MODEL_ENABLE::ACTIVE_LOW;
                     else
                     {
-                        std::stringstream message;
-                        message << _( "Unknown Enable: " ) << subparam;
-                        Report( message.str(), RPT_SEVERITY_ERROR );
+                        Report( fmt::sprintf( _( "Unknown Enable: %s" ), subparam ), RPT_SEVERITY_ERROR );
                         status = false;
                     }
                 }
@@ -2510,9 +2485,7 @@ bool IbisParser::readModel()
                         m_currentModel->m_polarity = IBIS_MODEL_POLARITY::NON_INVERTING;
                     else
                     {
-                        std::stringstream message;
-                        message << _( "Unknown polarity " ) << subparam;
-                        Report( message.str(), RPT_SEVERITY_ERROR );
+                        Report( fmt::sprintf( _( "Unknown polarity %s" ), subparam ), RPT_SEVERITY_ERROR );
                         status = false;
                     }
                 }
@@ -2585,9 +2558,8 @@ bool IbisParser::readSubmodel()
                     m_currentSubmodel->m_type = IBIS_SUBMODEL_TYPE::FALL_BACK;
                 else
                 {
-                    std::stringstream message;
-                    message << subparam << _( " is not a recognised submodel type." );
-                    Report( message.str(), RPT_SEVERITY_ERROR );
+                    Report( fmt::sprintf( _( "%s is not a recognised submodel type." ), subparam ),
+                            RPT_SEVERITY_ERROR );
                     status = false;
                 }
             }
@@ -2599,9 +2571,8 @@ bool IbisParser::readSubmodel()
         }
         else
         {
-            std::stringstream message;
-            message << subparam << _( " is not a recognised Submodel subparameter." );
-            Report( message.str(), RPT_SEVERITY_ERROR );
+            Report( fmt::sprintf( _( "%s is not a recognised Submodel subparameter." ), subparam ),
+                    RPT_SEVERITY_ERROR );
             status = false;
         }
     }

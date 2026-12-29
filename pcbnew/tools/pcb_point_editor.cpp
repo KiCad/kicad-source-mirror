@@ -6595,9 +6595,9 @@ int PCB_POINT_EDITOR::chamferCorner( const TOOL_EVENT& aEvent )
     setEditedPoint( nullptr );
 
     if( item->Type() == PCB_ZONE_T )
-        commit.Push( _( "Break Zone Corner" ) );
+        commit.Push( _( "Chamfer Zone Corner" ) );
     else
-        commit.Push( _( "Break Polygon Corner" ) );
+        commit.Push( _( "Chamfer Polygon Corner" ) );
 
     if( item->Type() == PCB_ZONE_T )
         static_cast<ZONE*>( item )->HatchBorder();

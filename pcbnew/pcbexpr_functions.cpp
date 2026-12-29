@@ -1585,7 +1585,7 @@ static void inNetChainClassFunc( LIBEVAL::CONTEXT* aCtx, void* self )
     {
         if( aCtx->HasErrorCallback() )
         {
-            aCtx->ReportError( wxString::Format( _( "Missing netclass name argument to %s" ),
+            aCtx->ReportError( wxString::Format( _( "Missing net chain class name argument to %s" ),
                                                  wxT( "inNetChainClass()" ) ) );
         }
 

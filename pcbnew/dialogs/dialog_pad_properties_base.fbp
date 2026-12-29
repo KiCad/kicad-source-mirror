@@ -11240,7 +11240,7 @@
                                   <property name="style"></property>
                                   <property name="subclass"></property>
                                   <property name="toolbar_pane">0</property>
-                                  <property name="tooltip">This is the local net clearance for this pad.&#x0A;If 0, the footprint local value or the Netclass value is used.</property>
+                                  <property name="tooltip">This is the local net clearance for this pad.&#x0A;If blank, the footprint local value or the Netclass value is used.</property>
                                   <property name="window_extra_style"></property>
                                   <property name="window_name"></property>
                                   <property name="window_style"></property>
@@ -11430,7 +11430,7 @@
                                   <property name="style"></property>
                                   <property name="subclass"></property>
                                   <property name="toolbar_pane">0</property>
-                                  <property name="tooltip">This is the local clearance between this pad and the solder mask.&#x0A;If 0, the footprint local value or the global value is used.</property>
+                                  <property name="tooltip">This is the local clearance between this pad and the solder mask.&#x0A;If blank, the footprint local value or the global value is used.</property>
                                   <property name="window_extra_style"></property>
                                   <property name="window_name"></property>
                                   <property name="window_style"></property>

@@ -1198,7 +1198,7 @@ void BACK_ANNOTATE::applyChangelist()
                 if( fpData.m_fieldsMap.find( field.GetUntranslatedName() ) == fpData.m_fieldsMap.end() )
                 {
                     m_changesCount++;
-                    msg.Printf( _( "Delete %s field '%s.'" ),
+                    msg.Printf( _( "Delete %s field '%s'." ),
                                 DescribeRef( ref.GetRef() ),
                                 EscapeHTML( field.GetName() ) );
 

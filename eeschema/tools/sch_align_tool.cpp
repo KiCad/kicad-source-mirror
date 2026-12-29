@@ -379,7 +379,7 @@ int SCH_ALIGN_TOOL::AlignCenterX( const TOOL_EVENT& aEvent )
 
     doAlignCleanup( commit, itemsToAlign );
 
-    commit.Push( _( "Align to Middle" ) );
+    commit.Push( _( "Align to Horizontal Center" ) );
     return 0;
 }
 
@@ -414,7 +414,7 @@ int SCH_ALIGN_TOOL::AlignCenterY( const TOOL_EVENT& aEvent )
 
     doAlignCleanup( commit, itemsToAlign );
 
-    commit.Push( _( "Align to Center" ) );
+    commit.Push( _( "Align to Vertical Center" ) );
     return 0;
 }
 

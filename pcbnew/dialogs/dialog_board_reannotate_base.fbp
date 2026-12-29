@@ -731,7 +731,7 @@
                     <property name="size">-1,-1</property>
                     <property name="subclass">; ; forward_declare</property>
                     <property name="toolbar_pane">0</property>
-                    <property name="tooltip">Horizontally:: bottom right to top left</property>
+                    <property name="tooltip">Horizontally: bottom right to top left</property>
                     <property name="window_extra_style"></property>
                     <property name="window_name"></property>
                     <property name="window_style"></property>

@@ -1206,7 +1206,7 @@
                             <property name="style"></property>
                             <property name="subclass">; ; forward_declare</property>
                             <property name="toolbar_pane">0</property>
-                            <property name="tooltip">A list of comma-selected reference designators to export (wildcards are supported)</property>
+                            <property name="tooltip">A list of comma-separated reference designators to export (wildcards are supported)</property>
                             <property name="validator_data_type"></property>
                             <property name="validator_style">wxFILTER_NONE</property>
                             <property name="validator_type">wxDefaultValidator</property>

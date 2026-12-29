@@ -585,7 +585,7 @@ void PANEL_FP_LIB_TABLE::onMigrateLibraries( wxCommandEvent& event )
 
         if( newLib.DirExists() )
         {
-            msg.Printf( _( "Folder '%s' already exists. Do you want overwrite any existing footprints?" ),
+            msg.Printf( _( "Folder '%s' already exists. Do you want to overwrite any existing footprints?" ),
                         newLib.GetFullPath() );
 
             switch( wxMessageBox( msg, _( "Migrate Library" ), wxYES_NO|wxCANCEL|wxICON_QUESTION, m_parent ) )

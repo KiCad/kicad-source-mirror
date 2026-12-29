@@ -53,7 +53,7 @@ std::vector<SECTION_ROW> sectionRows()
         { SECTION::SOLDERMASK, _( "solder mask" ), wxS( "SOLDER_MASK" ), wxS( "SOLDERMASK" ) },
         { SECTION::SOLDERPASTE, _( "solder paste" ), wxS( "SOLDER_PASTE" ), wxS( "SOLDERPASTE" ) },
         { SECTION::SILKSCREEN, _( "silkscreen" ), wxS( "SILK_SCREEN" ), wxS( "SILKSCREEN" ) },
-        { SECTION::DRILL_ROUT, _( "drill and router" ), wxS( "DRILL, ROUT" ), wxS( "DRILL, ROUT" ) },
+        { SECTION::DRILL_ROUT, _( "drill and rout" ), wxS( "DRILL, ROUT" ), wxS( "DRILL, ROUT" ) },
         { SECTION::DOCUMENTATION, _( "documentation" ), wxS( "DOCUMENT" ), wxS( "DOCUMENT" ) },
         { SECTION::OUTER_COPPER, _( "outer copper" ), wxS( "SIGNAL" ), wxS( "CONDUCTOR, SIGNAL" ) },
         { SECTION::INNER_COPPER, _( "inner copper" ), wxS( "SIGNAL, POWER_GROUND, MIXED" ),

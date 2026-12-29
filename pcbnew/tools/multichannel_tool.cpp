@@ -2530,7 +2530,7 @@ int MULTICHANNEL_TOOL::RepeatLayout( const TOOL_EVENT& aEvent, RULE_AREA& aRefAr
             if( !aExternalCommit )
                 commit.Revert();
 
-            reportError( _( "Target group does not have a group." ) );
+            reportError( _( "The components in the target rule area are not in a group." ) );
 
             return -1;
         }

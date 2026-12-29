@@ -669,7 +669,7 @@ void PANEL_DESIGN_BLOCK_LIB_TABLE::onMigrateLibraries( wxCommandEvent& event )
 
         if( newLib.DirExists() )
         {
-            msg.Printf( _( "Folder '%s' already exists. Do you want overwrite any existing design blocks?" ),
+            msg.Printf( _( "Folder '%s' already exists. Do you want to overwrite any existing design blocks?" ),
                         newLib.GetFullPath() );
 
             switch( wxMessageBox( msg, _( "Migrate Library" ), wxYES_NO | wxCANCEL | wxICON_QUESTION, m_parent ) )

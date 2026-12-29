@@ -136,7 +136,7 @@ DIALOG_PNS_SETTINGS_BASE::DIALOG_PNS_SETTINGS_BASE( wxWindow* parent, wxWindowID
 
 	m_keepDPCouplingWhenDragging = new wxCheckBox( sbSizer4->GetStaticBox(), wxID_ANY, _("Keep coupling between differential pairs"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_keepDPCouplingWhenDragging->SetValue(true);
-	m_keepDPCouplingWhenDragging->SetToolTip( _("When enabled, dragging one track belonging to a differential pair drags the other, maintaining their coupling,") );
+	m_keepDPCouplingWhenDragging->SetToolTip( _("When enabled, dragging one track belonging to a differential pair drags the other, maintaining their coupling.") );
 
 	gSizer4->Add( m_keepDPCouplingWhenDragging, 0, wxRIGHT|wxLEFT, 5 );
 
