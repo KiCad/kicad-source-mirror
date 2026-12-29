@@ -674,6 +674,139 @@ std::set<wxString> hiddenPinNets( const PCAD_SCH::SCHEMATIC& aPcad )
 }
 
 
+SPIN_STYLE spinFromRotation( double aRotDeg, bool aFlipped, bool aVertical )
+{
+    int rot = normalizeDeg( aRotDeg );
+
+    if( rot == 0 && aVertical )
+        rot = 90;
+
+    SPIN_STYLE spin = SPIN_STYLE::RIGHT;
+
+    switch( rot )
+    {
+    case 90:  spin = SPIN_STYLE::UP; break;
+    case 180: spin = SPIN_STYLE::LEFT; break;
+    case 270: spin = SPIN_STYLE::BOTTOM; break;
+    default:  spin = SPIN_STYLE::RIGHT; break;
+    }
+
+    if( aFlipped )
+    {
+        if( spin == SPIN_STYLE::RIGHT )
+            spin = SPIN_STYLE::LEFT;
+        else if( spin == SPIN_STYLE::LEFT )
+            spin = SPIN_STYLE::RIGHT;
+    }
+
+    return spin;
+}
+
+
+SPIN_STYLE portSpin( const PCAD_SCH::PORT& aPort )
+{
+    return spinFromRotation( aPort.rotation, aPort.isFlipped,
+                             aPort.portType.EndsWith( wxT( "_Vert" ) ) );
+}
+
+
+// P-CAD draws a double-sided port 300 mils long and connects its far end too
+// Bridge it to the port's net there, unless the new wire would touch another net
+void wireDoubleSidedPort( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aSheet,
+                          const PCAD_SCH::PORT& aPort, const PCAD_SCH::SCHEMATIC& aPcad,
+                          double aPageH )
+{
+    auto xform =
+            [aPageH]( double x, double y )
+            {
+                return VECTOR2I( schX( x ), schY( y, aPageH ) );
+            };
+
+    const SPIN_STYLE spin = portSpin( aPort );
+    const int        length = toIU( 300.0 );
+    VECTOR2I         dir( 1, 0 );
+
+    if( spin == SPIN_STYLE::LEFT )
+        dir = VECTOR2I( -1, 0 );
+    else if( spin == SPIN_STYLE::UP )
+        dir = VECTOR2I( 0, -1 );
+    else if( spin == SPIN_STYLE::BOTTOM )
+        dir = VECTOR2I( 0, 1 );
+
+    const VECTOR2I pos = xform( aPort.x, aPort.y );
+    const SEG      bridge( pos, pos + dir * length );
+    bool           reached = false;
+
+    for( const PCAD_SCH::WIRE& w : aSheet.wires )
+    {
+        if( w.netName == aPort.netNameRef )
+        {
+            reached |= std::any_of( w.pts.begin(), w.pts.end(),
+                                    [&]( const std::pair<double, double>& aPt )
+                                    {
+                                        return xform( aPt.first, aPt.second ) == bridge.B;
+                                    } );
+            continue;
+        }
+
+        for( size_t i = 0; i + 1 < w.pts.size(); i++ )
+        {
+            const SEG other( xform( w.pts[i].first, w.pts[i].second ),
+                             xform( w.pts[i + 1].first, w.pts[i + 1].second ) );
+
+            if( bridge.Contains( other.A ) || bridge.Contains( other.B )
+                || ( other.Contains( bridge.A ) && other.Contains( bridge.B ) ) )
+            {
+                return;
+            }
+        }
+    }
+
+    for( SCH_ITEM* item : aScreen->Items() )
+    {
+        if( item->Type() == SCH_SYMBOL_T )
+        {
+            auto*          symbol = static_cast<SCH_SYMBOL*>( item );
+            const wxString refDes = symbol->GetField( FIELD_T::REFERENCE )->GetText();
+
+            for( const SCH_PIN* pin : symbol->GetPins( nullptr ) )
+            {
+                if( !bridge.Contains( pin->GetPosition() ) )
+                    continue;
+
+                auto it = aPcad.netsByNode.find( { refDes, pin->GetNumber() } );
+
+                if( it == aPcad.netsByNode.end() || it->second != aPort.netNameRef )
+                    return;
+
+                reached |= pin->GetPosition() == bridge.B;
+            }
+        }
+        else if( auto* label = dynamic_cast<SCH_LABEL_BASE*>( item ) )
+        {
+            if( pinNetName( label->GetText() ) != pinNetName( aPort.netNameRef )
+                && bridge.Contains( label->GetPosition() ) )
+            {
+                return;
+            }
+        }
+    }
+
+    if( !reached )
+        return;
+
+    for( const PCAD_SCH::JUNCTION& j : aSheet.junctions )
+    {
+        if( j.netName != aPort.netNameRef && bridge.Contains( xform( j.x, j.y ) ) )
+            return;
+    }
+
+    auto* line = new SCH_LINE( bridge.A, LAYER_WIRE );
+    line->SetEndPoint( bridge.B );
+    aScreen->Append( line );
+}
+
+
 bool hasValueAttr( const std::vector<PCAD_SCH::ATTR>& aAttrs )
 {
     return std::any_of( aAttrs.begin(), aAttrs.end(),
@@ -1041,35 +1174,6 @@ LIB_SYMBOL_STORE buildLibSymbols( const PCAD_SCH::SCHEMATIC& aPcad, const wxStri
 }
 
 
-SPIN_STYLE spinFromRotation( double aRotDeg, bool aFlipped, bool aVertical )
-{
-    int rot = normalizeDeg( aRotDeg );
-
-    if( rot == 0 && aVertical )
-        rot = 90;
-
-    SPIN_STYLE spin = SPIN_STYLE::RIGHT;
-
-    switch( rot )
-    {
-    case 90:  spin = SPIN_STYLE::UP; break;
-    case 180: spin = SPIN_STYLE::LEFT; break;
-    case 270: spin = SPIN_STYLE::BOTTOM; break;
-    default:  spin = SPIN_STYLE::RIGHT; break;
-    }
-
-    if( aFlipped )
-    {
-        if( spin == SPIN_STYLE::RIGHT )
-            spin = SPIN_STYLE::LEFT;
-        else if( spin == SPIN_STYLE::LEFT )
-            spin = SPIN_STYLE::RIGHT;
-    }
-
-    return spin;
-}
-
-
 LABEL_FLAG_SHAPE mapPortShape( const wxString& aPortType )
 {
     if( aPortType.Contains( wxT( "Dbl" ) ) )
@@ -1422,8 +1526,7 @@ void SCH_IO_PCAD::populateScreen( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aS
                                                                       ? pinNetName( p.netNameRef )
                                                                       : p.netNameRef );
         label->SetShape( mapPortShape( p.portType ) );
-        label->SetSpinStyle( spinFromRotation( p.rotation, p.isFlipped,
-                                               p.portType.EndsWith( wxT( "_Vert" ) ) ) );
+        label->SetSpinStyle( portSpin( p ) );
         label->SetTextSize( VECTOR2I( toIU( 50.0 ), toIU( 50.0 ) ) );
         aScreen->Append( label );
     }
@@ -1860,6 +1963,19 @@ SCH_SHEET* SCH_IO_PCAD::LoadSchematicFile( const wxString& aFileName, ::SCHEMATI
 
     // after every sheet is filled, since a part's units can be on several
     settleHiddenPins( libSymbols, pcad, pageH );
+
+    // last, so that the new wires are clear of every pin
+    for( size_t i = 0; i < screens.size() && i < pcad.sheets.size(); i++ )
+    {
+        for( const PCAD_SCH::PORT& p : pcad.sheets[i].ports )
+        {
+            // a short port pin changes the length, which only the default is known for
+            if( p.netNameRef.IsEmpty() || !p.portType.Contains( wxT( "Dbl" ) ) || p.hasShortPin )
+                continue;
+
+            wireDoubleSidedPort( screens[i], pcad.sheets[i], p, pcad, pageH );
+        }
+    }
 
     // --- Hierarchy bookkeeping for headless and CLI consumers -------------------
 

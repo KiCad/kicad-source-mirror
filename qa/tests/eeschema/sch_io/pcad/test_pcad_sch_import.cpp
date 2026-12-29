@@ -321,6 +321,32 @@ BOOST_AUTO_TEST_CASE( Issue26385Import )
     BOOST_REQUIRE( res );
     BOOST_CHECK_EQUAL( res->GetField( FIELD_T::VALUE )->GetTextSize().y,
                        res->GetField( FIELD_T::REFERENCE )->GetTextSize().y );
+
+    // the double-sided SIGNAL port is wired on to the segment starting 300 mils further right
+    VECTOR2I port;
+
+    forEachItemOfType( SCH_GLOBAL_LABEL_T,
+            [&]( SCH_ITEM* item, const SCH_SHEET_PATH& )
+            {
+                if( static_cast<SCH_LABEL_BASE*>( item )->GetText() == wxT( "SIGNAL" ) )
+                    port = item->GetPosition();
+            } );
+
+    bool bridged = false;
+
+    forEachItemOfType( SCH_LINE_T,
+            [&]( SCH_ITEM* item, const SCH_SHEET_PATH& )
+            {
+                SCH_LINE* line = static_cast<SCH_LINE*>( item );
+
+                if( line->GetLayer() == LAYER_WIRE && line->GetStartPoint() == port
+                    && line->GetEndPoint() == port + VECTOR2I( schIUScale.MilsToIU( 300 ), 0 ) )
+                {
+                    bridged = true;
+                }
+            } );
+
+    BOOST_CHECK( bridged );
 }
 
 BOOST_AUTO_TEST_SUITE_END()

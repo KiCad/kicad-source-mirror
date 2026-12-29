@@ -971,6 +971,7 @@ void PCAD_SCH_PARSER::parseSheet( XNODE* aNode, SHEET& aSheet )
             port.portType = childStr( child, wxT( "portType" ) );
             port.rotation = childAngle( child, wxT( "rotation" ) );
             port.isFlipped = childFlag( child, wxT( "isFlipped" ) );
+            port.hasShortPin = childStr( child, wxT( "portPinLength" ) ) == wxT( "PortPinShort" );
 
             aSheet.ports.push_back( std::move( port ) );
         }

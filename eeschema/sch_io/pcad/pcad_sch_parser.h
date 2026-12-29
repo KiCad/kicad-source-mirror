@@ -222,6 +222,7 @@ struct PORT
     wxString portType;            // e.g. NoOutline_Sgl_Vert, BothAngle_Dbl_Horz
     double   rotation = 0;
     bool     isFlipped = false;
+    bool     hasShortPin = false;
 };
 
 struct JUNCTION
