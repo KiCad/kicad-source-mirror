@@ -382,7 +382,16 @@ BOOST_AUTO_TEST_CASE( V164PadstackMaskAndPaste )
                     if( layers.Contains( F_Paste ) || layers.Contains( B_Paste ) )
                         pasted++;
 
-                    if( !layers.Contains( F_Mask ) && !layers.Contains( B_Mask ) )
+                    // An opening that a margin cannot describe is an aperture pad of its own
+                    const auto opensMask =
+                            [&]( const PAD* aOther )
+                            {
+                                return aOther->GetPosition() == pad->GetPosition()
+                                       && ( ( layers.Contains( F_Cu ) && aOther->IsOnLayer( F_Mask ) )
+                                            || ( layers.Contains( B_Cu ) && aOther->IsOnLayer( B_Mask ) ) );
+                            };
+
+                    if( pad->IsOnCopperLayer() && std::ranges::none_of( fp->Pads(), opensMask ) )
                         unmasked++;
                 }
             }
