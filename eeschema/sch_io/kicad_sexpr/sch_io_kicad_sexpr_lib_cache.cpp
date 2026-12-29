@@ -90,9 +90,8 @@ void SCH_IO_KICAD_SEXPR_LIB_CACHE::Load()
     if( !isLibraryPathValid() )
         THROW_IO_ERRORF( _( "Library '%s' not found." ), m_libFileName.GetFullPath() );
 
-    wxCHECK_RET( m_libFileName.IsAbsolute(),
-                 wxString::Format( wxT( "Cannot use relative file paths in sexpr plugin to open library '%s'." ),
-                                   m_libFileName.GetFullPath() ) );
+    if( !m_libFileName.IsAbsolute() )
+        THROW_IO_ERRORF( _( "Cannot open library '%s' from a relative path." ), m_libFileName.GetFullPath() );
 
     // Snapshot the file time before parsing, so a library that throws partway through still
     // reloads once its file changes

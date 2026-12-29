@@ -57,10 +57,10 @@ class TestDropApproximations(unittest.TestCase):
         self.env["KICAD_CONFIG_HOME"] = str(self.root / "config")
         self.env["LC_ALL"] = "C"
 
-    def cli(self, *args):
+    def cli(self, *args, cwd=None):
         return subprocess.run(
             [os.environ.get("KICAD_CLI", "kicad-cli"), *map(str, args)],
-            env=self.env, capture_output=True, text=True, timeout=60,
+            env=self.env, capture_output=True, text=True, timeout=60, cwd=cwd,
         )
 
     def require_success(self, result):
@@ -791,6 +791,33 @@ class TestDropApproximations(unittest.TestCase):
                     self.assertFalse((output / "LocalSymbols/~Hatch.kicad_sym.lck").exists())
                     self.assertEqual(self.source_snapshot(), original)
 
+
+    def test_relative_symbol_library_exports_like_absolute(self):
+        library = self.source / "Local.kicad_sym"
+        library.write_text(HATCH_SYMBOL)
+        relative = self.root / "relative.kicad_sym"
+        absolute = self.root / "absolute.kicad_sym"
+        for path, output in ((library.name, relative), (library, absolute)):
+            self.require_success(self.cli("sym", "downgrade", path, "--target", "10.0",
+                                          "--output", output, cwd=self.source))
+        self.assertIn('(symbol "Hatch"', relative.read_text())
+        self.assertEqual(relative.read_text(), absolute.read_text())
+
+    def test_relative_symbol_libraries_cannot_bypass_blockers(self):
+        libraries = self.source / "LocalSymbols"
+        libraries.mkdir()
+        (libraries / "Hatch.kicad_sym").write_text(
+            HATCH_SYMBOL.replace('(symbol "Hatch"', '(symbol "Hatch" (power local)', 1))
+        for command, *arguments in (("sym", "LocalSymbols/Hatch.kicad_sym"),
+                                    ("sch", "body_styles.kicad_sch", "--libraries", "LocalSymbols"),
+                                    ("sch", "body_styles.kicad_sch", "--libraries", "LocalSymbols/")):
+            with self.subTest(command=command, arguments=arguments):
+                output = self.root / f"blocked-{command}"
+                result = self.cli(command, "downgrade", *arguments, "--target", "9.0", "--force",
+                                  "--output", output, cwd=self.source)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Local power symbols", result.stdout + result.stderr)
+                self.assertFalse(output.exists())
 
     def test_schematic_library_blockers_leave_no_output_or_source_changes(self):
         libraries = self.source / "UnsupportedSymbols"

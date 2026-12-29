@@ -1319,7 +1319,7 @@ int EESCHEMA_JOBS_HANDLER::JobSymDowngrade( JOB* aJob )
 
     try
     {
-        pi.EnumerateSymbolLib( symbols, job->m_libraryPath );
+        pi.EnumerateSymbolLib( symbols, wxFileName( job->m_libraryPath ).GetAbsolutePath() );
     }
     catch( const IO_ERROR& ioe )
     {
@@ -1756,6 +1756,13 @@ int EESCHEMA_JOBS_HANDLER::JobDowngrade( JOB* aJob )
         m_reporter->Report( wxString::Format( _( "The library folder '%s' does not exist.\n" ), job->m_libraryDir ),
                             RPT_SEVERITY_ERROR );
         return CLI::EXIT_CODES::ERR_ARGS;
+    }
+
+    if( !job->m_libraryDir.IsEmpty() )
+    {
+        wxFileName libraryDir = wxFileName::DirName( job->m_libraryDir );
+        libraryDir.MakeAbsolute();
+        job->m_libraryDir = libraryDir.GetPath();
     }
 
     DOWNGRADE_OUTPUT_DIRECTORIES outputDirectories;

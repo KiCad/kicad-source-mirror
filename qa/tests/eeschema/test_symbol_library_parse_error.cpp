@@ -393,4 +393,20 @@ BOOST_AUTO_TEST_CASE( RestoredLibraryReloadsAfterParseError )
 }
 
 
+BOOST_AUTO_TEST_CASE( RelativePathThrows )
+{
+    wxString libPath = GetTempLibraryPath();
+    CreateValidLibrary( libPath, 1 );
+
+    wxFileName relative( libPath );
+    BOOST_REQUIRE( relative.MakeRelativeTo( wxGetCwd() ) );
+    BOOST_REQUIRE( relative.FileExists() );
+
+    SCH_IO_KICAD_SEXPR plugin;
+    wxArrayString      names;
+
+    BOOST_CHECK_THROW( plugin.EnumerateSymbolLib( names, relative.GetFullPath() ), IO_ERROR );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
