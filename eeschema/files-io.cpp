@@ -64,7 +64,6 @@
 #include <sch_sheet_path.h>
 #include <schematic.h>
 #include <settings/settings_manager.h>
-#include <sim/simulator_frame.h>
 #include <tool/actions.h>
 #include <tool/tool_manager.h>
 #include <tools/sch_editor_control.h>
@@ -138,7 +137,13 @@ bool SCH_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
         }
     }
 
-    if( !AskToSaveChanges() )
+    // Simulator must be closed before loading another schematic, otherwise it may crash.
+    // If there are any changes in the simulator the user will be prompted to save them.
+    if( !Kiway().PlayerClose( FRAME_SIMULATOR, false ) )
+        return false;
+
+    // The caller already handled confirmation of a revert, so skip the save prompt.
+    if( !( aCtl & KICTL_REVERT ) && !AskToSaveChanges() )
         return false;
 
 #ifdef PROFILE
@@ -1716,13 +1721,6 @@ bool SCH_EDIT_FRAME::AskToSaveChanges()
     // Save any currently open and modified project files.
     for( SCH_SCREEN* screen = screenList.GetFirst(); screen; screen = screenList.GetNext() )
     {
-        SIMULATOR_FRAME* simFrame = (SIMULATOR_FRAME*) Kiway().Player( FRAME_SIMULATOR, false );
-
-        // Simulator must be closed before loading another schematic, otherwise it may crash.
-        // If there are any changes in the simulator the user will be prompted to save them.
-        if( simFrame && !simFrame->Close() )
-            return false;
-
         if( screen->IsContentModified() )
         {
             if( !HandleUnsavedChanges( this, _( "The current schematic has been modified.  "
