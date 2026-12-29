@@ -632,12 +632,51 @@ EDA_3D_VIEWER_SETTINGS::EDA_3D_VIEWER_SETTINGS() :
 }
 
 
+static bool isLegacyColorsName( const wxString& aName )
+{
+    return aName.IsSameAs( LEGACY_COLORS_PRESET, false ) || aName.IsSameAs( _( "legacy colors" ), false );
+}
+
+
+bool LAYER_PRESET_3D::IsLegacyColors() const
+{
+    return isLegacyColorsName( name );
+}
+
+
+wxString EDA_3D_VIEWER_SETTINGS::GetPresetLabel( const LAYER_PRESET_3D& aPreset ) const
+{
+    if( aPreset.name != LEGACY_COLORS_PRESET )
+        return aPreset.name;
+
+    const wxString label = _( "legacy colors" );
+
+    // Labels are used to look presets up, so they have to be unique
+    for( const LAYER_PRESET_3D& preset : m_LayerPresets )
+    {
+        if( preset.name != LEGACY_COLORS_PRESET && preset.name.IsSameAs( label, false ) )
+            return aPreset.name;
+    }
+
+    return label;
+}
+
+
 LAYER_PRESET_3D* EDA_3D_VIEWER_SETTINGS::FindPreset( const wxString& aName )
 {
     for( LAYER_PRESET_3D& preset : m_LayerPresets )
     {
         if( preset.name == aName )
             return &preset;
+    }
+
+    if( isLegacyColorsName( aName ) )
+    {
+        for( LAYER_PRESET_3D& preset : m_LayerPresets )
+        {
+            if( preset.IsLegacyColors() )
+                return &preset;
+        }
     }
 
     return nullptr;

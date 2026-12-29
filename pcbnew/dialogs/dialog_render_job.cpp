@@ -60,7 +60,7 @@ DIALOG_RENDER_JOB::DIALOG_RENDER_JOB( wxWindow* aParent, JOB_PCB_RENDER* aJob  )
     if( EDA_3D_VIEWER_SETTINGS* cfg = GetAppSettings<EDA_3D_VIEWER_SETTINGS>( "3d_viewer" ) )
     {
         for( const LAYER_PRESET_3D& preset : cfg->m_LayerPresets )
-            m_presetCtrl->Append( preset.name );
+            m_presetCtrl->Append( cfg->GetPresetLabel( preset ) );
     }
 
     SetupStandardButtons();
@@ -132,6 +132,8 @@ void DIALOG_RENDER_JOB::setSelectedBgStyle( JOB_PCB_RENDER::BG_STYLE aBgStyle )
 
 bool DIALOG_RENDER_JOB::TransferDataFromWindow()
 {
+    EDA_3D_VIEWER_SETTINGS* cfg = GetAppSettings<EDA_3D_VIEWER_SETTINGS>( "3d_viewer" );
+
     m_job->SetConfiguredOutputPath( m_textCtrlOutputFile->GetValue() );
 
     m_job->m_format = getSelectedFormat();
@@ -143,8 +145,8 @@ bool DIALOG_RENDER_JOB::TransferDataFromWindow()
         m_job->m_appearancePreset = wxString( FOLLOW_PCB ).ToStdString();
     else if( m_presetCtrl->GetSelection() == 2 )
         m_job->m_appearancePreset = wxString( FOLLOW_PLOT_SETTINGS ).ToStdString();
-    else
-        m_job->m_appearancePreset = m_presetCtrl->GetStringSelection();
+    else if( const LAYER_PRESET_3D* preset = cfg ? cfg->FindPreset( m_presetCtrl->GetStringSelection() ) : nullptr )
+        m_job->m_appearancePreset = preset->name.utf8_string();
 
     m_job->m_useBoardStackupColors = m_cbUseBoardStackupColors->GetValue();
 
@@ -187,6 +189,9 @@ bool DIALOG_RENDER_JOB::TransferDataFromWindow()
 
 bool DIALOG_RENDER_JOB::TransferDataToWindow()
 {
+    EDA_3D_VIEWER_SETTINGS* cfg = GetAppSettings<EDA_3D_VIEWER_SETTINGS>( "3d_viewer" );
+    const wxString          storedPreset = wxString::FromUTF8( m_job->m_appearancePreset );
+
     m_textCtrlOutputFile->SetValue( m_job->GetConfiguredOutputPath() );
 
     setSelectedFormat( m_job->m_format );
@@ -195,7 +200,9 @@ bool DIALOG_RENDER_JOB::TransferDataToWindow()
         m_presetCtrl->SetSelection( 1 );
     else if( m_job->m_appearancePreset == wxString( FOLLOW_PLOT_SETTINGS ).ToStdString() )
         m_presetCtrl->SetSelection( 2 );
-    else if( !m_presetCtrl->SetStringSelection( m_job->m_appearancePreset ) )
+    else if( const LAYER_PRESET_3D* preset = cfg ? cfg->FindPreset( storedPreset ) : nullptr )
+        m_presetCtrl->SetStringSelection( cfg->GetPresetLabel( *preset ) );
+    else
         m_presetCtrl->SetSelection( 0 );
 
     m_cbUseBoardStackupColors->SetValue( m_job->m_useBoardStackupColors );

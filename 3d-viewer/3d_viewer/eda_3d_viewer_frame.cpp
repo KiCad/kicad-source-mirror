@@ -370,6 +370,8 @@ bool EDA_3D_VIEWER_FRAME::TryBefore( wxEvent& aEvent )
                             str = _( "Follow PCB Editor" );
                         else if( str == FOLLOW_PLOT_SETTINGS )
                             str = _( "Follow PCB Plot Settings" );
+                        else if( const LAYER_PRESET_3D* preset = m_boardAdapter.m_Cfg->FindPreset( str ) )
+                            str = m_boardAdapter.m_Cfg->GetPresetLabel( *preset );
                     }
 
                     EDA_VIEW_SWITCHER switcher( this, mru, PRESET_SWITCH_KEY );
@@ -592,13 +594,11 @@ void EDA_3D_VIEWER_FRAME::LoadSettings( APP_SETTINGS_BASE *aCfg )
 
         if( cfg->m_CurrentPreset == LEGACY_PRESET_FLAG )
         {
-            wxString legacyColorsPresetName = _( "legacy colors" );
-
             cfg->m_UseStackupColors = false;
 
-            if( !cfg->FindPreset( legacyColorsPresetName ) )
+            if( !cfg->FindPreset( LEGACY_COLORS_PRESET ) )
             {
-                cfg->m_LayerPresets.emplace_back( legacyColorsPresetName,
+                cfg->m_LayerPresets.emplace_back( LEGACY_COLORS_PRESET,
                                                   GetAdapter().GetDefaultVisibleLayers(),
                                                   GetAdapter().GetDefaultColors() );
             }

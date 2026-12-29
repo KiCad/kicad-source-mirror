@@ -1434,7 +1434,7 @@ int PCBNEW_JOBS_HANDLER::JobExportRender( JOB* aJob )
             boardAdapter.SetVisibleLayers( preset->layers );
             boardAdapter.SetLayerColors( preset->colors );
 
-            if( preset->name.Lower() == _( "legacy colors" ) )
+            if( preset->IsLegacyColors() )
                 cfg.m_UseStackupColors = false;
         }
     }

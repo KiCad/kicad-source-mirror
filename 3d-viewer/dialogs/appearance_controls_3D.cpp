@@ -896,7 +896,7 @@ void APPEARANCE_CONTROLS_3D::rebuildLayerPresetsWidget( bool aReset )
         m_cbLayerPresets->Append( wxT( "---" ) );
 
     for( const LAYER_PRESET_3D& preset : m_frame->GetAdapter().m_Cfg->m_LayerPresets )
-        m_cbLayerPresets->Append( preset.name );
+        m_cbLayerPresets->Append( m_frame->GetAdapter().m_Cfg->GetPresetLabel( preset ) );
 
     m_cbLayerPresets->Append( wxT( "---" ) );
     m_cbLayerPresets->Append( _( "Save preset..." ) );
@@ -919,7 +919,7 @@ void APPEARANCE_CONTROLS_3D::syncLayerPresetSelection()
             presets.begin(), presets.end(),
             [&]( const LAYER_PRESET_3D& aPreset )
             {
-                if( aPreset.name.Lower() == _( "legacy colors" ) && m_cbUseBoardStackupColors->GetValue() )
+                if( aPreset.IsLegacyColors() && m_cbUseBoardStackupColors->GetValue() )
                     return false;
 
                 for( int layer = LAYER_3D_BOARD; layer < LAYER_3D_END; ++layer )
@@ -949,7 +949,7 @@ void APPEARANCE_CONTROLS_3D::syncLayerPresetSelection()
     if( it != presets.end() )
     {
         m_frame->GetAdapter().m_Cfg->m_CurrentPreset = it->name;
-        m_cbLayerPresets->SetStringSelection( it->name );
+        m_cbLayerPresets->SetStringSelection( m_frame->GetAdapter().m_Cfg->GetPresetLabel( *it ) );
     }
     else
     {
@@ -960,11 +960,14 @@ void APPEARANCE_CONTROLS_3D::syncLayerPresetSelection()
 
 void APPEARANCE_CONTROLS_3D::updateLayerPresetWidget( const wxString& aName )
 {
+    EDA_3D_VIEWER_SETTINGS* cfg = m_frame->GetAdapter().m_Cfg;
+    const LAYER_PRESET_3D*  preset = cfg->FindPreset( aName );
+
     if( aName == FOLLOW_PCB )
         m_cbLayerPresets->SetSelection( 0 );
     else if( aName == FOLLOW_PLOT_SETTINGS )
         m_cbLayerPresets->SetSelection( 1 );
-    else if( !m_cbLayerPresets->SetStringSelection( aName ) )
+    else if( !preset || !m_cbLayerPresets->SetStringSelection( cfg->GetPresetLabel( *preset ) ) )
         m_cbLayerPresets->SetSelection( m_cbLayerPresets->GetCount() - 3 ); // separator
 }
 
@@ -984,11 +987,13 @@ void APPEARANCE_CONTROLS_3D::onLayerPresetChanged( wxCommandEvent& aEvent )
 
     if( index == 0 )
     {
-        doApplyLayerPreset( FOLLOW_PCB );
+        name = FOLLOW_PCB;
+        doApplyLayerPreset( name );
     }
     else if( index == 1 )
     {
-        doApplyLayerPreset( FOLLOW_PLOT_SETTINGS );
+        name = FOLLOW_PLOT_SETTINGS;
+        doApplyLayerPreset( name );
     }
     else if( index == count - 2 )
     {
@@ -1016,13 +1021,14 @@ void APPEARANCE_CONTROLS_3D::onLayerPresetChanged( wxCommandEvent& aEvent )
 
             preset->layers = visibleLayers;
             preset->colors = colors;
-            m_cbLayerPresets->SetSelection( m_cbLayerPresets->FindString( name ) );
+            name = preset->name;
+            m_cbLayerPresets->SetStringSelection( cfg->GetPresetLabel( *preset ) );
         }
         else
         {
             cfg->m_LayerPresets.emplace_back( name, visibleLayers, colors );
             rebuildLayerPresetsWidget( false );
-            m_cbLayerPresets->SetStringSelection( name );
+            m_cbLayerPresets->SetStringSelection( cfg->GetPresetLabel( cfg->m_LayerPresets.back() ) );
         }
 
         cfg->m_CurrentPreset = name;
@@ -1040,7 +1046,7 @@ void APPEARANCE_CONTROLS_3D::onLayerPresetChanged( wxCommandEvent& aEvent )
         for( LAYER_PRESET_3D& preset : cfg->m_LayerPresets )
         {
             wxArrayString item;
-            item.Add( preset.name );
+            item.Add( cfg->GetPresetLabel( preset ) );
             items.emplace_back( item );
         }
 
@@ -1051,8 +1057,8 @@ void APPEARANCE_CONTROLS_3D::onLayerPresetChanged( wxCommandEvent& aEvent )
         {
             name = dlg.GetTextSelection();
 
-            if( m_cbLayerPresets->FindString( name ) != wxNOT_FOUND )
-                m_cbLayerPresets->Delete( m_cbLayerPresets->FindString( name ) );
+            if( const LAYER_PRESET_3D* selected = cfg->FindPreset( name ) )
+                name = selected->name;
 
             std::erase_if( cfg->m_LayerPresets,
                     [name]( const LAYER_PRESET_3D& preset )
@@ -1065,6 +1071,9 @@ void APPEARANCE_CONTROLS_3D::onLayerPresetChanged( wxCommandEvent& aEvent )
 
             if( m_presetMRU.Index( name ) >= 0 )
                 m_presetMRU.Remove( name );
+
+            // Deleting one preset can change the label of another
+            rebuildLayerPresetsWidget( false );
         }
 
         resetSelection();
@@ -1078,7 +1087,10 @@ void APPEARANCE_CONTROLS_3D::onLayerPresetChanged( wxCommandEvent& aEvent )
     }
     else
     {
-        doApplyLayerPreset( m_cbLayerPresets->GetStringSelection() );
+        if( const LAYER_PRESET_3D* preset = cfg->FindPreset( m_cbLayerPresets->GetStringSelection() ) )
+            name = preset->name;
+
+        doApplyLayerPreset( name );
     }
 
     // Move to front of MRU list
@@ -1102,11 +1114,11 @@ void APPEARANCE_CONTROLS_3D::doApplyLayerPreset( const wxString& aPresetName )
     }
     else if( LAYER_PRESET_3D* preset = adapter.m_Cfg->FindPreset( aPresetName ) )
     {
-        adapter.m_Cfg->m_CurrentPreset = aPresetName;
+        adapter.m_Cfg->m_CurrentPreset = preset->name;
         adapter.SetVisibleLayers( preset->layers );
         adapter.SetLayerColors( preset->colors );
 
-        if( preset->name.Lower() == _( "legacy colors" ) )
+        if( preset->IsLegacyColors() )
             adapter.m_Cfg->m_UseStackupColors = false;
     }
     else

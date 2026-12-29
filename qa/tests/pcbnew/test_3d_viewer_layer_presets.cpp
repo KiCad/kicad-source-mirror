@@ -26,6 +26,7 @@
  * through the JSON settings, which is why kicad-cli renders ignored them.
  */
 
+#include <qa_utils/scoped_translation.h>
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
 #include <layer_ids.h>
@@ -70,6 +71,42 @@ BOOST_AUTO_TEST_CASE( PresetLayerVisibilityRoundTrip )
 
     // Unknown layer names also corrupt bit 0 on load, so the full set must match.
     BOOST_CHECK( actual == expected );
+}
+
+
+// Render jobs and settings hold the stored name, or the translated one that older versions wrote
+BOOST_AUTO_TEST_CASE( LegacyColorsPresetSurvivesTranslation )
+{
+    // German capitalizes the noun, so the lookup must not depend on case
+    KI_TEST::SCOPED_TRANSLATION translation( "legacy colors", "klassische Farben" );
+    BOOST_REQUIRE( translation.IsActive() );
+
+    for( const wxString& stored : { wxS( "legacy colors" ), wxS( "klassische Farben" ) } )
+    {
+        EDA_3D_VIEWER_SETTINGS cfg;
+        cfg.m_LayerPresets.emplace_back( wxS( "other" ) );
+        cfg.m_LayerPresets.emplace_back( stored );
+
+        for( const wxString& lookup : { wxS( "legacy colors" ), wxS( "klassische Farben" ) } )
+        {
+            LAYER_PRESET_3D* preset = cfg.FindPreset( lookup );
+
+            BOOST_REQUIRE( preset );
+            BOOST_CHECK_EQUAL( preset->name, stored );
+            BOOST_CHECK( preset->IsLegacyColors() );
+            BOOST_CHECK_EQUAL( cfg.GetPresetLabel( *preset ), wxS( "klassische Farben" ) );
+        }
+
+        BOOST_CHECK( !cfg.m_LayerPresets[0].IsLegacyColors() );
+        BOOST_CHECK( !cfg.FindPreset( wxS( "missing" ) ) );
+    }
+
+    EDA_3D_VIEWER_SETTINGS both;
+    both.m_LayerPresets.emplace_back( wxS( "klassische Farben" ) );
+    both.m_LayerPresets.emplace_back( wxS( "legacy colors" ) );
+
+    for( LAYER_PRESET_3D& preset : both.m_LayerPresets )
+        BOOST_CHECK( both.FindPreset( both.GetPresetLabel( preset ) ) == &preset );
 }
 
 

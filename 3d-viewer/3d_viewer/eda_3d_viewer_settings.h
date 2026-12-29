@@ -32,6 +32,7 @@
 #define FOLLOW_PCB           wxT( "follow_pcb_editor" )
 #define FOLLOW_PLOT_SETTINGS wxT( "follow_plot_settings" )
 #define LEGACY_PRESET_FLAG   wxT( "legacy_preset_flag" )
+#define LEGACY_COLORS_PRESET wxT( "legacy colors" )
 
 enum class ANTIALIASING_MODE;
 
@@ -47,6 +48,9 @@ struct LAYER_PRESET_3D
             colors( aColors )
     {
     }
+
+    /// @return true for the migrated colors preset, which older versions named in the user's language.
+    bool IsLegacyColors() const;
 
     wxString                      name;          ///< A name for this layer set
     std::bitset<LAYER_3D_END>     layers;
@@ -218,7 +222,19 @@ public:
 
     virtual ~EDA_3D_VIEWER_SETTINGS() {}
 
+    /**
+     * Find a preset by its stored name.
+     *
+     * The legacy colors preset is also found by its label, as older jobs refer to it that way.
+     */
     LAYER_PRESET_3D* FindPreset( const wxString& aName );
+
+    /**
+     * Return the name to show for a preset, translated if it is the legacy colors preset.
+     *
+     * No two presets share a label, and FindPreset() accepts it.
+     */
+    wxString GetPresetLabel( const LAYER_PRESET_3D& aPreset ) const;
 
     bool MigrateFromLegacy( wxConfigBase* aLegacyConfig ) override;
 

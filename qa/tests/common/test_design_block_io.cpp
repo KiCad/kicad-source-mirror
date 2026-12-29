@@ -17,14 +17,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-
-#include <wx/arrstr.h>
-#include <wx/buffer.h>
-#include <wx/translation.h>
-
+#include <qa_utils/scoped_translation.h>
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
 #include <design_block_io.h>
@@ -38,97 +31,14 @@ const char* const ORIG_STRING = "KiCad";
 const char* const TRANSLATED_STRING = "KiCad (ohjelma)";
 
 
-/**
- * Build a minimal GNU gettext .mo image in memory that maps a single original string to a single
- * translation. The layout follows the documented MO format: a header, two string-descriptor
- * tables (original and translation), then the NUL-terminated string data.
- */
-wxScopedCharBuffer MakeSingleEntryMo( const char* aOrig, const char* aTranslated )
-{
-    const uint32_t origLen = static_cast<uint32_t>( std::strlen( aOrig ) );
-    const uint32_t transLen = static_cast<uint32_t>( std::strlen( aTranslated ) );
-
-    const uint32_t headerSize = 28;
-    const uint32_t numStrings = 1;
-    const uint32_t origTableOffset = headerSize;
-    const uint32_t transTableOffset = origTableOffset + numStrings * 8;
-    const uint32_t origDataOffset = transTableOffset + numStrings * 8;
-    const uint32_t transDataOffset = origDataOffset + origLen + 1;
-    const uint32_t totalSize = transDataOffset + transLen + 1;
-
-    // wxScopedCharBuffer::CreateOwned releases with free(), so the block must come from malloc().
-    char* buf = static_cast<char*>( std::malloc( totalSize ) );
-    std::memset( buf, 0, totalSize );
-
-    auto put32 = [&]( uint32_t aOffset, uint32_t aValue )
-    {
-        std::memcpy( buf + aOffset, &aValue, sizeof( aValue ) );
-    };
-
-    put32( 0, 0x950412de ); // magic, native byte order
-    put32( 4, 0 );          // revision
-    put32( 8, numStrings );
-    put32( 12, origTableOffset );
-    put32( 16, transTableOffset );
-
-    put32( origTableOffset, origLen );
-    put32( origTableOffset + 4, origDataOffset );
-    put32( transTableOffset, transLen );
-    put32( transTableOffset + 4, transDataOffset );
-
-    std::memcpy( buf + origDataOffset, aOrig, origLen );
-    std::memcpy( buf + transDataOffset, aTranslated, transLen );
-
-    return wxScopedCharBuffer::CreateOwned( buf, totalSize );
-}
-
-
-/**
- * A translations loader that always serves the in-memory single-entry catalog, regardless of which
- * domain or language wxTranslations asks for. Installing it lets the test drive _() to actually
- * translate "KiCad", which is what makes this a real regression test for issue 24659.
- */
-class IN_MEMORY_LOADER : public wxTranslationsLoader
-{
-public:
-    wxMsgCatalog* LoadCatalog( const wxString& aDomain, const wxString& aLang ) override
-    {
-        return wxMsgCatalog::CreateFromData( MakeSingleEntryMo( ORIG_STRING, TRANSLATED_STRING ),
-                                             aDomain );
-    }
-
-    wxArrayString GetAvailableTranslations( const wxString& aDomain ) const override
-    {
-        wxArrayString langs;
-        langs.Add( wxT( "fi" ) );
-        return langs;
-    }
-};
-
 } // namespace
 
 
-/**
- * Installs a wxTranslations instance that actually translates "KiCad". wxTranslations::Set both
- * takes ownership of the new object and deletes the previous one. Teardown restores a fresh
- * catalog-less wxTranslations rather than a saved pointer, which both reproduces qa_common's
- * default no-translation state for subsequent tests and avoids double-freeing a saved pointer.
- */
+/// Translates "KiCad", which is what makes this a real regression test for issue 24659.
 struct TRANSLATED_KICAD_FIXTURE
 {
-    TRANSLATED_KICAD_FIXTURE()
-    {
-        wxTranslations* trans = new wxTranslations();
-        trans->SetLoader( new IN_MEMORY_LOADER() );
-        wxTranslations::Set( trans );
-        trans->AddCatalog( wxT( "kicad" ) );
-
-        m_active = trans->GetTranslatedString( ORIG_STRING ) != nullptr;
-    }
-
-    ~TRANSLATED_KICAD_FIXTURE() { wxTranslations::Set( new wxTranslations() ); }
-
-    bool m_active = false;
+    KI_TEST::SCOPED_TRANSLATION m_translation{ ORIG_STRING, TRANSLATED_STRING };
+    bool                        m_active = m_translation.IsActive();
 };
 
 
