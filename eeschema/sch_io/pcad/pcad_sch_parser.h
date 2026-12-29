@@ -166,7 +166,7 @@ struct COMP_PIN
 {
     wxString padDes;              // node Name attribute - the pad designator
     wxString pinName;
-    int      partNum = 1;
+    int      partNum = 1;         // 0 is a hidden pin of the whole component
     wxString symPinNum;
     wxString pinType;             // Passive, Input, Output, Power, Bidirectional, ...
 };
@@ -291,6 +291,9 @@ struct SCHEMATIC
 
     std::vector<COMP_INST>                 compInsts;
     std::map<wxString, const COMP_INST*>   compInstsByRef;
+
+    /// (refDes, pad designator) -> net name
+    std::map<std::pair<wxString, wxString>, wxString> netsByNode;
 
     std::vector<SHEET>                     sheets;
     TITLE_SHEET                            titleSheet;

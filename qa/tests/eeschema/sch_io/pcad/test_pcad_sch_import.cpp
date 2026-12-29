@@ -268,4 +268,32 @@ BOOST_AUTO_TEST_CASE( EnumerateLibrary )
     BOOST_CHECK_EQUAL( span, schIUScale.MilsToIU( 1000 ) );
 }
 
+
+BOOST_AUTO_TEST_CASE( Issue26385Import )
+{
+    LoadSchematic( "issue26385.sch" );
+
+    const SCH_SHEET_LIST sheets = m_schematic->BuildSheetListSortedByPageNumbers();
+    m_schematic->RebuildConnectivity();
+
+    // pins 7 and 14 belong to no part and reach their nets only through the netlist
+    for( const auto& [ref, unit] : { std::pair( wxT( "U11" ), 4 ), std::pair( wxT( "U36" ), 1 ) } )
+    {
+        SCH_SYMBOL* symbol = SymbolForRefdesUnit( ref, unit );
+        BOOST_REQUIRE( symbol );
+
+        for( const auto& [number, net] : { std::pair( wxT( "7" ), wxT( "GND" ) ),
+                                           std::pair( wxT( "14" ), wxT( "+3,3V" ) ) } )
+        {
+            BOOST_TEST_CONTEXT( ref << " pin " << number )
+            {
+                SCH_PIN* pin = symbol->GetPin( number );
+                BOOST_REQUIRE( pin );
+                BOOST_CHECK_EQUAL( pin->GetConnectionName( &sheets[0] ).value_or( wxString() ),
+                                   wxString( net ) );
+            }
+        }
+    }
+}
+
 BOOST_AUTO_TEST_SUITE_END()

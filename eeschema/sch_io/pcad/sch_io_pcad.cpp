@@ -49,7 +49,9 @@
 #include <wx/filename.h>
 #include <wx/regex.h>
 
+#include <algorithm>
 #include <cmath>
+#include <functional>
 #include <memory>
 #include <set>
 
@@ -60,6 +62,10 @@ struct LIB_SYMBOL_STORE
 {
     std::map<wxString, std::unique_ptr<LIB_SYMBOL>> byCompDef;
     std::map<wxString, std::unique_ptr<LIB_SYMBOL>> bySymbolDef;
+    std::set<wxString>                              usedNames;
+
+    // symbols this import placed that have pins outside every part
+    std::vector<std::pair<SCH_SYMBOL*, const PCAD_SCH::SHEET*>> hiddenPinSymbols;
 };
 
 
@@ -518,6 +524,156 @@ const PCAD_SCH::COMP_PIN* findCompPin( const PCAD_SCH::COMP_DEF& aDef, int aPart
 }
 
 
+// Pins outside every part connect by name, so each net gets its own free spot and its pins stack there
+void placeHiddenPins( LIB_SYMBOL& aSymbol,
+                      const std::function<bool( const VECTOR2I&, const wxString& )>& aInUse = nullptr )
+{
+    const int             grid = toIU( 50.0 );
+    std::set<VECTOR2I>    taken;
+    std::vector<SCH_PIN*> hidden;
+
+    for( SCH_PIN* pin : aSymbol.GetGraphicalPins( ALL_UNITS, ALL_BODY_STYLES ) )
+    {
+        if( pin->GetUnit() == 0 )
+            hidden.push_back( pin );
+        else
+            taken.insert( pin->GetPosition() );
+    }
+
+    if( hidden.empty() )
+        return;
+
+    const VECTOR2I center = aSymbol.GetBodyBoundingBox( 0, 0, false, false ).GetCenter();
+    VECTOR2I       next( center.x / grid * grid, center.y / grid * grid );
+
+    std::map<wxString, VECTOR2I> spots;
+
+    for( SCH_PIN* pin : hidden )
+    {
+        // unconnected pins share the spot keyed by the empty name
+        const wxString net = pin->GetType() == ELECTRICAL_PINTYPE::PT_POWER_IN ? pin->GetName()
+                                                                               : wxString();
+        auto [it, added] = spots.try_emplace( net );
+
+        if( added )
+        {
+            while( taken.count( next ) || ( aInUse && aInUse( next, net ) ) )
+                next.y += grid;
+
+            it->second = next;
+            taken.insert( next );
+        }
+
+        pin->SetPosition( it->second );
+    }
+}
+
+
+// SCH_PIN::SetName() replaces spaces, so labels on a hidden pin's net have to match
+wxString pinNetName( const wxString& aNet )
+{
+    wxString name = aNet;
+    name.Replace( wxT( " " ), wxT( "_" ) );
+    return name;
+}
+
+
+// A hidden power input pin connects to the global net of the same name
+void addHiddenPins( LIB_SYMBOL& aSymbol, const PCAD_SCH::COMP_DEF& aDef )
+{
+    for( const COMP_PIN& compPin : aDef.compPins )
+    {
+        if( compPin.partNum != 0 )
+            continue;
+
+        auto* pin = new SCH_PIN( &aSymbol );
+
+        pin->SetNumber( compPin.padDes );
+        pin->SetName( !compPin.pinName.IsEmpty() ? compPin.pinName : compPin.padDes );
+        pin->SetType( mapPinType( compPin.pinType ) == ELECTRICAL_PINTYPE::PT_POWER_IN
+                              ? ELECTRICAL_PINTYPE::PT_POWER_IN
+                              : ELECTRICAL_PINTYPE::PT_NC );
+        pin->SetVisible( false );
+        pin->SetLength( 0 );
+        pin->SetUnit( 0 );
+        aSymbol.AddDrawItem( pin );
+    }
+
+    placeHiddenPins( aSymbol );
+}
+
+
+// Name each hidden pin from the netlist, leaving it open when the netlist omits it
+void connectHiddenPins( LIB_SYMBOL& aSymbol, const wxString& aRefDes,
+                        const PCAD_SCH::SCHEMATIC& aPcad )
+{
+    // without any nets the library name is all there is
+    if( aPcad.netsByNode.empty() )
+        return;
+
+    for( SCH_PIN* pin : aSymbol.GetGraphicalPins( ALL_UNITS, ALL_BODY_STYLES ) )
+    {
+        if( pin->GetUnit() != 0 )
+            continue;
+
+        auto it = aPcad.netsByNode.find( { aRefDes, pin->GetNumber() } );
+
+        if( it == aPcad.netsByNode.end() )
+        {
+            pin->SetType( ELECTRICAL_PINTYPE::PT_NC );
+        }
+        else
+        {
+            pin->SetName( it->second );
+            pin->SetType( ELECTRICAL_PINTYPE::PT_POWER_IN );
+        }
+    }
+}
+
+
+const PCAD_SCH::COMP_DEF* findCompDef( const PCAD_SCH::SCHEMATIC& aPcad,
+                                       const PCAD_SCH::COMP_INST& aInst )
+{
+    wxString compRef = aInst.compRef;
+    auto     aliasIt = aPcad.compAliases.find( compRef );
+
+    if( aliasIt != aPcad.compAliases.end() )
+        compRef = aliasIt->second;
+
+    auto it = aPcad.compDefsByName.find( compRef );
+
+    return it == aPcad.compDefsByName.end() ? nullptr : it->second;
+}
+
+
+// Nets reached by a hidden pin are global, so their wires need global names
+std::set<wxString> hiddenPinNets( const PCAD_SCH::SCHEMATIC& aPcad )
+{
+    std::set<wxString> nets;
+
+    for( const auto& [node, netName] : aPcad.netsByNode )
+    {
+        auto instIt = aPcad.compInstsByRef.find( node.first );
+
+        if( instIt == aPcad.compInstsByRef.end() )
+            continue;
+
+        const PCAD_SCH::COMP_DEF* compDef = findCompDef( aPcad, *instIt->second );
+
+        if( !compDef )
+            continue;
+
+        for( const COMP_PIN& compPin : compDef->compPins )
+        {
+            if( compPin.partNum == 0 && compPin.padDes == node.second )
+                nets.insert( netName );
+        }
+    }
+
+    return nets;
+}
+
+
 // Add one symbolDef's geometry and pins to a LIB_SYMBOL as the given unit.
 // aCompDef may be null when building directly from a bare symbolDef.
 void addSymbolDefToLibSymbol( LIB_SYMBOL* aSymbol, const PCAD_SCH::SYMBOL_DEF& aDef,
@@ -767,6 +923,8 @@ LIB_SYMBOL* buildLibSymbolFromCompDef( const PCAD_SCH::COMP_DEF& aDef,
     if( !aDef.attachedPattern.IsEmpty() )
         sym->GetFootprintField().SetText( aDef.attachedPattern );
 
+    addHiddenPins( *sym, aDef );
+
     if( aDef.isPower )
     {
         sym->SetGlobalPower();
@@ -828,7 +986,6 @@ SYMBOL_ORIENTATION_T symOrientation( double aRotDeg )
 LIB_SYMBOL_STORE buildLibSymbols( const PCAD_SCH::SCHEMATIC& aPcad, const wxString& aLibName )
 {
     LIB_SYMBOL_STORE   store;
-    std::set<wxString> usedNames;
     std::set<wxString> attachedNames;
 
     for( const PCAD_SCH::COMP_DEF& cd : aPcad.compDefs )
@@ -842,7 +999,7 @@ LIB_SYMBOL_STORE buildLibSymbols( const PCAD_SCH::SCHEMATIC& aPcad, const wxStri
         if( store.byCompDef.count( cd.name ) )
             continue;
 
-        wxString name = uniqueSymbolName( libSymbolName( cd ), usedNames );
+        wxString name = uniqueSymbolName( libSymbolName( cd ), store.usedNames );
 
         store.byCompDef[cd.name].reset( buildLibSymbolFromCompDef( cd, aPcad, aLibName, name ) );
     }
@@ -857,7 +1014,7 @@ LIB_SYMBOL_STORE buildLibSymbols( const PCAD_SCH::SCHEMATIC& aPcad, const wxStri
         if( store.bySymbolDef.count( sd.name ) )
             continue;
 
-        wxString name = uniqueSymbolName( symbolDefDisplayName( sd ), usedNames );
+        wxString name = uniqueSymbolName( symbolDefDisplayName( sd ), store.usedNames );
 
         store.bySymbolDef[sd.name].reset(
                 buildLibSymbolFromSymbolDef( sd, aPcad, aLibName, name ) );
@@ -907,6 +1064,159 @@ LABEL_FLAG_SHAPE mapPortShape( const wxString& aPortType )
     return LABEL_FLAG_SHAPE::L_UNSPECIFIED;
 }
 
+
+// Whether connecting a hidden pin of aNet here would touch something else on the sheet
+bool isPointInUse( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aSheet, double aPageH,
+                   const SCH_SYMBOL* aSelf, const VECTOR2I& aPoint, const wxString& aNet )
+{
+    auto crosses =
+            [&]( const std::vector<std::pair<double, double>>& aPts )
+            {
+                for( size_t i = 0; i + 1 < aPts.size(); i++ )
+                {
+                    const SEG seg( VECTOR2I( schX( aPts[i].first ), schY( aPts[i].second, aPageH ) ),
+                                   VECTOR2I( schX( aPts[i + 1].first ),
+                                             schY( aPts[i + 1].second, aPageH ) ) );
+
+                    if( seg.Contains( aPoint ) )
+                        return true;
+                }
+
+                return false;
+            };
+
+    for( const PCAD_SCH::WIRE& w : aSheet.wires )
+    {
+        if( pinNetName( w.netName ) != aNet && crosses( w.pts ) )
+            return true;
+    }
+
+    for( const PCAD_SCH::BUS& b : aSheet.buses )
+    {
+        if( crosses( b.pts ) )
+            return true;
+    }
+
+    for( SCH_ITEM* item : aScreen->Items() )
+    {
+        if( item->Type() == SCH_SYMBOL_T && item != aSelf )
+        {
+            for( const VECTOR2I& pt : item->GetConnectionPoints() )
+            {
+                if( pt == aPoint )
+                    return true;
+            }
+        }
+        else if( const auto* label = dynamic_cast<const SCH_LABEL_BASE*>( item ) )
+        {
+            if( label->GetPosition() == aPoint && label->GetText() != aNet )
+                return true;
+        }
+    }
+
+    return false;
+}
+
+
+// LIB_SYMBOL comparison ignores pin names, which are the nets here
+bool sameHiddenPins( const LIB_SYMBOL& aLhs, const LIB_SYMBOL& aRhs )
+{
+    const std::vector<SCH_PIN*> lhs = aLhs.GetGraphicalPins( ALL_UNITS, ALL_BODY_STYLES );
+    const std::vector<SCH_PIN*> rhs = aRhs.GetGraphicalPins( ALL_UNITS, ALL_BODY_STYLES );
+
+    return std::equal( lhs.begin(), lhs.end(), rhs.begin(), rhs.end(),
+                       []( const SCH_PIN* aA, const SCH_PIN* aB )
+                       {
+                           return aA->GetName() == aB->GetName() && aA->GetType() == aB->GetType()
+                                  && aA->GetUnit() == aB->GetUnit()
+                                  && aA->GetPosition() == aB->GetPosition();
+                       } );
+}
+
+
+// One decision per reference for all units, with its own symbol where it differs
+// so that "Update Symbols from Library" keeps its nets
+void settleHiddenPins( LIB_SYMBOL_STORE& aStore, const PCAD_SCH::SCHEMATIC& aPcad, double aPageH )
+{
+    using PLACED = std::pair<SCH_SYMBOL*, const PCAD_SCH::SHEET*>;
+
+    std::map<wxString, std::vector<PLACED>> parts;
+
+    for( const PLACED& unit : aStore.hiddenPinSymbols )
+        parts[unit.first->GetField( FIELD_T::REFERENCE )->GetText()].push_back( unit );
+
+    for( const auto& [refDes, placed] : parts )
+    {
+        const LIB_SYMBOL& base = *placed.front().first->GetLibSymbolRef();
+        LIB_SYMBOL        lib( base );
+
+        connectHiddenPins( lib, refDes, aPcad );
+
+        // spots already given to another net on any unit of this part
+        std::set<std::pair<SCH_SCREEN*, VECTOR2I>> reserved;
+
+        placeHiddenPins( lib,
+                         [&]( const VECTOR2I& aLocal, const wxString& aNet )
+                         {
+                             std::vector<std::pair<SCH_SCREEN*, VECTOR2I>> spots;
+
+                             for( const auto& [symbol, sheet] : placed )
+                             {
+                                 auto*          screen = static_cast<SCH_SCREEN*>( symbol->GetParent() );
+                                 const VECTOR2I pos =
+                                         symbol->GetTransform().TransformCoordinate( aLocal )
+                                         + symbol->GetPosition();
+
+                                 if( reserved.count( { screen, pos } )
+                                     || isPointInUse( screen, *sheet, aPageH, symbol, pos, aNet ) )
+                                 {
+                                     return true;
+                                 }
+
+                                 spots.emplace_back( screen, pos );
+                             }
+
+                             reserved.insert( spots.begin(), spots.end() );
+                             return false;
+                         } );
+
+        // each placed unit would report an open pin as a separate net
+        if( placed.size() > 1 )
+        {
+            int first = placed.front().first->GetUnit();
+
+            for( const auto& [symbol, sheet] : placed )
+                first = std::min( first, symbol->GetUnit() );
+
+            for( SCH_PIN* pin : lib.GetGraphicalPins( ALL_UNITS, ALL_BODY_STYLES ) )
+            {
+                if( pin->GetUnit() == 0 && pin->GetType() == ELECTRICAL_PINTYPE::PT_NC )
+                    pin->SetUnit( first );
+            }
+        }
+
+        if( sameHiddenPins( lib, base ) )
+            continue;
+
+        const wxString name = uniqueSymbolName( base.GetName() + wxT( "_" ) + refDes,
+                                                aStore.usedNames );
+
+        lib.SetName( name );
+        lib.SetLibId( LIB_ID( base.GetLibId().GetLibNickname(), name ) );
+
+        for( const auto& [symbol, sheet] : placed )
+        {
+            SCH_SCREEN* screen = static_cast<SCH_SCREEN*>( symbol->GetParent() );
+
+            screen->Remove( symbol );
+            symbol->SetLibId( lib.GetLibId() );
+            symbol->SetLibSymbol( new LIB_SYMBOL( lib ) );
+            screen->Append( symbol );
+        }
+    }
+}
+
+
 } // anonymous namespace
 
 
@@ -953,7 +1263,7 @@ wxString SCH_IO_PCAD::getLibName( const ::SCHEMATIC* aSchematic, const wxString&
 
 void SCH_IO_PCAD::populateScreen( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aSheet,
                                   const PCAD_SCH::SCHEMATIC& aPcad, double aPageH,
-                                  const LIB_SYMBOL_STORE& aLibSymbols,
+                                  LIB_SYMBOL_STORE& aLibSymbols,
                                   const wxString& aLibName )
 {
     auto xform =
@@ -1082,6 +1392,8 @@ void SCH_IO_PCAD::populateScreen( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aS
     for( const JUNCTION& j : aSheet.junctions )
         aScreen->Append( new SCH_JUNCTION( xform( j.x, j.y ) ) );
 
+    const std::set<wxString> globalNets = hiddenPinNets( aPcad );
+
     // P-CAD ports connect nets across sheets, which is KiCad global label
     // semantics.
     for( const PORT& p : aSheet.ports )
@@ -1089,7 +1401,9 @@ void SCH_IO_PCAD::populateScreen( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aS
         if( p.netNameRef.IsEmpty() )
             continue;
 
-        auto* label = new SCH_GLOBALLABEL( xform( p.x, p.y ), p.netNameRef );
+        auto* label = new SCH_GLOBALLABEL( xform( p.x, p.y ), globalNets.count( p.netNameRef )
+                                                                      ? pinNetName( p.netNameRef )
+                                                                      : p.netNameRef );
         label->SetShape( mapPortShape( p.portType ) );
         label->SetSpinStyle( spinFromRotation( p.rotation, p.isFlipped,
                                                p.portType.EndsWith( wxT( "_Vert" ) ) ) );
@@ -1097,9 +1411,21 @@ void SCH_IO_PCAD::populateScreen( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aS
         aScreen->Append( label );
     }
 
-    // Wire net-name labels where P-CAD displays them
+    // Net labels, global where a hidden pin shares the net, which the caller styles and appends
     std::set<wxString> labelledNets;
 
+    auto makeNetLabel =
+            [&]( const VECTOR2I& aPos, const wxString& aNet ) -> SCH_LABEL_BASE*
+            {
+                labelledNets.insert( aNet );
+
+                if( globalNets.count( aNet ) )
+                    return new SCH_GLOBALLABEL( aPos, pinNetName( aNet ) );
+
+                return new SCH_LABEL( aPos, aNet );
+            };
+
+    // Wire net-name labels where P-CAD displays them
     for( const WIRE& w : aSheet.wires )
     {
         if( !w.dispName || w.netName.IsEmpty() || w.pts.empty() )
@@ -1112,12 +1438,10 @@ void SCH_IO_PCAD::populateScreen( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aS
         else
             pos = xform( w.pts[0].first, w.pts[0].second );
 
-        auto* label = new SCH_LABEL( pos, w.netName );
+        SCH_LABEL_BASE* label = makeNetLabel( pos, w.netName );
         applyTextStyle( label, w.label, aPcad );
         label->SetSpinStyle( spinFromRotation( w.label.rotation, w.label.isFlipped, false ) );
         aScreen->Append( label );
-
-        labelledNets.insert( w.netName );
     }
 
     // Preserve user-assigned net names that are never displayed with a label
@@ -1130,11 +1454,20 @@ void SCH_IO_PCAD::populateScreen( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aS
         if( isAutoNetName( j.netName ) )
             continue;
 
-        auto* label = new SCH_LABEL( xform( j.x, j.y ), j.netName );
+        SCH_LABEL_BASE* label = makeNetLabel( xform( j.x, j.y ), j.netName );
         label->SetTextSize( VECTOR2I( toIU( 50.0 ), toIU( 50.0 ) ) );
         aScreen->Append( label );
+    }
 
-        labelledNets.insert( j.netName );
+    // Only a name connects a wire to a hidden pin, so every wire without one of its own gets a label
+    for( const WIRE& w : aSheet.wires )
+    {
+        if( w.dispName || w.pts.empty() || !globalNets.count( w.netName ) )
+            continue;
+
+        SCH_LABEL_BASE* label = makeNetLabel( xform( w.pts[0].first, w.pts[0].second ), w.netName );
+        label->SetTextSize( VECTOR2I( toIU( 50.0 ), toIU( 50.0 ) ) );
+        aScreen->Append( label );
     }
 
     // Placed title-block fields render as plain text with the field value
@@ -1212,16 +1545,7 @@ void SCH_IO_PCAD::populateScreen( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aS
         {
             compInst = ciIt->second;
 
-            wxString compRef = compInst->compRef;
-            auto     aliasIt = aPcad.compAliases.find( compRef );
-
-            if( aliasIt != aPcad.compAliases.end() )
-                compRef = aliasIt->second;
-
-            auto cdIt = aPcad.compDefsByName.find( compRef );
-
-            if( cdIt != aPcad.compDefsByName.end() )
-                compDef = cdIt->second;
+            compDef = findCompDef( aPcad, *compInst );
         }
 
         const LIB_SYMBOL* libSym = nullptr;
@@ -1319,6 +1643,15 @@ void SCH_IO_PCAD::populateScreen( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aS
         }
 
         aScreen->Append( symbol );
+
+        if( compDef && std::any_of( compDef->compPins.begin(), compDef->compPins.end(),
+                                    []( const COMP_PIN& aPin )
+                                    {
+                                        return aPin.partNum == 0;
+                                    } ) )
+        {
+            aLibSymbols.hiddenPinSymbols.emplace_back( symbol, &aSheet );
+        }
     }
 }
 
@@ -1503,6 +1836,9 @@ SCH_SHEET* SCH_IO_PCAD::LoadSchematicFile( const wxString& aFileName, ::SCHEMATI
         if( i < pcad.sheets.size() )
             populateScreen( screens[i], pcad.sheets[i], pcad, pageH, libSymbols, libName );
     }
+
+    // after every sheet is filled, since a part's units can be on several
+    settleHiddenPins( libSymbols, pcad, pageH );
 
     // --- Hierarchy bookkeeping for headless and CLI consumers -------------------
 

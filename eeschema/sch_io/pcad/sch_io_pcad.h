@@ -94,7 +94,7 @@ private:
 
     void populateScreen( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aSheet,
                          const PCAD_SCH::SCHEMATIC& aPcad, double aPageH,
-                         const LIB_SYMBOL_STORE& aLibSymbols, const wxString& aLibName );
+                         LIB_SYMBOL_STORE& aLibSymbols, const wxString& aLibName );
 
     wxString  m_cachePath;
     long long m_cacheTimestamp = 0;
