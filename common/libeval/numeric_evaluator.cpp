@@ -272,7 +272,7 @@ bool NUMERIC_EVALUATOR::IsDigit( char ch )
 
 NUMERIC_EVALUATOR::Token NUMERIC_EVALUATOR::getToken()
 {
-    bool contextAllowsInfixNotation = m_defaultUnits == Unit::SI;
+    bool allowInfixNotation = m_defaultUnits == Unit::SI;
 
     Token retval;
     retval.token = ENDS;
@@ -296,18 +296,19 @@ NUMERIC_EVALUATOR::Token NUMERIC_EVALUATOR::getToken()
                 bool   haveSeparator = false;
                 bool   haveDigit = false;
                 double siScaler = 1.0;
-                char   ch = m_token.input[ m_token.pos ];
-
                 size_t idx = 0;
+
+                char        ch = m_token.input[ m_token.pos ];
+                const char* cptr = &m_token.input[ m_token.pos ];
+                size_t      sizeLeft = m_token.inputLen - m_token.pos;
 
                 auto isDecimalSeparator =
                         [&]( char c ) -> bool
                         {
                             // Infix only between digits so 4k7 scales while 5mm and 100ps keep their units
-                            bool allowInfix = contextAllowsInfixNotation
-                                                && haveDigit && wxIsdigit( m_token.input[m_token.pos+1] );
+                            bool allowInfix = allowInfixNotation && haveDigit && sizeLeft >= 1 && wxIsdigit( cptr[1] );
 
-                            return NUMERIC_EVALUATOR::IsDecimalSeparator( ch, m_localeDecimalSeparator, allowInfix );
+                            return NUMERIC_EVALUATOR::IsDecimalSeparator( c, m_localeDecimalSeparator, allowInfix );
                         };
 
                 do
@@ -331,6 +332,8 @@ NUMERIC_EVALUATOR::Token NUMERIC_EVALUATOR::getToken()
                     }
 
                     ch = m_token.input[++m_token.pos];
+                    cptr = &m_token.input[ m_token.pos ];
+                    sizeLeft = m_token.inputLen - m_token.pos;
 
                 } while( IsDigit( ch ) || isDecimalSeparator( ch ) );
 
@@ -342,7 +345,9 @@ NUMERIC_EVALUATOR::Token NUMERIC_EVALUATOR::getToken()
     auto checkUnit =
             [&]( double* siScaler ) -> Unit
             {
-                char ch = m_token.input[ m_token.pos ];
+                char         ch = m_token.input[ m_token.pos ];
+                const char*  cptr = &m_token.input[ m_token.pos ];
+                const size_t sizeLeft = m_token.inputLen - m_token.pos;
 
                 if( ch == '"' )
                 {
@@ -351,8 +356,6 @@ NUMERIC_EVALUATOR::Token NUMERIC_EVALUATOR::getToken()
                 }
 
                 // Do not use strcasecmp() as it is not available on all platforms
-                const char* cptr = &m_token.input[ m_token.pos ];
-                const auto sizeLeft = m_token.inputLen - m_token.pos;
 
                 // We should really give this unicode support
                 if( sizeLeft >= 2 && ch == '\xC2' && cptr[1] == '\xB0' )
@@ -436,7 +439,7 @@ NUMERIC_EVALUATOR::Token NUMERIC_EVALUATOR::getToken()
                     return Unit::Mil;
                 }
 
-                if( contextAllowsInfixNotation && sizeLeft >= 1 && IsOldSchoolDecimalSeparator( ch, siScaler ) )
+                if( allowInfixNotation && sizeLeft >= 1 && IsOldSchoolDecimalSeparator( ch, siScaler ) )
                 {
                     m_token.pos++;
                     return Unit::SI;
