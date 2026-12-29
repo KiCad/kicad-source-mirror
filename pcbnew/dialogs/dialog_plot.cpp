@@ -1485,6 +1485,8 @@ void DIALOG_PLOT::Plot( wxCommandEvent& event )
             return;
         }
 
+        path = outputDir.GetPath();
+
         if( m_zoneFillCheck->GetValue() )
             m_editFrame->GetToolManager()->GetTool<ZONE_FILLER_TOOL>()->CheckAllZones( this );
 
