@@ -30,9 +30,8 @@
 #include <kiplatform/ui.h>
 
 
-STD_BITMAP_BUTTON::STD_BITMAP_BUTTON( wxWindow* aParent, wxWindowID aId,
-                                      const wxBitmap& aDummyBitmap, const wxPoint& aPos,
-                                      const wxSize& aSize, int aStyle ) :
+STD_BITMAP_BUTTON::STD_BITMAP_BUTTON( wxWindow* aParent, wxWindowID aId, const wxBitmap& aDummyBitmap,
+                                      const wxPoint& aPos, const wxSize& aSize, int aStyle ) :
         wxPanel( aParent, aId, aPos, aSize, aStyle, wxS( "StdBitmapButton" ) )
 {
     if( aSize == wxDefaultSize )
@@ -51,10 +50,9 @@ STD_BITMAP_BUTTON::STD_BITMAP_BUTTON( wxWindow* aParent, wxWindowID aId,
     Bind( wxEVT_KILL_FOCUS, &STD_BITMAP_BUTTON::OnKillFocus, this );
     Bind( wxEVT_LEAVE_WINDOW, &STD_BITMAP_BUTTON::OnMouseLeave, this );
     Bind( wxEVT_ENTER_WINDOW, &STD_BITMAP_BUTTON::OnMouseEnter, this );
+    Bind( wxEVT_CHAR_HOOK, &STD_BITMAP_BUTTON::OnCharHook, this );
 
-    Bind( wxEVT_SYS_COLOUR_CHANGED,
-          wxSysColourChangedEventHandler( STD_BITMAP_BUTTON::onThemeChanged ),
-          this );
+    Bind( wxEVT_SYS_COLOUR_CHANGED, wxSysColourChangedEventHandler( STD_BITMAP_BUTTON::onThemeChanged ), this );
 }
 
 
@@ -66,9 +64,9 @@ STD_BITMAP_BUTTON::~STD_BITMAP_BUTTON()
     Unbind( wxEVT_KILL_FOCUS, &STD_BITMAP_BUTTON::OnKillFocus, this );
     Unbind( wxEVT_LEAVE_WINDOW, &STD_BITMAP_BUTTON::OnMouseLeave, this );
     Unbind( wxEVT_ENTER_WINDOW, &STD_BITMAP_BUTTON::OnMouseEnter, this );
+    Unbind( wxEVT_CHAR_HOOK, &STD_BITMAP_BUTTON::OnCharHook, this );
 
-    Unbind( wxEVT_SYS_COLOUR_CHANGED,
-            wxSysColourChangedEventHandler( STD_BITMAP_BUTTON::onThemeChanged ), this );
+    Unbind( wxEVT_SYS_COLOUR_CHANGED, wxSysColourChangedEventHandler( STD_BITMAP_BUTTON::onThemeChanged ), this );
 }
 
 
@@ -108,6 +106,27 @@ void STD_BITMAP_BUTTON::SetBitmap( const wxBitmapBundle& aBmp )
 #endif
 
     Refresh();
+}
+
+
+void STD_BITMAP_BUTTON::OnCharHook(wxKeyEvent& aEvent)
+{
+    if( aEvent.GetKeyCode() == WXK_SPACE )
+    {
+        if( IsEnabled() )
+        {
+            wxMouseEvent dummy;
+            OnLeftButtonUp( dummy );
+        }
+        else
+        {
+            wxBell();
+        }
+
+        return;
+    }
+
+    aEvent.Skip();
 }
 
 

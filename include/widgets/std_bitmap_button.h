@@ -52,6 +52,7 @@ public:
     bool Enable( bool aEnable = true ) override;
 
 protected:
+    void OnCharHook(wxKeyEvent& aEvent);
     void OnKillFocus( wxFocusEvent& aEvent );
     void OnMouseLeave( wxMouseEvent& aEvent );
     void OnMouseEnter( wxMouseEvent& aEvent );
