@@ -998,6 +998,8 @@ static struct wl_subcompositor*           s_wl_subcompositor = NULL;
 static struct zwp_pointer_constraints_v1* s_wl_pointer_constraints = NULL;
 static struct zwp_confined_pointer_v1*    s_wl_confined_pointer = NULL;
 static struct wl_region*                  s_wl_confinement_region = NULL;
+static GtkWidget*                         s_wl_confined_widget = NULL;
+static gulong                             s_wl_confined_unmap_id = 0;
 static bool                               s_wl_locked_flag = false;
 
 static void handle_global( void* data, struct wl_registry* registry, uint32_t name,
@@ -1214,47 +1216,77 @@ static bool can_constrain_pointer( wl_surface* aSurface, wl_pointer* aPointer )
 
 struct zwp_locked_pointer_v1* s_wl_locked_pointer = NULL;
 
-static int s_after_paint_handler_id = 0;
+// Set for as long as s_wl_locked_pointer is held
+static GtkWidget*     s_warp_widget = NULL;
+static GdkFrameClock* s_warp_clock = NULL;
+static gulong         s_after_paint_handler_id = 0;
+static gulong         s_unmap_handler_id = 0;
 
-static void on_frame_clock_after_paint( GdkFrameClock* clock, GtkWidget* widget )
+static void end_warp_lock()
 {
-    if( s_wl_locked_pointer )
-    {
-        zwp_locked_pointer_v1_destroy( s_wl_locked_pointer );
-        s_wl_locked_pointer = NULL;
+    zwp_locked_pointer_v1_destroy( s_wl_locked_pointer );
+    s_wl_locked_pointer = NULL;
 
-        wxLogTrace( traceWayland, wxS( "after-paint: locked_pointer destroyed" ) );
+    g_signal_handler_disconnect( s_warp_clock, s_after_paint_handler_id );
+    g_signal_handler_disconnect( s_warp_widget, s_unmap_handler_id );
+    s_warp_widget = NULL;
+    s_warp_clock = NULL;
+    s_after_paint_handler_id = 0;
+    s_unmap_handler_id = 0;
+}
 
-        g_signal_handler_disconnect( (gpointer) clock, s_after_paint_handler_id );
-        s_after_paint_handler_id = 0;
 
-        // restore confinement
-        if( s_wl_confinement_region != NULL )
-        {
-            wxLogTrace( traceWayland, wxS( "after-paint: Restoring confinement" ) );
+// Put the drag confinement back once the warp lock no longer holds the surface
+static void restore_confinement()
+{
+    if( !s_wl_confinement_region || s_wl_confined_pointer || !gtk_widget_get_mapped( s_wl_confined_widget ) )
+        return;
 
-            GdkDisplay* disp = gtk_widget_get_display( widget );
-            GdkSeat*    seat = gdk_display_get_default_seat( disp );
-            GdkDevice*  ptrdev = gdk_seat_get_pointer( seat );
-            GdkWindow*  window = gtk_widget_get_window( widget );
+    GdkDisplay* disp = gtk_widget_get_display( s_wl_confined_widget );
+    GdkSeat*    seat = gdk_display_get_default_seat( disp );
+    GdkDevice*  ptrdev = gdk_seat_get_pointer( seat );
+    GdkWindow*  window = gtk_widget_get_window( s_wl_confined_widget );
 
-            wl_display* wldisp = gdk_wayland_display_get_wl_display( disp );
-            wl_surface* wlsurf = gdk_wayland_window_get_wl_surface( window );
-            wl_pointer* wlptr = gdk_wayland_device_get_wl_pointer( ptrdev );
+    wl_display* wldisp = gdk_wayland_display_get_wl_display( disp );
+    wl_surface* wlsurf = gdk_wayland_window_get_wl_surface( window );
+    wl_pointer* wlptr = gdk_wayland_device_get_wl_pointer( ptrdev );
 
-            if( !can_constrain_pointer( wlsurf, wlptr ) )
-                return;
+    if( !can_constrain_pointer( wlsurf, wlptr ) )
+        return;
 
-            s_wl_confined_pointer = zwp_pointer_constraints_v1_confine_pointer(
-                    s_wl_pointer_constraints, wlsurf, wlptr, s_wl_confinement_region,
-                    ZWP_POINTER_CONSTRAINTS_V1_LIFETIME_ONESHOT );
+    wxLogTrace( traceWayland, wxS( "Restoring confinement" ) );
 
-            zwp_confined_pointer_v1_add_listener( s_wl_confined_pointer, &confined_pointer_listener,
-                                                  NULL );
+    s_wl_confined_pointer = zwp_pointer_constraints_v1_confine_pointer(
+            s_wl_pointer_constraints, wlsurf, wlptr, s_wl_confinement_region,
+            ZWP_POINTER_CONSTRAINTS_V1_LIFETIME_ONESHOT );
 
-            wl_display_roundtrip( wldisp );
-        }
-    }
+    zwp_confined_pointer_v1_add_listener( s_wl_confined_pointer, &confined_pointer_listener, NULL );
+
+    wl_display_roundtrip( wldisp );
+}
+
+
+// A window hidden or destroyed before its next paint would otherwise hold the lock forever
+static void on_warped_widget_unmap( GtkWidget*, gpointer )
+{
+    wxLogTrace( traceWayland, wxS( "unmap: dropping pending warp" ) );
+    end_warp_lock();
+
+    // The pointer never moved, so don't report the warp target as its position
+    s_warped_from = wxPoint();
+    s_warped_to = wxPoint();
+
+    restore_confinement();
+}
+
+
+static void on_frame_clock_after_paint( GdkFrameClock*, gpointer )
+{
+    end_warp_lock();
+
+    wxLogTrace( traceWayland, wxS( "after-paint: locked_pointer destroyed" ) );
+
+    restore_confinement();
 }
 
 
@@ -1263,20 +1295,14 @@ static bool wayland_warp_pointer( GtkWidget* aWidget, GdkDisplay* aDisplay, GdkW
 {
     wl_display* wldisp = gdk_wayland_display_get_wl_display( aDisplay );
 
-    if( s_after_paint_handler_id )
-    {
-        // Previous paint not done yet
-        wxLogTrace( traceWayland, wxS( "Not warping: after-paint pending" ) );
-        return false;
-    }
-
     initialize_wayland( wldisp );
 
     // Fetch after the roundtrip, which can dispatch the removal of the pointer
     wl_surface* wlsurf = gdk_wayland_window_get_wl_surface( aWindow );
     wl_pointer* wlptr = gdk_wayland_device_get_wl_pointer( aPtrDev );
 
-    if( !can_constrain_pointer( wlsurf, wlptr ) )
+    // An unmapped widget gets no further unmap to end the lock
+    if( !can_constrain_pointer( wlsurf, wlptr ) || !gtk_widget_get_mapped( aWidget ) )
     {
         wxLogTrace( traceWayland, wxS( "Not warping: pointer cannot be locked" ) );
         return false;
@@ -1284,18 +1310,24 @@ static bool wayland_warp_pointer( GtkWidget* aWidget, GdkDisplay* aDisplay, GdkW
 
     if( s_wl_locked_pointer )
     {
-        // This shouldn't happen but let's be safe
-        wxLogTrace( traceWayland, wxS( "** Destroying previous locked_pointer **" ) );
-        zwp_locked_pointer_v1_destroy( s_wl_locked_pointer );
-        wl_display_roundtrip( wldisp );
-        s_wl_locked_pointer = NULL;
+        // Previous paint not done yet
+        if( aWidget == s_warp_widget )
+        {
+            wxLogTrace( traceWayland, wxS( "Not warping: after-paint pending" ) );
+            return false;
+        }
+
+        // A covered window gets no frames, so its warp must not block another window's
+        end_warp_lock();
     }
 
     // wl_surface_commit causes an assert on GNOME, but has to be called on KDE
     // before destroying the locked pointer, so wait until GDK commits the surface.
-    GdkFrameClock* frame_clock = gdk_window_get_frame_clock( aWindow );
+    s_warp_widget = aWidget;
+    s_warp_clock = gdk_window_get_frame_clock( aWindow );
     s_after_paint_handler_id = g_signal_connect_after(
-            frame_clock, "after-paint", G_CALLBACK( on_frame_clock_after_paint ), aWidget );
+            s_warp_clock, "after-paint", G_CALLBACK( on_frame_clock_after_paint ), NULL );
+    s_unmap_handler_id = g_signal_connect( aWidget, "unmap", G_CALLBACK( on_warped_widget_unmap ), NULL );
 
     // temporary disable confinement to allow pointer warping
     if( s_wl_confinement_region && s_wl_confined_pointer )
@@ -1327,6 +1359,13 @@ static bool wayland_warp_pointer( GtkWidget* aWidget, GdkDisplay* aDisplay, GdkW
 }
 
 
+// A window closed during a drag never sees the button release that ends the confinement
+static void on_confined_widget_unmap( GtkWidget*, gpointer )
+{
+    KIPLATFORM::UI::InfiniteDragReleaseWindow();
+}
+
+
 bool KIPLATFORM::UI::InfiniteDragPrepareWindow( wxWindow* aWindow )
 {
     wxLogTrace( traceWayland, wxS( "InfiniteDragPrepareWindow" ) );
@@ -1349,7 +1388,7 @@ bool KIPLATFORM::UI::InfiniteDragPrepareWindow( wxWindow* aWindow )
         wl_surface* wlsurf = gdk_wayland_window_get_wl_surface( win );
         wl_pointer* wlptr = gdk_wayland_device_get_wl_pointer( ptrdev );
 
-        if( !can_constrain_pointer( wlsurf, wlptr ) )
+        if( !can_constrain_pointer( wlsurf, wlptr ) || !gtk_widget_get_mapped( widget ) )
         {
             wxLogTrace( traceWayland, wxS( "Not confining: pointer cannot be constrained" ) );
             return false;
@@ -1362,6 +1401,10 @@ bool KIPLATFORM::UI::InfiniteDragPrepareWindow( wxWindow* aWindow )
 
         s_wl_confinement_region = wl_compositor_create_region( s_wl_compositor );
         wl_region_add( s_wl_confinement_region, x, y, width, height );
+
+        s_wl_confined_widget = widget;
+        s_wl_confined_unmap_id =
+                g_signal_connect( widget, "unmap", G_CALLBACK( on_confined_widget_unmap ), NULL );
 
         // One constraint per surface, so after-paint confines once the lock is gone
         if( s_wl_locked_pointer )
@@ -1392,6 +1435,13 @@ bool KIPLATFORM::UI::InfiniteDragPrepareWindow( wxWindow* aWindow )
 void KIPLATFORM::UI::InfiniteDragReleaseWindow()
 {
     wxLogTrace( traceWayland, wxS( "InfiniteDragReleaseWindow" ) );
+
+    if( s_wl_confined_widget )
+    {
+        g_signal_handler_disconnect( s_wl_confined_widget, s_wl_confined_unmap_id );
+        s_wl_confined_widget = NULL;
+        s_wl_confined_unmap_id = 0;
+    }
 
     if( s_wl_confined_pointer )
     {

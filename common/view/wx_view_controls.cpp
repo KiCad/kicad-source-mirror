@@ -948,6 +948,7 @@ void WX_VIEW_CONTROLS::CancelDrag()
     if( m_state == DRAG_PANNING || m_state == DRAG_ZOOMING )
     {
         setState( IDLE );
+        KIPLATFORM::UI::InfiniteDragReleaseWindow();
 
 #if defined USE_MOUSE_CAPTURE
         if( !m_settings.m_cursorCaptured && m_parentPanel->HasCapture() )
