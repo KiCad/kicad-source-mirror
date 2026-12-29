@@ -36,6 +36,7 @@ COMPONENT_DRAGGER::COMPONENT_DRAGGER( ROUTER* aRouter ) : DRAG_ALGO( aRouter )
 {
     // ensure all variables are initialized
     m_dragStatus = false;
+    m_freeAngle = false;
     m_currentNode = nullptr;
 }
 
@@ -242,7 +243,7 @@ bool COMPONENT_DRAGGER::Drag( const VECTOR2I& aP )
         LINE l_new( cn.origLine );
         l_new.Unmark();
         l_new.ClearLinks();
-        l_new.DragCorner( cn.p_next, cn.origLine.CLine().Find( cn.p_orig ) );
+        l_new.DragCorner( cn.p_next, cn.origLine.CLine().Find( cn.p_orig ), m_freeAngle );
 
         PNS_DBG( Dbg(), AddItem, &l_new, BLUE, 0, wxT( "cdrag-new-fanout" ) );
         m_draggedItems.Add( l_new );

@@ -1658,6 +1658,13 @@ BOOST_FIXTURE_TEST_CASE( PNSComponentDraggerBasicDrag, PNS_TEST_FIXTURE )
     PNS::ITEM_SET traces = dragger.Traces();
     BOOST_CHECK( traces.Size() > 0 );
 
+    // A free angle drag keeps the track straight (issue 22361)
+    dragger.SetMode( PNS::DM_FREE_ANGLE );
+    dragger.Drag( VECTOR2I( 500000, 200000 ) );
+    traces = dragger.Traces();
+    BOOST_REQUIRE_EQUAL( traces.Size(), 2 );
+    BOOST_CHECK_EQUAL( static_cast<PNS::LINE*>( traces[1] )->SegmentCount(), 1 );
+
     // Clean up branch nodes before the world is destroyed
     world->KillChildren();
 }
