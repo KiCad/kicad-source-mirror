@@ -2228,4 +2228,53 @@ BOOST_AUTO_TEST_CASE( Issue26035_ThermalSpokeAngle )
 }
 
 
+BOOST_AUTO_TEST_CASE( PieceLevelWithoutFlagsField )
+{
+    PADS_IO::PARSER parser;
+    parser.Parse( KI_TEST::GetPcbnewTestDataDir() + "plugins/pads/issue25511_pulsonix.asc" );
+
+    BOOST_REQUIRE( !parser.GetCopperShapes().empty() );
+
+    for( const PADS_IO::COPPER_SHAPE& copper : parser.GetCopperShapes() )
+        BOOST_CHECK_GT( copper.layer, 0 );
+
+    // Five keepouts name a layer, the rest apply to all of them
+    size_t keepoutLayers = 0;
+
+    for( const PADS_IO::KEEPOUT& keepout : parser.GetKeepouts() )
+        keepoutLayers += keepout.layers.size();
+
+    BOOST_CHECK_EQUAL( keepoutLayers, 5 );
+
+    BOOST_CHECK( std::any_of( parser.GetGraphicLines().begin(), parser.GetGraphicLines().end(),
+                              []( const PADS_IO::GRAPHIC_LINE& aLine )
+                              {
+                                  return aLine.layer == 13;
+                              } ) );
+
+    PADS_IO::PARSER dimensions;
+    dimensions.Parse( KI_TEST::GetPcbnewTestDataDir() + "plugins/pads/peka.asc" );
+
+    BOOST_REQUIRE( !dimensions.GetDimensions().empty() );
+
+    for( const PADS_IO::DIMENSION& dimension : dimensions.GetDimensions() )
+        BOOST_CHECK_EQUAL( dimension.layer, 24 );
+
+    // Layer 13 has no KiCad equivalent here and its two outlines must survive
+    PCB_IO_PADS            plugin;
+    std::unique_ptr<BOARD> board( plugin.LoadBoard( KI_TEST::GetPcbnewTestDataDir()
+                                                            + "plugins/pads/issue25511_pulsonix.asc",
+                                                    nullptr, nullptr ) );
+
+    BOOST_REQUIRE( board );
+
+    BOOST_CHECK_EQUAL( std::count_if( board->Drawings().begin(), board->Drawings().end(),
+                                      []( const BOARD_ITEM* aItem )
+                                      {
+                                          return aItem->Type() == PCB_SHAPE_T && aItem->GetLayer() == Cmts_User;
+                                      } ),
+                       14 );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

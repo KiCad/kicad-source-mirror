@@ -51,6 +51,21 @@ bool IsCopperPadRow( const PAD_STACK_LAYER& aLayer )
 }
 
 
+// Files up to V9.3 omit the flags field ahead of the level
+static int readPieceLevel( std::istringstream& aPiece )
+{
+    int flags = 0;
+    int level = 0;
+    aPiece >> flags;
+
+    if( aPiece >> level )
+        return level;
+
+    aPiece.clear();
+    return flags;
+}
+
+
 /**
  * Expand a shortcut format string like "PRE{n1-n2}" into individual names.
  *
@@ -3035,11 +3050,13 @@ void PARSER::parseSectionLINES( std::ifstream& aStream )
                 std::string shape_type;
                 int corners = 0;
                 double width = 0;
-                int piece_flags = 0;
-                int level = 0;
-                piss >> shape_type >> corners >> width >> piece_flags >> level;
+                int first = 0;
+                int second = 0;
+                int dimFlags = 0;
+                piss >> shape_type >> corners >> width >> first >> second;
 
-                dim.layer = level;
+                // Dimension pieces end in their own flags, so the flags-less form has two numbers
+                dim.layer = ( piss >> dimFlags ) ? second : first;
 
                 for( int j = 0; j < corners; ++j )
                 {
@@ -3224,10 +3241,10 @@ void PARSER::parseSectionLINES( std::ifstream& aStream )
                 std::string shape_type;
                 int corners = 0;
                 double width = 0;
-                int piece_flags = 0;
-                int level = 0;
                 std::string restrictions;
-                piss >> shape_type >> corners >> width >> piece_flags >> level >> restrictions;
+                piss >> shape_type >> corners >> width;
+                int level = readPieceLevel( piss );
+                piss >> restrictions;
 
                 if( level > 0 )
                     keepout.layers.push_back( level );
@@ -3421,9 +3438,8 @@ void PARSER::parseSectionLINES( std::ifstream& aStream )
                 std::string shape_type;
                 int corners = 0;
                 double width = 0;
-                int piece_flags = 0;
-                int level = 0;
-                piss >> shape_type >> corners >> width >> piece_flags >> level;
+                piss >> shape_type >> corners >> width;
+                int level = readPieceLevel( piss );
 
                 COPPER_SHAPE copper;
                 copper.name = name;
@@ -3548,9 +3564,8 @@ void PARSER::parseSectionLINES( std::ifstream& aStream )
                 std::string shape_type;
                 int corners = 0;
                 double width = 0;
-                int piece_flags = 0;
-                int level = 0;
-                piss >> shape_type >> corners >> width >> piece_flags >> level;
+                piss >> shape_type >> corners >> width;
+                int level = readPieceLevel( piss );
 
                 GRAPHIC_LINE graphic;
                 graphic.name = name;

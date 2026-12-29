@@ -2112,8 +2112,9 @@ void PCB_IO_PADS::loadGraphicLines()
 
         PCB_LAYER_ID graphicLayer = getMappedLayer( graphic.layer );
 
+        // Dropping the line would lose drawn geometry
         if( graphicLayer == UNDEFINED_LAYER )
-            continue;
+            graphicLayer = Cmts_User;
 
         if( pts.size() == 1 && pts[0].is_arc && std::abs( pts[0].arc.delta_angle - 360.0 ) < 0.1 )
         {
