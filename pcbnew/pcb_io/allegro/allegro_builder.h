@@ -21,8 +21,10 @@
 #pragma once
 
 #include <functional>
+#include <limits>
 #include <memory>
 #include <optional>
+#include <set>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -399,6 +401,33 @@ private:
     void createTables();
     void createPlaneVoidAreas( BOARD_ITEM_CONTAINER& aParent );
     void applyZoneFills();
+
+    /**
+     * Drop the pad copper of a placed pin from the negative planes it crosses and keep its antipads clear.
+     */
+    void applyPinAntipads( PAD& aPad, const BLK_0x1C_PADSTACK& aPadstack, bool aBackSide );
+
+    /**
+     * @return the smallest distance from the edge of a hole to the edge of its antipad, not positive if there is none.
+     */
+    int antipadGap( const PADSTACK_COMPONENT& aAntipad, const VECTOR2I& aDrill ) const;
+
+    /**
+     * Keep track of the smallest annulus among the pads that are removed.
+     */
+    void noteRemovedAnnulus( int aAnnulus );
+
+    /**
+     * Remove the copper of an unplated pad from one layer.
+     */
+    void removeUnplatedCopper( PAD& aPad, PCB_LAYER_ID aLayer );
+
+    /**
+     * Set the clearance of the negative planes from the antipads of the holes that cross them, and the hole
+     * clearance from the pads removed with them.
+     */
+    void applyAntipads();
+
     void enablePadTeardrops();
     void applyConstraintSets();
     void applyNetConstraints();
@@ -423,6 +452,10 @@ private:
     PROGRESS_REPORTER*    m_progressReporter;
     LAYER_MAPPING_HANDLER m_layerMappingHandler;
 
+    // What the board held before the import, which keeps its own rules
+    bool                  m_appending;
+    std::set<const ZONE*> m_existingZones;
+
     // Cached list of font defs in the 0x36 node
     std::vector<const BLK_0x36_DEF_TABLE::FontDef_X08*> m_fontDefList;
 
@@ -443,6 +476,24 @@ private:
 
     // Void geometry drawn on negative plane layers, which the plane fill must keep clear
     std::map<PCB_LAYER_ID, SHAPE_POLY_SET> m_planeVoids;
+
+    struct ANTIPAD
+    {
+        VECTOR2I     position;
+        int          netCode;
+        PCB_LAYER_ID layer;
+        int          holeRadius;
+        int          gap; ///< From the edge of the hole to the plane
+    };
+
+    // Antipads of the netted vias and pins on negative plane layers
+    std::vector<ANTIPAD> m_antipads;
+
+    // Smallest annulus among the holes whose unconnected pads are removed
+    int m_smallestAnnulus = std::numeric_limits<int>::max();
+
+    // Allegro padstacks of the pads in the footprint being built
+    std::unordered_map<const PAD*, const BLK_0x1C_PADSTACK*> m_padSources;
 
     std::unique_ptr<LAYER_MAPPER> m_layerMapper;
 

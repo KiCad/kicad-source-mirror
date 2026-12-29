@@ -1289,7 +1289,8 @@ BOARD_BUILDER::BOARD_BUILDER( const BRD_DB& aRawBoard, BOARD& aBoard, REPORTER& 
                               PROGRESS_REPORTER* aProgressReporter,
                               const LAYER_MAPPING_HANDLER& aLayerMappingHandler ) :
         m_brdDb( aRawBoard ), m_board( aBoard ), m_reporter( aReporter ), m_progressReporter( aProgressReporter ),
-        m_layerMappingHandler( aLayerMappingHandler ),
+        m_layerMappingHandler( aLayerMappingHandler ), m_appending( !aBoard.IsEmpty() ),
+        m_existingZones( aBoard.Zones().begin(), aBoard.Zones().end() ),
         m_layerMapper( std::make_unique<LAYER_MAPPER>( m_brdDb, m_board, m_layerMappingHandler, m_reporter ) )
 {
     // Internal coordinates are stored in <base> / <divisor> units.
@@ -3827,6 +3828,14 @@ std::unique_ptr<FOOTPRINT> BOARD_BUILDER::buildFootprint( const BLK_0x2D_FOOTPRI
         fp->Rotate( fpPos, rotation );
     }
 
+    for( PAD* pad : fp->Pads() )
+    {
+        if( auto it = m_padSources.find( pad ); it != m_padSources.end() )
+            applyPinAntipads( *pad, *it->second, backSide );
+    }
+
+    m_padSources.clear();
+
     // Pad geometry has landed in the same space as everything that follows, so record it and
     // let the graphics coming next be filtered against it too
     for( BOARD_ITEM* placed : fp->GraphicalItems() )
@@ -4165,6 +4174,29 @@ std::unique_ptr<BOARD_ITEM> BOARD_BUILDER::buildVia( const BLK_0x33_VIA& aViaDat
 
     via->SetWidth( F_Cu, viaWidth );
     via->SetDrill( viaDrill );
+
+    for( int i = 1; i < layerCount - 1; ++i )
+    {
+        const LAYER_INFO layerInfo{ LAYER_INFO::CLASS::ETCH, static_cast<uint8_t>( startLayer + i ) };
+
+        if( !m_layerMapper->IsNegativePlaneLayer( layerInfo ) )
+            continue;
+
+        const PADSTACK_COMPONENT& antipad =
+                viaPadstack->GetLayerComponent( i, BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::ANTIPAD );
+        const int gap = antipadGap( antipad, VECTOR2I( viaDrill, viaDrill ) );
+
+        if( gap <= 0 )
+            continue;
+
+        // A negative plane has only the antipad around the hole, with no pad inside it
+        via->Padstack().SetUnconnectedLayerMode( UNCONNECTED_LAYER_MODE::REMOVE_EXCEPT_START_AND_END );
+
+        if( const PCB_LAYER_ID layer = getLayer( layerInfo ); via->IsOnLayer( layer ) )
+            m_antipads.push_back( { via->GetPosition(), aNetCode, layer, viaDrill / 2, gap } );
+
+        noteRemovedAnnulus( ( viaWidth - viaDrill ) / 2 );
+    }
 
     return via;
 }
@@ -5501,6 +5533,176 @@ void BOARD_BUILDER::applyZoneFills()
 }
 
 
+int BOARD_BUILDER::antipadGap( const PADSTACK_COMPONENT& aAntipad, const VECTOR2I& aDrill ) const
+{
+    if( aAntipad.m_Type == PADSTACK_COMPONENT::TYPE_NULL )
+        return 0;
+
+    const VECTOR2I size = scaleSize( VECTOR2I{ aAntipad.m_W, aAntipad.m_H } );
+    const VECTOR2I offset = scale( VECTOR2I{ aAntipad.m_OffsetX, aAntipad.m_OffsetY } );
+
+    return std::min( size.x - aDrill.x, size.y - aDrill.y ) / 2 - KiROUND( offset.EuclideanNorm() );
+}
+
+
+void BOARD_BUILDER::noteRemovedAnnulus( int aAnnulus )
+{
+    if( aAnnulus > 0 )
+        m_smallestAnnulus = std::min( m_smallestAnnulus, aAnnulus );
+}
+
+
+void BOARD_BUILDER::applyPinAntipads( PAD& aPad, const BLK_0x1C_PADSTACK& aPadstack, bool aBackSide )
+{
+    const int layerCount = m_layerMapper->GetEtchLayerCount();
+
+    if( !aPad.HasHole() || static_cast<int>( aPadstack.GetLayerCount() ) != layerCount )
+        return;
+
+    const VECTOR2I drill = aPad.GetDrillSize();
+
+    for( int i = 1; i < layerCount - 1; ++i )
+    {
+        // The padstack of a flipped footprint is stored from the bottom up
+        const LAYER_INFO layerInfo{ LAYER_INFO::CLASS::ETCH,
+                                    static_cast<uint8_t>( aBackSide ? layerCount - 1 - i : i ) };
+
+        const PADSTACK_COMPONENT& antipad =
+                aPadstack.GetLayerComponent( i, BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::ANTIPAD );
+
+        if( !m_layerMapper->IsNegativePlaneLayer( layerInfo ) )
+            continue;
+
+        const PCB_LAYER_ID layer = getLayer( layerInfo );
+        const int          gap = antipadGap( antipad, drill );
+
+        if( gap <= 0 )
+            continue;
+
+        if( aPad.GetAttribute() == PAD_ATTRIB::PTH )
+        {
+            aPad.SetUnconnectedLayerMode( UNCONNECTED_LAYER_MODE::REMOVE_EXCEPT_START_AND_END );
+
+            for( PCB_LAYER_ID inner : LSET( LSET::InternalCuMask() & LSET::AllCuMask( layerCount ) ) )
+            {
+                // The size of a custom shape is only that of its anchor
+                if( aPad.GetShape( inner ) == PAD_SHAPE::CUSTOM )
+                    continue;
+
+                const VECTOR2I size = aPad.GetSize( inner );
+                const VECTOR2I offset = aPad.GetOffset( inner );
+
+                noteRemovedAnnulus( std::min( ( size.x - drill.x ) / 2 - std::abs( offset.x ),
+                                              ( size.y - drill.y ) / 2 - std::abs( offset.y ) ) );
+            }
+        }
+        else
+        {
+            removeUnplatedCopper( aPad, layer );
+        }
+
+        if( aPad.GetNetCode() > NETINFO_LIST::UNCONNECTED )
+        {
+            m_antipads.push_back( { aPad.GetPosition(), aPad.GetNetCode(), layer, std::max( drill.x, drill.y ) / 2,
+                                    gap } );
+            continue;
+        }
+
+        // Without a net the pin never joins a plane, so its antipad can be cut out exactly
+        if( std::unique_ptr<PADSTACK::COPPER_LAYER_PROPS> props = propsFromComponent( antipad, wxT( "antipad" ) ) )
+        {
+            if( aBackSide )
+                MIRROR( props->shape.offset, VECTOR2I( 0, 0 ), FLIP_DIRECTION::LEFT_RIGHT );
+
+            PAD cutout( aPad );
+            cutout.Padstack().SetMode( PADSTACK::MODE::NORMAL );
+            cutout.Padstack().CopperLayer( F_Cu ) = *props;
+            cutout.TransformShapeToPolygon( m_planeVoids[layer], layer, 0, ARC_HIGH_DEF, ERROR_OUTSIDE );
+        }
+    }
+}
+
+
+void BOARD_BUILDER::removeUnplatedCopper( PAD& aPad, PCB_LAYER_ID aLayer )
+{
+    PADSTACK& padStack = aPad.Padstack();
+
+    if( padStack.Mode() != PADSTACK::MODE::CUSTOM )
+    {
+        std::map<PCB_LAYER_ID, PADSTACK::COPPER_LAYER_PROPS> layerProps;
+
+        for( PCB_LAYER_ID layer : LSET::AllCuMask( m_layerMapper->GetEtchLayerCount() ) )
+            layerProps[layer] = padStack.CopperLayer( layer );
+
+        padStack.SetMode( PADSTACK::MODE::CUSTOM );
+
+        for( const auto& [layer, props] : layerProps )
+        {
+            padStack.CopperLayer( layer ) = props;
+
+            // The copied props share their primitives, and each layer is transformed on its own
+            padStack.ReplacePrimitives( props.custom_shapes, layer );
+        }
+    }
+
+    // An unplated hole has no copper on the layers where its pad is the size of the drill
+    PADSTACK::COPPER_LAYER_PROPS& props = padStack.CopperLayer( aLayer );
+    props.shape = PADSTACK::SHAPE_PROPS();
+    props.shape.shape = aPad.GetDrillShape() == PAD_DRILL_SHAPE::CIRCLE ? PAD_SHAPE::CIRCLE : PAD_SHAPE::OVAL;
+    props.shape.size = aPad.GetDrillSize();
+    props.custom_shapes.clear();
+}
+
+
+void BOARD_BUILDER::applyAntipads()
+{
+    for( ZONE* zone : m_board.Zones() )
+    {
+        if( zone->GetIsRuleArea() || !zone->NeedRefill() || m_existingZones.contains( zone ) )
+            continue;
+
+        const BOX2I        bbox = zone->GetBoundingBox();
+        std::optional<int> clearance;
+
+        // Zones have a single clearance, and the smallest antipad does not cut into the copper between larger ones
+        for( const ANTIPAD& antipad : m_antipads )
+        {
+            if( antipad.netCode == zone->GetNetCode() || ( clearance && antipad.gap >= *clearance )
+                || !zone->IsOnLayer( antipad.layer )
+                || !bbox.GetInflated( antipad.holeRadius ).Contains( antipad.position )
+                || !zone->Outline()->Collide( antipad.position, antipad.holeRadius ) )
+            {
+                continue;
+            }
+
+            clearance = antipad.gap;
+        }
+
+        if( clearance )
+            zone->SetLocalClearance( clearance );
+    }
+
+    m_antipads.clear();
+
+    // Tracks were spaced from the pads, which now leaves only the hole on the signal layers
+    if( !m_appending && m_smallestAnnulus < std::numeric_limits<int>::max() )
+    {
+        BOARD_DESIGN_SETTINGS& bds = m_board.GetDesignSettings();
+        int                    spacing = bds.m_NetSettings->GetDefaultNetclass()->GetClearance();
+
+        for( const auto& [name, netclass] : bds.m_NetSettings->GetNetclasses() )
+        {
+            if( netclass->HasClearance() && netclass->GetClearance() > 0 )
+                spacing = std::min( spacing, netclass->GetClearance() );
+        }
+
+        bds.m_HoleClearance = std::min( bds.m_HoleClearance, m_smallestAnnulus + spacing );
+        wxLogTrace( traceAllegroBuilder, wxT( "Hole clearance %d from annulus %d and spacing %d" ),
+                    bds.m_HoleClearance, m_smallestAnnulus, spacing );
+    }
+}
+
+
 void BOARD_BUILDER::enablePadTeardrops()
 {
     std::unordered_map<int, std::vector<ZONE*>> teardropsByNet;
@@ -5709,6 +5911,7 @@ bool BOARD_BUILDER::BuildBoard()
     wxLogTrace( traceAllegroBuilder, "Converted %zu footprints", bulkAddedItems.size() );
 
     // the footprints have added their voids by now
+    applyAntipads();
     createPlaneVoidAreas( m_board );
 
     enablePadTeardrops();
@@ -5776,6 +5979,9 @@ int BOARD_BUILDER::addPadsFromPadstack( FOOTPRINT& aFp, const BLK_0x1C_PADSTACK&
 
         if( aDedup && !aDedup->IsFirst( item.get() ) )
             continue;
+
+        if( item->Type() == PCB_PAD_T )
+            m_padSources[static_cast<PAD*>( item.get() )] = &aPadstack;
 
         aFp.Add( item.release() );
         added++;
