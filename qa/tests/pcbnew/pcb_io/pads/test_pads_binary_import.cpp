@@ -1239,6 +1239,33 @@ ZONE_COUNT_TEST( LCORE_2, 5 )
 ZONE_COUNT_TEST( MAIS_FC, 7 )
 
 
+BOOST_AUTO_TEST_CASE( CopperNetsMatchAscii_2FOC )
+{
+    std::shared_ptr<BOARD> board = LoadBinaryPath(
+            KI_TEST::GetPcbnewTestDataDir() + "/plugins/pads/2FOC_5/PCB_2FOC_05.pcb", "2FOC_5" );
+    BOOST_REQUIRE( board );
+
+    // Netted copper areas of 2FOC_5.asc, the same revision, from motor-control/2foc/output/Assembly
+    const std::map<wxString, int> expected = {
+        { "$2N3092", 2 },  { "$3N2797", 2 },  { "$4N2025", 1 },  { "$4N2102", 1 },  { "+12V", 2 },
+        { "+5V", 1 },      { "GND", 1 },      { "N1265572", 1 }, { "N1267295", 1 }, { "N1271910", 1 },
+        { "N1271942", 1 }, { "N1612950", 1 }, { "PGND", 7 },     { "PVCC", 3 },     { "PX1", 1 },
+        { "PX2", 1 },      { "PY1", 1 },      { "PY2", 1 },      { "PZ1", 1 },      { "PZ2", 1 }
+    };
+
+    std::map<wxString, int> copper;
+
+    for( ZONE* zone : board->Zones() )
+    {
+        // Only static copper keeps its unconnected islands
+        if( zone->GetIslandRemovalMode() == ISLAND_REMOVAL_MODE::NEVER && zone->GetNetCode() > 0 )
+            copper[zone->GetNetname()]++;
+    }
+
+    BOOST_CHECK( copper == expected );
+}
+
+
 BOOST_AUTO_TEST_CASE( ZoneCountExact_MC4_PLUS_CSHAPE )
 {
     // This board's copper-shape recovery has been verified directly against the ASCII *LINES*

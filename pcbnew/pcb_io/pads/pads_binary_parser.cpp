@@ -128,6 +128,7 @@ namespace DRW_ITEM
 
     enum FIELD : size_t
     {
+        NET_INDEX = 4, // section-23 net record index, -1 when the item has no net
         PIECE_START = 8,
         VERTEX_START = 12,
         ARC_START = 16,
@@ -2976,6 +2977,9 @@ void BINARY_PARSER::parseCopperShapes()
         copper.name = name;
         copper.filled = true;
 
+        if( auto netIt = m_sec23IndexToNet.find( run.netIndex ); netIt != m_sec23IndexToNet.end() )
+            copper.net_name = netIt->second;
+
         size_t   pieceRotation = sec11->totalBytes - ( pieceStride - 8 );
         uint32_t levelIndex = ( sec11Index + 1 ) % sec11->count;
         uint8_t  level = ringU8( *sec11, pieceRotation, pieceStride, levelIndex, 1 );
@@ -3148,6 +3152,7 @@ void BINARY_PARSER::buildOwnerRuns()
 
         uint32_t  lagIndex = ( ownerIndex + 1 ) % sec10->count;
         OWNER_RUN run;
+        run.netIndex = ringU32( *sec10, DRW_ITEM::ROTATION, stride, lagIndex, DRW_ITEM::NET_INDEX );
         run.pieceStart = ringI32( *sec10, DRW_ITEM::ROTATION, stride, lagIndex, DRW_ITEM::PIECE_START );
         run.vertexStart = ringI32( *sec10, DRW_ITEM::ROTATION, stride, lagIndex, DRW_ITEM::VERTEX_START );
         run.arcStart = ringI32( *sec10, DRW_ITEM::ROTATION, stride, lagIndex, DRW_ITEM::ARC_START );

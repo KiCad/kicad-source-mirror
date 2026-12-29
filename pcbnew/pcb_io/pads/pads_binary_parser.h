@@ -360,6 +360,7 @@ private:
     // R[(i+1) mod count]; no marker search or cross-controller walk participates.
     struct OWNER_RUN
     {
+        uint32_t netIndex = 0;    // R[i+1] @ +4: sec23 net record, -1 when unconnected
         int32_t  pieceStart = 0;  // R[i+1] @ +8
         int32_t  vertexStart = 0; // R[i+1] @ +12, cumulative sec12 corner cursor
         int32_t  arcStart = 0;    // R[i+1] @ +16
