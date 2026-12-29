@@ -679,7 +679,17 @@ bool ROUTER_TOOL::Init()
 void ROUTER_TOOL::Reset( RESET_REASON aReason )
 {
     if( aReason == RUN )
+    {
         TOOL_BASE::Reset( aReason );
+        return;
+    }
+
+    if( aReason == MODEL_RELOAD && m_router )
+    {
+        m_startItem = nullptr;
+        m_endItem = nullptr;
+        m_router->ClearWorld();
+    }
 }
 
 // Saves the complete event log and the dump of the PCB, allowing us to
@@ -1050,7 +1060,7 @@ int ROUTER_TOOL::handleLayerSwitch( const TOOL_EVENT& aEvent, bool aForceVia )
 {
     wxCHECK( m_router, 0 );
 
-    if( !IsToolActive() )
+    if( !m_inRouterTool && !m_router->RoutingInProgress() )
         return 0;
 
     // Ensure PNS_KICAD_IFACE (m_iface) m_board member is up to date
