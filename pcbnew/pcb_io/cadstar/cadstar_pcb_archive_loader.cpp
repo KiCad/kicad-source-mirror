@@ -150,7 +150,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::Load( BOARD* aBoard, PROJECT* aProject )
 
     if( m_Layout.m_VariantHierarchy.m_Variants.size() > 0 )
     {
-        reportWarning( wxString::Format( _( "The CADSTAR design contains variants which has no KiCad equivalent. "
+        reportWarning( wxString::Format( _( "The CADSTAR design contains variants which have no KiCad equivalent. "
                                             "Only the variant '%s' was loaded." ),
                                          m_Layout.m_VariantHierarchy.m_Variants.begin()->second.m_Name ) );
     }
@@ -1446,15 +1446,15 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadGroups()
 
         if( !csGroup.m_GroupID.IsEmpty() )
         {
-            if( m_groupMap.find( csGroup.m_ID ) == m_groupMap.end() )
+            if( m_groupMap.find( csGroup.m_GroupID ) == m_groupMap.end() )
             {
-                THROW_IO_ERRORF( _( "Unable to find group ID %s in the group definitions." ), csGroup.m_ID );
+                THROW_IO_ERRORF( _( "Unable to find group ID %s in the group definitions." ), csGroup.m_GroupID );
             }
             else if( m_groupMap.find( csGroup.m_ID ) == m_groupMap.end() )
             {
                 THROW_IO_ERRORF( _( "Unable to find sub group %s in the group map (parent group ID=%s, Name=%s)." ),
-                                 csGroup.m_GroupID,
                                  csGroup.m_ID,
+                                 csGroup.m_GroupID,
                                  csGroup.m_Name );
             }
             else
