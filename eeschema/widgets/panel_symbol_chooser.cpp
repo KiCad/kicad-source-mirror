@@ -752,9 +752,9 @@ void PANEL_SYMBOL_CHOOSER::showFootprintFor( LIB_ID const& aLibId )
     }
     catch( const IO_ERROR& ioe )
     {
-        wxLogError( _( "Error loading symbol %s from library '%s'." ) + wxS( "\n%s" ),
-                    aLibId.GetLibItemName().wx_str(),
-                    aLibId.GetLibNickname().wx_str(),
+        wxLogError( wxS( "%s\n%s" ),
+                    wxString::Format( _( "Error loading symbol %s from library '%s'." ),
+                                      aLibId.GetLibItemName().wx_str(), aLibId.GetLibNickname().wx_str() ),
                     ioe.What() );
     }
 
@@ -809,9 +809,9 @@ void PANEL_SYMBOL_CHOOSER::populateFootprintSelector( LIB_ID const& aLibId )
         }
         catch( const IO_ERROR& ioe )
         {
-            wxLogError( _( "Error loading symbol %s from library '%s'." ) + wxS( "\n%s" ),
-                        aLibId.GetLibItemName().wx_str(),
-                        aLibId.GetLibNickname().wx_str(),
+            wxLogError( wxS( "%s\n%s" ),
+                        wxString::Format( _( "Error loading symbol %s from library '%s'." ),
+                                          aLibId.GetLibItemName().wx_str(), aLibId.GetLibNickname().wx_str() ),
                         ioe.What() );
         }
     }

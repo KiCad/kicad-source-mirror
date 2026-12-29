@@ -153,8 +153,10 @@ wxString DESIGN_BLOCK_TREE_MODEL_ADAPTER::GenerateInfo( LIB_ID const& aLibId, in
     }
     catch( const IO_ERROR& ioe )
     {
-        wxLogError( _( "Error loading design block %s from library '%s'." ) + wxS( "\n%s" ),
-                    aLibId.GetLibItemName().wx_str(), aLibId.GetLibNickname().wx_str(), ioe.What() );
+        wxLogError( wxS( "%s\n%s" ),
+                    wxString::Format( _( "Error loading design block %s from library '%s'." ),
+                                      aLibId.GetLibItemName().wx_str(), aLibId.GetLibNickname().wx_str() ),
+                    ioe.What() );
 
         return wxEmptyString;
     }

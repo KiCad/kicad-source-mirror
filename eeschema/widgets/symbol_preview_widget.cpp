@@ -202,9 +202,9 @@ void SYMBOL_PREVIEW_WIDGET::DisplaySymbol( const LIB_ID& aSymbolID, int aUnit, i
     }
     catch( const IO_ERROR& ioe )
     {
-        wxLogError( _( "Error loading symbol %s from library '%s'." ) + wxS( "\n%s" ),
-                    aSymbolID.GetLibItemName().wx_str(),
-                    aSymbolID.GetLibNickname().wx_str(),
+        wxLogError( wxS( "%s\n%s" ),
+                    wxString::Format( _( "Error loading symbol %s from library '%s'." ),
+                                      aSymbolID.GetLibItemName().wx_str(), aSymbolID.GetLibNickname().wx_str() ),
                     ioe.What() );
     }
 

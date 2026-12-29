@@ -163,8 +163,10 @@ static bool deleteSymbol( SCH_IO* aPlugin, const wxString& aFileName, const wxSt
     }
     catch( const IO_ERROR& ioe )
     {
-        wxLogError( _( "Error deleting symbol %s from library '%s'." ) + wxS( "\n%s" ), UnescapeString( aName ),
-                    aFileName, ioe.What() );
+        wxLogError( wxS( "%s\n%s" ),
+                    wxString::Format( _( "Error deleting symbol %s from library '%s'." ),
+                                      UnescapeString( aName ), aFileName ),
+                    ioe.What() );
         return false;
     }
 
@@ -1708,7 +1710,14 @@ bool LIB_BUFFER::SaveBuffer( SYMBOL_BUFFER& aSymbolBuf, const wxString& aFileNam
 {
     wxCHECK( !aFileName.IsEmpty(), false );
 
-    wxString errorMsg = _( "Error saving symbol %s to library '%s'." ) + wxS( "\n%s" );
+    auto logSaveError =
+            [&aFileName]( const wxString& aSymbolName, const IO_ERROR& aError )
+            {
+                wxLogError( wxS( "%s\n%s" ),
+                            wxString::Format( _( "Error saving symbol %s to library '%s'." ),
+                                              UnescapeString( aSymbolName ), aFileName ),
+                            aError.What() );
+            };
 
     // Set properties to prevent saving the file on every symbol save.
     std::map<std::string, UTF8> properties;
@@ -1745,7 +1754,7 @@ bool LIB_BUFFER::SaveBuffer( SYMBOL_BUFFER& aSymbolBuf, const wxString& aFileNam
             }
             catch( const IO_ERROR& ioe )
             {
-                wxLogError( errorMsg, UnescapeString( originalName ), aFileName, ioe.What() );
+                logSaveError( originalName, ioe );
                 return false;
             }
         }
@@ -1785,7 +1794,7 @@ bool LIB_BUFFER::SaveBuffer( SYMBOL_BUFFER& aSymbolBuf, const wxString& aFileNam
             }
             catch( const IO_ERROR& ioe )
             {
-                wxLogError( errorMsg, UnescapeString( cachedParentName ), aFileName, ioe.What() );
+                logSaveError( cachedParentName, ioe );
                 return false;
             }
 
@@ -1797,7 +1806,7 @@ bool LIB_BUFFER::SaveBuffer( SYMBOL_BUFFER& aSymbolBuf, const wxString& aFileNam
             }
             catch( const IO_ERROR& ioe )
             {
-                wxLogError( errorMsg, UnescapeString( newCachedSymbolName ), aFileName, ioe.What() );
+                logSaveError( newCachedSymbolName, ioe );
                 return false;
             }
 
@@ -1835,7 +1844,7 @@ bool LIB_BUFFER::SaveBuffer( SYMBOL_BUFFER& aSymbolBuf, const wxString& aFileNam
             }
             catch( const IO_ERROR& ioe )
             {
-                wxLogError( errorMsg, UnescapeString( newCachedSymbolName ), aFileName, ioe.What() );
+                logSaveError( newCachedSymbolName, ioe );
                 return false;
             }
 
@@ -1857,7 +1866,7 @@ bool LIB_BUFFER::SaveBuffer( SYMBOL_BUFFER& aSymbolBuf, const wxString& aFileNam
         }
         catch( const IO_ERROR& ioe )
         {
-            wxLogError( errorMsg, UnescapeString( libSymbol.GetName() ), aFileName, ioe.What() );
+            logSaveError( libSymbol.GetName(), ioe );
             return false;
         }
 
@@ -1895,7 +1904,7 @@ bool LIB_BUFFER::SaveBuffer( SYMBOL_BUFFER& aSymbolBuf, const wxString& aFileNam
             }
             catch( const IO_ERROR& ioe )
             {
-                wxLogError( errorMsg, UnescapeString( derivedSymbolName ), aFileName, ioe.What() );
+                logSaveError( derivedSymbolName, ioe );
 
                 // Something went wrong, but try to save other derived symbols
                 res = false;

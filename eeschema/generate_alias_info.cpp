@@ -91,9 +91,9 @@ public:
         }
         catch( const IO_ERROR& ioe )
         {
-            wxLogError( _( "Error loading symbol %s from library '%s'." ) + wxS( "\n%s" ),
-                        m_lib_id.GetLibItemName().wx_str(),
-                        m_lib_id.GetLibNickname().wx_str(),
+            wxLogError( wxS( "%s\n%s" ),
+                        wxString::Format( _( "Error loading symbol %s from library '%s'." ),
+                                          m_lib_id.GetLibItemName().wx_str(), m_lib_id.GetLibNickname().wx_str() ),
                         ioe.What() );
             ClearPlaceholders();
             return;
