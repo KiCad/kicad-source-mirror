@@ -499,8 +499,6 @@ bool PCB_EDIT_FRAME::ReloadFromDisk()
 
     fileName = Prj().AbsolutePath( fileName );
 
-    // The caller already handled confirmation, so skip the save prompt.
-    GetScreen()->SetContentModified( false );
     ReleaseFile();
     return OpenProjectFiles( std::vector<wxString>( 1, fileName ), KICTL_REVERT );
 }
@@ -551,7 +549,7 @@ bool PCB_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
     if( !CloseFootprintFieldsTableDialog() )
         return false;
 
-    if( IsContentModified() )
+    if( !( aCtl & KICTL_REVERT ) && IsContentModified() )
     {
         if( !HandleUnsavedChanges( this, _( "The current PCB has been modified.  Save changes?" ),
                                    [&]() -> bool
