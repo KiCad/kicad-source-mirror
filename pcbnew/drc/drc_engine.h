@@ -80,6 +80,7 @@ class NETCLASS;
 class NETLIST;
 class NETINFO_ITEM;
 class ZONE;
+class FOOTPRINT;
 class PROGRESS_REPORTER;
 class REPORTER;
 class wxFileName;
@@ -397,7 +398,11 @@ private:
         // Pre-resolved zone pointer for implicit keepout disallow rules. Allows the fast
         // path in processConstraint to skip UUID parsing and expression evaluation by
         // doing a direct bounding box pre-filter against the keepout zone.
+        // May dangle once the zone is deleted, so check BOARD::IsItemIndexedById() before use.
         ZONE*                      implicitKeepoutZone = nullptr;
+
+        // Footprint owning the implicit keepout. Only for comparison, never dereference it.
+        const FOOTPRINT* implicitKeepoutOwner = nullptr;
     };
 
     void loadImplicitRules();

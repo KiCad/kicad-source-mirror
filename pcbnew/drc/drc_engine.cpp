@@ -779,6 +779,7 @@ void DRC_ENGINE::compileRules()
                 // Duplicate zone UUIDs make an item-by-id lookup return the wrong same-UUID
                 // zone and defeat self-exclusion, so use the rule's own zone pointer
                 engineConstraint->implicitKeepoutZone = static_cast<ZONE*>( rule->m_ImplicitItem );
+                engineConstraint->implicitKeepoutOwner = rule->m_ImplicitItem->GetParentFootprint();
             }
 
             ruleVec->push_back( engineConstraint );
@@ -1747,7 +1748,7 @@ DRC_CONSTRAINT DRC_ENGINE::EvalRules( DRC_CONSTRAINT_T aConstraintType, const BO
                 {
                     // A footprint's own keepout never applies to that footprint; decide
                     // ownership from the rule's zone so a hijacked UUID cache can't defeat it
-                    if( c->implicitKeepoutZone && a == c->implicitKeepoutZone->GetParentFootprint() )
+                    if( c->implicitKeepoutOwner && a == c->implicitKeepoutOwner )
                     {
                         REPORT( _( "Keepout belongs to the footprint under test; constraint ignored." ) )
                         return;
@@ -1906,7 +1907,7 @@ DRC_CONSTRAINT DRC_ENGINE::EvalRules( DRC_CONSTRAINT_T aConstraintType, const BO
                     // expensive expression evaluation when the item doesn't overlap the
                     // zone's bounding box. This avoids UUID string parsing and cache lock
                     // contention for the vast majority of item-keepout pairs.
-                    if( c->implicitKeepoutZone && !aReporter )
+                    if( c->implicitKeepoutZone && !aReporter && m_board->IsItemIndexedById( c->implicitKeepoutZone ) )
                     {
                         BOX2I itemBBox = a->GetBoundingBox();
                         BOX2I zoneBBox = c->implicitKeepoutZone->GetBoundingBox();
