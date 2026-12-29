@@ -163,6 +163,7 @@ void PCB_IO_PADS::loadBoard( const wxString& aFileName, BOARD& aBoard, bool aIsN
         loadCopperShapes();
         loadClusterGroups();
         loadZones();
+        m_converter->AssignZonePriorities();
         loadBoardOutline();
         m_converter->LoadDimensions( m_parser->GetDimensions() );
         m_converter->LoadKeepouts( m_parser->GetKeepouts() );
@@ -1758,11 +1759,6 @@ void PCB_IO_PADS::loadCopperShapes()
             continue;
         }
 
-        NETINFO_ITEM* net = nullptr;
-
-        if( !copper.net_name.empty() )
-            net = m_loadBoard->FindNet( PADS_COMMON::ConvertInvertedNetName( copper.net_name ) );
-
         if( copper.filled )
         {
             if( copper.outline.size() < 3 )
@@ -1772,24 +1768,21 @@ void PCB_IO_PADS::loadCopperShapes()
             zone->SetLayer( layer );
             zone->SetIsRuleArea( false );
 
-            if( net )
-                zone->SetNet( net );
-
-            m_converter->InheritZoneClearance( zone );
-
-            // PADS copper is solid, spokes cannot reach a pad in a narrow shape
-            zone->SetPadConnection( ZONE_CONNECTION::FULL );
-
             SHAPE_LINE_CHAIN outline;
             m_converter->AppendArcPoints( outline, copper.outline );
             outline.SetClosed( true );
             zone->Outline()->AddOutline( outline );
-            zone->SetBorderDisplayStyle( ZONE_BORDER_DISPLAY_STYLE::DIAGONAL_EDGE, ZONE::GetDefaultHatchPitch(), true );
+            m_converter->ApplyCopperSettings( zone, copper );
 
             m_loadBoard->Add( zone );
         }
         else
         {
+            NETINFO_ITEM* net = nullptr;
+
+            if( !copper.net_name.empty() )
+                net = m_loadBoard->FindNet( PADS_COMMON::ConvertInvertedNetName( copper.net_name ) );
+
             for( size_t i = 0; i < copper.outline.size() - 1; ++i )
             {
                 const PADS_IO::ARC_POINT& p1 = copper.outline[i];
@@ -1902,16 +1895,6 @@ void PCB_IO_PADS::loadZones()
                 return false;
             };
 
-    // PADS uses lower numbers = higher priority (priority 1 fills on top),
-    // while KiCad uses higher numbers = higher priority.
-    int maxPriority = 0;
-
-    for( const PADS_IO::POUR& pour_def : pours )
-    {
-        if( pour_def.priority > maxPriority )
-            maxPriority = pour_def.priority;
-    }
-
     // Map from pour name to created zone for linking HATOUT/VOIDOUT later
     std::map<std::string, ZONE*> pourZoneMap;
 
@@ -1956,7 +1939,7 @@ void PCB_IO_PADS::loadZones()
         m_converter->AppendArcPoints( zone->Outline()->Outline( 0 ), pour_def.points );
         zone->SetBorderDisplayStyle( ZONE_BORDER_DISPLAY_STYLE::DIAGONAL_EDGE, ZONE::GetDefaultHatchPitch(), true );
 
-        m_converter->ApplyPourSettings( zone, pour_def, maxPriority, params );
+        m_converter->ApplyPourSettings( zone, pour_def, params );
 
         pourZoneMap[pour_def.name] = zone;
         m_loadBoard->Add( zone );

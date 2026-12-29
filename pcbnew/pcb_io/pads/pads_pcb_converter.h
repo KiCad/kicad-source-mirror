@@ -146,15 +146,20 @@ public:
     /**
      * Apply the cutout or fill settings of @p aPour to a zone whose outline the caller has
      * already built.
-     *
-     * @param aZone
-     * @param aPour
-     * @param aMaxPriority is the largest priority in the pour set, used to invert the PADS
-     *        convention where the lowest number fills on top.
-     * @param aParams
      */
-    void ApplyPourSettings( ZONE* aZone, const PADS_IO::POUR& aPour, int aMaxPriority,
-                            const PADS_IO::PARAMETERS& aParams );
+    void ApplyPourSettings( ZONE* aZone, const PADS_IO::POUR& aPour, const PADS_IO::PARAMETERS& aParams );
+
+    /**
+     * Set up the zone standing for a filled PADS copper shape, whose outline the caller has
+     * already built.
+     */
+    void ApplyCopperSettings( ZONE* aZone, const PADS_IO::COPPER_SHAPE& aCopper );
+
+    /**
+     * Rank the pour zones as PADS floods them, with netted static copper above all of them. Call once
+     * every pour and copper zone exists.
+     */
+    void AssignZonePriorities();
 
     /**
      * Write a .kicad_dru beside @p aFileName carrying one clearance rule per differential
@@ -178,6 +183,9 @@ private:
     std::vector<PADS_LAYER_INFO>     m_layerInfos;
     std::map<wxString, PCB_LAYER_ID> m_layerMap;
     int                              m_copperLayerCount = 2;
+
+    std::vector<std::pair<ZONE*, int>> m_pourZones; ///< Zone and its PADS priority
+    std::vector<ZONE*>                 m_copperZones;
 };
 
 #endif // PADS_PCB_CONVERTER_H_

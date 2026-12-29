@@ -157,6 +157,7 @@ void PCB_IO_PADS_BINARY::loadBoard( const wxString& aFileName, BOARD& aBoard, bo
         m_converter->LoadTexts( m_parser->GetTexts() );
         loadCopperShapes();
         loadZones();
+        m_converter->AssignZonePriorities();
         m_converter->LoadKeepouts( m_parser->GetKeepouts() );
         m_converter->LoadDimensions( m_parser->GetDimensions() );
 
@@ -1163,9 +1164,8 @@ void PCB_IO_PADS_BINARY::loadCopperShapes()
         ZONE* zone = new ZONE( m_loadBoard );
         zone->SetLayer( layer );
         zone->SetIsRuleArea( false );
-        m_converter->InheritZoneClearance( zone );
         zone->Outline()->AddOutline( outline );
-        zone->SetBorderDisplayStyle( ZONE_BORDER_DISPLAY_STYLE::DIAGONAL_EDGE, ZONE::GetDefaultHatchPitch(), true );
+        m_converter->ApplyCopperSettings( zone, copper );
 
         m_loadBoard->Add( zone );
     }
@@ -1176,14 +1176,6 @@ void PCB_IO_PADS_BINARY::loadZones()
 {
     const auto& pours = m_parser->GetPours();
     const auto& params = m_parser->GetParameters();
-
-    int maxPriority = 0;
-
-    for( const auto& pour_def : pours )
-    {
-        if( pour_def.priority > maxPriority )
-            maxPriority = pour_def.priority;
-    }
 
     for( const auto& pour_def : pours )
     {
@@ -1236,7 +1228,7 @@ void PCB_IO_PADS_BINARY::loadZones()
             continue;
         }
 
-        m_converter->ApplyPourSettings( zone, pour_def, maxPriority, params );
+        m_converter->ApplyPourSettings( zone, pour_def, params );
 
         m_loadBoard->Add( zone );
     }

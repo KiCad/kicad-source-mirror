@@ -677,7 +677,7 @@ void PADS_PCB_CONVERTER::InheritZoneClearance( ZONE* aZone )
 }
 
 
-void PADS_PCB_CONVERTER::ApplyPourSettings( ZONE* aZone, const PADS_IO::POUR& aPour, int aMaxPriority,
+void PADS_PCB_CONVERTER::ApplyPourSettings( ZONE* aZone, const PADS_IO::POUR& aPour,
                                             const PADS_IO::PARAMETERS& aParams )
 {
     if( aPour.is_cutout )
@@ -701,8 +701,7 @@ void PADS_PCB_CONVERTER::ApplyPourSettings( ZONE* aZone, const PADS_IO::POUR& aP
 
     InheritZoneClearance( aZone );
 
-    // PADS fills the lowest priority number on top, KiCad the highest.
-    aZone->SetAssignedPriority( aMaxPriority - aPour.priority + 1 );
+    m_pourZones.emplace_back( aZone, aPour.priority );
     aZone->SetMinThickness( ScaleSize( aPour.width ) );
 
     aZone->SetThermalReliefGap( ScaleSize( aParams.thermal_min_clearance ) );
@@ -711,6 +710,49 @@ void PADS_PCB_CONVERTER::ApplyPourSettings( ZONE* aZone, const PADS_IO::POUR& aP
     // A PADS pour connects solid by default; a pad asks for spoke relief through its own RT/ST
     // padstack rows, which both importers apply as a per-pad override.
     aZone->SetPadConnection( ZONE_CONNECTION::FULL );
+}
+
+
+void PADS_PCB_CONVERTER::ApplyCopperSettings( ZONE* aZone, const PADS_IO::COPPER_SHAPE& aCopper )
+{
+    NETINFO_ITEM* net = nullptr;
+
+    if( !aCopper.net_name.empty() )
+        net = m_board->FindNet( PADS_COMMON::ConvertInvertedNetName( aCopper.net_name ) );
+
+    if( net )
+        aZone->SetNet( net );
+
+    InheritZoneClearance( aZone );
+
+    // PADS copper is solid, spokes cannot reach a pad in a narrow shape
+    aZone->SetPadConnection( ZONE_CONNECTION::FULL );
+
+    // It is drawn copper, so a refill must not prune it for being unconnected or narrow
+    aZone->SetIslandRemovalMode( ISLAND_REMOVAL_MODE::NEVER );
+    aZone->SetMinThickness( pcbIUScale.mmToIU( ZONE_THICKNESS_MIN_VALUE_MM ) );
+    aZone->SetBorderDisplayStyle( ZONE_BORDER_DISPLAY_STYLE::DIAGONAL_EDGE, ZONE::GetDefaultHatchPitch(), true );
+
+    // Netless copper keeps the old rank, raising it split pours that connected across it
+    if( net )
+        m_copperZones.push_back( aZone );
+}
+
+
+void PADS_PCB_CONVERTER::AssignZonePriorities()
+{
+    int maxPriority = 0;
+
+    for( const auto& [zone, priority] : m_pourZones )
+        maxPriority = std::max( maxPriority, priority );
+
+    // PADS fills the lowest priority number on top, KiCad the highest.
+    for( const auto& [zone, priority] : m_pourZones )
+        zone->SetAssignedPriority( maxPriority - priority + 1 );
+
+    // A PADS pour floods around static copper and never takes its area
+    for( ZONE* zone : m_copperZones )
+        zone->SetAssignedPriority( maxPriority + 2 );
 }
 
 
