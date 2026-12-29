@@ -315,6 +315,12 @@ BOOST_AUTO_TEST_CASE( Issue26385Import )
     }
 
     BOOST_CHECK_EQUAL( arcs, 1 );
+
+    // R91 lists its oversized "Type" attribute after "Value"
+    SCH_SYMBOL* res = SymbolForRefdesUnit( wxT( "R91" ), 1 );
+    BOOST_REQUIRE( res );
+    BOOST_CHECK_EQUAL( res->GetField( FIELD_T::VALUE )->GetTextSize().y,
+                       res->GetField( FIELD_T::REFERENCE )->GetTextSize().y );
 }
 
 BOOST_AUTO_TEST_SUITE_END()

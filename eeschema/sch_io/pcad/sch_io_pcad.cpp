@@ -674,6 +674,23 @@ std::set<wxString> hiddenPinNets( const PCAD_SCH::SCHEMATIC& aPcad )
 }
 
 
+bool hasValueAttr( const std::vector<PCAD_SCH::ATTR>& aAttrs )
+{
+    return std::any_of( aAttrs.begin(), aAttrs.end(),
+                        []( const PCAD_SCH::ATTR& aAttr )
+                        {
+                            return aAttr.name == wxT( "Value" );
+                        } );
+}
+
+
+// "Type" is P-CAD's component name, so it only places the value field when there is no "Value"
+bool isValueAttr( const PCAD_SCH::ATTR& aAttr, bool aHasValue )
+{
+    return aAttr.name == wxT( "Value" ) || ( !aHasValue && aAttr.name == wxT( "Type" ) );
+}
+
+
 // Add one symbolDef's geometry and pins to a LIB_SYMBOL as the given unit.
 // aCompDef may be null when building directly from a bare symbolDef.
 void addSymbolDefToLibSymbol( LIB_SYMBOL* aSymbol, const PCAD_SCH::SYMBOL_DEF& aDef,
@@ -845,7 +862,7 @@ void addSymbolDefToLibSymbol( LIB_SYMBOL* aSymbol, const PCAD_SCH::SYMBOL_DEF& a
 
             if( attr.name == wxT( "RefDes" ) )
                 field = &aSymbol->GetReferenceField();
-            else if( attr.name == wxT( "Type" ) || attr.name == wxT( "Value" ) )
+            else if( isValueAttr( attr, hasValueAttr( aDef.attrs ) ) )
                 field = &aSymbol->GetValueField();
 
             if( field )
@@ -1600,6 +1617,10 @@ void SCH_IO_PCAD::populateScreen( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aS
                               false, /* reset ref */
                               false  /* reset other fields */ );
 
+        const SYMBOL_DEF* instDef = findSymbolDef( aPcad, inst.symbolRef );
+        const bool        hasValue = hasValueAttr( inst.attrs )
+                              || ( instDef && hasValueAttr( instDef->attrs ) );
+
         // Per-instance attribute placements override the library defaults
         for( const ATTR& attr : inst.attrs )
         {
@@ -1607,7 +1628,7 @@ void SCH_IO_PCAD::populateScreen( SCH_SCREEN* aScreen, const PCAD_SCH::SHEET& aS
 
             if( attr.name == wxT( "RefDes" ) )
                 field = symbol->GetField( FIELD_T::REFERENCE );
-            else if( attr.name == wxT( "Value" ) || attr.name == wxT( "Type" ) )
+            else if( isValueAttr( attr, hasValue ) )
                 field = symbol->GetField( FIELD_T::VALUE );
 
             if( field && ( attr.placement.x != 0 || attr.placement.y != 0 ) )
