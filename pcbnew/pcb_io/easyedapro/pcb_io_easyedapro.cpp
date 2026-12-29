@@ -389,6 +389,9 @@ void PCB_IO_EASYEDAPRO::LoadAllDataFromProject( const wxString&       aProjectPa
         {
             for( const nlohmann::json& line : lines )
             {
+                if( line.size() == 0 )
+                    continue;
+
                 if( line.at( 0 ) == "BLOB" )
                 {
                     EASYEDAPRO::BLOB blob = line;
@@ -400,6 +403,9 @@ void PCB_IO_EASYEDAPRO::LoadAllDataFromProject( const wxString&       aProjectPa
         {
             for( const nlohmann::json& line : lines )
             {
+                if( line.size() == 0 )
+                    continue;
+
                 if( line.at( 0 ) == "POURED" )
                 {
                     if( !line.at( 2 ).is_string() )
@@ -437,6 +443,9 @@ std::unique_ptr<FOOTPRINT> PCB_IO_EASYEDAPRO::FootprintLoad( const wxString& aLi
 
         for( const nlohmann::json& js : lines )
         {
+            if( js.size() == 0 )
+                continue;
+
             if( js.at( 0 ) == "ATTR" )
             {
                 EASYEDAPRO::PCB_ATTR attr = js;

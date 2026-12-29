@@ -194,14 +194,7 @@ static LIB_SYMBOL* loadSymbol( nlohmann::json project, const wxString& aLibraryP
             if( symUuid != prjSymUuid )
                 EASY_IT_CONTINUE;
 
-            wxTextInputStream txt( zip, wxS( " " ), wxConvUTF8 );
-
-            std::vector<nlohmann::json> lines;
-            while( zip.CanRead() )
-            {
-                nlohmann::json js = nlohmann::json::parse( txt.ReadLine() );
-                lines.emplace_back( js );
-            }
+            std::vector<nlohmann::json> lines = EASYEDAPRO::ParseJsonLines( zip, name );
 
             EASYEDAPRO::SYM_INFO symInfo = parser.ParseSymbol( lines, deviceAttributes );
 
@@ -398,6 +391,9 @@ void SCH_IO_EASYEDAPRO::LoadAllDataFromProject( const wxString& aProjectPath )
         {
             for( const nlohmann::json& line : lines )
             {
+                if( line.size() == 0 )
+                    continue;
+
                 if( line.at( 0 ) == "BLOB" )
                 {
                     EASYEDAPRO::BLOB blob = line;

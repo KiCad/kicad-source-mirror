@@ -337,6 +337,9 @@ SCH_EASYEDAPRO_PARSER::ParseSymbol( const std::vector<nlohmann::json>&  aLines,
 
     for( const nlohmann::json& line : aLines )
     {
+        if( line.size() == 0 )
+            continue;
+
         wxString type = line.at( 0 );
 
         if( type == wxS( "LINESTYLE" ) )
@@ -357,6 +360,9 @@ SCH_EASYEDAPRO_PARSER::ParseSymbol( const std::vector<nlohmann::json>&  aLines,
 
     for( const nlohmann::json& line : aLines )
     {
+        if( line.size() == 0 )
+            continue;
+
         wxString type = line.at( 0 );
 
         if( type == wxS( "PART" ) )
@@ -805,6 +811,9 @@ void SCH_EASYEDAPRO_PARSER::ParseSchematic( SCHEMATIC* aSchematic, SCH_SHEET* aR
 
     for( const nlohmann::json& line : aLines )
     {
+        if( line.size() == 0 )
+            continue;
+
         wxString type = line.at( 0 );
 
         if( type == wxS( "LINESTYLE" ) )
@@ -815,6 +824,9 @@ void SCH_EASYEDAPRO_PARSER::ParseSchematic( SCHEMATIC* aSchematic, SCH_SHEET* aR
 
     for( const nlohmann::json& line : aLines )
     {
+        if( line.size() == 0 )
+            continue;
+
         wxString type = line.at( 0 );
 
         if( type == wxS( "RECT" ) )
