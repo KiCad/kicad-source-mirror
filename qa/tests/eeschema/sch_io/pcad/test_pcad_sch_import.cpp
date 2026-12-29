@@ -288,12 +288,33 @@ BOOST_AUTO_TEST_CASE( Issue26385Import )
             BOOST_TEST_CONTEXT( ref << " pin " << number )
             {
                 SCH_PIN* pin = symbol->GetPin( number );
-                BOOST_REQUIRE( pin );
-                BOOST_CHECK_EQUAL( pin->GetConnectionName( &sheets[0] ).value_or( wxString() ),
-                                   wxString( net ) );
+                BOOST_CHECK( pin );
+
+                if( pin )
+                    BOOST_CHECK_EQUAL( pin->GetConnectionName( &sheets[0] ).value_or( wxString() ),
+                                       wxString( net ) );
             }
         }
     }
+
+    // the U11 body is the right half of a circle centred at (538, 100) mils
+    LIB_SYMBOL* nand = LibSymbolForRefdes( wxT( "U11" ) );
+    BOOST_REQUIRE( nand );
+
+    int arcs = 0;
+
+    for( const SCH_ITEM& item : nand->GetDrawItems()[SCH_SHAPE_T] )
+    {
+        const SCH_SHAPE& shape = static_cast<const SCH_SHAPE&>( item );
+
+        if( shape.GetShape() != SHAPE_T::ARC || shape.GetUnit() != 4 )
+            continue;
+
+        BOOST_CHECK_LE( std::abs( shape.GetArcMid().x - schIUScale.MilsToIU( 700 ) ), 10 );
+        arcs++;
+    }
+
+    BOOST_CHECK_EQUAL( arcs, 1 );
 }
 
 BOOST_AUTO_TEST_SUITE_END()

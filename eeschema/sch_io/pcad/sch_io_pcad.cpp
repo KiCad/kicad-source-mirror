@@ -454,8 +454,8 @@ std::vector<SCH_SHAPE*> buildIeeeShapes( const IEEE_SYMBOL& aSym, int aWidthIU, 
 }
 
 
-// Both the symbol and sheet paths build arcs the same way; the Y-flip in the
-// caller's transform mirrors the angles.
+// Shared by symbol and sheet arcs, whose Y-flip makes a positive sweep run backwards
+// Swap the ends to keep it from drawing the complement
 template <typename XFORM>
 SCH_SHAPE* buildArcShape( const PCAD_SCH::ARC& aArc, int aWidthIU, SCH_LAYER_ID aLayer,
                           XFORM aXform )
@@ -477,7 +477,7 @@ SCH_SHAPE* buildArcShape( const PCAD_SCH::ARC& aArc, int aWidthIU, SCH_LAYER_ID 
                         center.y + KiROUND( radius * std::sin( startRad ) ) );
         shape->SetCenter( center );
         shape->SetStart( start );
-        shape->SetArcAngleAndEnd( EDA_ANGLE( -aArc.sweepAngle, DEGREES_T ) );
+        shape->SetArcAngleAndEnd( EDA_ANGLE( -aArc.sweepAngle, DEGREES_T ), true );
     }
 
     shape->SetFillMode( FILL_T::NO_FILL );
