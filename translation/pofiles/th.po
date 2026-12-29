@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 17:50-0800\n"
+"POT-Creation-Date: 2026-12-28 19:31-0800\n"
 "PO-Revision-Date: 2026-04-24 15:40+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Thai <https://hosted.weblate.org/projects/kicad/v10/th/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:58
 #: common/dialogs/panel_embedded_files.cpp:383
 #: common/properties/pg_editors.cpp:643
-#: common/widgets/grid_text_button_helpers.cpp:255
+#: common/widgets/grid_text_button_helpers.cpp:262
 msgid "All Files"
 msgstr "ไฟล์ทั้งหมด"
 
@@ -321,8 +321,8 @@ msgstr "ไม่มีสิทธิเพียงพอเพื่อบั
 #: common/kidialog.cpp:124 eeschema/dialogs/dialog_erc.cpp:999
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1986
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2392
-#: eeschema/erc/erc_item.cpp:83 eeschema/files-io.cpp:1229
-#: eeschema/files-io.cpp:1257 eeschema/sch_marker.cpp:379
+#: eeschema/erc/erc_item.cpp:83 eeschema/files-io.cpp:1233
+#: eeschema/files-io.cpp:1261 eeschema/sch_marker.cpp:379
 #: kicad/import_project.cpp:144 kicad/tools/kicad_manager_control.cpp:276
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664.cpp:143
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664.cpp:216
@@ -1110,6 +1110,7 @@ msgstr "ขนาดภาพ"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:66
 #: common/dialogs/dialog_page_settings_base.cpp:93
+#: eeschema/dialogs/dialog_image_properties_base.cpp:62
 #: eeschema/dialogs/dialog_line_properties_base.cpp:30
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:79
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:184
@@ -1325,6 +1326,7 @@ msgstr "นิ้ว"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:87
 #: common/dialogs/dialog_page_settings_base.cpp:72
+#: eeschema/dialogs/dialog_image_properties_base.cpp:51
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:299
 #: pcbnew/dialogs/dialog_reference_image_properties_base.cpp:63
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:187
@@ -1758,7 +1760,7 @@ msgid "KiCad Image Converter"
 msgstr "โปรแกรมแปลงรูปภาพ KiCad"
 
 #: bitmap2component/bitmap2cmp_frame.cpp:238
-#: common/wildcards_and_files_ext.cpp:587
+#: common/wildcards_and_files_ext.cpp:588
 msgid "Image files"
 msgstr "ไฟล์รูปภาพ"
 
@@ -2872,7 +2874,7 @@ msgstr "ตัวแปรสภาพแวดล้อม"
 #: eeschema/dialogs/panel_bom_presets_base.cpp:83
 #: eeschema/dialogs/panel_sym_lib_table.cpp:375
 #: eeschema/dialogs/panel_template_fieldnames_base.cpp:42
-#: eeschema/fields_grid_table.cpp:525 eeschema/sch_group.cpp:464
+#: eeschema/fields_grid_table.cpp:542 eeschema/sch_group.cpp:464
 #: eeschema/sch_pin.cpp:1434 eeschema/sch_symbol.cpp:2749
 #: eeschema/sch_symbol.cpp:2797 eeschema/symbol_editor/symbol_editor.cpp:1767
 #: eeschema/symbol_viewer_frame.cpp:395
@@ -2933,7 +2935,7 @@ msgstr "ฟิลด์เริ่มต้น"
 #: eeschema/dialogs/dialog_sim_format_value.cpp:77
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:57
 #: eeschema/dialogs/panel_sym_lib_table.cpp:376
-#: eeschema/fields_grid_table.cpp:526 eeschema/lib_symbol.cpp:2796
+#: eeschema/fields_grid_table.cpp:543 eeschema/lib_symbol.cpp:2796
 #: eeschema/sch_symbol.cpp:1493 eeschema/sch_symbol.cpp:2746
 #: eeschema/sch_symbol.cpp:2795 eeschema/sch_symbol.cpp:3971
 #: eeschema/sim/simulator_frame_ui.cpp:754
@@ -3069,6 +3071,8 @@ msgstr "(ไม่จำเป็น)"
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:396
 #: eeschema/dialogs/dialog_image_properties_base.cpp:36
 #: eeschema/dialogs/dialog_image_properties_base.cpp:47
+#: eeschema/dialogs/dialog_image_properties_base.cpp:58
+#: eeschema/dialogs/dialog_image_properties_base.cpp:69
 #: eeschema/dialogs/dialog_line_properties_base.cpp:39
 #: eeschema/dialogs/dialog_wire_bus_properties_base.cpp:40
 #: eeschema/dialogs/dialog_wire_bus_properties_base.cpp:81
@@ -3556,7 +3560,7 @@ msgstr "พริวิวก่อนพิมพ์"
 #: pcbnew/dialogs/dialog_global_edit_teardrops.cpp:155
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:169
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias.cpp:102
-#: pcbnew/dialogs/dialog_import_netlist.cpp:73
+#: pcbnew/dialogs/dialog_import_netlist.cpp:72
 #: pcbnew/dialogs/dialog_plot.cpp:256 pcbnew/dialogs/dialog_update_pcb.cpp:55
 msgid "Close"
 msgstr "ปิด"
@@ -3616,7 +3620,7 @@ msgstr "โหมดทางออก:"
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:90
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:72
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:69
-#: eeschema/fields_grid_table.cpp:538
+#: eeschema/fields_grid_table.cpp:555
 #: eeschema/printing/dialog_print_base.cpp:46 eeschema/sch_bus_entry.cpp:658
 #: eeschema/sch_junction.cpp:381 eeschema/sch_line.cpp:1293
 #: eeschema/sim/simulator_frame_ui.cpp:747
@@ -3759,7 +3763,7 @@ msgid "Count"
 msgstr "นับ"
 
 #: common/dialogs/dialog_restore_local_history.cpp:55
-#: common/local_history.cpp:2405 kicad/kicad_manager_frame.cpp:1000
+#: common/local_history.cpp:2402 kicad/kicad_manager_frame.cpp:1011
 msgid "Restore"
 msgstr "คืนค่า"
 
@@ -3915,15 +3919,15 @@ msgstr "ผู้แต่ง:"
 #: gerbview/dialogs/dialog_select_one_pcb_layer.cpp:147
 #: kicad/dialogs/dialog_edit_cfg.cpp:181
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:136
-#: pcbnew/tools/multichannel_tool.cpp:2115
-#: pcbnew/tools/multichannel_tool.cpp:2242
+#: pcbnew/tools/multichannel_tool.cpp:2124
+#: pcbnew/tools/multichannel_tool.cpp:2251
 msgid "OK"
 msgstr "ตกลง"
 
 #: common/dialogs/git/dialog_git_commit.cpp:154
 #: common/dialogs/git/dialog_git_switch.cpp:83
 #: common/dialogs/panel_embedded_files.cpp:486
-#: common/dialogs/rule_editor_dialog_base.cpp:470 common/local_history.cpp:2405
+#: common/dialogs/rule_editor_dialog_base.cpp:470 common/local_history.cpp:2402
 #: common/tool/actions.cpp:255 eeschema/dialogs/dialog_erc.cpp:522
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1543 eeschema/sheet.cpp:1023
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1074
@@ -3931,9 +3935,9 @@ msgstr "ตกลง"
 #: eeschema/symbol_editor/symbol_editor.cpp:1297
 #: gerbview/dialogs/dialog_select_one_pcb_layer.cpp:151
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:66
-#: kicad/project_tree_pane.cpp:2135 kicad/project_tree_pane.cpp:2223
-#: kicad/project_tree_pane.cpp:2640 kicad/project_tree_pane.cpp:2881
-#: kicad/project_tree_pane.cpp:2926 pcbnew/dialogs/dialog_drc.cpp:452
+#: kicad/project_tree_pane.cpp:2138 kicad/project_tree_pane.cpp:2226
+#: kicad/project_tree_pane.cpp:2643 kicad/project_tree_pane.cpp:2884
+#: kicad/project_tree_pane.cpp:2929 pcbnew/dialogs/dialog_drc.cpp:452
 #: pcbnew/dialogs/dialog_unused_pad_layers.cpp:53
 msgid "Cancel"
 msgstr "ยกเลิก"
@@ -4763,7 +4767,7 @@ msgstr "จำเป็นต้องเปลี่ยนชื่อเล่
 #: eeschema/dialogs/dialog_import_symbol_select.cpp:591
 #: eeschema/dialogs/dialog_import_symbol_select.cpp:611
 #: eeschema/dialogs/panel_sym_lib_table.cpp:622
-#: kicad/project_tree_pane.cpp:1960 pcbnew/dialogs/panel_fp_lib_table.cpp:721
+#: kicad/project_tree_pane.cpp:1963 pcbnew/dialogs/panel_fp_lib_table.cpp:721
 #: pcbnew/tools/pcb_actions.cpp:739
 msgid "Skip"
 msgstr "ข้าม"
@@ -5962,7 +5966,7 @@ msgstr "เน็ตคลาส"
 #: common/paths.cpp:572 eeschema/dialogs/dialog_erc.cpp:1000
 #: eeschema/dialogs/panel_eeschema_color_settings.cpp:152
 #: eeschema/dialogs/panel_template_fieldnames.cpp:217
-#: eeschema/erc/erc_item.cpp:79 eeschema/files-io.cpp:649
+#: eeschema/erc/erc_item.cpp:79 eeschema/files-io.cpp:653
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:216
 #: eeschema/sch_marker.cpp:376 eeschema/sheet.cpp:1019
 #: eeschema/symbol_editor/symbol_editor.cpp:135
@@ -6186,8 +6190,8 @@ msgstr "ทดแทนข้อความ"
 #: common/dialogs/panel_toolbar_customization.cpp:53 common/eda_text.cpp:1309
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:238
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
-#: eeschema/fields_grid_table.cpp:352 eeschema/fields_grid_table.cpp:796
-#: eeschema/fields_grid_table.cpp:937 eeschema/pin_type.cpp:113
+#: eeschema/fields_grid_table.cpp:369 eeschema/fields_grid_table.cpp:813
+#: eeschema/fields_grid_table.cpp:954 eeschema/pin_type.cpp:113
 #: eeschema/sch_field.cpp:967 eeschema/sch_field.cpp:1713
 #: eeschema/sch_pin.cpp:2009 pcbnew/dialogs/dialog_render_job.cpp:40
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2659
@@ -6197,8 +6201,8 @@ msgstr "ซ้าย"
 #: common/dialogs/panel_toolbar_customization.cpp:54 common/eda_text.cpp:1311
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:238
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
-#: eeschema/fields_grid_table.cpp:354 eeschema/fields_grid_table.cpp:798
-#: eeschema/fields_grid_table.cpp:941 eeschema/pin_type.cpp:112
+#: eeschema/fields_grid_table.cpp:371 eeschema/fields_grid_table.cpp:815
+#: eeschema/fields_grid_table.cpp:958 eeschema/pin_type.cpp:112
 #: eeschema/sch_field.cpp:969 eeschema/sch_field.cpp:1715
 #: eeschema/sch_pin.cpp:2008 pcbnew/dialogs/dialog_render_job.cpp:41
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2660
@@ -6268,7 +6272,7 @@ msgstr "บันทึก"
 
 #: common/dialogs/rule_editor_dialog_base.cpp:474
 #: common/dialogs/rule_editor_dialog_base.cpp:492
-#: kicad/kicad_manager_frame.cpp:1000
+#: kicad/kicad_manager_frame.cpp:1011
 msgid "Discard"
 msgstr "ยกเลิกการเปลี่ยนแปลง"
 
@@ -6593,7 +6597,7 @@ msgstr "SpaceMouse"
 msgid "Hotkeys"
 msgstr "คีย์ร้อน"
 
-#: common/eda_base_frame.cpp:1628 kicad/project_tree_pane.cpp:1113
+#: common/eda_base_frame.cpp:1628 kicad/project_tree_pane.cpp:1116
 msgid "Version Control"
 msgstr "การควบคุมเวอร์ชัน"
 
@@ -6631,8 +6635,8 @@ msgstr "แถบเครื่องมือ"
 
 #: common/eda_base_frame.cpp:1665 common/hotkey_store.cpp:77
 #: common/tool/common_tools.cpp:596 eeschema/menubar.cpp:129
-#: eeschema/sch_edit_frame.cpp:1863 kicad/project_tree_pane.cpp:2612
-#: kicad/project_tree_pane.cpp:2898 kicad/tools/kicad_manager_actions.cpp:105
+#: eeschema/sch_edit_frame.cpp:1863 kicad/project_tree_pane.cpp:2615
+#: kicad/project_tree_pane.cpp:2901 kicad/tools/kicad_manager_actions.cpp:105
 msgid "Schematic Editor"
 msgstr "เครื่องมือแก้ไขวงจร"
 
@@ -6677,8 +6681,8 @@ msgid "User Layer Names"
 msgstr "ชื่อเลเยอร์ผู้ใช้"
 
 #: common/eda_base_frame.cpp:1703 common/hotkey_store.cpp:78
-#: common/tool/common_tools.cpp:598 kicad/project_tree_pane.cpp:2613
-#: kicad/project_tree_pane.cpp:2899 kicad/tools/kicad_manager_actions.cpp:127
+#: common/tool/common_tools.cpp:598 kicad/project_tree_pane.cpp:2616
+#: kicad/project_tree_pane.cpp:2902 kicad/tools/kicad_manager_actions.cpp:127
 #: pcbnew/dialogs/panel_display_options_base.cpp:214
 #: pcbnew/menubar_pcb_editor.cpp:165 pcbnew/pcb_edit_frame.cpp:204
 #: pcbnew/pcb_edit_frame.cpp:2142 pcbnew/tools/zone_filler_tool.cpp:292
@@ -7280,7 +7284,7 @@ msgstr "สีเติม"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:62
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:194
 #: eeschema/dialogs/dialog_text_properties_base.cpp:113
-#: eeschema/fields_grid_table.cpp:531 eeschema/sch_label.cpp:1415
+#: eeschema/fields_grid_table.cpp:548 eeschema/sch_label.cpp:1415
 #: eeschema/sch_label.cpp:2510 eeschema/sch_tablecell.cpp:366
 #: eeschema/sch_text.cpp:638 eeschema/sch_textbox.cpp:467
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:98
@@ -7305,7 +7309,7 @@ msgstr "เอียง"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:63
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:190
 #: eeschema/dialogs/dialog_text_properties_base.cpp:108
-#: eeschema/fields_grid_table.cpp:532 eeschema/sch_label.cpp:1415
+#: eeschema/fields_grid_table.cpp:549 eeschema/sch_label.cpp:1415
 #: eeschema/sch_label.cpp:2511 eeschema/sch_tablecell.cpp:366
 #: eeschema/sch_text.cpp:638 eeschema/sch_textbox.cpp:467
 #: eeschema/widgets/tuner_slider_base.cpp:67
@@ -7334,9 +7338,9 @@ msgstr "รูปแบบอักษรปริยาย"
 #: common/eda_text.cpp:1310 common/eda_text.cpp:1319
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:345 eeschema/fields_grid_table.cpp:353
-#: eeschema/fields_grid_table.cpp:797 eeschema/fields_grid_table.cpp:808
-#: eeschema/fields_grid_table.cpp:939 eeschema/fields_grid_table.cpp:961
+#: eeschema/fields_grid_table.cpp:362 eeschema/fields_grid_table.cpp:370
+#: eeschema/fields_grid_table.cpp:814 eeschema/fields_grid_table.cpp:825
+#: eeschema/fields_grid_table.cpp:956 eeschema/fields_grid_table.cpp:978
 #: eeschema/sch_field.cpp:968 eeschema/sch_field.cpp:978
 #: eeschema/sch_field.cpp:1714 eeschema/sch_field.cpp:1723
 #: eeschema/sch_text.cpp:659 gerbview/gerber_file_image.cpp:423
@@ -7350,8 +7354,8 @@ msgstr "กลาง"
 
 #: common/eda_text.cpp:1318
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:344 eeschema/fields_grid_table.cpp:807
-#: eeschema/fields_grid_table.cpp:959 eeschema/sch_field.cpp:977
+#: eeschema/fields_grid_table.cpp:361 eeschema/fields_grid_table.cpp:824
+#: eeschema/fields_grid_table.cpp:976 eeschema/sch_field.cpp:977
 #: eeschema/sch_field.cpp:1722 eeschema/sch_text.cpp:658
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1199
 #: pcbnew/dialogs/dialog_render_job.cpp:42
@@ -7362,8 +7366,8 @@ msgstr "บน"
 
 #: common/eda_text.cpp:1320
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:346 eeschema/fields_grid_table.cpp:809
-#: eeschema/fields_grid_table.cpp:963 eeschema/sch_field.cpp:979
+#: eeschema/fields_grid_table.cpp:363 eeschema/fields_grid_table.cpp:826
+#: eeschema/fields_grid_table.cpp:980 eeschema/sch_field.cpp:979
 #: eeschema/sch_field.cpp:1724 eeschema/sch_text.cpp:660
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1199
 #: pcbnew/dialogs/dialog_render_job.cpp:38
@@ -7379,7 +7383,7 @@ msgstr "ล่าง"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:68
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:68
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:65
-#: eeschema/fields_grid_table.cpp:534 eeschema/sch_field.cpp:1770
+#: eeschema/fields_grid_table.cpp:551 eeschema/sch_field.cpp:1770
 #: eeschema/sch_pin.cpp:1444 eeschema/sch_pin.cpp:2052
 #: eeschema/sch_symbol.cpp:3944 eeschema/sch_tablecell.cpp:447
 #: eeschema/sch_text.cpp:781 eeschema/sch_textbox.cpp:631
@@ -7406,7 +7410,7 @@ msgstr "คุณสมบัติข้อความ"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:71
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:71
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:68
-#: eeschema/fields_grid_table.cpp:537 eeschema/sch_field.cpp:959
+#: eeschema/fields_grid_table.cpp:554 eeschema/sch_field.cpp:959
 #: eeschema/sch_label.cpp:1413 eeschema/sch_tablecell.cpp:364
 #: eeschema/sch_text.cpp:636 eeschema/sch_textbox.cpp:465
 #: pcbnew/pcb_dimension.cpp:666 pcbnew/pcb_tablecell.cpp:266
@@ -7860,12 +7864,12 @@ msgstr "รับ commit ไม่สำเร็จ: %s"
 msgid "Failed to create author signature: %s"
 msgstr "สร้างลายเซ็นผู้แต่งไม่สำเร็จ: %s"
 
-#: common/git/libgit_backend.cpp:306 kicad/project_tree_pane.cpp:2790
+#: common/git/libgit_backend.cpp:306 kicad/project_tree_pane.cpp:2793
 #, c-format
 msgid "Failed to create commit: %s"
 msgstr "สร้าง commit ไม่สำเร็จ: %s"
 
-#: common/git/libgit_backend.cpp:326 kicad/project_tree_pane.cpp:2832
+#: common/git/libgit_backend.cpp:326 kicad/project_tree_pane.cpp:2835
 msgid "Cannot amend: the branch has no commits yet."
 msgstr ""
 
@@ -7894,7 +7898,7 @@ msgstr "เขียน index ไม่สำเร็จ: %s"
 msgid "Failed to get parent tree: %s"
 msgstr "เขียน tree ไม่สำเร็จ: %s"
 
-#: common/git/libgit_backend.cpp:480 kicad/project_tree_pane.cpp:3085
+#: common/git/libgit_backend.cpp:480 kicad/project_tree_pane.cpp:3088
 #, fuzzy, c-format
 msgid "Failed to amend commit: %s"
 msgstr "รับ commit ไม่สำเร็จ: %s"
@@ -8183,7 +8187,7 @@ msgstr "วางสำเนาจากเซลส์คลิปบอร์
 #: common/grid_tricks.cpp:388 common/tool/actions.cpp:408
 #: common/widgets/listbox_tricks.cpp:212 eeschema/tools/sch_edit_tool.cpp:2341
 #: eeschema/tools/symbol_editor_edit_tool.cpp:859
-#: kicad/dialogs/panel_jobset.cpp:445 kicad/project_tree_pane.cpp:1021
+#: kicad/dialogs/panel_jobset.cpp:445 kicad/project_tree_pane.cpp:1024
 #: pcbnew/dialogs/panel_setup_rules.cpp:146
 #: pcbnew/drc/rule_editor/dialog_drc_rule_editor.cpp:589
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1000
@@ -8459,7 +8463,7 @@ msgid "Cannot open file '%s'"
 msgstr "ไม่สามารถเปิดไฟล์ '%s'"
 
 #: common/io/cadstar/cadstar_archive_parser.cpp:2513
-#: common/io/cadstar/cadstar_archive_parser.cpp:2837 eeschema/files-io.cpp:1617
+#: common/io/cadstar/cadstar_archive_parser.cpp:2837 eeschema/files-io.cpp:1621
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1293
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:505
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:316
@@ -9448,7 +9452,7 @@ msgstr "เปิดใช้งาน"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:61
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:62
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:58
-#: eeschema/fields_grid_table.cpp:527
+#: eeschema/fields_grid_table.cpp:544
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:53
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:53
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:110
@@ -9513,37 +9517,37 @@ msgstr "ข้อผิดพลาดทางไวยากรณ์ที่
 msgid "An unexpected error occurred while reading library table"
 msgstr "เกิดข้อผิดพลาดที่ไม่คาดคิดขณะอ่านตารางไลบรารี"
 
-#: common/local_history.cpp:1701
+#: common/local_history.cpp:1698
 msgid "Compacting local history..."
 msgstr ""
 
-#: common/local_history.cpp:1917
+#: common/local_history.cpp:1914
 msgid "Trimming local history..."
 msgstr ""
 
-#: common/local_history.cpp:2004
+#: common/local_history.cpp:2001
 msgid "Compacting trimmed history..."
 msgstr ""
 
-#: common/local_history.cpp:2354
+#: common/local_history.cpp:2351
 msgid "Cannot restore - the following files are open by another user:"
 msgstr "ไม่สามารถกู้คืนได้ — ไฟล์ต่อไปนี้ถูกเปิดโดยผู้ใช้อื่น:"
 
-#: common/local_history.cpp:2356
+#: common/local_history.cpp:2353
 msgid "Restore Failed"
 msgstr "การคืนค่าล้มเหลว"
 
-#: common/local_history.cpp:2401
+#: common/local_history.cpp:2398
 #, fuzzy, c-format
 msgid "Restore the project to the version from %s?"
 msgstr "รีเซ็ตเป็นมุมปัจจุบันจากตําแหน่งอ้างอิง"
 
-#: common/local_history.cpp:2403
+#: common/local_history.cpp:2400
 #, fuzzy
 msgid "Restore Version"
 msgstr "กําลังคืนค่าเซสชั่น"
 
-#: common/local_history.cpp:2406
+#: common/local_history.cpp:2403
 msgid ""
 "Your current files are backed up first so you can undo the restore. Files "
 "that are not part of this version are left untouched."
@@ -9850,7 +9854,7 @@ msgid "Error extracting file!"
 msgstr "ข้อผิดพลาด การแตกไฟล์!"
 
 #: common/project/project_archiver.cpp:264
-#: common/project/project_archiver.cpp:391 eeschema/dialogs/dialog_erc.cpp:1188
+#: common/project/project_archiver.cpp:395 eeschema/dialogs/dialog_erc.cpp:1188
 #: eeschema/netlist_exporters/netlist_exporter_allegro.cpp:61
 #: eeschema/netlist_exporters/netlist_exporter_cadstar.cpp:50
 #: eeschema/netlist_exporters/netlist_exporter_orcadpcb2.cpp:55
@@ -9885,28 +9889,28 @@ msgstr "สร้างไฟล์ '%s' ผิดพลาด"
 msgid "Error opening directory: '%s'."
 msgstr "ข้อผิดพลาดในการเปิดไดเรกทอรี: '%s'"
 
-#: common/project/project_archiver.cpp:345
+#: common/project/project_archiver.cpp:349
 #, c-format
 msgid "Archived file '%s'."
 msgstr "เก็บไฟล์หน่วยเก็บถาวร '%s'"
 
-#: common/project/project_archiver.cpp:354
+#: common/project/project_archiver.cpp:358
 #, c-format
 msgid "Failed to archive file '%s'."
 msgstr "ล้มเหลวจะเก็บไฟล์หน่วยเก็บถาวร '%s'"
 
-#: common/project/project_archiver.cpp:356
+#: common/project/project_archiver.cpp:360
 #, fuzzy, c-format
 msgid "Failed to archive file '%s': %s"
 msgstr "ล้มเหลวจะเก็บไฟล์หน่วยเก็บถาวร '%s'"
 
-#: common/project/project_archiver.cpp:384
+#: common/project/project_archiver.cpp:388
 #, c-format
 msgid "Zip archive '%s' created (%s uncompressed, %s compressed)."
 msgstr "บีบอัดไฟล์ '%s' สำเร็จ (%s ไม่บีบ, %s บีบอัด)"
 
 #: common/properties/pg_editors.cpp:642
-#: common/widgets/grid_text_button_helpers.cpp:255
+#: common/widgets/grid_text_button_helpers.cpp:262
 msgid "Open file"
 msgstr "เปิดไฟล์"
 
@@ -11198,7 +11202,7 @@ msgstr "แสดง/ซ่อนตัวจัดการคุณสมบ�
 #: common/tool/actions.cpp:1330
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:143
-#: eeschema/fields_grid_table.cpp:1210
+#: eeschema/fields_grid_table.cpp:1254
 msgid "Show Datasheet"
 msgstr "แสดงดาต้าชีต"
 
@@ -11523,7 +11527,7 @@ msgid "The reference designator cannot contain text variable references"
 msgstr "อักษรอ้างอิง ไม่สามารถใช้ตัวแปร"
 
 #: common/validators.cpp:393
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:453
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:458
 msgid "References must start with a letter."
 msgstr "อักษรอ้างอิงต้องเริ่มต้นด้วยตัวอักษร"
 
@@ -11611,8 +11615,8 @@ msgid "Overwrite existing design block?"
 msgstr "เขียนทับบล็อกการออกแบบที่มีอยู่แล้วหรือไม่?"
 
 #: common/widgets/filter_combobox.cpp:72
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1122
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1149
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1127
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1154
 msgid "Filter:"
 msgstr "กรอง:"
 
@@ -11647,11 +11651,11 @@ msgstr "ไม่พบฟุ้ทพรินท์"
 msgid "No default footprint"
 msgstr "ไม่มีฟุ้ทพรินท์ปริยาย"
 
-#: common/widgets/grid_text_button_helpers.cpp:392
+#: common/widgets/grid_text_button_helpers.cpp:407
 msgid "Select a File"
 msgstr "เลือกไฟล์"
 
-#: common/widgets/grid_text_button_helpers.cpp:439
+#: common/widgets/grid_text_button_helpers.cpp:454
 msgid "Select Path"
 msgstr "เลือกเส้นทางไดเร็คตอรี"
 
@@ -11974,240 +11978,240 @@ msgstr "PPI ของจอแสดงผล: "
 msgid "Detect"
 msgstr "ตรวจจับ"
 
-#: common/wildcards_and_files_ext.cpp:236
+#: common/wildcards_and_files_ext.cpp:237
 msgid "All files"
 msgstr "ไฟล์ทั้งหมด"
 
-#: common/wildcards_and_files_ext.cpp:242
+#: common/wildcards_and_files_ext.cpp:243
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.h:82
 msgid "KiCad symbol library files"
 msgstr "ไฟล์ไลบรารีสัญลักษณ์ KiCad"
 
-#: common/wildcards_and_files_ext.cpp:249
+#: common/wildcards_and_files_ext.cpp:250
 msgid "KiCad project files"
 msgstr "ไฟล์โครงการ KiCad"
 
-#: common/wildcards_and_files_ext.cpp:255
+#: common/wildcards_and_files_ext.cpp:256
 msgid "KiCad legacy project files"
 msgstr "ไฟล์โครงการ KiCad รุ่นเก่า"
 
-#: common/wildcards_and_files_ext.cpp:262
+#: common/wildcards_and_files_ext.cpp:263
 msgid "All KiCad project files"
 msgstr "ไฟล์โครงการ KiCad ทั้งหมด"
 
-#: common/wildcards_and_files_ext.cpp:269
+#: common/wildcards_and_files_ext.cpp:270
 msgid "All KiCad schematic files"
 msgstr "ไฟล์วงจรไฟฟ้าคีแคดทั้งหมด"
 
-#: common/wildcards_and_files_ext.cpp:276
+#: common/wildcards_and_files_ext.cpp:277
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.h:74
 msgid "KiCad legacy schematic files"
 msgstr "ไฟล์วงจรไฟฟ้า KiCad รุ่นเก่า"
 
-#: common/wildcards_and_files_ext.cpp:283
+#: common/wildcards_and_files_ext.cpp:284
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.h:76
 msgid "KiCad s-expression schematic files"
 msgstr "ไฟล์วงจรไฟฟ้า KiCad s-expression"
 
-#: common/wildcards_and_files_ext.cpp:290
+#: common/wildcards_and_files_ext.cpp:291
 msgid "Altium Project files"
 msgstr "ไฟล์โครงการ Altium"
 
-#: common/wildcards_and_files_ext.cpp:296
+#: common/wildcards_and_files_ext.cpp:297
 msgid "CADSTAR Archive files"
 msgstr "ไฟล์หน่วยเก็บถาวร CADSTAR"
 
-#: common/wildcards_and_files_ext.cpp:302
+#: common/wildcards_and_files_ext.cpp:303
 msgid "Eagle XML files"
 msgstr "ไฟล์ Eagle XML"
 
-#: common/wildcards_and_files_ext.cpp:308
+#: common/wildcards_and_files_ext.cpp:309
 msgid "PADS ASCII files"
 msgstr "ไฟล์ PADS ASCII"
 
-#: common/wildcards_and_files_ext.cpp:314
+#: common/wildcards_and_files_ext.cpp:315
 msgid "gEDA / Lepton EDA project files"
 msgstr "ไฟล์โครงการ gEDA / Lepton EDA"
 
-#: common/wildcards_and_files_ext.cpp:320
+#: common/wildcards_and_files_ext.cpp:321
 msgid "OrcadPCB2 netlist files"
 msgstr "ไฟล์รายชื่อเน็ต OrcadPCB2"
 
-#: common/wildcards_and_files_ext.cpp:327
+#: common/wildcards_and_files_ext.cpp:328
 msgid "KiCad netlist files"
 msgstr "ไฟล์รายชื่อเน็ต KiCad"
 
-#: common/wildcards_and_files_ext.cpp:333
+#: common/wildcards_and_files_ext.cpp:334
 msgid "Allegro netlist files"
 msgstr "ไฟล์ รายชื่อเน็ต ของ Allegro"
 
-#: common/wildcards_and_files_ext.cpp:340
+#: common/wildcards_and_files_ext.cpp:341
 msgid "PADS netlist files"
 msgstr "ไฟล์ รายชื่อเน็ต ของ PADS"
 
-#: common/wildcards_and_files_ext.cpp:346
+#: common/wildcards_and_files_ext.cpp:347
 msgid "EasyEDA (JLCEDA) Std backup archive"
 msgstr "ไฟล์สำรอง EasyEDA (JLCEDA) Std"
 
-#: common/wildcards_and_files_ext.cpp:352
+#: common/wildcards_and_files_ext.cpp:353
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro.h:46
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro.h:51
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.h:51
 msgid "EasyEDA (JLCEDA) Pro files"
 msgstr "ไฟล์ EasyEDA (JLCEDA) Pro"
 
-#: common/wildcards_and_files_ext.cpp:358
+#: common/wildcards_and_files_ext.cpp:359
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h:330
 msgid "KiCad printed circuit board files"
 msgstr "ไฟล์แผ่นวงจรพิมพ์ KiCad"
 
-#: common/wildcards_and_files_ext.cpp:365
+#: common/wildcards_and_files_ext.cpp:366
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h:340
 msgid "KiCad footprint files"
 msgstr "ไฟล์ฟุ้ทพรินท์ KiCad"
 
-#: common/wildcards_and_files_ext.cpp:371
+#: common/wildcards_and_files_ext.cpp:372
 msgid "KiCad footprint library paths"
 msgstr "เส้นทางไลบรารีฟุ้ทพรินท์ KiCad"
 
-#: common/wildcards_and_files_ext.cpp:378
+#: common/wildcards_and_files_ext.cpp:379
 msgid "KiCad design block path"
 msgstr "เส้นทางบล็อกการออกแบบ KiCad"
 
-#: common/wildcards_and_files_ext.cpp:385
+#: common/wildcards_and_files_ext.cpp:386
 msgid "KiCad design block library paths"
 msgstr "พาธไลบรารีดีไซน์บล็อกของ KiCad"
 
-#: common/wildcards_and_files_ext.cpp:392
+#: common/wildcards_and_files_ext.cpp:393
 msgid "Drawing sheet files"
 msgstr "ไฟล์กระดาษเขียนแบบ"
 
-#: common/wildcards_and_files_ext.cpp:400
+#: common/wildcards_and_files_ext.cpp:401
 msgid "KiCad symbol footprint link files"
 msgstr "ไฟล์เชื่อมโยงสัญลักษณ์และฟุ้ทพรินท์ KiCad"
 
-#: common/wildcards_and_files_ext.cpp:408 gerbview/files.cpp:68
+#: common/wildcards_and_files_ext.cpp:409 gerbview/files.cpp:68
 msgid "Drill files"
 msgstr "ไฟล์เจาะ"
 
-#: common/wildcards_and_files_ext.cpp:415
+#: common/wildcards_and_files_ext.cpp:416
 msgid "SVG files"
 msgstr "ไฟล์ SVG"
 
-#: common/wildcards_and_files_ext.cpp:421
+#: common/wildcards_and_files_ext.cpp:422
 msgid "HTML files"
 msgstr "ไฟล์ HTML"
 
-#: common/wildcards_and_files_ext.cpp:427
+#: common/wildcards_and_files_ext.cpp:428
 msgid "CSV Files"
 msgstr "ไฟล์ CSV"
 
-#: common/wildcards_and_files_ext.cpp:433
+#: common/wildcards_and_files_ext.cpp:434
 msgid "CSV/TSV Files"
 msgstr "ไฟล์ CSV/TSV"
 
-#: common/wildcards_and_files_ext.cpp:439
+#: common/wildcards_and_files_ext.cpp:440
 msgid "Portable document format files"
 msgstr "ไฟล์รูปแบบ Portable Document"
 
-#: common/wildcards_and_files_ext.cpp:445
+#: common/wildcards_and_files_ext.cpp:446
 msgid "PostScript files"
 msgstr "ไฟล์โพสต์สคริปต์"
 
-#: common/wildcards_and_files_ext.cpp:451
+#: common/wildcards_and_files_ext.cpp:452
 msgid "Json files"
 msgstr "ไฟล์ Json"
 
-#: common/wildcards_and_files_ext.cpp:457
+#: common/wildcards_and_files_ext.cpp:458
 msgid "Report files"
 msgstr "ไฟล์รายงาน"
 
-#: common/wildcards_and_files_ext.cpp:463
+#: common/wildcards_and_files_ext.cpp:464
 msgid "Component placement files"
 msgstr "ไฟล์ตำแหน่งอุปกรณ์"
 
-#: common/wildcards_and_files_ext.cpp:469
+#: common/wildcards_and_files_ext.cpp:470
 msgid "VRML and X3D files"
 msgstr "ไฟล์ VRML และ X3D"
 
-#: common/wildcards_and_files_ext.cpp:475
+#: common/wildcards_and_files_ext.cpp:476
 msgid "IDFv3 footprint files"
 msgstr "ไฟล์ฟุ้ทพรินท์ IDFv3"
 
-#: common/wildcards_and_files_ext.cpp:481
+#: common/wildcards_and_files_ext.cpp:482
 msgid "Text files"
 msgstr "ไฟล์ข้อความ"
 
-#: common/wildcards_and_files_ext.cpp:487
+#: common/wildcards_and_files_ext.cpp:488
 msgid "Legacy footprint export files"
 msgstr "ไฟล์ส่งออกฟุ้ทพรินท์ รุ่นเก่า"
 
-#: common/wildcards_and_files_ext.cpp:493
+#: common/wildcards_and_files_ext.cpp:494
 msgid "Electrical rule check file"
 msgstr "ไฟล์ตรวจสอบกฎทางไฟฟ้า"
 
-#: common/wildcards_and_files_ext.cpp:499
+#: common/wildcards_and_files_ext.cpp:500
 msgid "SPICE library file"
 msgstr "ไฟล์ไลบรารี SPICE"
 
-#: common/wildcards_and_files_ext.cpp:505
+#: common/wildcards_and_files_ext.cpp:506
 msgid "SPICE netlist file"
 msgstr "ไฟล์รายชื่อเน็ต SPICE"
 
-#: common/wildcards_and_files_ext.cpp:511
+#: common/wildcards_and_files_ext.cpp:512
 msgid "CadStar netlist file"
 msgstr "ไฟล์รายชื่อเน็ต CadStar"
 
-#: common/wildcards_and_files_ext.cpp:517
+#: common/wildcards_and_files_ext.cpp:518
 msgid "Symbol footprint association files"
 msgstr "ไฟล์ความสัมพันธ์สัญลักษณ์และฟุ้ทพรินท์"
 
-#: common/wildcards_and_files_ext.cpp:523
+#: common/wildcards_and_files_ext.cpp:524
 msgid "Zip file"
 msgstr "ไฟล์บีบอัด"
 
-#: common/wildcards_and_files_ext.cpp:529
+#: common/wildcards_and_files_ext.cpp:530
 msgid "GenCAD 1.4 board files"
 msgstr "ไฟล์บอร์ด GenCAD 1.4"
 
-#: common/wildcards_and_files_ext.cpp:535
+#: common/wildcards_and_files_ext.cpp:536
 msgid "DXF Files"
 msgstr "ไฟล์ DXF"
 
-#: common/wildcards_and_files_ext.cpp:541
+#: common/wildcards_and_files_ext.cpp:542
 #: resources/linux/mime/kicad-gerbers.xml.in:22
 msgid "Gerber job file"
 msgstr "ไฟล์งานเกอร์เบอร์"
 
-#: common/wildcards_and_files_ext.cpp:547
+#: common/wildcards_and_files_ext.cpp:548
 msgid "Specctra DSN file"
 msgstr "ไฟล์ Specctra DSN"
 
-#: common/wildcards_and_files_ext.cpp:554
+#: common/wildcards_and_files_ext.cpp:555
 msgid "Specctra Session file"
 msgstr "รวมไฟล์เซสชั่น Specctra"
 
-#: common/wildcards_and_files_ext.cpp:561
+#: common/wildcards_and_files_ext.cpp:562
 msgid "IPC-D-356 Test Files"
 msgstr "ไฟล์ทดสอบ IPC-D-356"
 
-#: common/wildcards_and_files_ext.cpp:568
+#: common/wildcards_and_files_ext.cpp:569
 msgid "Workbook file"
 msgstr "ไฟล์ Workbook"
 
-#: common/wildcards_and_files_ext.cpp:575
+#: common/wildcards_and_files_ext.cpp:576
 msgid "PNG file"
 msgstr "ไฟล์ PNG"
 
-#: common/wildcards_and_files_ext.cpp:581
+#: common/wildcards_and_files_ext.cpp:582
 msgid "Jpeg file"
 msgstr "ไฟล์ Jpeg"
 
-#: common/wildcards_and_files_ext.cpp:593
+#: common/wildcards_and_files_ext.cpp:594
 msgid "Hotkey file"
 msgstr "ไฟล์คีย์ร้อน"
 
-#: common/wildcards_and_files_ext.cpp:599
+#: common/wildcards_and_files_ext.cpp:600
 msgid "KiCad jobset files"
 msgstr "ไฟล์ jobset ของ KiCad"
 
@@ -12338,7 +12342,7 @@ msgstr "ไฟล์โครงการ:'%s'"
 #: cvpcb/dialogs/dialog_config_equfiles.cpp:95
 #: eeschema/dialogs/dialog_bom.cpp:403
 #: gerbview/tools/gerbview_inspection_tool.cpp:183
-#: kicad/project_tree_pane.cpp:1127
+#: kicad/project_tree_pane.cpp:1130
 msgid "No text editor selected in KiCad.  Please choose one."
 msgstr "ไม่มีเครื่องมือแก้ไขข้อความเลือกไว้ กรุณาเลือก"
 
@@ -14234,8 +14238,8 @@ msgstr "บันทึกการแยกวิเคราะห์ Ibis"
 msgid "Ibis parser"
 msgstr "ตัวแยกวิเคราะห์ Ibis"
 
-#: eeschema/dialogs/dialog_image_properties.cpp:81
-#: eeschema/dialogs/dialog_image_properties_base.h:48
+#: eeschema/dialogs/dialog_image_properties.cpp:94
+#: eeschema/dialogs/dialog_image_properties_base.h:54
 #: eeschema/sch_bitmap.cpp:317 pcbnew/pcb_reference_image.cpp:463
 msgid "Image Properties"
 msgstr "คุณสมบัติรูปภาพ"
@@ -14385,7 +14389,7 @@ msgid "Label can not be empty."
 msgstr "ป้ายชื่อว่างไม่ได้"
 
 #: eeschema/dialogs/dialog_label_properties.cpp:572
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:651
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:656
 #: eeschema/dialogs/dialog_sheet_properties.cpp:412
 #: eeschema/dialogs/dialog_symbol_properties.cpp:774 include/project.h:45
 msgid "untitled"
@@ -14465,7 +14469,7 @@ msgstr "ช่อง"
 #: eeschema/dialogs/dialog_label_properties_base.cpp:112
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:62
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:59
-#: eeschema/fields_grid_table.cpp:528
+#: eeschema/fields_grid_table.cpp:545
 msgid "Show Name"
 msgstr "แสดงชื่อ"
 
@@ -14473,7 +14477,7 @@ msgstr "แสดงชื่อ"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:63
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:63
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:60
-#: eeschema/fields_grid_table.cpp:529
+#: eeschema/fields_grid_table.cpp:546
 msgid "H Align"
 msgstr "เรียงตาม H"
 
@@ -14481,7 +14485,7 @@ msgstr "เรียงตาม H"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:64
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:64
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:61
-#: eeschema/fields_grid_table.cpp:530
+#: eeschema/fields_grid_table.cpp:547
 msgid "V Align"
 msgstr "เรียงตาม V"
 
@@ -14489,7 +14493,7 @@ msgstr "เรียงตาม V"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:67
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:67
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:64
-#: eeschema/fields_grid_table.cpp:533 eeschema/sch_field.cpp:963
+#: eeschema/fields_grid_table.cpp:550 eeschema/sch_field.cpp:963
 #: eeschema/sch_field.cpp:1766 eeschema/sch_label.cpp:1419
 #: eeschema/sch_tablecell.cpp:370 eeschema/sch_text.cpp:642
 #: eeschema/sch_text.cpp:776 eeschema/sch_textbox.cpp:471
@@ -14504,7 +14508,7 @@ msgstr "ขนาดข้อความ"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:69
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:69
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:66
-#: eeschema/fields_grid_table.cpp:535
+#: eeschema/fields_grid_table.cpp:552
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp:83
 msgid "X Position"
 msgstr "ตำแหน่ง X"
@@ -14515,7 +14519,7 @@ msgstr "ตำแหน่ง X"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:70
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:70
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:67
-#: eeschema/fields_grid_table.cpp:536
+#: eeschema/fields_grid_table.cpp:553
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp:84
 msgid "Y Position"
 msgstr "ตำแหน่ง Y"
@@ -14673,7 +14677,7 @@ msgid "Unknown columns in data: %s. These columns will be ignored."
 msgstr "คอลัมน์ที่ไม่รู้จักในข้อมูล: %s คอลัมน์เหล่านี้จะถูกละเว้น"
 
 #: eeschema/dialogs/dialog_lib_edit_pin_table.cpp:1216
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:154
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:159
 #: eeschema/dialogs/dialog_shape_properties.cpp:89
 msgid "Read Only"
 msgstr "อ่านเท่านั้น"
@@ -14835,19 +14839,19 @@ msgstr "สร้างสัญลักษณ์ใหม่โดยสืบ
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:157
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:138
-#: eeschema/fields_grid_table.cpp:1203
+#: eeschema/fields_grid_table.cpp:1247
 msgid "Select Footprint..."
 msgstr "เลือกฟุ้ทพรินท์…"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:157
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:138
-#: eeschema/fields_grid_table.cpp:1203
+#: eeschema/fields_grid_table.cpp:1247
 msgid "Browse for footprint"
 msgstr "บราวซ์ฟุ้ทพรินท์"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:143
-#: eeschema/fields_grid_table.cpp:1210
+#: eeschema/fields_grid_table.cpp:1254
 msgid "Show datasheet in browser"
 msgstr "แสดงดาต้าชีตในบราวเซอร์"
 
@@ -15093,7 +15097,7 @@ msgstr "ชื่อขาภายใน"
 msgid "New Symbol"
 msgstr "สัญลักษณ์ใหม่"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:478
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:483
 #: eeschema/dialogs/dialog_sheet_properties.cpp:220
 #: eeschema/dialogs/dialog_symbol_properties.cpp:684
 #: pcbnew/dialogs/dialog_footprint_properties.cpp:414
@@ -15101,61 +15105,61 @@ msgstr "สัญลักษณ์ใหม่"
 msgid "Fields must have a name."
 msgstr "ช่องจะต้องมีชื่อ"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:495
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:500
 msgid "Derived symbol must have a parent selected"
 msgstr "สัญลักษณ์ที่ได้รับต้องมีต้นกำเนิดที่เลือกไว้"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:514
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:519
 #, fuzzy, c-format
 msgid "The unit name '%s' is already in use."
 msgstr "ชื่อ '%s' ถูกใช้แล้ว"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:529
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:534
 msgid "Delete extra units from symbol?"
 msgstr "ลบหน่วยที่เกินออกจากสัญลักษณ์?"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:557
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:562
 #, fuzzy
 msgid "Custom body styles must have at least 2 entries"
 msgstr "สัญลักษณ์ต้องมีสไตล์บอดีอย่างน้อย 1 แบบ"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:563
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:568
 msgid "Delete extra body styles from symbol?"
 msgstr "ลบสไตล์บอดีส่วนเกินออกจากสัญลักษณ์?"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:587
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:592
 #: eeschema/symbol_editor/symbol_editor.cpp:374
 #: eeschema/symbol_editor/symbol_editor.cpp:923
 #: eeschema/tools/symbol_editor_control.cpp:577
 msgid "Symbol must have a name."
 msgstr "สัญลักษณ์ต้องมีชื่อ"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:601
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:606
 #, c-format
 msgid "Symbol name '%s' already in use in library '%s'."
 msgstr "ชื่อสัญลักษณ์ '%s' มีอยู่แล้วในไลบรารี '%s'"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:618
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:623
 #: eeschema/dialogs/dialog_symbol_properties.cpp:860
 msgid "Edit Symbol Properties"
 msgstr "แก้ไขคุณสมบัติสัญลักษณ์"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:781
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:786
 #, c-format
 msgid "Pin '%s' in jumper pin group %d does not exist in this symbol."
 msgstr "ขา '%s' ในกลุ่มขาจัมเปอร์ %d ไม่มีอยู่ในสัญลักษณ์นี้"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:819
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:824
 #, c-format
 msgid "This field is inherited from '%s'."
 msgstr "ฟิลด์นี้สืบทอดมาจาก '%s'"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:849
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:854
 #, c-format
 msgid "The name '%s' is already in use."
 msgstr "ชื่อ '%s' ถูกใช้แล้ว"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:929
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:934
 #: eeschema/dialogs/dialog_sheet_properties.cpp:582
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:852
 #: eeschema/dialogs/dialog_symbol_properties.cpp:955
@@ -15165,11 +15169,11 @@ msgstr "ชื่อ '%s' ถูกใช้แล้ว"
 msgid "The first %d fields are mandatory."
 msgstr "ฟิลด์แรก %d เป็นฟิลด์บังคับ"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1122
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1127
 msgid "Add Footprint Filter"
 msgstr "ใส่ตัวกรองฟุ้ทพรินท์"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1149
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1154
 msgid "Edit Footprint Filter"
 msgstr "แก้ไขตัวกรองฟุ้ทพรินท์"
 
@@ -17739,7 +17743,7 @@ msgid "Private to symbol editor"
 msgstr "เป็นส่วนตัวไปที่เครื่องมือแก้ไขสัญลักษณ์"
 
 #: eeschema/dialogs/dialog_update_from_pcb.cpp:36
-#: pcbnew/dialogs/dialog_import_netlist.cpp:69
+#: pcbnew/dialogs/dialog_import_netlist.cpp:68
 #: pcbnew/dialogs/dialog_update_pcb.cpp:46
 msgid "Changes to Be Applied"
 msgstr "การเปลี่ยนแปลงที่จะนำไปใช้"
@@ -18833,7 +18837,7 @@ msgstr "ไม่สามารถคัดลอกไฟล์ '%s' เนื
 msgid "Failed to save drawing sheet '%s': %s"
 msgstr "โหลดหน้า '%s' ไม่สำเร็จ: %s"
 
-#: eeschema/eeschema_helpers.cpp:194 eeschema/files-io.cpp:361
+#: eeschema/eeschema_helpers.cpp:194 eeschema/files-io.cpp:365
 #: eeschema/picksymbol.cpp:127
 msgid "Root"
 msgstr "รูต"
@@ -18971,8 +18975,8 @@ msgstr "บันทึกรายงาน ERC ไปยัง %s แล้ว
 msgid "Schematic file was not updated\n"
 msgstr "ไฟล์วงจรไม่ได้รับการอัปเดต\n"
 
-#: eeschema/eeschema_jobs_handler.cpp:1423 eeschema/files-io.cpp:1017
-#: eeschema/files-io.cpp:1066
+#: eeschema/eeschema_jobs_handler.cpp:1423 eeschema/files-io.cpp:1021
+#: eeschema/files-io.cpp:1070
 #, c-format
 msgid ""
 "Error saving schematic file '%s'.\n"
@@ -19457,28 +19461,28 @@ msgstr "ต้องมีทางเข้าบัส"
 msgid "Label"
 msgstr "ป้ายชื่อ"
 
-#: eeschema/fields_grid_table.cpp:329 eeschema/files-io.cpp:1203
+#: eeschema/fields_grid_table.cpp:346 eeschema/files-io.cpp:1207
 #: eeschema/tools/sch_editor_control.cpp:430
 msgid "Schematic Files"
 msgstr "ไฟล์วงจร"
 
-#: eeschema/fields_grid_table.cpp:360 eeschema/fields_grid_table.cpp:826
-#: eeschema/fields_grid_table.cpp:990
+#: eeschema/fields_grid_table.cpp:377 eeschema/fields_grid_table.cpp:843
+#: eeschema/fields_grid_table.cpp:1007
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:157
 msgid "Horizontal"
 msgstr "แนวนอน"
 
-#: eeschema/fields_grid_table.cpp:361 eeschema/fields_grid_table.cpp:828
-#: eeschema/fields_grid_table.cpp:992
+#: eeschema/fields_grid_table.cpp:378 eeschema/fields_grid_table.cpp:845
+#: eeschema/fields_grid_table.cpp:1009
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:157
 msgid "Vertical"
 msgstr "แนวตั้ง"
 
-#: eeschema/fields_grid_table.cpp:539 eeschema/sch_field.cpp:1756
+#: eeschema/fields_grid_table.cpp:556 eeschema/sch_field.cpp:1756
 msgid "Allow Autoplacement"
 msgstr "อนุญาตการจัดวางอัตโนมัติ"
 
-#: eeschema/fields_grid_table.cpp:540 eeschema/sch_field.cpp:1792
+#: eeschema/fields_grid_table.cpp:557 eeschema/sch_field.cpp:1792
 #: eeschema/sch_item.cpp:837 eeschema/sch_item.cpp:938
 msgid "Private"
 msgstr "ส่วนตัว"
@@ -19501,11 +19505,11 @@ msgstr "สร้างวงจร"
 msgid "Load Schematic"
 msgstr "โหลดวงจร"
 
-#: eeschema/files-io.cpp:249
+#: eeschema/files-io.cpp:253
 msgid "Schematic file changes are unsaved"
 msgstr "การเปลี่ยนแปลงไฟล์วงจรไม่ได้รับการบันทึก"
 
-#: eeschema/files-io.cpp:267
+#: eeschema/files-io.cpp:271
 #, c-format
 msgid ""
 "'%s' is not a KiCad schematic file.\n"
@@ -19514,30 +19518,30 @@ msgstr ""
 "'%s' ไม่ใช่ไฟล์วงจร KiCad\n"
 "ใช้ File -> Import สำหรับไฟล์วงจรที่ไม่ใช่ KiCad"
 
-#: eeschema/files-io.cpp:382
+#: eeschema/files-io.cpp:386
 msgid ""
 "The entire schematic could not be loaded.  Errors occurred attempting to "
 "load hierarchical sheets."
 msgstr "ไม่สามารถโหลดวงจรได้ทั้งหมด\tเกิดข้อผิดพลาดขณะพยายามโหลดชีตแบบลำดับขั้น"
 
-#: eeschema/files-io.cpp:390 eeschema/files-io.cpp:399
-#: eeschema/files-io.cpp:1636 eeschema/sheet.cpp:474
+#: eeschema/files-io.cpp:394 eeschema/files-io.cpp:403
+#: eeschema/files-io.cpp:1640 eeschema/sheet.cpp:474
 #, c-format
 msgid "Error loading schematic '%s'."
 msgstr "เกิดข้อผิดพลาดในการอ่านวงจร '%s'"
 
-#: eeschema/files-io.cpp:408
+#: eeschema/files-io.cpp:412
 #, c-format
 msgid "Memory exhausted loading schematic '%s'."
 msgstr "หน่วยความจำหมด ระหว่างอ่านวงจร ' %s'"
 
-#: eeschema/files-io.cpp:433 eeschema/files-io.cpp:1639
-#: eeschema/files-io.cpp:1651 eeschema/sheet.cpp:477
+#: eeschema/files-io.cpp:437 eeschema/files-io.cpp:1643
+#: eeschema/files-io.cpp:1655 eeschema/sheet.cpp:477
 #, c-format
 msgid "Failed to load '%s'."
 msgstr "โหลด '%s' ไม่สำเร็จ"
 
-#: eeschema/files-io.cpp:458
+#: eeschema/files-io.cpp:462
 msgid ""
 "An error was found when loading the schematic that has been automatically "
 "fixed.  Please save the schematic to repair the broken file or it may not be "
@@ -19546,15 +19550,15 @@ msgstr ""
 "พบข้อผิดพลาดขณะโหลดวงจรที่ได้รับการแก้ไขโดยอัตโนมัติ\tโปรดบันทึกวงจรเพื่อซ่อมแซมไฟล์ที่เสียหาย "
 "มิฉะนั้นอาจใช้ไม่ได้กับ KiCad เวอร์ชันอื่น"
 
-#: eeschema/files-io.cpp:522
+#: eeschema/files-io.cpp:526
 msgid "Illegal entry found in project file symbol library list."
 msgstr "พบทางเข้าที่ผิดพลาดในรายการไลบรารีสัญลักษณ์ของไฟล์โครงการ"
 
-#: eeschema/files-io.cpp:523
+#: eeschema/files-io.cpp:527
 msgid "Project Load Warning"
 msgstr "คำเตือนการโหลดโครงการ"
 
-#: eeschema/files-io.cpp:526
+#: eeschema/files-io.cpp:530
 msgid ""
 "Symbol libraries defined in the project file symbol library list are no "
 "longer supported and will be removed.\n"
@@ -19566,20 +19570,20 @@ msgstr ""
 "\n"
 "ซึ่งอาจทำให้ลิงก์ไลบรารีสัญลักษณ์ใช้งานไม่ได้ภายใต้เงื่อนไขบางประการ"
 
-#: eeschema/files-io.cpp:530
+#: eeschema/files-io.cpp:534
 msgid "Do not show this dialog again."
 msgstr "ไม่ต้องแสดงกรอบสนทนานี้อีก"
 
-#: eeschema/files-io.cpp:562
+#: eeschema/files-io.cpp:566
 msgid "Legacy project cache library"
 msgstr "ไลบรารีแคชโครงการแบบเดิม"
 
-#: eeschema/files-io.cpp:640
+#: eeschema/files-io.cpp:644
 #, c-format
 msgid "The project symbol library cache file '%s' was not found."
 msgstr "ไม่พบไฟล์แคชไลบรารีสัญลักษณ์โครงการ ' %s'"
 
-#: eeschema/files-io.cpp:642
+#: eeschema/files-io.cpp:646
 msgid ""
 "This can result in a broken schematic under certain conditions.  If the "
 "schematic does not have any missing symbols upon opening, save it "
@@ -19591,36 +19595,36 @@ msgstr ""
 "เมื่อเปิดไฟล์ขึ้น ให้บันทึกทันทีก่อนเปลี่ยนแปลงเพื่อป้องกันข้อมูลสูญหาย หากสัญลักษณ์หาย "
 "จำเป็นต้องกู้คืนแผนผังด้วยตนเอง หรือกู้คืนไฟล์แคชไลบรารีสัญลักษณ์ และต้องอ่านไฟล์วงจรเข้าใหม่อีกครั้ง"
 
-#: eeschema/files-io.cpp:652
+#: eeschema/files-io.cpp:656
 msgid "Load Without Cache File"
 msgstr "โหลดโดยไม่มีไฟล์แคช"
 
-#: eeschema/files-io.cpp:653
+#: eeschema/files-io.cpp:657
 msgid "Abort"
 msgstr "ยกเลิก"
 
-#: eeschema/files-io.cpp:668 eeschema/files-io.cpp:694
+#: eeschema/files-io.cpp:672 eeschema/files-io.cpp:698
 #: pagelayout_editor/files.cpp:271 pcbnew/files.cpp:859
 msgid ""
 "This file was created by an older version of KiCad. It will be converted to "
 "the new format when saved."
 msgstr "ไฟล์นี้สร้างโดย KiCad เวอร์ชันเก่า มันจะถูกแปลงเป็นรูปแบบใหม่เมื่อบันทึก"
 
-#: eeschema/files-io.cpp:765 eeschema/files-io.cpp:1614
+#: eeschema/files-io.cpp:769 eeschema/files-io.cpp:1618
 msgid "Updating connections..."
 msgstr "กำลังอัปเดตการเชื่อมต่อ..."
 
-#: eeschema/files-io.cpp:772
+#: eeschema/files-io.cpp:776
 msgid ""
 "This schematic contains symbols that have leading and/or trailing white "
 "space field names."
 msgstr "วงจรนี้มีสัญลักษณ์ที่มีชื่อฟิลด์ที่มีช่องว่างนำหน้าและ/หรือตามหลัง"
 
-#: eeschema/files-io.cpp:848
+#: eeschema/files-io.cpp:852
 msgid "Schematic is read only."
 msgstr "วงจรเป็นแบบอ่านอย่างเดียว"
 
-#: eeschema/files-io.cpp:878
+#: eeschema/files-io.cpp:882
 msgid ""
 "This operation replaces the contents of the current schematic, which will be "
 "permanently lost.\n"
@@ -19631,35 +19635,35 @@ msgstr ""
 "\n"
 "คุณต้องการดำเนินการต่อหรือไม่?"
 
-#: eeschema/files-io.cpp:917 eeschema/import_gfx/dialog_import_gfx_sch.cpp:153
+#: eeschema/files-io.cpp:921 eeschema/import_gfx/dialog_import_gfx_sch.cpp:153
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:76
 #: pcbnew/files.cpp:169 pcbnew/footprint_libraries_utils.cpp:128
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:151
 msgid "All supported formats"
 msgstr "รูปแบบที่รองรับทั้งหมด"
 
-#: eeschema/files-io.cpp:920 eeschema/files-io.cpp:1555
+#: eeschema/files-io.cpp:924 eeschema/files-io.cpp:1559
 msgid "Import Schematic"
 msgstr "นำเข้าวงจร"
 
-#: eeschema/files-io.cpp:957
+#: eeschema/files-io.cpp:961
 #, c-format
 msgid "Insufficient permissions to read file '%s'."
 msgstr "สิทธิ์ไม่เพียงพอในการอ่านไฟล์ '%s'"
 
-#: eeschema/files-io.cpp:979
+#: eeschema/files-io.cpp:983
 #, c-format
 msgid "No loader can read the specified file: '%s'."
 msgstr "ไม่มีตัวโหลดที่รองรับไฟล์ที่ระบุ: '%s'"
 
-#: eeschema/files-io.cpp:1079 pagelayout_editor/files.cpp:179
+#: eeschema/files-io.cpp:1083 pagelayout_editor/files.cpp:179
 #: pagelayout_editor/files.cpp:194 pagelayout_editor/files.cpp:229
 #: pcbnew/files.cpp:1065
 #, c-format
 msgid "File '%s' saved."
 msgstr "บันทึกไฟล์ '%s' เรียบร้อย"
 
-#: eeschema/files-io.cpp:1132 eeschema/files-io.cpp:1225
+#: eeschema/files-io.cpp:1136 eeschema/files-io.cpp:1229
 #: kicad/import_project.cpp:111 kicad/tools/kicad_manager_control.cpp:125
 #: kicad/tools/kicad_manager_control.cpp:318
 #, c-format
@@ -19672,16 +19676,16 @@ msgstr ""
 "\n"
 "ตรวจสอบให้แน่ใจว่าคุณมีสิทธิ์ในการเขียนแล้วลองอีกครั้ง"
 
-#: eeschema/files-io.cpp:1322
+#: eeschema/files-io.cpp:1326
 #, c-format
 msgid "Failed to save %s."
 msgstr "บันทึก %s ไม่สำเร็จ"
 
-#: eeschema/files-io.cpp:1324
+#: eeschema/files-io.cpp:1328
 msgid "Locked File Warning"
 msgstr "คำเตือนไฟล์ถูกล็อค"
 
-#: eeschema/files-io.cpp:1326
+#: eeschema/files-io.cpp:1330
 msgid ""
 "You do not have write permissions to:\n"
 "\n"
@@ -19689,15 +19693,15 @@ msgstr ""
 "คุณไม่มีสิทธิ์เขียนไปยัง:\n"
 "\n"
 
-#: eeschema/files-io.cpp:1342
+#: eeschema/files-io.cpp:1346
 msgid "Saving will overwrite existing files."
 msgstr "การบันทึกจะเขียนทับไฟล์ที่มีอยู่"
 
-#: eeschema/files-io.cpp:1343
+#: eeschema/files-io.cpp:1347
 msgid "Save Warning"
 msgstr "บันทึกคำเตือน"
 
-#: eeschema/files-io.cpp:1346
+#: eeschema/files-io.cpp:1350
 msgid ""
 "The following files will be overwritten:\n"
 "\n"
@@ -19705,20 +19709,20 @@ msgstr ""
 "ไฟล์ต่อไปนี้จะถูกเขียนทับ:\n"
 "\n"
 
-#: eeschema/files-io.cpp:1347
+#: eeschema/files-io.cpp:1351
 msgid "Overwrite Files"
 msgstr "เขียนทับไฟล์"
 
-#: eeschema/files-io.cpp:1348
+#: eeschema/files-io.cpp:1352
 msgid "Abort Project Save"
 msgstr "ยกเลิกการบันทึกโครงการ"
 
-#: eeschema/files-io.cpp:1647
+#: eeschema/files-io.cpp:1651
 #, c-format
 msgid "Unhandled exception occurred loading schematic '%s'."
 msgstr "เกิดข้อยกเว้นที่ไม่รองรับขณะโหลดวงจร '%s'"
 
-#: eeschema/files-io.cpp:1724
+#: eeschema/files-io.cpp:1728
 msgid "The current schematic has been modified.  Save changes?"
 msgstr "วงจรปัจจุบันได้รับการแก้ไข บันทึกการเปลี่ยนแปลง?"
 
@@ -20644,7 +20648,7 @@ msgstr "ชนิดทางเข้าบัส"
 #: eeschema/sch_bus_entry.cpp:526 eeschema/sch_junction.cpp:317
 #: eeschema/sch_label.cpp:1443 eeschema/sch_line.cpp:979
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2148 pcbnew/pad.cpp:1800
-#: pcbnew/pcb_track.cpp:2475 pcbnew/tools/pcb_control.cpp:2759
+#: pcbnew/pcb_track.cpp:2475 pcbnew/tools/pcb_control.cpp:2763
 #: pcbnew/zone.cpp:1017
 msgid "Resolved Netclass"
 msgstr "Netclass ที่แก้ไขแล้ว"
@@ -20773,7 +20777,7 @@ msgid "Could not open CvPcb"
 msgstr "ไม่สามารถเปิด CvPcb"
 
 #: eeschema/sch_edit_frame.cpp:1853 eeschema/sim/simulator_frame.cpp:351
-#: kicad/kicad_manager_frame.cpp:1293 pcbnew/footprint_edit_frame.cpp:1119
+#: kicad/kicad_manager_frame.cpp:1304 pcbnew/footprint_edit_frame.cpp:1119
 #: pcbnew/pcb_edit_frame.cpp:2137
 msgid "[Read Only]"
 msgstr "[อ่านเท่านั้น]"
@@ -22022,10 +22026,10 @@ msgstr "จัดพอเหมาะ"
 #: pcbnew/drc/rule_editor/drc_re_object_selector_panel.cpp:27
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2144
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2689
-#: pcbnew/generators/pcb_tuning_pattern.h:523 pcbnew/pad.cpp:1798
+#: pcbnew/generators/pcb_tuning_pattern.h:525 pcbnew/pad.cpp:1798
 #: pcbnew/pad.cpp:3337 pcbnew/pcb_shape.cpp:735 pcbnew/pcb_shape.cpp:1074
 #: pcbnew/pcb_tablecell.cpp:341 pcbnew/pcb_track.cpp:2473
-#: pcbnew/tools/pcb_control.cpp:2756
+#: pcbnew/tools/pcb_control.cpp:2760
 #: pcbnew/widgets/pcb_properties_panel.cpp:692
 #: pcbnew/widgets/pcb_properties_panel.cpp:695
 #: pcbnew/widgets/search_handlers.cpp:227 pcbnew/zone.cpp:1015
@@ -25819,7 +25823,7 @@ msgstr "แสดงหน้าต่างจำลองสำหรับก
 msgid "Create Corner"
 msgstr "สร้างมุม"
 
-#: eeschema/tools/sch_actions.cpp:93 eeschema/tools/sch_point_editor.cpp:1538
+#: eeschema/tools/sch_actions.cpp:93 eeschema/tools/sch_point_editor.cpp:1521
 #: pcbnew/tools/pcb_actions.cpp:2345
 msgid "Remove Corner"
 msgstr "ลบมุม"
@@ -26156,7 +26160,7 @@ msgid "Place Power Symbols"
 msgstr "วางสัญลักษณ์พาวเวอร์"
 
 #: eeschema/tools/sch_actions.cpp:492 pcbnew/tools/pcb_actions.cpp:472
-#: pcbnew/tools/pcb_control.cpp:2338
+#: pcbnew/tools/pcb_control.cpp:2342
 msgid "Place Design Block"
 msgstr "วางบล็อกดีไซน์"
 
@@ -27775,7 +27779,7 @@ msgstr "ไม่ได้กำหนดดาต้าชีต"
 
 #: eeschema/tools/sch_inspection_tool.cpp:543
 #: pagelayout_editor/tools/pl_editor_control.cpp:161
-#: pcbnew/tools/pcb_control.cpp:2464
+#: pcbnew/tools/pcb_control.cpp:2468
 msgid "UUID"
 msgstr "UUID"
 
@@ -27821,12 +27825,12 @@ msgstr "กด <ESC> เพื่อยกเลิกการตัดแบ�
 msgid "Page '%s' not found."
 msgstr "ไม่พบหน้า '%s'"
 
-#: eeschema/tools/sch_point_editor.cpp:1244
+#: eeschema/tools/sch_point_editor.cpp:1227
 #: pcbnew/tools/pcb_point_editor.cpp:2754
 msgid "Move Point"
 msgstr "ย้ายจุด"
 
-#: eeschema/tools/sch_point_editor.cpp:1497
+#: eeschema/tools/sch_point_editor.cpp:1480
 msgid "Add Corner"
 msgstr "เพิ่มมุม"
 
@@ -28651,7 +28655,7 @@ msgstr "เลือกเลเยอร์: %s"
 #: pcbnew/pcb_target.cpp:156 pcbnew/pcb_text.cpp:346 pcbnew/pcb_textbox.cpp:499
 #: pcbnew/pcb_track.cpp:2347 pcbnew/pcb_track.cpp:2453
 #: pcbnew/pcb_track.cpp:3207 pcbnew/tools/board_inspection_tool.cpp:443
-#: pcbnew/tools/pcb_control.cpp:2686
+#: pcbnew/tools/pcb_control.cpp:2690
 #: pcbnew/widgets/pcb_properties_panel.cpp:662
 #: pcbnew/widgets/pcb_properties_panel.cpp:663
 #: pcbnew/widgets/pcb_properties_panel.cpp:666
@@ -31524,16 +31528,16 @@ msgstr "เครื่องมือแก้ไข"
 msgid "Project Files"
 msgstr "ไฟล์โครงการ"
 
-#: kicad/kicad_manager_frame.cpp:244 kicad/kicad_manager_frame.cpp:837
+#: kicad/kicad_manager_frame.cpp:244 kicad/kicad_manager_frame.cpp:848
 #: kicad/tools/kicad_manager_actions.cpp:245
 msgid "Local History"
 msgstr "ประวัติในเครื่อง"
 
-#: kicad/kicad_manager_frame.cpp:404 kicad/project_tree_pane.cpp:1530
+#: kicad/kicad_manager_frame.cpp:404 kicad/project_tree_pane.cpp:1533
 msgid "Local path: monitoring folder changes"
 msgstr "เส้นทางเฉพาะที่: ตรวจสอบการเปลี่ยนแปลงโฟลเดอร์"
 
-#: kicad/kicad_manager_frame.cpp:405 kicad/project_tree_pane.cpp:1524
+#: kicad/kicad_manager_frame.cpp:405 kicad/project_tree_pane.cpp:1527
 msgid "Network path: not monitoring folder changes"
 msgstr "เส้นทางเครือข่าย: ไม่ตรวจสอบการเปลี่ยนแปลงโฟลเดอร์"
 
@@ -31546,26 +31550,26 @@ msgstr "มีการอัปเดต PCM"
 msgid "%d package update(s) available"
 msgstr "มีการอัปเดต %d แพ็กเกจ"
 
-#: kicad/kicad_manager_frame.cpp:908
+#: kicad/kicad_manager_frame.cpp:919
 msgid "Error opening jobs file"
 msgstr "ข้อผิดพลาดในการเปิดไฟล์งาน"
 
-#: kicad/kicad_manager_frame.cpp:950 kicad/kicad_manager_frame.cpp:1269
+#: kicad/kicad_manager_frame.cpp:961 kicad/kicad_manager_frame.cpp:1280
 #, c-format
 msgid "Project '%s' is already open by '%s' at '%s'."
 msgstr "โครงการ '%s' กำลังเปิดอยู่โดย '%s' ที่ '%s'"
 
-#: kicad/kicad_manager_frame.cpp:992
+#: kicad/kicad_manager_frame.cpp:1003
 msgid ""
 "KiCad found unsaved changes from your last session that are newer than the "
 "saved project files."
 msgstr "KiCad พบการเปลี่ยนแปลงที่ยังไม่ได้บันทึกจากเซสชันก่อนหน้าที่ใหม่กว่าไฟล์โครงการที่บันทึกไว้"
 
-#: kicad/kicad_manager_frame.cpp:994
+#: kicad/kicad_manager_frame.cpp:1005
 msgid "Recover Unsaved Changes"
 msgstr "กู้คืนการเปลี่ยนแปลงที่ยังไม่ได้บันทึก"
 
-#: kicad/kicad_manager_frame.cpp:996
+#: kicad/kicad_manager_frame.cpp:1007
 msgid ""
 "This can happen if your previous session ended unexpectedly.\n"
 "\n"
@@ -31576,24 +31580,24 @@ msgstr ""
 "\n"
 "เลือก 'Restore' เพื่อกู้คืนการเปลี่ยนแปลง หรือ 'Discard' เพื่อใช้ไฟล์ที่บันทึกไว้ปัจจุบัน"
 
-#: kicad/kicad_manager_frame.cpp:1172
+#: kicad/kicad_manager_frame.cpp:1183
 msgid "Edit File in Text Editor"
 msgstr "แก้ไขไฟล์ในตัวแก้ไขข้อความ"
 
-#: kicad/kicad_manager_frame.cpp:1297
+#: kicad/kicad_manager_frame.cpp:1308
 msgid "[no project loaded]"
 msgstr "[ไม่มีการโหลดโครงการ]"
 
-#: kicad/kicad_manager_frame.cpp:1349
+#: kicad/kicad_manager_frame.cpp:1360
 #, c-format
 msgid "Project: %s"
 msgstr "โครงการ: %s"
 
-#: kicad/kicad_manager_frame.cpp:1383
+#: kicad/kicad_manager_frame.cpp:1394
 msgid "Restoring session"
 msgstr "กําลังคืนค่าเซสชั่น"
 
-#: kicad/kicad_manager_frame.cpp:1394
+#: kicad/kicad_manager_frame.cpp:1405
 #, c-format
 msgid "Restoring '%s'"
 msgstr "กําลังคืนค่า '%s'"
@@ -32247,298 +32251,298 @@ msgstr "ไม่สามารถย้าย '%s' ไปยังถังร
 msgid "Can not move '%s' to trash."
 msgstr "ไม่สามารถย้าย '%s' ไปที่ถังขยะ"
 
-#: kicad/project_tree_pane.cpp:366
+#: kicad/project_tree_pane.cpp:367
 msgid "Directory name:"
 msgstr "ชื่อไดเรกทอรี:"
 
-#: kicad/project_tree_pane.cpp:366
+#: kicad/project_tree_pane.cpp:367
 msgid "Create New Directory"
 msgstr "สร้างไดเรกทอรีใหม่"
 
-#: kicad/project_tree_pane.cpp:931
+#: kicad/project_tree_pane.cpp:934
 msgid "Switch to this Project"
 msgstr "สลับไปยังโครงการนี้"
 
-#: kicad/project_tree_pane.cpp:932
+#: kicad/project_tree_pane.cpp:935
 msgid "Close all editors, and switch to the selected project"
 msgstr "ปิดตัวแก้ไขทั้งหมด แล้วสลับไปยังโครงการที่เลือก"
 
-#: kicad/project_tree_pane.cpp:939
+#: kicad/project_tree_pane.cpp:942
 msgid "New Directory..."
 msgstr "ไดเรกทอรีใหม่..."
 
-#: kicad/project_tree_pane.cpp:940
+#: kicad/project_tree_pane.cpp:943
 msgid "Create a New Directory"
 msgstr "สร้างไดเรกทอรีใหม่"
 
-#: kicad/project_tree_pane.cpp:948 kicad/project_tree_pane.cpp:958
+#: kicad/project_tree_pane.cpp:951 kicad/project_tree_pane.cpp:961
 msgid "Reveal in Finder"
 msgstr "เปิดเผยในไฟน์เดอร์"
 
-#: kicad/project_tree_pane.cpp:949
+#: kicad/project_tree_pane.cpp:952
 msgid "Reveals the directory in a Finder window"
 msgstr "เปิดเผยไดเรกทอรีในหน้าต่างไฟน์เดอร์"
 
-#: kicad/project_tree_pane.cpp:951
+#: kicad/project_tree_pane.cpp:954
 msgid "Open Directory in File Explorer"
 msgstr "เปิดไดเรกทอรีในไฟล์เอ็กพลอเรอร์"
 
-#: kicad/project_tree_pane.cpp:952 pcbnew/tools/pcb_actions.cpp:1204
+#: kicad/project_tree_pane.cpp:955 pcbnew/tools/pcb_actions.cpp:1204
 msgid "Opens the directory in the default system file manager"
 msgstr "เปิดไดเร็กทอรี ในตัวจัดการไฟล์ระบบโดยปริยาย"
 
-#: kicad/project_tree_pane.cpp:959
+#: kicad/project_tree_pane.cpp:962
 msgid "Reveals the directories in a Finder window"
 msgstr "เปิดเผยไดเรกทอรีในหน้าต่างไฟน์เดอร์"
 
-#: kicad/project_tree_pane.cpp:961
+#: kicad/project_tree_pane.cpp:964
 msgid "Open Directories in File Explorer"
 msgstr "เปิดไดเรกทอรีในไฟล์เอ็กซ์พลอเรอร์"
 
-#: kicad/project_tree_pane.cpp:962
+#: kicad/project_tree_pane.cpp:965
 msgid "Opens the directories in the default system file manager"
 msgstr "เปิดไดเร็กทอรี ในตัวจัดการไฟล์ระบบโดยปริยาย"
 
-#: kicad/project_tree_pane.cpp:973
+#: kicad/project_tree_pane.cpp:976
 msgid "Open the file in a Text Editor"
 msgstr "เปิดไฟล์ในตัวแก้ไขข้อความ"
 
-#: kicad/project_tree_pane.cpp:975
+#: kicad/project_tree_pane.cpp:978
 msgid "Open files in a Text Editor"
 msgstr "เปิดไฟล์ในตัวแก้ไขข้อความ"
 
-#: kicad/project_tree_pane.cpp:977
+#: kicad/project_tree_pane.cpp:980
 msgid "Edit in a Text Editor"
 msgstr "แก้ไขในตัวแก้ไขข้อความ"
 
-#: kicad/project_tree_pane.cpp:983
+#: kicad/project_tree_pane.cpp:986
 msgid "Run Jobs"
 msgstr "รันงาน"
 
-#: kicad/project_tree_pane.cpp:991
+#: kicad/project_tree_pane.cpp:994
 msgid "Rename File..."
 msgstr "เปลี่ยนชื่อไฟล์..."
 
-#: kicad/project_tree_pane.cpp:992
+#: kicad/project_tree_pane.cpp:995
 msgid "Rename file"
 msgstr "เปลี่ยนชื่อไฟล์"
 
-#: kicad/project_tree_pane.cpp:996
+#: kicad/project_tree_pane.cpp:999
 msgid "Rename Files..."
 msgstr "เปลี่ยนชื่อไฟล์..."
 
-#: kicad/project_tree_pane.cpp:997
+#: kicad/project_tree_pane.cpp:1000
 msgid "Rename files"
 msgstr "เปลี่ยนชื่อไฟล์"
 
-#: kicad/project_tree_pane.cpp:1007
+#: kicad/project_tree_pane.cpp:1010
 msgid "Delete the file and its content"
 msgstr "ลบไฟล์และเนื้อหา"
 
-#: kicad/project_tree_pane.cpp:1009
+#: kicad/project_tree_pane.cpp:1012
 msgid "Delete the files and their contents"
 msgstr "ลบไฟล์และเนื้อหา"
 
-#: kicad/project_tree_pane.cpp:1024
+#: kicad/project_tree_pane.cpp:1027
 msgid "Move to Trash"
 msgstr "ย้ายไปที่ถังขยะ"
 
-#: kicad/project_tree_pane.cpp:1036
+#: kicad/project_tree_pane.cpp:1039
 msgid "Add Project to Version Control..."
 msgstr "เพิ่มโครงการในการควบคุมเวอร์ชัน..."
 
-#: kicad/project_tree_pane.cpp:1037
+#: kicad/project_tree_pane.cpp:1040
 msgid "Initialize a new repository"
 msgstr "สร้าง repository ใหม่"
 
-#: kicad/project_tree_pane.cpp:1040
+#: kicad/project_tree_pane.cpp:1043
 #, fuzzy
 msgid "Configure Default Remote..."
 msgstr "ปรับแต่งเส้นทาง…"
 
-#: kicad/project_tree_pane.cpp:1041
+#: kicad/project_tree_pane.cpp:1044
 msgid "Set or change the default remote URL and credentials"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:1044
+#: kicad/project_tree_pane.cpp:1047
 msgid "Commit Project..."
 msgstr "Commit โครงการ..."
 
-#: kicad/project_tree_pane.cpp:1045 kicad/project_tree_pane.cpp:1072
+#: kicad/project_tree_pane.cpp:1048 kicad/project_tree_pane.cpp:1075
 msgid "Commit changes to the local repository"
 msgstr "Commit การเปลี่ยนแปลงไปยัง repository ในเครื่อง"
 
-#: kicad/project_tree_pane.cpp:1048
+#: kicad/project_tree_pane.cpp:1051
 #, fuzzy
 msgid "Amend Last Commit..."
 msgstr "คอมมิตล่าสุด"
 
-#: kicad/project_tree_pane.cpp:1049
+#: kicad/project_tree_pane.cpp:1052
 msgid "Rewrite the most recent commit on the current branch"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:1052
+#: kicad/project_tree_pane.cpp:1055
 msgid "Push"
 msgstr "Push"
 
-#: kicad/project_tree_pane.cpp:1053
+#: kicad/project_tree_pane.cpp:1056
 msgid "Pull"
 msgstr "Pull"
 
-#: kicad/project_tree_pane.cpp:1057
+#: kicad/project_tree_pane.cpp:1060
 #, fuzzy, c-format
 msgid "Push %s to %s"
 msgstr "%s %s บน %s"
 
-#: kicad/project_tree_pane.cpp:1058
+#: kicad/project_tree_pane.cpp:1061
 #, fuzzy, c-format
 msgid "Pull from %s"
 msgstr "จาก %s"
 
-#: kicad/project_tree_pane.cpp:1062
+#: kicad/project_tree_pane.cpp:1065
 msgid "Push committed local changes to remote repository"
 msgstr "Push การเปลี่ยนแปลงในเครื่องที่ commit แล้วไปยัง repository ระยะไกล"
 
-#: kicad/project_tree_pane.cpp:1066
+#: kicad/project_tree_pane.cpp:1069
 msgid "Pull changes from remote repository into local"
 msgstr "Pull การเปลี่ยนแปลงจาก repository ระยะไกลมายังเครื่อง"
 
-#: kicad/project_tree_pane.cpp:1071
+#: kicad/project_tree_pane.cpp:1074
 msgid "Commit File..."
 msgstr "คอมมิตไฟล์..."
 
-#: kicad/project_tree_pane.cpp:1086
+#: kicad/project_tree_pane.cpp:1089
 msgid "Switch to branch "
 msgstr "สลับไปยังสาขา "
 
-#: kicad/project_tree_pane.cpp:1091
+#: kicad/project_tree_pane.cpp:1094
 msgid "Other..."
 msgstr "อื่นๆ..."
 
-#: kicad/project_tree_pane.cpp:1092
+#: kicad/project_tree_pane.cpp:1095
 msgid "Switch to a different branch"
 msgstr "สลับไปยังสาขาอื่น"
 
-#: kicad/project_tree_pane.cpp:1095
+#: kicad/project_tree_pane.cpp:1098
 msgid "Switch to Branch"
 msgstr "สลับสาขา"
 
-#: kicad/project_tree_pane.cpp:1101
+#: kicad/project_tree_pane.cpp:1104
 msgid "Enable Git Integration"
 msgstr "เปิดใช้งาน Git Integration"
 
-#: kicad/project_tree_pane.cpp:1102
+#: kicad/project_tree_pane.cpp:1105
 msgid "Re-enable Git integration for this project"
 msgstr "เปิดใช้งาน Git integration สำหรับโครงการนี้อีกครั้ง"
 
-#: kicad/project_tree_pane.cpp:1106
+#: kicad/project_tree_pane.cpp:1109
 msgid "Disable Git Integration"
 msgstr "ปิดใช้งาน Git Integration"
 
-#: kicad/project_tree_pane.cpp:1107
+#: kicad/project_tree_pane.cpp:1110
 msgid "Disable Git integration for this project"
 msgstr "ปิดใช้งาน Git integration สำหรับโครงการนี้"
 
-#: kicad/project_tree_pane.cpp:1164
+#: kicad/project_tree_pane.cpp:1167
 #, c-format
 msgid "Change filename: '%s'"
 msgstr "เปลี่ยนชื่อไฟล์: '%s'"
 
-#: kicad/project_tree_pane.cpp:1166
+#: kicad/project_tree_pane.cpp:1169
 msgid "Change filename"
 msgstr "เปลี่ยนชื่อไฟล์"
 
-#: kicad/project_tree_pane.cpp:1728
+#: kicad/project_tree_pane.cpp:1731
 msgid "Please wait"
 msgstr "กรุณารอ"
 
-#: kicad/project_tree_pane.cpp:1729
+#: kicad/project_tree_pane.cpp:1732
 #, fuzzy
 msgid "Closing project..."
 msgstr "Commit โครงการ..."
 
-#: kicad/project_tree_pane.cpp:1746
+#: kicad/project_tree_pane.cpp:1749
 msgid ""
 "A Git operation is still running.\n"
 "Keep waiting, or abandon?"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:1748
+#: kicad/project_tree_pane.cpp:1751
 #, fuzzy
 msgid "Git Operation Delayed"
 msgstr "ความหน่วงการแพร่สัญญาณต่อหน่วย:"
 
-#: kicad/project_tree_pane.cpp:1750
+#: kicad/project_tree_pane.cpp:1753
 #, fuzzy
 msgid "Keep Waiting"
 msgstr "คงการอ้างอิง"
 
-#: kicad/project_tree_pane.cpp:1750
+#: kicad/project_tree_pane.cpp:1753
 #, fuzzy
 msgid "Abandon"
 msgstr "สุ่ม"
 
-#: kicad/project_tree_pane.cpp:1933
+#: kicad/project_tree_pane.cpp:1936
 msgid "The selected directory is already a Git project."
 msgstr "ไดเรกทอรีที่เลือกเป็นโครงการ Git อยู่แล้ว"
 
-#: kicad/project_tree_pane.cpp:1940
+#: kicad/project_tree_pane.cpp:1943
 msgid "Failed to initialize Git project."
 msgstr "ไม่สามารถสร้างโครงการ Git ได้"
 
-#: kicad/project_tree_pane.cpp:1959
+#: kicad/project_tree_pane.cpp:1962
 msgid "Set default remote"
 msgstr "ตั้งค่า remote ดีฟอลต์"
 
-#: kicad/project_tree_pane.cpp:1975
+#: kicad/project_tree_pane.cpp:1978
 msgid "Failed to set default remote."
 msgstr "ไม่สามารถตั้งค่า remote ดีฟอลต์ได้"
 
-#: kicad/project_tree_pane.cpp:1990 kicad/project_tree_pane.cpp:2092
-#: kicad/project_tree_pane.cpp:2191
+#: kicad/project_tree_pane.cpp:1993 kicad/project_tree_pane.cpp:2095
+#: kicad/project_tree_pane.cpp:2194
 msgid "Fetch Remote"
 msgstr "ดึงข้อมูล Remote"
 
-#: kicad/project_tree_pane.cpp:2035
+#: kicad/project_tree_pane.cpp:2038
 #, fuzzy
 msgid "Configure Default Remote"
 msgstr "ตั้งค่า remote ดีฟอลต์"
 
-#: kicad/project_tree_pane.cpp:2051
+#: kicad/project_tree_pane.cpp:2054
 #, fuzzy
 msgid "Failed to configure remote."
 msgstr "สร้าง remote ไม่สำเร็จ: %s"
 
-#: kicad/project_tree_pane.cpp:2104
+#: kicad/project_tree_pane.cpp:2107
 #, fuzzy
 msgid "Already up to date."
 msgstr "วางแล้ว"
 
-#: kicad/project_tree_pane.cpp:2105
+#: kicad/project_tree_pane.cpp:2108
 #, fuzzy, c-format
 msgid "Already up to date with %s."
 msgstr "ความกว้างซี่ที่กำหนด: %s"
 
-#: kicad/project_tree_pane.cpp:2111
+#: kicad/project_tree_pane.cpp:2114
 msgid "Pulled changes (fast-forward)."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2112
+#: kicad/project_tree_pane.cpp:2115
 #, c-format
 msgid "Pulled %s into %s (fast-forward)."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2117
+#: kicad/project_tree_pane.cpp:2120
 #, fuzzy
 msgid "Pulled changes."
 msgstr "สร้างการเปลี่ยนแปลง"
 
-#: kicad/project_tree_pane.cpp:2118
+#: kicad/project_tree_pane.cpp:2121
 #, fuzzy, c-format
 msgid "Pulled %s into %s."
 msgstr "แพ็ด %s บน %s"
 
-#: kicad/project_tree_pane.cpp:2128
+#: kicad/project_tree_pane.cpp:2131
 msgid ""
 "Your local changes and the remote changes conflict, so the pull was "
 "cancelled and nothing was changed.\n"
@@ -32547,64 +32551,64 @@ msgid ""
 "your commits on top of the remote."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2132
+#: kicad/project_tree_pane.cpp:2135
 #, fuzzy
 msgid "Pull Conflict"
 msgstr "ขัดแย้ง"
 
-#: kicad/project_tree_pane.cpp:2135
+#: kicad/project_tree_pane.cpp:2138
 msgid "&Use Remote (discard my changes)"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2135
+#: kicad/project_tree_pane.cpp:2138
 msgid "&Rebase"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2142
+#: kicad/project_tree_pane.cpp:2145
 #, fuzzy
 msgid "Reset to the remote version."
 msgstr "รีเซ็ตเป็นมุมปัจจุบันจากตําแหน่งอ้างอิง"
 
-#: kicad/project_tree_pane.cpp:2144
+#: kicad/project_tree_pane.cpp:2147
 #, fuzzy
 msgid "Failed to reset to remote"
 msgstr "ไม่สามารถตั้งค่า remote ดีฟอลต์ได้"
 
-#: kicad/project_tree_pane.cpp:2151
+#: kicad/project_tree_pane.cpp:2154
 #, fuzzy
 msgid "Rebased your changes onto the remote."
 msgstr "ส่งการเปลี่ยนแปลงไปยังที่เก็บระยะไกลไม่สำเร็จ"
 
-#: kicad/project_tree_pane.cpp:2153
+#: kicad/project_tree_pane.cpp:2156
 #, fuzzy
 msgid "Could not rebase"
 msgstr "ไม่สามารถอ่านไฟล์ "
 
-#: kicad/project_tree_pane.cpp:2157
+#: kicad/project_tree_pane.cpp:2160
 #, fuzzy
 msgid "Pull cancelled."
 msgstr "ยกเลิกแล้ว"
 
-#: kicad/project_tree_pane.cpp:2166
+#: kicad/project_tree_pane.cpp:2169
 #, fuzzy
 msgid "Pull failed."
 msgstr "ไฟล์ทั้งหมด"
 
-#: kicad/project_tree_pane.cpp:2167
+#: kicad/project_tree_pane.cpp:2170
 msgid "Failed to pull project"
 msgstr "Pull โครงการล้มเหลว"
 
-#: kicad/project_tree_pane.cpp:2201
+#: kicad/project_tree_pane.cpp:2204
 #, fuzzy
 msgid "Pushed to remote."
 msgstr "ไม่พบ remote"
 
-#: kicad/project_tree_pane.cpp:2202
+#: kicad/project_tree_pane.cpp:2205
 #, fuzzy, c-format
 msgid "Pushed %s to %s."
 msgstr "แพ็ด %s บน %s"
 
-#: kicad/project_tree_pane.cpp:2215
+#: kicad/project_tree_pane.cpp:2218
 #, c-format
 msgid ""
 "Push rejected: your local branch and %s have diverged.\n"
@@ -32615,28 +32619,28 @@ msgid ""
 "Anyone who already pulled the previous version will need to reset their copy."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2221
+#: kicad/project_tree_pane.cpp:2224
 msgid "Force Push?"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2223
+#: kicad/project_tree_pane.cpp:2226
 msgid "&Force Push"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2232
+#: kicad/project_tree_pane.cpp:2235
 #, fuzzy
 msgid "Push failed."
 msgstr "งานล้มเหลว"
 
-#: kicad/project_tree_pane.cpp:2233
+#: kicad/project_tree_pane.cpp:2236
 msgid "Failed to push project"
 msgstr "Push โครงการล้มเหลว"
 
-#: kicad/project_tree_pane.cpp:2597 kicad/project_tree_pane.cpp:2806
+#: kicad/project_tree_pane.cpp:2600 kicad/project_tree_pane.cpp:2809
 msgid "The selected directory is not a Git project."
 msgstr "ไดเรกทอรีที่เลือกไม่ใช่โครงการ Git"
 
-#: kicad/project_tree_pane.cpp:2634
+#: kicad/project_tree_pane.cpp:2637
 #, fuzzy, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
@@ -32646,35 +32650,35 @@ msgstr ""
 "กฎต่อไปนี้มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก:\n"
 "\n"
 
-#: kicad/project_tree_pane.cpp:2637 kicad/project_tree_pane.cpp:2923
+#: kicad/project_tree_pane.cpp:2640 kicad/project_tree_pane.cpp:2926
 #, fuzzy
 msgid "Unsaved Changes"
 msgstr "ย้อนกลับเปลี่ยนแปลง"
 
-#: kicad/project_tree_pane.cpp:2640
+#: kicad/project_tree_pane.cpp:2643
 #, fuzzy
 msgid "&Save and Commit"
 msgstr "บันทึกเป็นสำเนา…"
 
-#: kicad/project_tree_pane.cpp:2640
+#: kicad/project_tree_pane.cpp:2643
 #, fuzzy
 msgid "Commit &Anyway"
 msgstr "(%s เพื่อยืนยันการบันทึก)"
 
-#: kicad/project_tree_pane.cpp:2657 kicad/project_tree_pane.cpp:2943
+#: kicad/project_tree_pane.cpp:2660 kicad/project_tree_pane.cpp:2946
 #, fuzzy, c-format
 msgid "Could not save %s."
 msgstr "ไม่สามารถอ่านไฟล์: %s"
 
-#: kicad/project_tree_pane.cpp:2774
+#: kicad/project_tree_pane.cpp:2777
 msgid "Discarding commit due to empty commit message."
 msgstr "ยกเลิก commit เนื่องจากข้อความ commit ว่างเปล่า"
 
-#: kicad/project_tree_pane.cpp:2780
+#: kicad/project_tree_pane.cpp:2783
 msgid "Discarding commit due to empty file selection."
 msgstr "ยกเลิกคอมมิตเนื่องจากไม่มีการเลือกไฟล์"
 
-#: kicad/project_tree_pane.cpp:2875
+#: kicad/project_tree_pane.cpp:2878
 #, c-format
 msgid ""
 "The last commit has already been pushed to %s.\n"
@@ -32683,16 +32687,16 @@ msgid ""
 "to reset their copy."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2879
+#: kicad/project_tree_pane.cpp:2882
 msgid "Amend Published Commit?"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2881 kicad/project_tree_pane.cpp:2926
+#: kicad/project_tree_pane.cpp:2884 kicad/project_tree_pane.cpp:2929
 #, fuzzy
 msgid "Amend &Anyway"
 msgstr "เพิ่มแน่นอน"
 
-#: kicad/project_tree_pane.cpp:2920
+#: kicad/project_tree_pane.cpp:2923
 #, fuzzy, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
@@ -32702,32 +32706,32 @@ msgstr ""
 "กฎต่อไปนี้มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก:\n"
 "\n"
 
-#: kicad/project_tree_pane.cpp:2926
+#: kicad/project_tree_pane.cpp:2929
 #, fuzzy
 msgid "&Save and Amend"
 msgstr "บันทึกเป็นรูปภาพ"
 
-#: kicad/project_tree_pane.cpp:3066
+#: kicad/project_tree_pane.cpp:3069
 #, fuzzy
 msgid "Amend Last Commit"
 msgstr "คอมมิตล่าสุด"
 
-#: kicad/project_tree_pane.cpp:3075
+#: kicad/project_tree_pane.cpp:3078
 #, fuzzy
 msgid "Discarding amend due to empty commit message."
 msgstr "ยกเลิก commit เนื่องจากข้อความ commit ว่างเปล่า"
 
-#: kicad/project_tree_pane.cpp:3156
+#: kicad/project_tree_pane.cpp:3159
 #, fuzzy
 msgid "Fetched from remote."
 msgstr "ดึงข้อมูล Remote"
 
-#: kicad/project_tree_pane.cpp:3157
+#: kicad/project_tree_pane.cpp:3160
 #, fuzzy, c-format
 msgid "Fetched from %s."
 msgstr "จาก %s"
 
-#: kicad/project_tree_pane.cpp:3164
+#: kicad/project_tree_pane.cpp:3167
 #, fuzzy
 msgid "Fetch failed."
 msgstr "งานล้มเหลว"
@@ -37378,7 +37382,7 @@ msgstr ""
 "ไฟล์โปรเจ็คที่เกี่ยวข้อง %s อ่านไม่ได้"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:466 pcbnew/files.cpp:563
-#: pcbnew/tools/pcb_control.cpp:2197
+#: pcbnew/tools/pcb_control.cpp:2201
 #: pcbnew/widgets/pcb_design_block_preview_widget.cpp:185
 msgid "Load PCB"
 msgstr "โหลด PCB"
@@ -37485,7 +37489,7 @@ msgstr "ปรับปรุงฟุ้ทพรินท์"
 
 #: pcbnew/dialogs/dialog_cleanup_graphics.cpp:57
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias.cpp:94
-#: pcbnew/dialogs/dialog_import_netlist.cpp:74
+#: pcbnew/dialogs/dialog_import_netlist.cpp:73
 #: pcbnew/dialogs/dialog_update_pcb.cpp:54
 msgid "Update PCB"
 msgstr "ปรับปรุง PCB"
@@ -40346,7 +40350,7 @@ msgstr "ฟุ้ทพรินท์ที่มีอยู่:"
 msgid "Get and Move Footprint"
 msgstr "รับและย้ายฟุ้ทพรินท์"
 
-#: pcbnew/dialogs/dialog_global_deletion.cpp:288
+#: pcbnew/dialogs/dialog_global_deletion.cpp:277
 msgid "Global Delete"
 msgstr "ลบทั้งหมด"
 
@@ -40889,39 +40893,39 @@ msgstr "ตั้งค่าตามเน็ตคลาส / ค่ากฎ
 msgid "Set Track and Via Properties"
 msgstr "ตั้งคุณสมบัติแทร็กและเวีย"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:72
+#: pcbnew/dialogs/dialog_import_netlist.cpp:71
 msgid "Load and Test Netlist"
 msgstr "อ่านและทดสอบรายชื่อเน็ต"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:113
+#: pcbnew/dialogs/dialog_import_netlist.cpp:103
 #: pcbnew/dialogs/dialog_import_netlist_base.h:72
 msgid "Import Netlist"
 msgstr "นำเข้ารายชื่อเน็ต"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:139
+#: pcbnew/dialogs/dialog_import_netlist.cpp:129
 msgid "Please choose a valid netlist file."
 msgstr "โปรดเลือกไฟล์รายชื่อเน็ตที่ถูกต้อง"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:145
-#: pcbnew/dialogs/dialog_import_netlist.cpp:182
+#: pcbnew/dialogs/dialog_import_netlist.cpp:135
+#: pcbnew/dialogs/dialog_import_netlist.cpp:172
 msgid "The netlist file does not exist."
 msgstr "ไม่มีไฟล์รายชื่อเน็ต"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:149
-#: pcbnew/dialogs/dialog_update_pcb.cpp:172
+#: pcbnew/dialogs/dialog_import_netlist.cpp:139
+#: pcbnew/dialogs/dialog_update_pcb.cpp:163
 msgid "Changes Applied to PCB"
 msgstr "นำการเปลี่ยนแปลงไปยัง PCB"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:217
+#: pcbnew/dialogs/dialog_import_netlist.cpp:207
 #, c-format
 msgid "Reading netlist file '%s'.\n"
 msgstr "กำลังอ่านไฟล์รายชื่อเน็ต '%s'\n"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:221
+#: pcbnew/dialogs/dialog_import_netlist.cpp:211
 msgid "Using reference designators to match symbols and footprints.\n"
 msgstr "ใช้ตัวอักษรอ้างอิงเพื่อ จับคู่สัญลักษณ์และฟุ้ทพรินท์\n"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:223
+#: pcbnew/dialogs/dialog_import_netlist.cpp:213
 msgid "Using tstamps (unique IDs) to match symbols and footprints.\n"
 msgstr "การใช้ tstamps (ID หนึ่งเดียว) เพื่อจับคู่สัญลักษณ์และฟุ้ทพรินท์\n"
 
@@ -43385,7 +43389,7 @@ msgstr "ความหน่วง Skew เป้าหมาย: "
 #: pcbnew/router/router_tool.cpp:2996 pcbnew/router/router_tool.cpp:3001
 #: pcbnew/router/router_tool.cpp:3006 pcbnew/router/router_tool.cpp:3017
 #: pcbnew/router/router_tool.cpp:3025 pcbnew/router/router_tool.cpp:3030
-#: pcbnew/tools/pcb_control.cpp:2499 pcbnew/tools/pcb_control.cpp:2508
+#: pcbnew/tools/pcb_control.cpp:2503 pcbnew/tools/pcb_control.cpp:2512
 #: pcbnew/zone.cpp:1084
 #, c-format
 msgid "(from %s)"
@@ -48848,7 +48852,7 @@ msgstr "ข้อผิดพลาดในการเขียนไฟล์
 msgid "Created Gerber job file '%s'."
 msgstr "สร้างไฟล์งานเกอร์เบอร์ '%s'"
 
-#: pcbnew/exporters/gerber_jobfile_writer.cpp:570
+#: pcbnew/exporters/gerber_jobfile_writer.cpp:573
 msgid "Board stackup settings not up to date."
 msgstr "การตั้งค่าสแต็กอัพของบอร์ดไม่ทันสมัยล่าสุด"
 
@@ -49366,7 +49370,7 @@ msgid "exclude from pos files"
 msgstr "แยกออกจากไฟล์ตำแหน่ง"
 
 #: pcbnew/footprint.cpp:2257
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1551
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1564
 msgid "exclude from BOM"
 msgstr "แยกออกจาก BOM"
 
@@ -49457,7 +49461,7 @@ msgstr "ทับค่าอัตราส่วนโซลเดอร์เ
 msgid "Zone Connection Style"
 msgstr "รูปแบบการเชื่อมต่อโซน"
 
-#: pcbnew/footprint.h:476 pcbnew/footprint.h:495
+#: pcbnew/footprint.h:475 pcbnew/footprint.h:494
 #, c-format
 msgid "footprint %s"
 msgstr "ฟุ้ทพรินท์:%s"
@@ -49787,7 +49791,7 @@ msgid "tuned"
 msgstr "ปรับแล้ว"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2005
-#: pcbnew/generators/pcb_tuning_pattern.h:118
+#: pcbnew/generators/pcb_tuning_pattern.h:120
 msgid "Edit Tuning Pattern"
 msgstr "แก้ไขรูปแบบการปรับ"
 
@@ -49874,8 +49878,8 @@ msgid "Length Constraints: %s"
 msgstr "ข้อจำกัดความยาว: %s"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2286
-#: pcbnew/generators/pcb_tuning_pattern.h:103
-#: pcbnew/generators/pcb_tuning_pattern.h:108
+#: pcbnew/generators/pcb_tuning_pattern.h:105
+#: pcbnew/generators/pcb_tuning_pattern.h:110
 msgid "Tuning Pattern"
 msgstr "รูปแบบการปรับ"
 
@@ -49968,11 +49972,11 @@ msgstr "แทนที่กฎกำหนดเอง"
 msgid "Rounded"
 msgstr "โค้งมน"
 
-#: pcbnew/generators/pcb_tuning_pattern.h:113
+#: pcbnew/generators/pcb_tuning_pattern.h:115
 msgid "Tuning Patterns"
 msgstr "รูปแบบการปรับ"
 
-#: pcbnew/generators/pcb_tuning_pattern.h:524
+#: pcbnew/generators/pcb_tuning_pattern.h:526
 msgid "Tuning"
 msgstr "การปรับ"
 
@@ -50274,517 +50278,517 @@ msgstr "ในแพคเกจ"
 msgid "Net Delay"
 msgstr "ดีเลย์เน็ต"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:155
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:169
 #, c-format
 msgid "Cannot add %s (no footprint assigned)."
 msgstr "ไม่สามารถเพิ่ม %s (ไม่ได้กําหนดฟุ้ทพรินท์)"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:166
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:180
 #, c-format
 msgid "Cannot add %s (footprint '%s' not found)."
 msgstr "ไม่สามารถเพิ่ม %s (ไม่พบฟุ้ทพรินท์ '%s' )"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:179
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:193
 #, c-format
 msgid "Add %s (footprint '%s')."
 msgstr "เพิ่ม %s (ฟุ้ทพรินท์ '%s')"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:209
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:217
 #, c-format
 msgid "Added %s (footprint '%s')."
 msgstr "เพิ่ม %s (ฟุ้ทพรินท์ '%s')"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:259
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:267
 #, c-format
 msgid "Change %s component class to '%s'."
 msgstr "เปลี่ยนคลาสอุปกรณ์ %s เป็น '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:265
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:273
 #, c-format
 msgid "Remove %s component class (currently '%s')."
 msgstr "ลบคลาสอุปกรณ์ %s (ปัจจุบันคือ '%s')"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:271
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:279
 #, c-format
 msgid "Change %s component class from '%s' to '%s'."
 msgstr "เปลี่ยนคลาสอุปกรณ์ %s จาก '%s' เป็น '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:285
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:293
 #, c-format
 msgid "Changed %s component class to '%s'."
 msgstr "เปลี่ยนคลาสอุปกรณ์ %s เป็น '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:291
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:299
 #, c-format
 msgid "Removed %s component class (was '%s')."
 msgstr "ลบคลาสอุปกรณ์ %s แล้ว (เดิมคือ '%s')"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:297
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:305
 #, c-format
 msgid "Changed %s component class from '%s' to '%s'."
 msgstr "เปลี่ยนคลาสอุปกรณ์ %s จาก '%s' เป็น '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:320
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:328
 #, c-format
 msgid "Cannot update %s (no footprint assigned)."
 msgstr "ไม่สามารถอัปเดต %s (ไม่ได้กําหนดฟุ้ทพรินท์)"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:331
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:339
 #, c-format
 msgid "Cannot update %s (footprint '%s' not found)."
 msgstr "ไม่สามารถอัปเดต %s (ไม่พบฟุ้ทพรินท์ '%s' )"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:343
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:351
 #, c-format
 msgid "Cannot change %s footprint from '%s' to '%s' (footprint is locked)."
 msgstr "ไม่สามารถเปลี่ยนฟุ้ทพรินท์ %s จาก '%s' เป็น '%s' ได้ (ฟุ้ทพรินท์ถูกล็อค)"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:354
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:362
 #, c-format
 msgid "Change %s footprint from '%s' to '%s'."
 msgstr "เปลี่ยน %s ฟุ้ทพรินท์จาก '%s' เป็น '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:368
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:376
 #, c-format
 msgid "Could not change %s footprint from '%s' to '%s' (footprint is locked)."
 msgstr "ไม่สามารถเปลี่ยนฟุ้ทพรินท์ %s จาก '%s' เป็น '%s' ได้ (ฟุ้ทพรินท์ถูกล็อค)"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:384
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:392
 #, c-format
 msgid "Changed %s footprint from '%s' to '%s'."
 msgstr "เปลี่ยน %s ฟุ้ทพรินท์จาก '%s' เป็น '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:431
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:439
 #, c-format
 msgid "Change %s reference designator to %s."
 msgstr "เปลี่ยน %s อักษรอ้างอิงเป็น %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:437
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:445
 #, c-format
 msgid "Changed %s reference designator to %s."
 msgstr "เปลี่ยน %s อักษรอ้างอิงเป็น %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:461
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:469
 #, c-format
 msgid "Change %s value from %s to %s."
 msgstr "เปลี่ยน %s ค่าจาก %s เป็น %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:468
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:476
 #, c-format
 msgid "Changed %s value from %s to %s."
 msgstr "เปลี่ยน %s ค่าจาก %s เป็น %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:490
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:498
 #, c-format
 msgid "Update %s symbol association from %s to %s."
 msgstr "ปรับปรุง %s การเชื่อมโยงสัญลักษณ์จาก %s เป็น %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:497
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:505
 #, c-format
 msgid "Updated %s symbol association from %s to %s."
 msgstr "ปรับปรุง %s การเชื่อมโยงสัญลักษณ์จาก %s เป็น %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:567
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:575
 #, c-format
 msgid "Update %s fields."
 msgstr "อัปเดตฟิลด์ %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:581
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:589
 #, c-format
 msgid "Remove %s footprint fields not in symbol."
 msgstr "ลบฟิลด์ฟุ้ทพรินท์ %s ที่ไม่มีในสัญลักษณ์"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:593
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:601
 #, c-format
 msgid "Updated %s fields."
 msgstr "อัปเดตฟิลด์ %s แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:643
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:651
 #, c-format
 msgid "Removed %s footprint fields not in symbol."
 msgstr "ลบฟิลด์ฟุ้ทพรินท์ %s ที่ไม่มีในสัญลักษณ์แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:680
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:688
 #, c-format
 msgid "Update %s sheetname to '%s'."
 msgstr "อัปเดตชื่อแผ่น %s เป็น '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:687
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:695
 #, c-format
 msgid "Updated %s sheetname to '%s'."
 msgstr "อัปเดตชื่อแผ่น %s เป็น '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:699
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:707
 #, c-format
 msgid "Update %s sheetfile to '%s'."
 msgstr "อัปเดตไฟล์แผ่น %s เป็น '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:706
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:714
 #, c-format
 msgid "Updated %s sheetfile to '%s'."
 msgstr "อัปเดตไฟล์แผ่น %s เป็น '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:718
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:726
 #, c-format
 msgid "Update %s footprint filters to '%s'."
 msgstr "อัปเดตตัวกรองฟุ้ทพรินท์ %s เป็น '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:725
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:733
 #, c-format
 msgid "Updated %s footprint filters to '%s'."
 msgstr "อัปเดตตัวกรองฟุ้ทพรินท์ %s เป็น '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:743
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:751
 #, c-format
 msgid "Add %s 'exclude from BOM' fabrication attribute."
 msgstr "เพิ่ม %s 'ไม่รวมจาก BOM' คุณลักษณะการผลิต"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:745
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:753
 #, c-format
 msgid "Remove %s 'exclude from BOM' fabrication attribute."
 msgstr "นำออก %s 'ไม่รวมจาก BOM' คุณลักษณะการผลิต"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:754
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:762
 #, c-format
 msgid "Added %s 'exclude from BOM' fabrication attribute."
 msgstr "เพิ่มแล้ว %s 'ไม่รวมจาก BOM' คุณลักษณะการผลิต"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:759
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:767
 #, c-format
 msgid "Removed %s 'exclude from BOM' fabrication attribute."
 msgstr "นำออกแล้ว %s 'ไม่รวมจาก BOM' คุณลักษณะการผลิต"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:779
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1467
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:787
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1477
 #, c-format
 msgid "Add %s 'Do not place' fabrication attribute."
 msgstr "เพิ่มแอตทริบิวต์การผลิต 'ห้ามวาง' ให้ %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:781
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:789
 #, c-format
 msgid "Remove %s 'Do not place' fabrication attribute."
 msgstr "ลบแอตทริบิวต์การผลิต 'ห้ามวาง' ออกจาก %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:790
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1468
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:798
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1478
 #, c-format
 msgid "Added %s 'Do not place' fabrication attribute."
 msgstr "เพิ่มแอตทริบิวต์การผลิต 'ห้ามวาง' ให้ %s แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:795
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:803
 #, c-format
 msgid "Removed %s 'Do not place' fabrication attribute."
 msgstr "ลบแอตทริบิวต์การผลิต 'ห้ามวาง' ออกจาก %s แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:817
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:825
 #, c-format
 msgid "Add %s 'exclude from position files' fabrication attribute."
 msgstr "เพิ่มแอตทริบิวต์การผลิต 'ไม่รวมในไฟล์ตำแหน่ง' ให้ %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:822
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:830
 #, c-format
 msgid "Remove %s 'exclude from position files' fabrication attribute."
 msgstr "ลบแอตทริบิวต์การผลิต 'ไม่รวมในไฟล์ตำแหน่ง' ออกจาก %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:833
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:841
 #, c-format
 msgid "Added %s 'exclude from position files' fabrication attribute."
 msgstr "เพิ่มแอตทริบิวต์การผลิต 'ไม่รวมในไฟล์ตำแหน่ง' ให้ %s แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:839
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:847
 #, c-format
 msgid "Removed %s 'exclude from position files' fabrication attribute."
 msgstr "ลบแอตทริบิวต์การผลิต 'ไม่รวมในไฟล์ตำแหน่ง' ออกจาก %s แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:862
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:870
 #, c-format
 msgid "Added %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "เพิ่มแอตทริบิวต์ 'หมายเลขแพ็ดซ้ำเป็นจัมเปอร์' ของ %s แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:867
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:875
 #, c-format
 msgid "Removed %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "ลบแอตทริบิวต์ 'หมายเลขแพ็ดซ้ำเป็นจัมเปอร์' ของ %s แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:875
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:883
 #, c-format
 msgid "Add %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "เพิ่มแอตทริบิวต์ 'หมายเลขแพ็ดซ้ำเป็นจัมเปอร์' ของ %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:880
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:888
 #, c-format
 msgid "Remove %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "ลบแอตทริบิวต์ 'หมายเลขแพ็ดซ้ำเป็นจัมเปอร์' ของ %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:894
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:902
 #, c-format
 msgid "Updated %s jumper pad groups"
 msgstr "อัปเดตกลุ่มแพ็ดจัมเปอร์ %s แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:898
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:906
 #, c-format
 msgid "Update %s jumper pad groups"
 msgstr "อัปเดตกลุ่มแพ็ดจัมเปอร์ %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:977
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:985
 #, c-format
 msgid "Remove %s from group '%s'."
 msgstr "ลบ %s ออกจากกลุ่ม '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:983
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:991
 #, c-format
 msgid "Removed %s from group '%s'."
 msgstr "ลบ %s ออกจากกลุ่ม '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1006
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1014
 #, c-format
 msgid "Add %s to group '%s'."
 msgstr "เพิ่ม %s เข้ากลุ่ม '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1012
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1020
 #, c-format
 msgid "Added %s to group '%s'."
 msgstr "เพิ่ม %s เข้ากลุ่ม '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1121
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1129
 #, c-format
 msgid "Disconnect %s pin %s."
 msgstr "ยกเลิกการเชื่อมต่อ %s ขา %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1127
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1135
 #, c-format
 msgid "Disconnected %s pin %s."
 msgstr "ยกเลิกการเชื่อมต่อแล้ว %s ขา %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1137
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1145
 #, c-format
 msgid "No net found for component %s pad %s (no pin %s in symbol)."
 msgstr "ไม่พบเน็ตสำหรับอุปกรณ์ %s แพ็ด %s (ไม่มีขา %s ในสัญลักษณ์)"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1204
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1212
 #, c-format
 msgid "Add net %s."
 msgstr "เพิ่มเน็ต %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1215
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1223
 #, c-format
 msgid "Reconnect %s pin %s from %s to %s."
 msgstr "เชื่อมต่ออีกครั้ง %s ขา %s จาก %s ถึง %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1223
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1231
 #, c-format
 msgid "Reconnected %s pin %s from %s to %s."
 msgstr "เชื่อมต่ออีกครั้งแล้ว %s ขา %s จาก %s ถึง %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1234
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1242
 #, c-format
 msgid "Connect %s pin %s to %s."
 msgstr "เชื่อมต่อ %s ขา %s กับ %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1241
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1249
 #, c-format
 msgid "Connected %s pin %s to %s."
 msgstr "เชื่อมต่อแล้ว %s ขา %s กับ %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1307
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1315
 #, c-format
 msgid "Update %s unit metadata."
 msgstr "อัปเดตข้อมูลเมตาหน่วย %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1323
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1331
 #, c-format
 msgid "Updated %s unit metadata."
 msgstr "อัปเดตข้อมูลเมตาหน่วย %s แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1376
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2240
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1383
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2253
 #, c-format
 msgid "Invalid footprint ID '%s' for variant '%s' on %s."
 msgstr "ID ฟุ้ทพรินท์ '%s' ไม่ถูกต้องสำหรับตัวแปร '%s' บน %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1414
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1421
 #, c-format
 msgid "Add %s '%s' attribute to variant %s (footprint %s)."
 msgstr "เพิ่มแอตทริบิวต์ %s '%s' ไปยังตัวแปร %s (ฟุ้ทพรินท์ %s)"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1415
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1422
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s (footprint %s)."
 msgstr "ลบแอตทริบิวต์ %s '%s' ออกจากตัวแปร %s (ฟุ้ทพรินท์ %s)"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1423
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1430
 #, c-format
 msgid "Add %s '%s' attribute to variant %s."
 msgstr "เพิ่มแอตทริบิวต์ '%s' ของ %s ในตัวแปร %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1424
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1431
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s."
 msgstr "ลบแอตทริบิวต์ '%s' ของ %s ออกจากตัวแปร %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1434
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1441
 #, c-format
 msgid "Added %s '%s' attribute to variant %s (footprint %s)."
 msgstr "เพิ่มแอตทริบิวต์ %s '%s' ไปยังตัวแปร %s (ฟุ้ทพรินท์ %s) แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1435
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1442
 #, c-format
 msgid "Removed %s '%s' attribute from variant %s (footprint %s)."
 msgstr "ลบแอตทริบิวต์ %s '%s' ออกจากตัวแปร %s (ฟุ้ทพรินท์ %s) แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1443
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1450
 #, c-format
 msgid "Added %s '%s' attribute to variant %s."
 msgstr "เพิ่มแอตทริบิวต์ '%s' ของ %s ในตัวแปร %s แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1444
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1451
 #, c-format
 msgid "Removed %s '%s' attribute from variant %s."
 msgstr "ลบแอตทริบิวต์ '%s' ของ %s ออกจากตัวแปร %s แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1510
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1532
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1523
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1545
 msgid "Do not place"
 msgstr "ห้ามวาง"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1570
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1583
 msgid "exclude from position files"
 msgstr "ไม่รวมในไฟล์ตำแหน่ง"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1596
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1609
 #, c-format
 msgid "Change %s field '%s' to '%s' on variant %s (footprint %s)."
 msgstr "เปลี่ยนฟิลด์ %s '%s' เป็น '%s' ในตัวแปร %s (ฟุ้ทพรินท์ %s)"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1605
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1618
 #, c-format
 msgid "Change %s field '%s' to '%s' on variant %s."
 msgstr "เปลี่ยนฟิลด์ '%s' ของ %s เป็น '%s' ในตัวแปร %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1616
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1629
 #, c-format
 msgid "Changed %s field '%s' to '%s' on variant %s (footprint %s)."
 msgstr "เปลี่ยนฟิลด์ %s '%s' เป็น '%s' ในตัวแปร %s (ฟุ้ทพรินท์ %s) แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1625
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1638
 #, c-format
 msgid "Changed %s field '%s' to '%s' on variant %s."
 msgstr "เปลี่ยนฟิลด์ '%s' ของ %s เป็น '%s' ในตัวแปร %s แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1646
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1659
 #, c-format
 msgid "Remove variant %s:%s no longer associated with footprint %s."
 msgstr "ลบตัวแปร %s:%s ที่ไม่เกี่ยวข้องกับฟุ้ทพรินท์ %s อีกต่อไป"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1653
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1666
 #, c-format
 msgid "Removed variant %s:%s no longer associated with footprint %s."
 msgstr "ลบตัวแปร %s:%s ที่ไม่เกี่ยวข้องกับฟุ้ทพรินท์ %s อีกต่อไปแล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1723
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1736
 #, c-format
 msgid "Reconnect via from %s to %s."
 msgstr "เชื่อมต่อใหม่เวีย จาก %s ถึง %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1743
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1756
 #, c-format
 msgid "Reconnected via from %s to %s."
 msgstr "เชื่อมต่อใหม่เวียแล้ว จาก %s ถึง %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1753
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1766
 #, c-format
 msgid "Via connected to unknown net (%s)."
 msgstr "เวียเชื่อมต่อกับเน็ตที่ไม่รู้จัก (%s)"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1818
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1831
 #, c-format
 msgid "Reconnect copper zone '%s' from %s to %s."
 msgstr "เชื่อมต่อโซนทองแดง '%s' จาก %s ถึง %s อีกครั้ง"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1825
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1838
 #, c-format
 msgid "Reconnect copper zone from %s to %s."
 msgstr "เชื่อมต่อโซนทองแดงอีกจาก %s ถึง %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1848
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1861
 #, c-format
 msgid "Reconnected copper zone '%s' from %s to %s."
 msgstr "เชื่อมต่อโซนทองแดง '%s' จาก %s ถึง %s อีกครั้งแล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1855
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1868
 #, c-format
 msgid "Reconnected copper zone from %s to %s."
 msgstr "เชื่อมต่อโซนทองแดงจาก %s ถึง %s อีกครั้งแล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1868
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1881
 #, c-format
 msgid "Copper zone '%s' has no pads connected."
 msgstr "โซนทองแดง '%s' ไม่มีแพ็ดเชื่อมต่อ"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1885
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1898
 #, c-format
 msgid "Copper zone on %s at (%s, %s) has no pads connected to net \"%s\"."
 msgstr "โซนทองแดงบน %s ที่ (%s, %s) ไม่มีแพ็ดที่เชื่อมต่อกับเน็ต \"%s\""
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1926
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2000
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1939
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2013
 #, fuzzy, c-format
 msgid "Add group '%s' to group '%s'."
 msgstr "เพิ่ม %s เข้ากลุ่ม '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1946
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1959
 #, c-format
 msgid "Change group name from '%s' to '%s'."
 msgstr "เปลี่ยนชื่อกลุ่มจาก '%s' เป็น '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1952
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1965
 #, c-format
 msgid "Changed group name from '%s' to '%s'."
 msgstr "เปลี่ยนชื่อกลุ่มจาก '%s' เป็น '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1966
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1979
 #, c-format
 msgid "Change group library link from '%s' to '%s'."
 msgstr "เปลี่ยนลิงก์ไลบรารีของกลุ่มจาก '%s' เป็น '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1972
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1985
 #, c-format
 msgid "Changed group library link from '%s' to '%s'."
 msgstr "เปลี่ยนลิงก์ไลบรารีของกลุ่มจาก '%s' เป็น '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2005
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2018
 #, fuzzy, c-format
 msgid "Added group '%s' to group '%s'."
 msgstr "เพิ่ม %s เข้ากลุ่ม '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2039
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2052
 #, fuzzy, c-format
 msgid "Remove group '%s' from group '%s'."
 msgstr "ลบ %s ออกจากกลุ่ม '%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2044
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2057
 #, fuzzy, c-format
 msgid "Removed group '%s' from group '%s'."
 msgstr "ลบ %s ออกจากกลุ่ม '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2083
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2096
 #, c-format
 msgid ""
 "Symbol %s has pins with no number.  These pins can not be matched to pads in "
 "%s."
 msgstr "สัญลักษณ์ %s มีขาไม่มีหมายเลข  ขาเหล่านี้ไม่สามารถจับคู่กับแพ็ดใน %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2093
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2106
 #, c-format
 msgid "%s pad %s not found in %s."
 msgstr "%s แพ็ด %s ไม่พบใน %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2156
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2169
 #, c-format
 msgid "Processing symbol '%s:%s'."
 msgstr "กําลังประมวลผลสัญลักษณ์ '%s:%s'"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2166
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2179
 #, c-format
 msgid ""
 "Warning: %s footprint '%s' is missing a library name. Use the full "
@@ -50793,65 +50797,65 @@ msgstr ""
 "คำเตือน: ฟุ้ทพรินท์ %s '%s' ไม่มีชื่อไลบรารี ใช้รูปแบบ 'Library:Footprint' "
 "แบบเต็มเพื่อหลีกเลี่ยงการแจ้งเตือนการอัปเดตซ้ำ"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2437
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2450
 #, c-format
 msgid "Cannot remove unused footprint %s (footprint is locked)."
 msgstr "ไม่สามารถลบฟุ้ทพรินท์ %s ที่ไม่ได้ใช้ได้ (ฟุ้ทพรินท์ถูกล็อค)"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2442
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2455
 #, c-format
 msgid "Could not remove unused footprint %s (footprint is locked)."
 msgstr "ไม่สามารถลบฟุ้ทพรินท์ %s ที่ไม่ได้ใช้ได้ (ฟุ้ทพรินท์ถูกล็อค)"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2455
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2468
 #, c-format
 msgid "Remove unused footprint %s."
 msgstr "ลบฟุ้ทพรินท์ที่ไม่ได้ใช้ %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2461
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2474
 #, c-format
 msgid "Removed unused footprint %s."
 msgstr "ลบฟุ้ทพรินท์ที่ไม่ได้ใช้ %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2493
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2506
 #, c-format
 msgid "Removed unused net %s."
 msgstr "ลบเน็ตที่ไม่ได้ใช้ %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2506
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2519
 msgid "Updating design variants..."
 msgstr "กำลังอัปเดตตัวแปรการออกแบบ..."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2534
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2547
 #, c-format
 msgid "Added variant '%s'."
 msgstr "เพิ่มตัวแปร '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2549
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2562
 #, c-format
 msgid "Updated description for variant '%s'."
 msgstr "อัปเดตคำอธิบายสำหรับตัวแปร '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2578
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2591
 #, c-format
 msgid "Removed variant '%s'."
 msgstr "ลบตัวแปร '%s' แล้ว"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2590
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2605
 msgid "Update Netlist"
 msgstr "อัปเดตรายชื่อเน็ต"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2614
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2629
 #, c-format
 msgid "Total warnings: %d, errors: %d."
 msgstr "คําเตือนทั้งหมด: %d, ข้อผิดพลาด: %d"
 
-#: pcbnew/netlist_reader/netlist.cpp:68
+#: pcbnew/netlist_reader/netlist.cpp:67
 #, c-format
 msgid "Cannot open netlist file '%s'."
 msgstr "ไม่สามารถเปิดไฟล์รายชื่อเน็ต '%s'"
 
-#: pcbnew/netlist_reader/netlist.cpp:79
+#: pcbnew/netlist_reader/netlist.cpp:78
 #, c-format
 msgid ""
 "Error loading netlist.\n"
@@ -50860,22 +50864,22 @@ msgstr ""
 "เกิดข้อผิดพลาดโหลดรายชื่อเน็ต\n"
 "%s"
 
-#: pcbnew/netlist_reader/netlist.cpp:189
+#: pcbnew/netlist_reader/netlist.cpp:202
 #, c-format
 msgid "No footprint defined for symbol %s."
 msgstr "ไม่มีการกําหนดฟุ้ทพรินท์สําหรับสัญลักษณ์ %s"
 
-#: pcbnew/netlist_reader/netlist.cpp:231
+#: pcbnew/netlist_reader/netlist.cpp:244
 #, c-format
 msgid "Footprint of %s changed: board footprint '%s', netlist footprint '%s'."
 msgstr "ฟุ้ทพรินท์ของ %s เปลี่ยนไป: ฟุ้ทพรินท์ของบอร์ด '%s', ฟุ้ทพรินท์ของรายชื่อเน็ต '%s'"
 
-#: pcbnew/netlist_reader/netlist.cpp:254
+#: pcbnew/netlist_reader/netlist.cpp:267
 #, c-format
 msgid "%s footprint ID '%s' is not valid."
 msgstr "%s รหัสฟุ้ทพรินท์ '%s' ไม่ถูกต้อง"
 
-#: pcbnew/netlist_reader/netlist.cpp:271
+#: pcbnew/netlist_reader/netlist.cpp:284
 #, c-format
 msgid ""
 "%s footprint '%s' not found in any libraries in the footprint library table."
@@ -51180,7 +51184,7 @@ msgstr "คุณสมบัติ Backdrill"
 msgid "Pad Type"
 msgstr "ประเภทแพ็ด"
 
-#: pcbnew/pad.cpp:3350 pcbnew/tools/pcb_control.cpp:2691
+#: pcbnew/pad.cpp:3350 pcbnew/tools/pcb_control.cpp:2695
 msgid "Pad Shape"
 msgstr "รูปร่างแพ็ด"
 
@@ -52033,16 +52037,16 @@ msgstr "รูปแบบการปรับความยาว"
 msgid "Loading text..."
 msgstr "กําลังโหลดข้อความ..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6106
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6102
 #, c-format
 msgid "Unknown textbox justification %d, aText %s"
 msgstr "การจัดตำแหน่งกล่องข้อความที่ไม่รู้จัก %d, aText %s"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6277
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6268
 msgid "Loading rectangles..."
 msgstr "กําลังโหลดสี่เหลี่ยมผืนผ้า..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6542
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6533
 msgid "Ignored a keep-out area with no restrictions."
 msgstr ""
 
@@ -54594,7 +54598,7 @@ msgstr "ข้อผิดพลาดระหว่างการนำเข
 msgid "Multiple Layers"
 msgstr "จำนวนหลายเลเยอร์"
 
-#: pcbnew/plot_board_layers.cpp:1351
+#: pcbnew/plot_board_layers.cpp:1352
 msgid "HPGL plotting is no longer supported as of KiCad 10.0"
 msgstr "การพล็อต HPGL ไม่รองรับอีกต่อไปตั้งแต่ KiCad 10.0"
 
@@ -55083,7 +55087,7 @@ msgstr "ขนาดแทร็ก:%s"
 msgid "Diff Pair Gap: %s"
 msgstr "แก็บระหว่างดิฟแพร์:%s"
 
-#: pcbnew/router/router_tool.cpp:3015 pcbnew/tools/pcb_control.cpp:2507
+#: pcbnew/router/router_tool.cpp:3015 pcbnew/tools/pcb_control.cpp:2511
 #, c-format
 msgid "DP Max Uncoupled-length: %s"
 msgstr "DP ความยาวที่ไม่ได้จับคู่สูงสุด: %s"
@@ -55299,88 +55303,88 @@ msgstr ""
 "ไม่สามารถปรับปรุงแผนผังได้ เนื่องจาก Pcbnew ถูกเปิดในโหมดสแตนด์อโลน ในการสร้างหรืออัปเดต "
 "PCB จากแผนผังคุณต้องเปิดตัวจัดการโครงการ KiCad และสร้างโครงการ"
 
-#: pcbnew/tools/board_editor_control.cpp:902
+#: pcbnew/tools/board_editor_control.cpp:908
 #, c-format
 msgid "Schematic file '%s' not found."
 msgstr "ไฟล์วงจร '%s' หาไม่พบ"
 
-#: pcbnew/tools/board_editor_control.cpp:936
+#: pcbnew/tools/board_editor_control.cpp:942
 msgid "Eeschema failed to load."
 msgstr "Eeschema ไม่สามารถโหลด"
 
-#: pcbnew/tools/board_editor_control.cpp:1050
+#: pcbnew/tools/board_editor_control.cpp:1056
 msgid "Increase Track Width"
 msgstr "เพิ่มความกว้างแทร็ก"
 
-#: pcbnew/tools/board_editor_control.cpp:1132
+#: pcbnew/tools/board_editor_control.cpp:1138
 msgid "Decrease Track Width"
 msgstr "ลดความกว้างแทร็ก"
 
-#: pcbnew/tools/board_editor_control.cpp:1217 pcbnew/tools/pcb_actions.cpp:1394
+#: pcbnew/tools/board_editor_control.cpp:1223 pcbnew/tools/pcb_actions.cpp:1394
 msgid "Increase Via Size"
 msgstr "เพิ่มขนาดเวีย"
 
-#: pcbnew/tools/board_editor_control.cpp:1487
+#: pcbnew/tools/board_editor_control.cpp:1493
 msgid "Place Footprint"
 msgstr "วางฟุ้ทพรินท์"
 
-#: pcbnew/tools/board_editor_control.cpp:1631 pcbnew/tools/pcb_actions.cpp:1543
+#: pcbnew/tools/board_editor_control.cpp:1637 pcbnew/tools/pcb_actions.cpp:1543
 msgid "Lock"
 msgstr "ล็อค"
 
-#: pcbnew/tools/board_editor_control.cpp:1631 pcbnew/tools/pcb_actions.cpp:1550
+#: pcbnew/tools/board_editor_control.cpp:1637 pcbnew/tools/pcb_actions.cpp:1550
 msgid "Unlock"
 msgstr "ปลดล็อก"
 
-#: pcbnew/tools/board_editor_control.cpp:1665
+#: pcbnew/tools/board_editor_control.cpp:1671
 msgid "Zones have insufficient overlap for merging."
 msgstr "พื้นที่ทับซ้อนของโซนไม่เพียงพอสำหรับการรวมกัน"
 
-#: pcbnew/tools/board_editor_control.cpp:1720
+#: pcbnew/tools/board_editor_control.cpp:1726
 msgid "Some zone netcodes did not match and were not merged."
 msgstr "ค่าเน็ตโค้ดของบางโซนไม่เข้ากัน ไม่สามารถรวม"
 
-#: pcbnew/tools/board_editor_control.cpp:1726
+#: pcbnew/tools/board_editor_control.cpp:1732
 msgid "Some zones were rule areas and were not merged."
 msgstr "พื้นที่บางโซนคือกฎพื้นที่ ไม่สามารถรวมกัน"
 
-#: pcbnew/tools/board_editor_control.cpp:1732
+#: pcbnew/tools/board_editor_control.cpp:1738
 msgid "Some zone layer sets did not match and were not merged."
 msgstr "ชุดเลเยอร์ของบางโซนไม่เข้ากัน ไม่สามารถรวมกัน"
 
-#: pcbnew/tools/board_editor_control.cpp:1749
+#: pcbnew/tools/board_editor_control.cpp:1755
 msgid "Some zones did not intersect and were not merged."
 msgstr "พื้นที่บางโซนไม่เหลื่อมทับ ไม่สามารถรวมกัน"
 
-#: pcbnew/tools/board_editor_control.cpp:1762 pcbnew/tools/pcb_actions.cpp:1429
+#: pcbnew/tools/board_editor_control.cpp:1768 pcbnew/tools/pcb_actions.cpp:1429
 msgid "Merge Zones"
 msgstr "รวมโซน"
 
-#: pcbnew/tools/board_editor_control.cpp:1819
+#: pcbnew/tools/board_editor_control.cpp:1825
 msgid "Duplicate Zone"
 msgstr "ทำซ้ำโซน"
 
-#: pcbnew/tools/board_editor_control.cpp:1897
+#: pcbnew/tools/board_editor_control.cpp:1903
 #, fuzzy
 msgid "Move Zone to Top Priority"
 msgstr "ย้ายมุมไปยังตำแหน่ง"
 
-#: pcbnew/tools/board_editor_control.cpp:1951
+#: pcbnew/tools/board_editor_control.cpp:1957
 #, fuzzy
 msgid "Raise Zone Priority"
 msgstr "ระดับความสําคัญโซน:"
 
-#: pcbnew/tools/board_editor_control.cpp:2005
+#: pcbnew/tools/board_editor_control.cpp:2011
 #, fuzzy
 msgid "Lower Zone Priority"
 msgstr "คุณสมบัติของโซนทองแดง"
 
-#: pcbnew/tools/board_editor_control.cpp:2086
+#: pcbnew/tools/board_editor_control.cpp:2092
 #, fuzzy
 msgid "Move Zone to Bottom Priority"
 msgstr "ย้ายมุมไปยังตำแหน่ง"
 
-#: pcbnew/tools/board_editor_control.cpp:2162
+#: pcbnew/tools/board_editor_control.cpp:2168
 msgid "Selection contains no items with labeled nets."
 msgstr "การเลือกไม่มีรายการที่มีเน็ตที่มีป้ายชื่อ"
 
@@ -56193,7 +56197,7 @@ msgstr ""
 msgid "%s pad %s"
 msgstr "%s แพ็ด %s"
 
-#: pcbnew/tools/edit_tool_move_fct.cpp:950
+#: pcbnew/tools/edit_tool_move_fct.cpp:946
 msgid "Select reference point for move..."
 msgstr "เลือกจุดอ้างอิงสำหรับการย้าย..."
 
@@ -56341,7 +56345,7 @@ msgid "(none)"
 msgstr "(ไม่มี)"
 
 #: pcbnew/tools/multichannel_tool.cpp:139
-#: pcbnew/tools/multichannel_tool.cpp:2272
+#: pcbnew/tools/multichannel_tool.cpp:2281
 msgid "Topology mismatch"
 msgstr "โทโพโลยีไม่ตรงกัน"
 
@@ -56387,19 +56391,19 @@ msgstr "ทำซ้ำเลย์เอาต์"
 msgid "Copied to %d Rule Areas."
 msgstr "คัดลอกไปยัง %d พื้นที่กฎ"
 
-#: pcbnew/tools/multichannel_tool.cpp:2134
+#: pcbnew/tools/multichannel_tool.cpp:2143
 #, fuzzy
 msgid "Target Rule Area shares components with the reference area"
 msgstr "ไฟล์ตำแหน่งอุปกรณ์"
 
-#: pcbnew/tools/multichannel_tool.cpp:2137
+#: pcbnew/tools/multichannel_tool.cpp:2146
 msgid ""
 "This target Rule Area selects the same components as the reference area. "
 "Repeat layout cannot copy a Rule Area onto itself. Give each placement Rule "
 "Area a distinct sheet, component class or group."
 msgstr ""
 
-#: pcbnew/tools/multichannel_tool.cpp:2140
+#: pcbnew/tools/multichannel_tool.cpp:2149
 #, fuzzy, c-format
 msgid ""
 "Shared components:\n"
@@ -56408,12 +56412,12 @@ msgstr ""
 "อุปกรณ์ในพื้นที่เป้าหมาย:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2278
+#: pcbnew/tools/multichannel_tool.cpp:2287
 #, c-format
 msgid "Reference area total components: %d"
 msgstr "อุปกรณ์รวมในพื้นที่อ้างอิง: %d"
 
-#: pcbnew/tools/multichannel_tool.cpp:2279
+#: pcbnew/tools/multichannel_tool.cpp:2288
 #, c-format
 msgid ""
 "Reference area components:\n"
@@ -56422,12 +56426,12 @@ msgstr ""
 "อุปกรณ์ในพื้นที่อ้างอิง:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2282
+#: pcbnew/tools/multichannel_tool.cpp:2291
 #, c-format
 msgid "Target area total components: %d"
 msgstr "อุปกรณ์รวมในพื้นที่เป้าหมาย: %d"
 
-#: pcbnew/tools/multichannel_tool.cpp:2283
+#: pcbnew/tools/multichannel_tool.cpp:2292
 #, c-format
 msgid ""
 "Target area components:\n"
@@ -56436,7 +56440,7 @@ msgstr ""
 "อุปกรณ์ในพื้นที่เป้าหมาย:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2335
+#: pcbnew/tools/multichannel_tool.cpp:2344
 msgid ""
 "Cannot auto-generate any placement areas because the schematic has only one "
 "or no hierarchical sheets, groups, or component classes."
@@ -56444,7 +56448,7 @@ msgstr ""
 "ไม่สามารถสร้างพื้นที่การจัดวางโดยอัตโนมัติได้เนื่องจากวงจรมีแผ่นกระดาษลำดับชั้น กลุ่ม "
 "หรือคลาสอุปกรณ์เพียงหนึ่งรายการหรือไม่มีเลย"
 
-#: pcbnew/tools/multichannel_tool.cpp:2567
+#: pcbnew/tools/multichannel_tool.cpp:2576
 msgid "Auto-generate placement rule areas"
 msgstr "สร้างพื้นที่กฎการวางอัตโนมัติ"
 
@@ -58569,99 +58573,99 @@ msgstr "กลุ่มจัมเปอร์:"
 msgid "Design block %s does not have a board file."
 msgstr "บล็อกการออกแบบ %s ไม่มีไฟล์บอร์ด"
 
-#: pcbnew/tools/pcb_control.cpp:2204
+#: pcbnew/tools/pcb_control.cpp:2208
 msgid "Error loading board."
 msgstr "ข้อผิดพลาดในการโหลดบอร์ด"
 
-#: pcbnew/tools/pcb_control.cpp:2261
+#: pcbnew/tools/pcb_control.cpp:2265
 #, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
 msgstr ""
 
-#: pcbnew/tools/pcb_control.cpp:2338
+#: pcbnew/tools/pcb_control.cpp:2342
 msgid "Append Board"
 msgstr "ผนวกบอร์ด"
 
-#: pcbnew/tools/pcb_control.cpp:2409
+#: pcbnew/tools/pcb_control.cpp:2413
 msgid "Active Layer"
 msgstr "เลเยอร์ที่ใช้งาน"
 
-#: pcbnew/tools/pcb_control.cpp:2410 pcbnew/widgets/appearance_controls.cpp:386
+#: pcbnew/tools/pcb_control.cpp:2414 pcbnew/widgets/appearance_controls.cpp:386
 #: pcbnew/widgets/appearance_controls_base.cpp:165
 #: pcbnew/zone_manager/dialog_zone_manager.cpp:89
 msgid "All Layers"
 msgstr "เลเยอร์ทั้งหมด"
 
-#: pcbnew/tools/pcb_control.cpp:2421
+#: pcbnew/tools/pcb_control.cpp:2425
 msgid "Object Snapping"
 msgstr "การดึงดูดวัตถุ"
 
-#: pcbnew/tools/pcb_control.cpp:2498
+#: pcbnew/tools/pcb_control.cpp:2502
 #, c-format
 msgid "DP Gap Constraints: %s"
 msgstr "ข้อจำกัดช่องว่าง DP: %s"
 
-#: pcbnew/tools/pcb_control.cpp:2542
+#: pcbnew/tools/pcb_control.cpp:2546
 msgid "Resolved Clearance"
 msgstr "ระยะห่างที่กำหนด"
 
-#: pcbnew/tools/pcb_control.cpp:2553
+#: pcbnew/tools/pcb_control.cpp:2557
 msgid "Actual Clearance"
 msgstr "ระยะห่างจริง"
 
-#: pcbnew/tools/pcb_control.cpp:2596
+#: pcbnew/tools/pcb_control.cpp:2600
 msgid "Resolved Hole Clearance"
 msgstr "ระยะห่างรูเจาะที่กำหนด"
 
-#: pcbnew/tools/pcb_control.cpp:2601
+#: pcbnew/tools/pcb_control.cpp:2605
 msgid "Actual Hole Clearance"
 msgstr "ระยะห่างรูเจาะจริง"
 
-#: pcbnew/tools/pcb_control.cpp:2636
+#: pcbnew/tools/pcb_control.cpp:2640
 msgid "Resolved Edge Clearance"
 msgstr "ระยะห่างขอบที่กำหนด"
 
-#: pcbnew/tools/pcb_control.cpp:2641
+#: pcbnew/tools/pcb_control.cpp:2645
 msgid "Resolved Margin Clearance"
 msgstr "ระยะห่างขอบกันที่กำหนด"
 
-#: pcbnew/tools/pcb_control.cpp:2698
+#: pcbnew/tools/pcb_control.cpp:2702
 msgid "Pad Size"
 msgstr "ขนาดแพ็ด"
 
-#: pcbnew/tools/pcb_control.cpp:2730
+#: pcbnew/tools/pcb_control.cpp:2734
 msgid "Selected Items"
 msgstr "ชิ้นส่วนที่เลือก"
 
-#: pcbnew/tools/pcb_control.cpp:2816
+#: pcbnew/tools/pcb_control.cpp:2820
 msgid "Selected 2D Length"
 msgstr "ความยาว 2D ที่เลือก"
 
-#: pcbnew/tools/pcb_control.cpp:2905
+#: pcbnew/tools/pcb_control.cpp:2909
 msgid "Selected 2D Copper Area"
 msgstr "พื้นที่ทองแดง 2D ที่เลือก"
 
-#: pcbnew/tools/pcb_control.cpp:2907
+#: pcbnew/tools/pcb_control.cpp:2911
 msgid "Selected 2D Area"
 msgstr "พื้นที่ 2D ที่เลือก"
 
-#: pcbnew/tools/pcb_control.cpp:2909
+#: pcbnew/tools/pcb_control.cpp:2913
 msgid "Selected 2D Total Area"
 msgstr "พื้นที่รวม 2D ที่เลือก"
 
-#: pcbnew/tools/pcb_control.cpp:2967
+#: pcbnew/tools/pcb_control.cpp:2971
 msgid "Place Board Characteristics"
 msgstr "วางลักษณะบอร์ด"
 
-#: pcbnew/tools/pcb_control.cpp:2987
+#: pcbnew/tools/pcb_control.cpp:2991
 msgid "Place Board Stackup Table"
 msgstr "วางตารางสแต็กอัปบอร์ด"
 
-#: pcbnew/tools/pcb_control.cpp:3118
+#: pcbnew/tools/pcb_control.cpp:3122
 msgid "Embed 3D Models"
 msgstr "ฝังโมเดล 3D"
 
-#: pcbnew/tools/pcb_control.cpp:3119
+#: pcbnew/tools/pcb_control.cpp:3123
 #, c-format
 msgid "%d 3D model(s) successfully embedded."
 msgstr "ฝังโมเดล 3D สำเร็จ %d รายการ"

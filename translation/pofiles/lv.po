@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KiCad 6.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 17:50-0800\n"
+"POT-Creation-Date: 2026-12-28 19:31-0800\n"
 "PO-Revision-Date: 2026-12-04 00:52+0000\n"
 "Last-Translator: Seth Hillbrand "
 "<sethhillbrand@users.noreply.hosted.weblate.org>\n"
@@ -22,7 +22,7 @@ msgstr ""
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:58
 #: common/dialogs/panel_embedded_files.cpp:383
 #: common/properties/pg_editors.cpp:643
-#: common/widgets/grid_text_button_helpers.cpp:255
+#: common/widgets/grid_text_button_helpers.cpp:262
 msgid "All Files"
 msgstr "Visi faili"
 
@@ -327,8 +327,8 @@ msgstr "Nepietiekamas atļaujas, lai saglabātu failu '%s'."
 #: common/kidialog.cpp:124 eeschema/dialogs/dialog_erc.cpp:999
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1986
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2392
-#: eeschema/erc/erc_item.cpp:83 eeschema/files-io.cpp:1229
-#: eeschema/files-io.cpp:1257 eeschema/sch_marker.cpp:379
+#: eeschema/erc/erc_item.cpp:83 eeschema/files-io.cpp:1233
+#: eeschema/files-io.cpp:1261 eeschema/sch_marker.cpp:379
 #: kicad/import_project.cpp:144 kicad/tools/kicad_manager_control.cpp:276
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664.cpp:143
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664.cpp:216
@@ -1123,6 +1123,7 @@ msgstr "Attēla izmērs"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:66
 #: common/dialogs/dialog_page_settings_base.cpp:93
+#: eeschema/dialogs/dialog_image_properties_base.cpp:62
 #: eeschema/dialogs/dialog_line_properties_base.cpp:30
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:79
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:184
@@ -1338,6 +1339,7 @@ msgstr "in"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:87
 #: common/dialogs/dialog_page_settings_base.cpp:72
+#: eeschema/dialogs/dialog_image_properties_base.cpp:51
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:299
 #: pcbnew/dialogs/dialog_reference_image_properties_base.cpp:63
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:187
@@ -1775,7 +1777,7 @@ msgid "KiCad Image Converter"
 msgstr "KiCad attēlu konvertētājs"
 
 #: bitmap2component/bitmap2cmp_frame.cpp:238
-#: common/wildcards_and_files_ext.cpp:587
+#: common/wildcards_and_files_ext.cpp:588
 msgid "Image files"
 msgstr "Attēlu faili"
 
@@ -2897,7 +2899,7 @@ msgstr "Vides mainīgie"
 #: eeschema/dialogs/panel_bom_presets_base.cpp:83
 #: eeschema/dialogs/panel_sym_lib_table.cpp:375
 #: eeschema/dialogs/panel_template_fieldnames_base.cpp:42
-#: eeschema/fields_grid_table.cpp:525 eeschema/sch_group.cpp:464
+#: eeschema/fields_grid_table.cpp:542 eeschema/sch_group.cpp:464
 #: eeschema/sch_pin.cpp:1434 eeschema/sch_symbol.cpp:2749
 #: eeschema/sch_symbol.cpp:2797 eeschema/symbol_editor/symbol_editor.cpp:1767
 #: eeschema/symbol_viewer_frame.cpp:395
@@ -2958,7 +2960,7 @@ msgstr "Noklusējuma lauki"
 #: eeschema/dialogs/dialog_sim_format_value.cpp:77
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:57
 #: eeschema/dialogs/panel_sym_lib_table.cpp:376
-#: eeschema/fields_grid_table.cpp:526 eeschema/lib_symbol.cpp:2796
+#: eeschema/fields_grid_table.cpp:543 eeschema/lib_symbol.cpp:2796
 #: eeschema/sch_symbol.cpp:1493 eeschema/sch_symbol.cpp:2746
 #: eeschema/sch_symbol.cpp:2795 eeschema/sch_symbol.cpp:3971
 #: eeschema/sim/simulator_frame_ui.cpp:754
@@ -3094,6 +3096,8 @@ msgstr "(neobligāts)"
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:396
 #: eeschema/dialogs/dialog_image_properties_base.cpp:36
 #: eeschema/dialogs/dialog_image_properties_base.cpp:47
+#: eeschema/dialogs/dialog_image_properties_base.cpp:58
+#: eeschema/dialogs/dialog_image_properties_base.cpp:69
 #: eeschema/dialogs/dialog_line_properties_base.cpp:39
 #: eeschema/dialogs/dialog_wire_bus_properties_base.cpp:40
 #: eeschema/dialogs/dialog_wire_bus_properties_base.cpp:81
@@ -3586,7 +3590,7 @@ msgstr "Drukas priekšskatījums"
 #: pcbnew/dialogs/dialog_global_edit_teardrops.cpp:155
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:169
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias.cpp:102
-#: pcbnew/dialogs/dialog_import_netlist.cpp:73
+#: pcbnew/dialogs/dialog_import_netlist.cpp:72
 #: pcbnew/dialogs/dialog_plot.cpp:256 pcbnew/dialogs/dialog_update_pcb.cpp:55
 msgid "Close"
 msgstr "Aizvērt"
@@ -3646,7 +3650,7 @@ msgstr "Izvades režīms:"
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:90
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:72
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:69
-#: eeschema/fields_grid_table.cpp:538
+#: eeschema/fields_grid_table.cpp:555
 #: eeschema/printing/dialog_print_base.cpp:46 eeschema/sch_bus_entry.cpp:658
 #: eeschema/sch_junction.cpp:381 eeschema/sch_line.cpp:1293
 #: eeschema/sim/simulator_frame_ui.cpp:747
@@ -3789,7 +3793,7 @@ msgid "Count"
 msgstr "Skaits"
 
 #: common/dialogs/dialog_restore_local_history.cpp:55
-#: common/local_history.cpp:2405 kicad/kicad_manager_frame.cpp:1000
+#: common/local_history.cpp:2402 kicad/kicad_manager_frame.cpp:1011
 msgid "Restore"
 msgstr "Atjaunot"
 
@@ -3945,15 +3949,15 @@ msgstr "Autors:"
 #: gerbview/dialogs/dialog_select_one_pcb_layer.cpp:147
 #: kicad/dialogs/dialog_edit_cfg.cpp:181
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:136
-#: pcbnew/tools/multichannel_tool.cpp:2115
-#: pcbnew/tools/multichannel_tool.cpp:2242
+#: pcbnew/tools/multichannel_tool.cpp:2124
+#: pcbnew/tools/multichannel_tool.cpp:2251
 msgid "OK"
 msgstr "Labi"
 
 #: common/dialogs/git/dialog_git_commit.cpp:154
 #: common/dialogs/git/dialog_git_switch.cpp:83
 #: common/dialogs/panel_embedded_files.cpp:486
-#: common/dialogs/rule_editor_dialog_base.cpp:470 common/local_history.cpp:2405
+#: common/dialogs/rule_editor_dialog_base.cpp:470 common/local_history.cpp:2402
 #: common/tool/actions.cpp:255 eeschema/dialogs/dialog_erc.cpp:522
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1543 eeschema/sheet.cpp:1023
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1074
@@ -3961,9 +3965,9 @@ msgstr "Labi"
 #: eeschema/symbol_editor/symbol_editor.cpp:1297
 #: gerbview/dialogs/dialog_select_one_pcb_layer.cpp:151
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:66
-#: kicad/project_tree_pane.cpp:2135 kicad/project_tree_pane.cpp:2223
-#: kicad/project_tree_pane.cpp:2640 kicad/project_tree_pane.cpp:2881
-#: kicad/project_tree_pane.cpp:2926 pcbnew/dialogs/dialog_drc.cpp:452
+#: kicad/project_tree_pane.cpp:2138 kicad/project_tree_pane.cpp:2226
+#: kicad/project_tree_pane.cpp:2643 kicad/project_tree_pane.cpp:2884
+#: kicad/project_tree_pane.cpp:2929 pcbnew/dialogs/dialog_drc.cpp:452
 #: pcbnew/dialogs/dialog_unused_pad_layers.cpp:53
 msgid "Cancel"
 msgstr "Atcelt"
@@ -4819,7 +4823,7 @@ msgstr "Viens no segvārdiem būs jāmaina."
 #: eeschema/dialogs/dialog_import_symbol_select.cpp:591
 #: eeschema/dialogs/dialog_import_symbol_select.cpp:611
 #: eeschema/dialogs/panel_sym_lib_table.cpp:622
-#: kicad/project_tree_pane.cpp:1960 pcbnew/dialogs/panel_fp_lib_table.cpp:721
+#: kicad/project_tree_pane.cpp:1963 pcbnew/dialogs/panel_fp_lib_table.cpp:721
 #: pcbnew/tools/pcb_actions.cpp:739
 msgid "Skip"
 msgstr "Izlaist"
@@ -6030,7 +6034,7 @@ msgstr "Tīkla klase"
 #: common/paths.cpp:572 eeschema/dialogs/dialog_erc.cpp:1000
 #: eeschema/dialogs/panel_eeschema_color_settings.cpp:152
 #: eeschema/dialogs/panel_template_fieldnames.cpp:217
-#: eeschema/erc/erc_item.cpp:79 eeschema/files-io.cpp:649
+#: eeschema/erc/erc_item.cpp:79 eeschema/files-io.cpp:653
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:216
 #: eeschema/sch_marker.cpp:376 eeschema/sheet.cpp:1019
 #: eeschema/symbol_editor/symbol_editor.cpp:135
@@ -6257,8 +6261,8 @@ msgstr "Teksta aizstāšana"
 #: common/dialogs/panel_toolbar_customization.cpp:53 common/eda_text.cpp:1309
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:238
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
-#: eeschema/fields_grid_table.cpp:352 eeschema/fields_grid_table.cpp:796
-#: eeschema/fields_grid_table.cpp:937 eeschema/pin_type.cpp:113
+#: eeschema/fields_grid_table.cpp:369 eeschema/fields_grid_table.cpp:813
+#: eeschema/fields_grid_table.cpp:954 eeschema/pin_type.cpp:113
 #: eeschema/sch_field.cpp:967 eeschema/sch_field.cpp:1713
 #: eeschema/sch_pin.cpp:2009 pcbnew/dialogs/dialog_render_job.cpp:40
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2659
@@ -6268,8 +6272,8 @@ msgstr "Pa kreisi"
 #: common/dialogs/panel_toolbar_customization.cpp:54 common/eda_text.cpp:1311
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:238
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
-#: eeschema/fields_grid_table.cpp:354 eeschema/fields_grid_table.cpp:798
-#: eeschema/fields_grid_table.cpp:941 eeschema/pin_type.cpp:112
+#: eeschema/fields_grid_table.cpp:371 eeschema/fields_grid_table.cpp:815
+#: eeschema/fields_grid_table.cpp:958 eeschema/pin_type.cpp:112
 #: eeschema/sch_field.cpp:969 eeschema/sch_field.cpp:1715
 #: eeschema/sch_pin.cpp:2008 pcbnew/dialogs/dialog_render_job.cpp:41
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2660
@@ -6338,7 +6342,7 @@ msgstr "Saglabāt"
 
 #: common/dialogs/rule_editor_dialog_base.cpp:474
 #: common/dialogs/rule_editor_dialog_base.cpp:492
-#: kicad/kicad_manager_frame.cpp:1000
+#: kicad/kicad_manager_frame.cpp:1011
 msgid "Discard"
 msgstr "Atmest"
 
@@ -6660,7 +6664,7 @@ msgstr "SpaceMouse"
 msgid "Hotkeys"
 msgstr "Īsinājumtaustiņi"
 
-#: common/eda_base_frame.cpp:1628 kicad/project_tree_pane.cpp:1113
+#: common/eda_base_frame.cpp:1628 kicad/project_tree_pane.cpp:1116
 msgid "Version Control"
 msgstr "Versiju kontrole"
 
@@ -6698,8 +6702,8 @@ msgstr "Rīkjoslas"
 
 #: common/eda_base_frame.cpp:1665 common/hotkey_store.cpp:77
 #: common/tool/common_tools.cpp:596 eeschema/menubar.cpp:129
-#: eeschema/sch_edit_frame.cpp:1863 kicad/project_tree_pane.cpp:2612
-#: kicad/project_tree_pane.cpp:2898 kicad/tools/kicad_manager_actions.cpp:105
+#: eeschema/sch_edit_frame.cpp:1863 kicad/project_tree_pane.cpp:2615
+#: kicad/project_tree_pane.cpp:2901 kicad/tools/kicad_manager_actions.cpp:105
 msgid "Schematic Editor"
 msgstr "Shēmas redaktors"
 
@@ -6744,8 +6748,8 @@ msgid "User Layer Names"
 msgstr "Lietotāja slāņu nosaukumi"
 
 #: common/eda_base_frame.cpp:1703 common/hotkey_store.cpp:78
-#: common/tool/common_tools.cpp:598 kicad/project_tree_pane.cpp:2613
-#: kicad/project_tree_pane.cpp:2899 kicad/tools/kicad_manager_actions.cpp:127
+#: common/tool/common_tools.cpp:598 kicad/project_tree_pane.cpp:2616
+#: kicad/project_tree_pane.cpp:2902 kicad/tools/kicad_manager_actions.cpp:127
 #: pcbnew/dialogs/panel_display_options_base.cpp:214
 #: pcbnew/menubar_pcb_editor.cpp:165 pcbnew/pcb_edit_frame.cpp:204
 #: pcbnew/pcb_edit_frame.cpp:2142 pcbnew/tools/zone_filler_tool.cpp:292
@@ -7345,7 +7349,7 @@ msgstr "Aizpildījuma krāsa"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:62
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:194
 #: eeschema/dialogs/dialog_text_properties_base.cpp:113
-#: eeschema/fields_grid_table.cpp:531 eeschema/sch_label.cpp:1415
+#: eeschema/fields_grid_table.cpp:548 eeschema/sch_label.cpp:1415
 #: eeschema/sch_label.cpp:2510 eeschema/sch_tablecell.cpp:366
 #: eeschema/sch_text.cpp:638 eeschema/sch_textbox.cpp:467
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:98
@@ -7370,7 +7374,7 @@ msgstr "Slīpraksts"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:63
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:190
 #: eeschema/dialogs/dialog_text_properties_base.cpp:108
-#: eeschema/fields_grid_table.cpp:532 eeschema/sch_label.cpp:1415
+#: eeschema/fields_grid_table.cpp:549 eeschema/sch_label.cpp:1415
 #: eeschema/sch_label.cpp:2511 eeschema/sch_tablecell.cpp:366
 #: eeschema/sch_text.cpp:638 eeschema/sch_textbox.cpp:467
 #: eeschema/widgets/tuner_slider_base.cpp:67
@@ -7399,9 +7403,9 @@ msgstr "Noklusējuma fonts"
 #: common/eda_text.cpp:1310 common/eda_text.cpp:1319
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:345 eeschema/fields_grid_table.cpp:353
-#: eeschema/fields_grid_table.cpp:797 eeschema/fields_grid_table.cpp:808
-#: eeschema/fields_grid_table.cpp:939 eeschema/fields_grid_table.cpp:961
+#: eeschema/fields_grid_table.cpp:362 eeschema/fields_grid_table.cpp:370
+#: eeschema/fields_grid_table.cpp:814 eeschema/fields_grid_table.cpp:825
+#: eeschema/fields_grid_table.cpp:956 eeschema/fields_grid_table.cpp:978
 #: eeschema/sch_field.cpp:968 eeschema/sch_field.cpp:978
 #: eeschema/sch_field.cpp:1714 eeschema/sch_field.cpp:1723
 #: eeschema/sch_text.cpp:659 gerbview/gerber_file_image.cpp:423
@@ -7415,8 +7419,8 @@ msgstr "Centrs"
 
 #: common/eda_text.cpp:1318
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:344 eeschema/fields_grid_table.cpp:807
-#: eeschema/fields_grid_table.cpp:959 eeschema/sch_field.cpp:977
+#: eeschema/fields_grid_table.cpp:361 eeschema/fields_grid_table.cpp:824
+#: eeschema/fields_grid_table.cpp:976 eeschema/sch_field.cpp:977
 #: eeschema/sch_field.cpp:1722 eeschema/sch_text.cpp:658
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1199
 #: pcbnew/dialogs/dialog_render_job.cpp:42
@@ -7427,8 +7431,8 @@ msgstr "Augša"
 
 #: common/eda_text.cpp:1320
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:346 eeschema/fields_grid_table.cpp:809
-#: eeschema/fields_grid_table.cpp:963 eeschema/sch_field.cpp:979
+#: eeschema/fields_grid_table.cpp:363 eeschema/fields_grid_table.cpp:826
+#: eeschema/fields_grid_table.cpp:980 eeschema/sch_field.cpp:979
 #: eeschema/sch_field.cpp:1724 eeschema/sch_text.cpp:660
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1199
 #: pcbnew/dialogs/dialog_render_job.cpp:38
@@ -7444,7 +7448,7 @@ msgstr "Apakša"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:68
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:68
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:65
-#: eeschema/fields_grid_table.cpp:534 eeschema/sch_field.cpp:1770
+#: eeschema/fields_grid_table.cpp:551 eeschema/sch_field.cpp:1770
 #: eeschema/sch_pin.cpp:1444 eeschema/sch_pin.cpp:2052
 #: eeschema/sch_symbol.cpp:3944 eeschema/sch_tablecell.cpp:447
 #: eeschema/sch_text.cpp:781 eeschema/sch_textbox.cpp:631
@@ -7471,7 +7475,7 @@ msgstr "Teksta rekvizīti"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:71
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:71
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:68
-#: eeschema/fields_grid_table.cpp:537 eeschema/sch_field.cpp:959
+#: eeschema/fields_grid_table.cpp:554 eeschema/sch_field.cpp:959
 #: eeschema/sch_label.cpp:1413 eeschema/sch_tablecell.cpp:364
 #: eeschema/sch_text.cpp:636 eeschema/sch_textbox.cpp:465
 #: pcbnew/pcb_dimension.cpp:666 pcbnew/pcb_tablecell.cpp:266
@@ -7934,12 +7938,12 @@ msgstr "Neizdevās iegūt saglabājumu: %s"
 msgid "Failed to create author signature: %s"
 msgstr "Neizdevās izveidot autora parakstu: %s"
 
-#: common/git/libgit_backend.cpp:306 kicad/project_tree_pane.cpp:2790
+#: common/git/libgit_backend.cpp:306 kicad/project_tree_pane.cpp:2793
 #, c-format
 msgid "Failed to create commit: %s"
 msgstr "Neizdevās izveidot saglabājumu: %s"
 
-#: common/git/libgit_backend.cpp:326 kicad/project_tree_pane.cpp:2832
+#: common/git/libgit_backend.cpp:326 kicad/project_tree_pane.cpp:2835
 msgid "Cannot amend: the branch has no commits yet."
 msgstr "Nevar grozīt: zarā vēl nav neviena iesūtījuma."
 
@@ -7968,7 +7972,7 @@ msgstr "Neizdevās rakstīt indeksu: %s"
 msgid "Failed to get parent tree: %s"
 msgstr "Neizdevās rakstīt koku: %s"
 
-#: common/git/libgit_backend.cpp:480 kicad/project_tree_pane.cpp:3085
+#: common/git/libgit_backend.cpp:480 kicad/project_tree_pane.cpp:3088
 #, fuzzy, c-format
 msgid "Failed to amend commit: %s"
 msgstr "Neizdevās iegūt saglabājumu: %s"
@@ -8258,7 +8262,7 @@ msgstr "Ielīmēt starpliktuves šūnas matricā pie pašreizējās šūnas"
 #: common/grid_tricks.cpp:388 common/tool/actions.cpp:408
 #: common/widgets/listbox_tricks.cpp:212 eeschema/tools/sch_edit_tool.cpp:2341
 #: eeschema/tools/symbol_editor_edit_tool.cpp:859
-#: kicad/dialogs/panel_jobset.cpp:445 kicad/project_tree_pane.cpp:1021
+#: kicad/dialogs/panel_jobset.cpp:445 kicad/project_tree_pane.cpp:1024
 #: pcbnew/dialogs/panel_setup_rules.cpp:146
 #: pcbnew/drc/rule_editor/dialog_drc_rule_editor.cpp:589
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1000
@@ -8535,7 +8539,7 @@ msgid "Cannot open file '%s'"
 msgstr "Nevar atvērt failu '%s'"
 
 #: common/io/cadstar/cadstar_archive_parser.cpp:2513
-#: common/io/cadstar/cadstar_archive_parser.cpp:2837 eeschema/files-io.cpp:1617
+#: common/io/cadstar/cadstar_archive_parser.cpp:2837 eeschema/files-io.cpp:1621
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1293
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:505
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:316
@@ -9528,7 +9532,7 @@ msgstr "Iespējot"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:61
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:62
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:58
-#: eeschema/fields_grid_table.cpp:527
+#: eeschema/fields_grid_table.cpp:544
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:53
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:53
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:110
@@ -9592,36 +9596,36 @@ msgstr "Sintakses kļūda rindā %zu, kolonnā %zu"
 msgid "An unexpected error occurred while reading library table"
 msgstr "Neparedzēta kļūda, lasot bibliotēku tabulu"
 
-#: common/local_history.cpp:1701
+#: common/local_history.cpp:1698
 msgid "Compacting local history..."
 msgstr "Saspiež lokālo vēsturi..."
 
-#: common/local_history.cpp:1917
+#: common/local_history.cpp:1914
 msgid "Trimming local history..."
 msgstr "Saīsina lokālo vēsturi..."
 
-#: common/local_history.cpp:2004
+#: common/local_history.cpp:2001
 msgid "Compacting trimmed history..."
 msgstr "Saspiež saīsināto vēsturi..."
 
-#: common/local_history.cpp:2354
+#: common/local_history.cpp:2351
 msgid "Cannot restore - the following files are open by another user:"
 msgstr "Nevar atjaunot — šādus failus ir atvēris cits lietotājs:"
 
-#: common/local_history.cpp:2356
+#: common/local_history.cpp:2353
 msgid "Restore Failed"
 msgstr "Atjaunošana neizdevās"
 
-#: common/local_history.cpp:2401
+#: common/local_history.cpp:2398
 #, c-format
 msgid "Restore the project to the version from %s?"
 msgstr "Vai atjaunot projekta versiju no %s?"
 
-#: common/local_history.cpp:2403
+#: common/local_history.cpp:2400
 msgid "Restore Version"
 msgstr "Atjaunot versiju"
 
-#: common/local_history.cpp:2406
+#: common/local_history.cpp:2403
 msgid ""
 "Your current files are backed up first so you can undo the restore. Files "
 "that are not part of this version are left untouched."
@@ -9933,7 +9937,7 @@ msgid "Error extracting file!"
 msgstr "Kļūda, izvelkot failu!"
 
 #: common/project/project_archiver.cpp:264
-#: common/project/project_archiver.cpp:391 eeschema/dialogs/dialog_erc.cpp:1188
+#: common/project/project_archiver.cpp:395 eeschema/dialogs/dialog_erc.cpp:1188
 #: eeschema/netlist_exporters/netlist_exporter_allegro.cpp:61
 #: eeschema/netlist_exporters/netlist_exporter_cadstar.cpp:50
 #: eeschema/netlist_exporters/netlist_exporter_orcadpcb2.cpp:55
@@ -9968,28 +9972,28 @@ msgstr "Neizdevās izveidot failu '%s'."
 msgid "Error opening directory: '%s'."
 msgstr "Kļūda, atverot direktoriju: '%s'."
 
-#: common/project/project_archiver.cpp:345
+#: common/project/project_archiver.cpp:349
 #, c-format
 msgid "Archived file '%s'."
 msgstr "Fails '%s' arhivēts."
 
-#: common/project/project_archiver.cpp:354
+#: common/project/project_archiver.cpp:358
 #, c-format
 msgid "Failed to archive file '%s'."
 msgstr "Neizdevās arhivēt failu '%s'."
 
-#: common/project/project_archiver.cpp:356
+#: common/project/project_archiver.cpp:360
 #, c-format
 msgid "Failed to archive file '%s': %s"
 msgstr "Neizdevās arhivēt failu '%s': %s"
 
-#: common/project/project_archiver.cpp:384
+#: common/project/project_archiver.cpp:388
 #, c-format
 msgid "Zip archive '%s' created (%s uncompressed, %s compressed)."
 msgstr "Zip arhīvs '%s' izveidots (nesaspiests: %s, saspiests: %s)."
 
 #: common/properties/pg_editors.cpp:642
-#: common/widgets/grid_text_button_helpers.cpp:255
+#: common/widgets/grid_text_button_helpers.cpp:262
 msgid "Open file"
 msgstr "Atvērt failu"
 
@@ -11297,7 +11301,7 @@ msgstr "Rādīt/slēpt rekvizītu pārvaldnieku"
 #: common/tool/actions.cpp:1330
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:143
-#: eeschema/fields_grid_table.cpp:1210
+#: eeschema/fields_grid_table.cpp:1254
 msgid "Show Datasheet"
 msgstr "Rādīt datu lapu"
 
@@ -11622,7 +11626,7 @@ msgid "The reference designator cannot contain text variable references"
 msgstr "Komponenta apzīmējums nedrīkst saturēt atsauces uz teksta mainīgajiem"
 
 #: common/validators.cpp:393
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:453
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:458
 msgid "References must start with a letter."
 msgstr "Apzīmējumiem jāsākas ar burtu."
 
@@ -11712,8 +11716,8 @@ msgid "Overwrite existing design block?"
 msgstr "Pārrakstīt esošo konstrukcijas bloku?"
 
 #: common/widgets/filter_combobox.cpp:72
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1122
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1149
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1127
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1154
 msgid "Filter:"
 msgstr "Filtrs:"
 
@@ -11748,11 +11752,11 @@ msgstr "Korpuss nav atrasts."
 msgid "No default footprint"
 msgstr "Nav noklusējuma korpusa"
 
-#: common/widgets/grid_text_button_helpers.cpp:392
+#: common/widgets/grid_text_button_helpers.cpp:407
 msgid "Select a File"
 msgstr "Izvēlēties failu"
 
-#: common/widgets/grid_text_button_helpers.cpp:439
+#: common/widgets/grid_text_button_helpers.cpp:454
 msgid "Select Path"
 msgstr "Izvēlēties ceļu"
 
@@ -12075,240 +12079,240 @@ msgstr "Displeja PPI: "
 msgid "Detect"
 msgstr "Noteikt"
 
-#: common/wildcards_and_files_ext.cpp:236
+#: common/wildcards_and_files_ext.cpp:237
 msgid "All files"
 msgstr "Visi faili"
 
-#: common/wildcards_and_files_ext.cpp:242
+#: common/wildcards_and_files_ext.cpp:243
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.h:82
 msgid "KiCad symbol library files"
 msgstr "KiCad simbolu bibliotēku faili"
 
-#: common/wildcards_and_files_ext.cpp:249
+#: common/wildcards_and_files_ext.cpp:250
 msgid "KiCad project files"
 msgstr "KiCad projektu faili"
 
-#: common/wildcards_and_files_ext.cpp:255
+#: common/wildcards_and_files_ext.cpp:256
 msgid "KiCad legacy project files"
 msgstr "KiCad mantotie projektu faili"
 
-#: common/wildcards_and_files_ext.cpp:262
+#: common/wildcards_and_files_ext.cpp:263
 msgid "All KiCad project files"
 msgstr "Visi KiCad projektu faili"
 
-#: common/wildcards_and_files_ext.cpp:269
+#: common/wildcards_and_files_ext.cpp:270
 msgid "All KiCad schematic files"
 msgstr "Visi KiCad shēmu faili"
 
-#: common/wildcards_and_files_ext.cpp:276
+#: common/wildcards_and_files_ext.cpp:277
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.h:74
 msgid "KiCad legacy schematic files"
 msgstr "KiCad mantotie shēmu faili"
 
-#: common/wildcards_and_files_ext.cpp:283
+#: common/wildcards_and_files_ext.cpp:284
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.h:76
 msgid "KiCad s-expression schematic files"
 msgstr "KiCad s-izteiksmes shēmu faili"
 
-#: common/wildcards_and_files_ext.cpp:290
+#: common/wildcards_and_files_ext.cpp:291
 msgid "Altium Project files"
 msgstr "Altium projektu faili"
 
-#: common/wildcards_and_files_ext.cpp:296
+#: common/wildcards_and_files_ext.cpp:297
 msgid "CADSTAR Archive files"
 msgstr "CADSTAR arhīvu faili"
 
-#: common/wildcards_and_files_ext.cpp:302
+#: common/wildcards_and_files_ext.cpp:303
 msgid "Eagle XML files"
 msgstr "Eagle XML faili"
 
-#: common/wildcards_and_files_ext.cpp:308
+#: common/wildcards_and_files_ext.cpp:309
 msgid "PADS ASCII files"
 msgstr "PADS ASCII faili"
 
-#: common/wildcards_and_files_ext.cpp:314
+#: common/wildcards_and_files_ext.cpp:315
 msgid "gEDA / Lepton EDA project files"
 msgstr "gEDA / Lepton EDA projektu faili"
 
-#: common/wildcards_and_files_ext.cpp:320
+#: common/wildcards_and_files_ext.cpp:321
 msgid "OrcadPCB2 netlist files"
 msgstr "OrcadPCB2 tīklu sarakstu faili"
 
-#: common/wildcards_and_files_ext.cpp:327
+#: common/wildcards_and_files_ext.cpp:328
 msgid "KiCad netlist files"
 msgstr "KiCad tīklu sarakstu faili"
 
-#: common/wildcards_and_files_ext.cpp:333
+#: common/wildcards_and_files_ext.cpp:334
 msgid "Allegro netlist files"
 msgstr "Allegro tīklu sarakstu faili"
 
-#: common/wildcards_and_files_ext.cpp:340
+#: common/wildcards_and_files_ext.cpp:341
 msgid "PADS netlist files"
 msgstr "PADS tīklu sarakstu faili"
 
-#: common/wildcards_and_files_ext.cpp:346
+#: common/wildcards_and_files_ext.cpp:347
 msgid "EasyEDA (JLCEDA) Std backup archive"
 msgstr "EasyEDA (JLCEDA) Std rezerves arhīvs"
 
-#: common/wildcards_and_files_ext.cpp:352
+#: common/wildcards_and_files_ext.cpp:353
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro.h:46
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro.h:51
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.h:51
 msgid "EasyEDA (JLCEDA) Pro files"
 msgstr "EasyEDA (JLCEDA) Pro faili"
 
-#: common/wildcards_and_files_ext.cpp:358
+#: common/wildcards_and_files_ext.cpp:359
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h:330
 msgid "KiCad printed circuit board files"
 msgstr "KiCad iespiedshēmas plašu faili"
 
-#: common/wildcards_and_files_ext.cpp:365
+#: common/wildcards_and_files_ext.cpp:366
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h:340
 msgid "KiCad footprint files"
 msgstr "KiCad korpusu faili"
 
-#: common/wildcards_and_files_ext.cpp:371
+#: common/wildcards_and_files_ext.cpp:372
 msgid "KiCad footprint library paths"
 msgstr "KiCad korpusu bibliotēku ceļi"
 
-#: common/wildcards_and_files_ext.cpp:378
+#: common/wildcards_and_files_ext.cpp:379
 msgid "KiCad design block path"
 msgstr "KiCad konstrukcijas bloku ceļš"
 
-#: common/wildcards_and_files_ext.cpp:385
+#: common/wildcards_and_files_ext.cpp:386
 msgid "KiCad design block library paths"
 msgstr "KiCad konstrukcijas bloku bibliotēku ceļi"
 
-#: common/wildcards_and_files_ext.cpp:392
+#: common/wildcards_and_files_ext.cpp:393
 msgid "Drawing sheet files"
 msgstr "Rasējuma lapas faili"
 
-#: common/wildcards_and_files_ext.cpp:400
+#: common/wildcards_and_files_ext.cpp:401
 msgid "KiCad symbol footprint link files"
 msgstr "KiCad simbolu-korpusu saistīšanas faili"
 
-#: common/wildcards_and_files_ext.cpp:408 gerbview/files.cpp:68
+#: common/wildcards_and_files_ext.cpp:409 gerbview/files.cpp:68
 msgid "Drill files"
 msgstr "Urbumu faili"
 
-#: common/wildcards_and_files_ext.cpp:415
+#: common/wildcards_and_files_ext.cpp:416
 msgid "SVG files"
 msgstr "SVG faili"
 
-#: common/wildcards_and_files_ext.cpp:421
+#: common/wildcards_and_files_ext.cpp:422
 msgid "HTML files"
 msgstr "HTML faili"
 
-#: common/wildcards_and_files_ext.cpp:427
+#: common/wildcards_and_files_ext.cpp:428
 msgid "CSV Files"
 msgstr "CSV faili"
 
-#: common/wildcards_and_files_ext.cpp:433
+#: common/wildcards_and_files_ext.cpp:434
 msgid "CSV/TSV Files"
 msgstr "CSV/TSV faili"
 
-#: common/wildcards_and_files_ext.cpp:439
+#: common/wildcards_and_files_ext.cpp:440
 msgid "Portable document format files"
 msgstr "Pārnēsājama dokumenta formāta faili"
 
-#: common/wildcards_and_files_ext.cpp:445
+#: common/wildcards_and_files_ext.cpp:446
 msgid "PostScript files"
 msgstr "PostScript faili"
 
-#: common/wildcards_and_files_ext.cpp:451
+#: common/wildcards_and_files_ext.cpp:452
 msgid "Json files"
 msgstr "Json faili"
 
-#: common/wildcards_and_files_ext.cpp:457
+#: common/wildcards_and_files_ext.cpp:458
 msgid "Report files"
 msgstr "Atskaišu faili"
 
-#: common/wildcards_and_files_ext.cpp:463
+#: common/wildcards_and_files_ext.cpp:464
 msgid "Component placement files"
 msgstr "Komponentu izvietojuma faili"
 
-#: common/wildcards_and_files_ext.cpp:469
+#: common/wildcards_and_files_ext.cpp:470
 msgid "VRML and X3D files"
 msgstr "VRML un X3D faili"
 
-#: common/wildcards_and_files_ext.cpp:475
+#: common/wildcards_and_files_ext.cpp:476
 msgid "IDFv3 footprint files"
 msgstr "IDFv3 korpusu faili"
 
-#: common/wildcards_and_files_ext.cpp:481
+#: common/wildcards_and_files_ext.cpp:482
 msgid "Text files"
 msgstr "Teksta faili"
 
-#: common/wildcards_and_files_ext.cpp:487
+#: common/wildcards_and_files_ext.cpp:488
 msgid "Legacy footprint export files"
 msgstr "Mantotie korpusu eksporta faili"
 
-#: common/wildcards_and_files_ext.cpp:493
+#: common/wildcards_and_files_ext.cpp:494
 msgid "Electrical rule check file"
 msgstr "Elektrisko noteikumu pārbaudes fails"
 
-#: common/wildcards_and_files_ext.cpp:499
+#: common/wildcards_and_files_ext.cpp:500
 msgid "SPICE library file"
 msgstr "SPICE bibliotēkas fails"
 
-#: common/wildcards_and_files_ext.cpp:505
+#: common/wildcards_and_files_ext.cpp:506
 msgid "SPICE netlist file"
 msgstr "SPICE tīklu saraksta fails"
 
-#: common/wildcards_and_files_ext.cpp:511
+#: common/wildcards_and_files_ext.cpp:512
 msgid "CadStar netlist file"
 msgstr "CadStar tīklu saraksta fails"
 
-#: common/wildcards_and_files_ext.cpp:517
+#: common/wildcards_and_files_ext.cpp:518
 msgid "Symbol footprint association files"
 msgstr "Simbolu-korpusu saistīšanas faili"
 
-#: common/wildcards_and_files_ext.cpp:523
+#: common/wildcards_and_files_ext.cpp:524
 msgid "Zip file"
 msgstr "Zip fails"
 
-#: common/wildcards_and_files_ext.cpp:529
+#: common/wildcards_and_files_ext.cpp:530
 msgid "GenCAD 1.4 board files"
 msgstr "GenCAD 1.4 plates faili"
 
-#: common/wildcards_and_files_ext.cpp:535
+#: common/wildcards_and_files_ext.cpp:536
 msgid "DXF Files"
 msgstr "DXF faili"
 
-#: common/wildcards_and_files_ext.cpp:541
+#: common/wildcards_and_files_ext.cpp:542
 #: resources/linux/mime/kicad-gerbers.xml.in:22
 msgid "Gerber job file"
 msgstr "Gerber darba fails"
 
-#: common/wildcards_and_files_ext.cpp:547
+#: common/wildcards_and_files_ext.cpp:548
 msgid "Specctra DSN file"
 msgstr "Specctra DSN fails"
 
-#: common/wildcards_and_files_ext.cpp:554
+#: common/wildcards_and_files_ext.cpp:555
 msgid "Specctra Session file"
 msgstr "Specctra sesijas fails"
 
-#: common/wildcards_and_files_ext.cpp:561
+#: common/wildcards_and_files_ext.cpp:562
 msgid "IPC-D-356 Test Files"
 msgstr "IPC-D-356 testa faili"
 
-#: common/wildcards_and_files_ext.cpp:568
+#: common/wildcards_and_files_ext.cpp:569
 msgid "Workbook file"
 msgstr "Darbgrāmatas fails"
 
-#: common/wildcards_and_files_ext.cpp:575
+#: common/wildcards_and_files_ext.cpp:576
 msgid "PNG file"
 msgstr "PNG fails"
 
-#: common/wildcards_and_files_ext.cpp:581
+#: common/wildcards_and_files_ext.cpp:582
 msgid "Jpeg file"
 msgstr "Jpeg fails"
 
-#: common/wildcards_and_files_ext.cpp:593
+#: common/wildcards_and_files_ext.cpp:594
 msgid "Hotkey file"
 msgstr "Īsinājumtaustiņu fails"
 
-#: common/wildcards_and_files_ext.cpp:599
+#: common/wildcards_and_files_ext.cpp:600
 msgid "KiCad jobset files"
 msgstr "KiCad uzdevumu kopas faili"
 
@@ -12442,7 +12446,7 @@ msgstr "Projekta fails: '%s'"
 #: cvpcb/dialogs/dialog_config_equfiles.cpp:95
 #: eeschema/dialogs/dialog_bom.cpp:403
 #: gerbview/tools/gerbview_inspection_tool.cpp:183
-#: kicad/project_tree_pane.cpp:1127
+#: kicad/project_tree_pane.cpp:1130
 msgid "No text editor selected in KiCad.  Please choose one."
 msgstr ""
 "KiCad iestatījumos nav izvēlēts teksta redaktors. Lūdzu, izvēlieties kādu."
@@ -14363,8 +14367,8 @@ msgstr "IBIS parsētāja žurnāls"
 msgid "Ibis parser"
 msgstr "IBIS parsētājs"
 
-#: eeschema/dialogs/dialog_image_properties.cpp:81
-#: eeschema/dialogs/dialog_image_properties_base.h:48
+#: eeschema/dialogs/dialog_image_properties.cpp:94
+#: eeschema/dialogs/dialog_image_properties_base.h:54
 #: eeschema/sch_bitmap.cpp:317 pcbnew/pcb_reference_image.cpp:463
 msgid "Image Properties"
 msgstr "Attēla rekvizīti"
@@ -14516,7 +14520,7 @@ msgid "Label can not be empty."
 msgstr "Iezīme nevar būt tukša."
 
 #: eeschema/dialogs/dialog_label_properties.cpp:572
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:651
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:656
 #: eeschema/dialogs/dialog_sheet_properties.cpp:412
 #: eeschema/dialogs/dialog_symbol_properties.cpp:774 include/project.h:45
 msgid "untitled"
@@ -14596,7 +14600,7 @@ msgstr "Lauki"
 #: eeschema/dialogs/dialog_label_properties_base.cpp:112
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:62
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:59
-#: eeschema/fields_grid_table.cpp:528
+#: eeschema/fields_grid_table.cpp:545
 msgid "Show Name"
 msgstr "Rādīt nosaukumu"
 
@@ -14604,7 +14608,7 @@ msgstr "Rādīt nosaukumu"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:63
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:63
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:60
-#: eeschema/fields_grid_table.cpp:529
+#: eeschema/fields_grid_table.cpp:546
 msgid "H Align"
 msgstr "H līdzināšana"
 
@@ -14612,7 +14616,7 @@ msgstr "H līdzināšana"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:64
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:64
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:61
-#: eeschema/fields_grid_table.cpp:530
+#: eeschema/fields_grid_table.cpp:547
 msgid "V Align"
 msgstr "V līdzināšana"
 
@@ -14620,7 +14624,7 @@ msgstr "V līdzināšana"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:67
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:67
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:64
-#: eeschema/fields_grid_table.cpp:533 eeschema/sch_field.cpp:963
+#: eeschema/fields_grid_table.cpp:550 eeschema/sch_field.cpp:963
 #: eeschema/sch_field.cpp:1766 eeschema/sch_label.cpp:1419
 #: eeschema/sch_tablecell.cpp:370 eeschema/sch_text.cpp:642
 #: eeschema/sch_text.cpp:776 eeschema/sch_textbox.cpp:471
@@ -14635,7 +14639,7 @@ msgstr "Teksta izmērs"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:69
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:69
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:66
-#: eeschema/fields_grid_table.cpp:535
+#: eeschema/fields_grid_table.cpp:552
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp:83
 msgid "X Position"
 msgstr "X pozīcija"
@@ -14646,7 +14650,7 @@ msgstr "X pozīcija"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:70
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:70
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:67
-#: eeschema/fields_grid_table.cpp:536
+#: eeschema/fields_grid_table.cpp:553
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp:84
 msgid "Y Position"
 msgstr "Y pozīcija"
@@ -14806,7 +14810,7 @@ msgid "Unknown columns in data: %s. These columns will be ignored."
 msgstr "Nezināmas datu kolonnas: %s. Šīs kolonnas tiks ignorētas."
 
 #: eeschema/dialogs/dialog_lib_edit_pin_table.cpp:1216
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:154
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:159
 #: eeschema/dialogs/dialog_shape_properties.cpp:89
 msgid "Read Only"
 msgstr "Tikai lasāms"
@@ -14968,19 +14972,19 @@ msgstr "Izveidot jaunu simbolu, kas atvasināts no atlasītā"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:157
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:138
-#: eeschema/fields_grid_table.cpp:1203
+#: eeschema/fields_grid_table.cpp:1247
 msgid "Select Footprint..."
 msgstr "Izvēlēties korpusu..."
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:157
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:138
-#: eeschema/fields_grid_table.cpp:1203
+#: eeschema/fields_grid_table.cpp:1247
 msgid "Browse for footprint"
 msgstr "Pārlūkot korpusus"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:143
-#: eeschema/fields_grid_table.cpp:1210
+#: eeschema/fields_grid_table.cpp:1254
 msgid "Show datasheet in browser"
 msgstr "Rādīt datu lapu pārlūkā"
 
@@ -15226,7 +15230,7 @@ msgstr "Izvada nosaukums iekšpusē"
 msgid "New Symbol"
 msgstr "Jauns simbols"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:478
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:483
 #: eeschema/dialogs/dialog_sheet_properties.cpp:220
 #: eeschema/dialogs/dialog_symbol_properties.cpp:684
 #: pcbnew/dialogs/dialog_footprint_properties.cpp:414
@@ -15234,60 +15238,60 @@ msgstr "Jauns simbols"
 msgid "Fields must have a name."
 msgstr "Laukiem jābūt nosaukumam."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:495
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:500
 msgid "Derived symbol must have a parent selected"
 msgstr "Atvasinātajam simbolam jābūt atlasītam vecāksimbolam"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:514
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:519
 #, c-format
 msgid "The unit name '%s' is already in use."
 msgstr "Vienības nosaukums '%s' jau tiek izmantots."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:529
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:534
 msgid "Delete extra units from symbol?"
 msgstr "Dzēst papildu vienības no simbola?"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:557
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:562
 msgid "Custom body styles must have at least 2 entries"
 msgstr "Pielāgotajiem attēlojuma stiliem jābūt vismaz 2 ierakstiem"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:563
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:568
 msgid "Delete extra body styles from symbol?"
 msgstr "Dzēst papildu attēlojuma stilus no simbola?"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:587
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:592
 #: eeschema/symbol_editor/symbol_editor.cpp:374
 #: eeschema/symbol_editor/symbol_editor.cpp:923
 #: eeschema/tools/symbol_editor_control.cpp:577
 msgid "Symbol must have a name."
 msgstr "Simbolam jābūt nosaukumam."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:601
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:606
 #, c-format
 msgid "Symbol name '%s' already in use in library '%s'."
 msgstr "Simbola nosaukums '%s' jau tiek izmantots bibliotēkā '%s'."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:618
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:623
 #: eeschema/dialogs/dialog_symbol_properties.cpp:860
 msgid "Edit Symbol Properties"
 msgstr "Rediģēt simbola rekvizītus"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:781
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:786
 #, c-format
 msgid "Pin '%s' in jumper pin group %d does not exist in this symbol."
 msgstr "Izvads '%s' tiltiņa izvadu grupā %d šajā simbolā nepastāv."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:819
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:824
 #, c-format
 msgid "This field is inherited from '%s'."
 msgstr "Šis lauks ir mantots no '%s'."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:849
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:854
 #, c-format
 msgid "The name '%s' is already in use."
 msgstr "Nosaukums '%s' jau tiek izmantots."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:929
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:934
 #: eeschema/dialogs/dialog_sheet_properties.cpp:582
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:852
 #: eeschema/dialogs/dialog_symbol_properties.cpp:955
@@ -15297,11 +15301,11 @@ msgstr "Nosaukums '%s' jau tiek izmantots."
 msgid "The first %d fields are mandatory."
 msgstr "Pirmie %d lauki ir obligāti."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1122
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1127
 msgid "Add Footprint Filter"
 msgstr "Pievienot korpusu filtru"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1149
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1154
 msgid "Edit Footprint Filter"
 msgstr "Rediģēt korpusu filtru"
 
@@ -17909,7 +17913,7 @@ msgid "Private to symbol editor"
 msgstr "Privāts simbolu redaktoram"
 
 #: eeschema/dialogs/dialog_update_from_pcb.cpp:36
-#: pcbnew/dialogs/dialog_import_netlist.cpp:69
+#: pcbnew/dialogs/dialog_import_netlist.cpp:68
 #: pcbnew/dialogs/dialog_update_pcb.cpp:46
 msgid "Changes to Be Applied"
 msgstr "Lietojamās izmaiņas"
@@ -19033,7 +19037,7 @@ msgstr ""
 msgid "Failed to save drawing sheet '%s': %s"
 msgstr "Neizdevās saglabāt rasējuma lapu '%s': %s"
 
-#: eeschema/eeschema_helpers.cpp:194 eeschema/files-io.cpp:361
+#: eeschema/eeschema_helpers.cpp:194 eeschema/files-io.cpp:365
 #: eeschema/picksymbol.cpp:127
 msgid "Root"
 msgstr "Sakne"
@@ -19175,8 +19179,8 @@ msgstr "ERC atskaite saglabāta failā %s\n"
 msgid "Schematic file was not updated\n"
 msgstr "Shēmas fails netika atjaunināts\n"
 
-#: eeschema/eeschema_jobs_handler.cpp:1423 eeschema/files-io.cpp:1017
-#: eeschema/files-io.cpp:1066
+#: eeschema/eeschema_jobs_handler.cpp:1423 eeschema/files-io.cpp:1021
+#: eeschema/files-io.cpp:1070
 #, c-format
 msgid ""
 "Error saving schematic file '%s'.\n"
@@ -19660,28 +19664,28 @@ msgstr "Nepieciešams kopnes atzars"
 msgid "Label"
 msgstr "Iezīme"
 
-#: eeschema/fields_grid_table.cpp:329 eeschema/files-io.cpp:1203
+#: eeschema/fields_grid_table.cpp:346 eeschema/files-io.cpp:1207
 #: eeschema/tools/sch_editor_control.cpp:430
 msgid "Schematic Files"
 msgstr "Shēmas faili"
 
-#: eeschema/fields_grid_table.cpp:360 eeschema/fields_grid_table.cpp:826
-#: eeschema/fields_grid_table.cpp:990
+#: eeschema/fields_grid_table.cpp:377 eeschema/fields_grid_table.cpp:843
+#: eeschema/fields_grid_table.cpp:1007
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:157
 msgid "Horizontal"
 msgstr "Horizontāli"
 
-#: eeschema/fields_grid_table.cpp:361 eeschema/fields_grid_table.cpp:828
-#: eeschema/fields_grid_table.cpp:992
+#: eeschema/fields_grid_table.cpp:378 eeschema/fields_grid_table.cpp:845
+#: eeschema/fields_grid_table.cpp:1009
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:157
 msgid "Vertical"
 msgstr "Vertikāli"
 
-#: eeschema/fields_grid_table.cpp:539 eeschema/sch_field.cpp:1756
+#: eeschema/fields_grid_table.cpp:556 eeschema/sch_field.cpp:1756
 msgid "Allow Autoplacement"
 msgstr "Atļaut automātisko izvietošanu"
 
-#: eeschema/fields_grid_table.cpp:540 eeschema/sch_field.cpp:1792
+#: eeschema/fields_grid_table.cpp:557 eeschema/sch_field.cpp:1792
 #: eeschema/sch_item.cpp:837 eeschema/sch_item.cpp:938
 msgid "Private"
 msgstr "Privāts"
@@ -19704,11 +19708,11 @@ msgstr "Izveidot shēmu"
 msgid "Load Schematic"
 msgstr "Ielādēt shēmu"
 
-#: eeschema/files-io.cpp:249
+#: eeschema/files-io.cpp:253
 msgid "Schematic file changes are unsaved"
 msgstr "Shēmas faila izmaiņas nav saglabātas"
 
-#: eeschema/files-io.cpp:267
+#: eeschema/files-io.cpp:271
 #, c-format
 msgid ""
 "'%s' is not a KiCad schematic file.\n"
@@ -19717,31 +19721,31 @@ msgstr ""
 "'%s' nav KiCad shēmas fails.\n"
 "Izmantojiet Fails -> Importēt ne-KiCad shēmu failiem."
 
-#: eeschema/files-io.cpp:382
+#: eeschema/files-io.cpp:386
 msgid ""
 "The entire schematic could not be loaded.  Errors occurred attempting to "
 "load hierarchical sheets."
 msgstr ""
 "Visu shēmu nevarēja ielādēt. Ielādējot hierarhiskās lapas radās kļūdas."
 
-#: eeschema/files-io.cpp:390 eeschema/files-io.cpp:399
-#: eeschema/files-io.cpp:1636 eeschema/sheet.cpp:474
+#: eeschema/files-io.cpp:394 eeschema/files-io.cpp:403
+#: eeschema/files-io.cpp:1640 eeschema/sheet.cpp:474
 #, c-format
 msgid "Error loading schematic '%s'."
 msgstr "Kļūda, ielādējot shēmu '%s'."
 
-#: eeschema/files-io.cpp:408
+#: eeschema/files-io.cpp:412
 #, c-format
 msgid "Memory exhausted loading schematic '%s'."
 msgstr "Atmiņa izsīkusi, ielādējot shēmu '%s'."
 
-#: eeschema/files-io.cpp:433 eeschema/files-io.cpp:1639
-#: eeschema/files-io.cpp:1651 eeschema/sheet.cpp:477
+#: eeschema/files-io.cpp:437 eeschema/files-io.cpp:1643
+#: eeschema/files-io.cpp:1655 eeschema/sheet.cpp:477
 #, c-format
 msgid "Failed to load '%s'."
 msgstr "Neizdevās ielādēt '%s'."
 
-#: eeschema/files-io.cpp:458
+#: eeschema/files-io.cpp:462
 msgid ""
 "An error was found when loading the schematic that has been automatically "
 "fixed.  Please save the schematic to repair the broken file or it may not be "
@@ -19751,17 +19755,17 @@ msgstr ""
 "saglabājiet shēmu, lai labotu bojāto failu, pretējā gadījumā tas var nebūt "
 "izmantojams ar citām KiCad versijām."
 
-#: eeschema/files-io.cpp:522
+#: eeschema/files-io.cpp:526
 msgid "Illegal entry found in project file symbol library list."
 msgstr ""
 "Projekta failā atrastais simbolu bibliotēku saraksts satur nelikumīgu "
 "ierakstu."
 
-#: eeschema/files-io.cpp:523
+#: eeschema/files-io.cpp:527
 msgid "Project Load Warning"
 msgstr "Projekta ielādes brīdinājums"
 
-#: eeschema/files-io.cpp:526
+#: eeschema/files-io.cpp:530
 msgid ""
 "Symbol libraries defined in the project file symbol library list are no "
 "longer supported and will be removed.\n"
@@ -19773,20 +19777,20 @@ msgstr ""
 "\n"
 "Dažos apstākļos tas var radīt bojātas simbolu bibliotēku saites."
 
-#: eeschema/files-io.cpp:530
+#: eeschema/files-io.cpp:534
 msgid "Do not show this dialog again."
 msgstr "Vairs nerādīt šo dialogu."
 
-#: eeschema/files-io.cpp:562
+#: eeschema/files-io.cpp:566
 msgid "Legacy project cache library"
 msgstr "Vecā formāta projekta kešatmiņas bibliotēka"
 
-#: eeschema/files-io.cpp:640
+#: eeschema/files-io.cpp:644
 #, c-format
 msgid "The project symbol library cache file '%s' was not found."
 msgstr "Projekta simbolu bibliotēkas kešatmiņas fails '%s' netika atrasts."
 
-#: eeschema/files-io.cpp:642
+#: eeschema/files-io.cpp:646
 msgid ""
 "This can result in a broken schematic under certain conditions.  If the "
 "schematic does not have any missing symbols upon opening, save it "
@@ -19800,15 +19804,15 @@ msgstr ""
 "manuāla shēmas atkopšana vai simbolu kešatmiņas bibliotēkas faila atkopšana "
 "un shēmas atkārtota ielāde."
 
-#: eeschema/files-io.cpp:652
+#: eeschema/files-io.cpp:656
 msgid "Load Without Cache File"
 msgstr "Ielādēt bez kešatmiņas faila"
 
-#: eeschema/files-io.cpp:653
+#: eeschema/files-io.cpp:657
 msgid "Abort"
 msgstr "Pārtraukt"
 
-#: eeschema/files-io.cpp:668 eeschema/files-io.cpp:694
+#: eeschema/files-io.cpp:672 eeschema/files-io.cpp:698
 #: pagelayout_editor/files.cpp:271 pcbnew/files.cpp:859
 msgid ""
 "This file was created by an older version of KiCad. It will be converted to "
@@ -19817,11 +19821,11 @@ msgstr ""
 "Šis fails izveidots ar vecāku KiCad versiju. Tas tiks konvertēts jaunajā "
 "formātā saglabāšanas laikā."
 
-#: eeschema/files-io.cpp:765 eeschema/files-io.cpp:1614
+#: eeschema/files-io.cpp:769 eeschema/files-io.cpp:1618
 msgid "Updating connections..."
 msgstr "Atjaunina savienojumus..."
 
-#: eeschema/files-io.cpp:772
+#: eeschema/files-io.cpp:776
 msgid ""
 "This schematic contains symbols that have leading and/or trailing white "
 "space field names."
@@ -19829,11 +19833,11 @@ msgstr ""
 "Šī shēma satur simbolus ar lauku nosaukumiem, kuru sākumā un/vai beigās ir "
 "atstarpes."
 
-#: eeschema/files-io.cpp:848
+#: eeschema/files-io.cpp:852
 msgid "Schematic is read only."
 msgstr "Shēma ir tikai lasāma."
 
-#: eeschema/files-io.cpp:878
+#: eeschema/files-io.cpp:882
 msgid ""
 "This operation replaces the contents of the current schematic, which will be "
 "permanently lost.\n"
@@ -19845,35 +19849,35 @@ msgstr ""
 "\n"
 "Vai vēlaties turpināt?"
 
-#: eeschema/files-io.cpp:917 eeschema/import_gfx/dialog_import_gfx_sch.cpp:153
+#: eeschema/files-io.cpp:921 eeschema/import_gfx/dialog_import_gfx_sch.cpp:153
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:76
 #: pcbnew/files.cpp:169 pcbnew/footprint_libraries_utils.cpp:128
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:151
 msgid "All supported formats"
 msgstr "Visi atbalstītie formāti"
 
-#: eeschema/files-io.cpp:920 eeschema/files-io.cpp:1555
+#: eeschema/files-io.cpp:924 eeschema/files-io.cpp:1559
 msgid "Import Schematic"
 msgstr "Importēt shēmu"
 
-#: eeschema/files-io.cpp:957
+#: eeschema/files-io.cpp:961
 #, c-format
 msgid "Insufficient permissions to read file '%s'."
 msgstr "Nepietiekamas atļaujas lasīt failu '%s'."
 
-#: eeschema/files-io.cpp:979
+#: eeschema/files-io.cpp:983
 #, c-format
 msgid "No loader can read the specified file: '%s'."
 msgstr "Neviens ielādētājs nevar nolasīt norādīto failu: '%s'."
 
-#: eeschema/files-io.cpp:1079 pagelayout_editor/files.cpp:179
+#: eeschema/files-io.cpp:1083 pagelayout_editor/files.cpp:179
 #: pagelayout_editor/files.cpp:194 pagelayout_editor/files.cpp:229
 #: pcbnew/files.cpp:1065
 #, c-format
 msgid "File '%s' saved."
 msgstr "Fails '%s' saglabāts."
 
-#: eeschema/files-io.cpp:1132 eeschema/files-io.cpp:1225
+#: eeschema/files-io.cpp:1136 eeschema/files-io.cpp:1229
 #: kicad/import_project.cpp:111 kicad/tools/kicad_manager_control.cpp:125
 #: kicad/tools/kicad_manager_control.cpp:318
 #, c-format
@@ -19886,16 +19890,16 @@ msgstr ""
 "\n"
 "Pārliecinieties, ka jums ir rakstīšanas atļaujas, un mēģiniet vēlreiz."
 
-#: eeschema/files-io.cpp:1322
+#: eeschema/files-io.cpp:1326
 #, c-format
 msgid "Failed to save %s."
 msgstr "Neizdevās saglabāt %s."
 
-#: eeschema/files-io.cpp:1324
+#: eeschema/files-io.cpp:1328
 msgid "Locked File Warning"
 msgstr "Bloķēta faila brīdinājums"
 
-#: eeschema/files-io.cpp:1326
+#: eeschema/files-io.cpp:1330
 msgid ""
 "You do not have write permissions to:\n"
 "\n"
@@ -19903,15 +19907,15 @@ msgstr ""
 "Jums nav rakstīšanas atļauju:\n"
 "\n"
 
-#: eeschema/files-io.cpp:1342
+#: eeschema/files-io.cpp:1346
 msgid "Saving will overwrite existing files."
 msgstr "Saglabāšana pārrakstīs esošos failus."
 
-#: eeschema/files-io.cpp:1343
+#: eeschema/files-io.cpp:1347
 msgid "Save Warning"
 msgstr "Saglabāšanas brīdinājums"
 
-#: eeschema/files-io.cpp:1346
+#: eeschema/files-io.cpp:1350
 msgid ""
 "The following files will be overwritten:\n"
 "\n"
@@ -19919,20 +19923,20 @@ msgstr ""
 "Šādi faili tiks pārrakstīti:\n"
 "\n"
 
-#: eeschema/files-io.cpp:1347
+#: eeschema/files-io.cpp:1351
 msgid "Overwrite Files"
 msgstr "Pārrakstīt failus"
 
-#: eeschema/files-io.cpp:1348
+#: eeschema/files-io.cpp:1352
 msgid "Abort Project Save"
 msgstr "Pārtraukt projekta saglabāšanu"
 
-#: eeschema/files-io.cpp:1647
+#: eeschema/files-io.cpp:1651
 #, c-format
 msgid "Unhandled exception occurred loading schematic '%s'."
 msgstr "Ielādējot shēmu '%s', radās neapstrādāts izņēmums."
 
-#: eeschema/files-io.cpp:1724
+#: eeschema/files-io.cpp:1728
 msgid "The current schematic has been modified.  Save changes?"
 msgstr "Pašreizējā shēma ir modificēta. Saglabāt izmaiņas?"
 
@@ -20864,7 +20868,7 @@ msgstr "Kopnes atzara tips"
 #: eeschema/sch_bus_entry.cpp:526 eeschema/sch_junction.cpp:317
 #: eeschema/sch_label.cpp:1443 eeschema/sch_line.cpp:979
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2148 pcbnew/pad.cpp:1800
-#: pcbnew/pcb_track.cpp:2475 pcbnew/tools/pcb_control.cpp:2759
+#: pcbnew/pcb_track.cpp:2475 pcbnew/tools/pcb_control.cpp:2763
 #: pcbnew/zone.cpp:1017
 msgid "Resolved Netclass"
 msgstr "Atrisinātā tīkla klase"
@@ -20994,7 +20998,7 @@ msgid "Could not open CvPcb"
 msgstr "Nevarēja atvērt CvPcb"
 
 #: eeschema/sch_edit_frame.cpp:1853 eeschema/sim/simulator_frame.cpp:351
-#: kicad/kicad_manager_frame.cpp:1293 pcbnew/footprint_edit_frame.cpp:1119
+#: kicad/kicad_manager_frame.cpp:1304 pcbnew/footprint_edit_frame.cpp:1119
 #: pcbnew/pcb_edit_frame.cpp:2137
 msgid "[Read Only]"
 msgstr "[Tikai lasāms]"
@@ -22279,10 +22283,10 @@ msgstr "Izlīdzināšana"
 #: pcbnew/drc/rule_editor/drc_re_object_selector_panel.cpp:27
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2144
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2689
-#: pcbnew/generators/pcb_tuning_pattern.h:523 pcbnew/pad.cpp:1798
+#: pcbnew/generators/pcb_tuning_pattern.h:525 pcbnew/pad.cpp:1798
 #: pcbnew/pad.cpp:3337 pcbnew/pcb_shape.cpp:735 pcbnew/pcb_shape.cpp:1074
 #: pcbnew/pcb_tablecell.cpp:341 pcbnew/pcb_track.cpp:2473
-#: pcbnew/tools/pcb_control.cpp:2756
+#: pcbnew/tools/pcb_control.cpp:2760
 #: pcbnew/widgets/pcb_properties_panel.cpp:692
 #: pcbnew/widgets/pcb_properties_panel.cpp:695
 #: pcbnew/widgets/search_handlers.cpp:227 pcbnew/zone.cpp:1015
@@ -26153,7 +26157,7 @@ msgstr "Rādīt simulācijas logu SPICE vai IBIS simulāciju palaišanai."
 msgid "Create Corner"
 msgstr "Izveidot stūri"
 
-#: eeschema/tools/sch_actions.cpp:93 eeschema/tools/sch_point_editor.cpp:1538
+#: eeschema/tools/sch_actions.cpp:93 eeschema/tools/sch_point_editor.cpp:1521
 #: pcbnew/tools/pcb_actions.cpp:2345
 msgid "Remove Corner"
 msgstr "Noņemt stūri"
@@ -26495,7 +26499,7 @@ msgid "Place Power Symbols"
 msgstr "Novietot barošanas simbolus"
 
 #: eeschema/tools/sch_actions.cpp:492 pcbnew/tools/pcb_actions.cpp:472
-#: pcbnew/tools/pcb_control.cpp:2338
+#: pcbnew/tools/pcb_control.cpp:2342
 msgid "Place Design Block"
 msgstr "Novietot konstrukcijas bloku"
 
@@ -28140,7 +28144,7 @@ msgstr "Nav definēta datu lapa."
 
 #: eeschema/tools/sch_inspection_tool.cpp:543
 #: pagelayout_editor/tools/pl_editor_control.cpp:161
-#: pcbnew/tools/pcb_control.cpp:2464
+#: pcbnew/tools/pcb_control.cpp:2468
 msgid "UUID"
 msgstr "UUID"
 
@@ -28186,12 +28190,12 @@ msgstr "Nospiediet <ESC>, lai atceltu pāršķelšanu."
 msgid "Page '%s' not found."
 msgstr "Lappuse '%s' nav atrasta."
 
-#: eeschema/tools/sch_point_editor.cpp:1244
+#: eeschema/tools/sch_point_editor.cpp:1227
 #: pcbnew/tools/pcb_point_editor.cpp:2754
 msgid "Move Point"
 msgstr "Pārvietot punktu"
 
-#: eeschema/tools/sch_point_editor.cpp:1497
+#: eeschema/tools/sch_point_editor.cpp:1480
 msgid "Add Corner"
 msgstr "Pievienot stūri"
 
@@ -29026,7 +29030,7 @@ msgstr "Atlasīt slāni: %s"
 #: pcbnew/pcb_target.cpp:156 pcbnew/pcb_text.cpp:346 pcbnew/pcb_textbox.cpp:499
 #: pcbnew/pcb_track.cpp:2347 pcbnew/pcb_track.cpp:2453
 #: pcbnew/pcb_track.cpp:3207 pcbnew/tools/board_inspection_tool.cpp:443
-#: pcbnew/tools/pcb_control.cpp:2686
+#: pcbnew/tools/pcb_control.cpp:2690
 #: pcbnew/widgets/pcb_properties_panel.cpp:662
 #: pcbnew/widgets/pcb_properties_panel.cpp:663
 #: pcbnew/widgets/pcb_properties_panel.cpp:666
@@ -31998,16 +32002,16 @@ msgstr "Redaktori"
 msgid "Project Files"
 msgstr "Projekta faili"
 
-#: kicad/kicad_manager_frame.cpp:244 kicad/kicad_manager_frame.cpp:837
+#: kicad/kicad_manager_frame.cpp:244 kicad/kicad_manager_frame.cpp:848
 #: kicad/tools/kicad_manager_actions.cpp:245
 msgid "Local History"
 msgstr "Lokālā vēsture"
 
-#: kicad/kicad_manager_frame.cpp:404 kicad/project_tree_pane.cpp:1530
+#: kicad/kicad_manager_frame.cpp:404 kicad/project_tree_pane.cpp:1533
 msgid "Local path: monitoring folder changes"
 msgstr "Lokāls ceļš: mapes izmaiņas tiek uzraudzītas"
 
-#: kicad/kicad_manager_frame.cpp:405 kicad/project_tree_pane.cpp:1524
+#: kicad/kicad_manager_frame.cpp:405 kicad/project_tree_pane.cpp:1527
 msgid "Network path: not monitoring folder changes"
 msgstr "Tīkla ceļš: mapes izmaiņas netiek uzraudzītas"
 
@@ -32020,16 +32024,16 @@ msgstr "PCM atjauninājumi pieejami"
 msgid "%d package update(s) available"
 msgstr "Pieejamie pakotņu atjauninājumi: %d"
 
-#: kicad/kicad_manager_frame.cpp:908
+#: kicad/kicad_manager_frame.cpp:919
 msgid "Error opening jobs file"
 msgstr "Kļūda, atverot uzdevumu failu"
 
-#: kicad/kicad_manager_frame.cpp:950 kicad/kicad_manager_frame.cpp:1269
+#: kicad/kicad_manager_frame.cpp:961 kicad/kicad_manager_frame.cpp:1280
 #, c-format
 msgid "Project '%s' is already open by '%s' at '%s'."
 msgstr "Projektu '%s' jau ir atvēris lietotājs '%s' datorā '%s'."
 
-#: kicad/kicad_manager_frame.cpp:992
+#: kicad/kicad_manager_frame.cpp:1003
 msgid ""
 "KiCad found unsaved changes from your last session that are newer than the "
 "saved project files."
@@ -32037,11 +32041,11 @@ msgstr ""
 "KiCad atrada nesaglabātās izmaiņas no iepriekšējās sesijas, kas ir jaunākas "
 "par saglabātajiem projekta failiem."
 
-#: kicad/kicad_manager_frame.cpp:994
+#: kicad/kicad_manager_frame.cpp:1005
 msgid "Recover Unsaved Changes"
 msgstr "Atkopt nesaglabātās izmaiņas"
 
-#: kicad/kicad_manager_frame.cpp:996
+#: kicad/kicad_manager_frame.cpp:1007
 msgid ""
 "This can happen if your previous session ended unexpectedly.\n"
 "\n"
@@ -32053,24 +32057,24 @@ msgstr ""
 "Izvēlieties 'Atjaunot', lai atkoptu šīs izmaiņas, vai 'Atmest', lai paturētu "
 "pašlaik saglabātos failus."
 
-#: kicad/kicad_manager_frame.cpp:1172
+#: kicad/kicad_manager_frame.cpp:1183
 msgid "Edit File in Text Editor"
 msgstr "Rediģēt failu teksta redaktorā"
 
-#: kicad/kicad_manager_frame.cpp:1297
+#: kicad/kicad_manager_frame.cpp:1308
 msgid "[no project loaded]"
 msgstr "[nav ielādēts neviens projekts]"
 
-#: kicad/kicad_manager_frame.cpp:1349
+#: kicad/kicad_manager_frame.cpp:1360
 #, c-format
 msgid "Project: %s"
 msgstr "Projekts: %s"
 
-#: kicad/kicad_manager_frame.cpp:1383
+#: kicad/kicad_manager_frame.cpp:1394
 msgid "Restoring session"
 msgstr "Sesijas atjaunošana"
 
-#: kicad/kicad_manager_frame.cpp:1394
+#: kicad/kicad_manager_frame.cpp:1405
 #, c-format
 msgid "Restoring '%s'"
 msgstr "Atjauno '%s'"
@@ -32738,215 +32742,215 @@ msgstr "Nevar pārvietot '%s' uz atkritni."
 msgid "Can not move '%s' to trash."
 msgstr "Nevar pārvietot '%s' uz atkritni."
 
-#: kicad/project_tree_pane.cpp:366
+#: kicad/project_tree_pane.cpp:367
 msgid "Directory name:"
 msgstr "Direktorija nosaukums:"
 
-#: kicad/project_tree_pane.cpp:366
+#: kicad/project_tree_pane.cpp:367
 msgid "Create New Directory"
 msgstr "Izveidot jaunu direktoriju"
 
-#: kicad/project_tree_pane.cpp:931
+#: kicad/project_tree_pane.cpp:934
 msgid "Switch to this Project"
 msgstr "Pārslēgties uz šo projektu"
 
-#: kicad/project_tree_pane.cpp:932
+#: kicad/project_tree_pane.cpp:935
 msgid "Close all editors, and switch to the selected project"
 msgstr "Aizvērt visus redaktorus un pārslēgties uz atlasīto projektu"
 
-#: kicad/project_tree_pane.cpp:939
+#: kicad/project_tree_pane.cpp:942
 msgid "New Directory..."
 msgstr "Jauns direktorijs..."
 
-#: kicad/project_tree_pane.cpp:940
+#: kicad/project_tree_pane.cpp:943
 msgid "Create a New Directory"
 msgstr "Izveidot jaunu direktoriju"
 
-#: kicad/project_tree_pane.cpp:948 kicad/project_tree_pane.cpp:958
+#: kicad/project_tree_pane.cpp:951 kicad/project_tree_pane.cpp:961
 msgid "Reveal in Finder"
 msgstr "Parādīt programmā Finder"
 
-#: kicad/project_tree_pane.cpp:949
+#: kicad/project_tree_pane.cpp:952
 msgid "Reveals the directory in a Finder window"
 msgstr "Atver direktoriju Finder logā"
 
-#: kicad/project_tree_pane.cpp:951
+#: kicad/project_tree_pane.cpp:954
 msgid "Open Directory in File Explorer"
 msgstr "Atvērt direktoriju failu pārlūkā"
 
-#: kicad/project_tree_pane.cpp:952 pcbnew/tools/pcb_actions.cpp:1204
+#: kicad/project_tree_pane.cpp:955 pcbnew/tools/pcb_actions.cpp:1204
 msgid "Opens the directory in the default system file manager"
 msgstr "Atver direktoriju sistēmas noklusējuma failu pārvaldniekā"
 
-#: kicad/project_tree_pane.cpp:959
+#: kicad/project_tree_pane.cpp:962
 msgid "Reveals the directories in a Finder window"
 msgstr "Parāda direktorijus Finder logā"
 
-#: kicad/project_tree_pane.cpp:961
+#: kicad/project_tree_pane.cpp:964
 msgid "Open Directories in File Explorer"
 msgstr "Atvērt direktorijus failu pārlūkā"
 
-#: kicad/project_tree_pane.cpp:962
+#: kicad/project_tree_pane.cpp:965
 msgid "Opens the directories in the default system file manager"
 msgstr "Atver direktorijus sistēmas noklusējuma failu pārvaldniekā"
 
-#: kicad/project_tree_pane.cpp:973
+#: kicad/project_tree_pane.cpp:976
 msgid "Open the file in a Text Editor"
 msgstr "Atvērt failu teksta redaktorā"
 
-#: kicad/project_tree_pane.cpp:975
+#: kicad/project_tree_pane.cpp:978
 msgid "Open files in a Text Editor"
 msgstr "Atvērt failus teksta redaktorā"
 
-#: kicad/project_tree_pane.cpp:977
+#: kicad/project_tree_pane.cpp:980
 msgid "Edit in a Text Editor"
 msgstr "Rediģēt teksta redaktorā"
 
-#: kicad/project_tree_pane.cpp:983
+#: kicad/project_tree_pane.cpp:986
 msgid "Run Jobs"
 msgstr "Palaist uzdevumus"
 
-#: kicad/project_tree_pane.cpp:991
+#: kicad/project_tree_pane.cpp:994
 msgid "Rename File..."
 msgstr "Pārdēvēt failu..."
 
-#: kicad/project_tree_pane.cpp:992
+#: kicad/project_tree_pane.cpp:995
 msgid "Rename file"
 msgstr "Pārdēvēt failu"
 
-#: kicad/project_tree_pane.cpp:996
+#: kicad/project_tree_pane.cpp:999
 msgid "Rename Files..."
 msgstr "Pārdēvēt failus..."
 
-#: kicad/project_tree_pane.cpp:997
+#: kicad/project_tree_pane.cpp:1000
 msgid "Rename files"
 msgstr "Pārdēvēt failus"
 
-#: kicad/project_tree_pane.cpp:1007
+#: kicad/project_tree_pane.cpp:1010
 msgid "Delete the file and its content"
 msgstr "Dzēst failu un tā saturu"
 
-#: kicad/project_tree_pane.cpp:1009
+#: kicad/project_tree_pane.cpp:1012
 msgid "Delete the files and their contents"
 msgstr "Dzēst failus un to saturu"
 
-#: kicad/project_tree_pane.cpp:1024
+#: kicad/project_tree_pane.cpp:1027
 msgid "Move to Trash"
 msgstr "Pārvietot uz atkritni"
 
-#: kicad/project_tree_pane.cpp:1036
+#: kicad/project_tree_pane.cpp:1039
 msgid "Add Project to Version Control..."
 msgstr "Pievienot projektu versiju kontrolei..."
 
-#: kicad/project_tree_pane.cpp:1037
+#: kicad/project_tree_pane.cpp:1040
 msgid "Initialize a new repository"
 msgstr "Inicializēt jaunu repozitoriju"
 
-#: kicad/project_tree_pane.cpp:1040
+#: kicad/project_tree_pane.cpp:1043
 msgid "Configure Default Remote..."
 msgstr "Konfigurēt noklusējuma attālo repozitoriju..."
 
-#: kicad/project_tree_pane.cpp:1041
+#: kicad/project_tree_pane.cpp:1044
 msgid "Set or change the default remote URL and credentials"
 msgstr ""
 "Iestata vai maina noklusējuma attālā repozitorija URL un akreditācijas datus"
 
-#: kicad/project_tree_pane.cpp:1044
+#: kicad/project_tree_pane.cpp:1047
 msgid "Commit Project..."
 msgstr "Iesniegt projektu..."
 
-#: kicad/project_tree_pane.cpp:1045 kicad/project_tree_pane.cpp:1072
+#: kicad/project_tree_pane.cpp:1048 kicad/project_tree_pane.cpp:1075
 msgid "Commit changes to the local repository"
 msgstr "Iesniegt izmaiņas lokālajā repozitorijā"
 
-#: kicad/project_tree_pane.cpp:1048
+#: kicad/project_tree_pane.cpp:1051
 msgid "Amend Last Commit..."
 msgstr "Grozīt pēdējo iesūtījumu..."
 
-#: kicad/project_tree_pane.cpp:1049
+#: kicad/project_tree_pane.cpp:1052
 msgid "Rewrite the most recent commit on the current branch"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:1052
+#: kicad/project_tree_pane.cpp:1055
 msgid "Push"
 msgstr "Nosūtīt"
 
-#: kicad/project_tree_pane.cpp:1053
+#: kicad/project_tree_pane.cpp:1056
 msgid "Pull"
 msgstr "Ievilkt"
 
-#: kicad/project_tree_pane.cpp:1057
+#: kicad/project_tree_pane.cpp:1060
 #, fuzzy, c-format
 msgid "Push %s to %s"
 msgstr "%s %s uz %s"
 
-#: kicad/project_tree_pane.cpp:1058
+#: kicad/project_tree_pane.cpp:1061
 #, fuzzy, c-format
 msgid "Pull from %s"
 msgstr "no %s"
 
-#: kicad/project_tree_pane.cpp:1062
+#: kicad/project_tree_pane.cpp:1065
 msgid "Push committed local changes to remote repository"
 msgstr "Nosūtīt apstiprinātās lokālās izmaiņas uz attālo repozitoriju"
 
-#: kicad/project_tree_pane.cpp:1066
+#: kicad/project_tree_pane.cpp:1069
 msgid "Pull changes from remote repository into local"
 msgstr "Saņemt izmaiņas no attālā repozitorija uz lokālo"
 
-#: kicad/project_tree_pane.cpp:1071
+#: kicad/project_tree_pane.cpp:1074
 msgid "Commit File..."
 msgstr "Iesniegt failu..."
 
-#: kicad/project_tree_pane.cpp:1086
+#: kicad/project_tree_pane.cpp:1089
 msgid "Switch to branch "
 msgstr "Pārslēgties uz zaru "
 
-#: kicad/project_tree_pane.cpp:1091
+#: kicad/project_tree_pane.cpp:1094
 msgid "Other..."
 msgstr "Cits..."
 
-#: kicad/project_tree_pane.cpp:1092
+#: kicad/project_tree_pane.cpp:1095
 msgid "Switch to a different branch"
 msgstr "Pārslēgties uz citu zaru"
 
-#: kicad/project_tree_pane.cpp:1095
+#: kicad/project_tree_pane.cpp:1098
 msgid "Switch to Branch"
 msgstr "Pārslēgties uz zaru"
 
-#: kicad/project_tree_pane.cpp:1101
+#: kicad/project_tree_pane.cpp:1104
 msgid "Enable Git Integration"
 msgstr "Iespējot Git integrāciju"
 
-#: kicad/project_tree_pane.cpp:1102
+#: kicad/project_tree_pane.cpp:1105
 msgid "Re-enable Git integration for this project"
 msgstr "Atkārtoti iespējot Git integrāciju šim projektam"
 
-#: kicad/project_tree_pane.cpp:1106
+#: kicad/project_tree_pane.cpp:1109
 msgid "Disable Git Integration"
 msgstr "Atspējot Git integrāciju"
 
-#: kicad/project_tree_pane.cpp:1107
+#: kicad/project_tree_pane.cpp:1110
 msgid "Disable Git integration for this project"
 msgstr "Atspējot Git integrāciju šim projektam"
 
-#: kicad/project_tree_pane.cpp:1164
+#: kicad/project_tree_pane.cpp:1167
 #, c-format
 msgid "Change filename: '%s'"
 msgstr "Mainīt faila nosaukumu: '%s'"
 
-#: kicad/project_tree_pane.cpp:1166
+#: kicad/project_tree_pane.cpp:1169
 msgid "Change filename"
 msgstr "Mainīt faila nosaukumu"
 
-#: kicad/project_tree_pane.cpp:1728
+#: kicad/project_tree_pane.cpp:1731
 msgid "Please wait"
 msgstr "Lūdzu, uzgaidiet"
 
-#: kicad/project_tree_pane.cpp:1729
+#: kicad/project_tree_pane.cpp:1732
 msgid "Closing project..."
 msgstr "Aizver projektu..."
 
-#: kicad/project_tree_pane.cpp:1746
+#: kicad/project_tree_pane.cpp:1749
 msgid ""
 "A Git operation is still running.\n"
 "Keep waiting, or abandon?"
@@ -32954,77 +32958,77 @@ msgstr ""
 "Git darbība joprojām notiek.\n"
 "Turpināt gaidīt vai pārtraukt?"
 
-#: kicad/project_tree_pane.cpp:1748
+#: kicad/project_tree_pane.cpp:1751
 msgid "Git Operation Delayed"
 msgstr "Git darbība aizkavēta"
 
-#: kicad/project_tree_pane.cpp:1750
+#: kicad/project_tree_pane.cpp:1753
 msgid "Keep Waiting"
 msgstr "Turpināt gaidīt"
 
-#: kicad/project_tree_pane.cpp:1750
+#: kicad/project_tree_pane.cpp:1753
 msgid "Abandon"
 msgstr "Pārtraukt"
 
-#: kicad/project_tree_pane.cpp:1933
+#: kicad/project_tree_pane.cpp:1936
 msgid "The selected directory is already a Git project."
 msgstr "Atlasītais direktorijs jau ir Git projekts."
 
-#: kicad/project_tree_pane.cpp:1940
+#: kicad/project_tree_pane.cpp:1943
 msgid "Failed to initialize Git project."
 msgstr "Neizdevās inicializēt Git projektu."
 
-#: kicad/project_tree_pane.cpp:1959
+#: kicad/project_tree_pane.cpp:1962
 msgid "Set default remote"
 msgstr "Iestatīt noklusējuma attālo repozitoriju"
 
-#: kicad/project_tree_pane.cpp:1975
+#: kicad/project_tree_pane.cpp:1978
 msgid "Failed to set default remote."
 msgstr "Neizdevās iestatīt noklusējuma attālo repozitoriju."
 
-#: kicad/project_tree_pane.cpp:1990 kicad/project_tree_pane.cpp:2092
-#: kicad/project_tree_pane.cpp:2191
+#: kicad/project_tree_pane.cpp:1993 kicad/project_tree_pane.cpp:2095
+#: kicad/project_tree_pane.cpp:2194
 msgid "Fetch Remote"
 msgstr "Saņemt attālo repozitoriju"
 
-#: kicad/project_tree_pane.cpp:2035
+#: kicad/project_tree_pane.cpp:2038
 msgid "Configure Default Remote"
 msgstr "Konfigurēt noklusējuma attālo repozitoriju"
 
-#: kicad/project_tree_pane.cpp:2051
+#: kicad/project_tree_pane.cpp:2054
 #, fuzzy
 msgid "Failed to configure remote."
 msgstr "Neizdevās izveidot attālo repozitoriju: %s"
 
-#: kicad/project_tree_pane.cpp:2104
+#: kicad/project_tree_pane.cpp:2107
 msgid "Already up to date."
 msgstr "Viss jau ir aktuāls."
 
-#: kicad/project_tree_pane.cpp:2105
+#: kicad/project_tree_pane.cpp:2108
 #, fuzzy, c-format
 msgid "Already up to date with %s."
 msgstr "Atrisinātais spieķa platums: %s."
 
-#: kicad/project_tree_pane.cpp:2111
+#: kicad/project_tree_pane.cpp:2114
 msgid "Pulled changes (fast-forward)."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2112
+#: kicad/project_tree_pane.cpp:2115
 #, c-format
 msgid "Pulled %s into %s (fast-forward)."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2117
+#: kicad/project_tree_pane.cpp:2120
 #, fuzzy
 msgid "Pulled changes."
 msgstr "Veidot izmaiņas"
 
-#: kicad/project_tree_pane.cpp:2118
+#: kicad/project_tree_pane.cpp:2121
 #, fuzzy, c-format
 msgid "Pulled %s into %s."
 msgstr "Kontaktlaukums %s uz %s"
 
-#: kicad/project_tree_pane.cpp:2128
+#: kicad/project_tree_pane.cpp:2131
 msgid ""
 "Your local changes and the remote changes conflict, so the pull was "
 "cancelled and nothing was changed.\n"
@@ -33033,63 +33037,63 @@ msgid ""
 "your commits on top of the remote."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2132
+#: kicad/project_tree_pane.cpp:2135
 #, fuzzy
 msgid "Pull Conflict"
 msgstr "Konflikti"
 
-#: kicad/project_tree_pane.cpp:2135
+#: kicad/project_tree_pane.cpp:2138
 msgid "&Use Remote (discard my changes)"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2135
+#: kicad/project_tree_pane.cpp:2138
 msgid "&Rebase"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2142
+#: kicad/project_tree_pane.cpp:2145
 #, fuzzy
 msgid "Reset to the remote version."
 msgstr "Atiestatīt uz pašreizējo leņķi no atsauces pozīcijas."
 
-#: kicad/project_tree_pane.cpp:2144
+#: kicad/project_tree_pane.cpp:2147
 #, fuzzy
 msgid "Failed to reset to remote"
 msgstr "Neizdevās iestatīt noklusējuma attālo repozitoriju."
 
-#: kicad/project_tree_pane.cpp:2151
+#: kicad/project_tree_pane.cpp:2154
 #, fuzzy
 msgid "Rebased your changes onto the remote."
 msgstr "Neizdevās stumt izmaiņas uz attālo repozitoriju."
 
-#: kicad/project_tree_pane.cpp:2153
+#: kicad/project_tree_pane.cpp:2156
 #, fuzzy
 msgid "Could not rebase"
 msgstr "Nevarēja nolasīt failu "
 
-#: kicad/project_tree_pane.cpp:2157
+#: kicad/project_tree_pane.cpp:2160
 #, fuzzy
 msgid "Pull cancelled."
 msgstr "Atcelts"
 
-#: kicad/project_tree_pane.cpp:2166
+#: kicad/project_tree_pane.cpp:2169
 #, fuzzy
 msgid "Pull failed."
 msgstr "Visi faili"
 
-#: kicad/project_tree_pane.cpp:2167
+#: kicad/project_tree_pane.cpp:2170
 msgid "Failed to pull project"
 msgstr "Neizdevās saņemt projektu"
 
-#: kicad/project_tree_pane.cpp:2201
+#: kicad/project_tree_pane.cpp:2204
 msgid "Pushed to remote."
 msgstr "Nosūtīts uz attālo repozitoriju."
 
-#: kicad/project_tree_pane.cpp:2202
+#: kicad/project_tree_pane.cpp:2205
 #, fuzzy, c-format
 msgid "Pushed %s to %s."
 msgstr "Kontaktlaukums %s uz %s"
 
-#: kicad/project_tree_pane.cpp:2215
+#: kicad/project_tree_pane.cpp:2218
 #, c-format
 msgid ""
 "Push rejected: your local branch and %s have diverged.\n"
@@ -33100,27 +33104,27 @@ msgid ""
 "Anyone who already pulled the previous version will need to reset their copy."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2221
+#: kicad/project_tree_pane.cpp:2224
 msgid "Force Push?"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2223
+#: kicad/project_tree_pane.cpp:2226
 msgid "&Force Push"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2232
+#: kicad/project_tree_pane.cpp:2235
 msgid "Push failed."
 msgstr "Nosūtīšana neizdevās."
 
-#: kicad/project_tree_pane.cpp:2233
+#: kicad/project_tree_pane.cpp:2236
 msgid "Failed to push project"
 msgstr "Neizdevās nosūtīt projektu"
 
-#: kicad/project_tree_pane.cpp:2597 kicad/project_tree_pane.cpp:2806
+#: kicad/project_tree_pane.cpp:2600 kicad/project_tree_pane.cpp:2809
 msgid "The selected directory is not a Git project."
 msgstr "Atlasītā direktorija nav Git projekts."
 
-#: kicad/project_tree_pane.cpp:2634
+#: kicad/project_tree_pane.cpp:2637
 #, fuzzy, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
@@ -33130,33 +33134,33 @@ msgstr ""
 "Šādiem noteikumiem ir nesaglabātas izmaiņas:\n"
 "\n"
 
-#: kicad/project_tree_pane.cpp:2637 kicad/project_tree_pane.cpp:2923
+#: kicad/project_tree_pane.cpp:2640 kicad/project_tree_pane.cpp:2926
 msgid "Unsaved Changes"
 msgstr "Nesaglabātas izmaiņas"
 
-#: kicad/project_tree_pane.cpp:2640
+#: kicad/project_tree_pane.cpp:2643
 #, fuzzy
 msgid "&Save and Commit"
 msgstr "Saglabāt kopiju..."
 
-#: kicad/project_tree_pane.cpp:2640
+#: kicad/project_tree_pane.cpp:2643
 msgid "Commit &Anyway"
 msgstr "&Tomēr iesūtīt"
 
-#: kicad/project_tree_pane.cpp:2657 kicad/project_tree_pane.cpp:2943
+#: kicad/project_tree_pane.cpp:2660 kicad/project_tree_pane.cpp:2946
 #, c-format
 msgid "Could not save %s."
 msgstr "Nevarēja saglabāt %s."
 
-#: kicad/project_tree_pane.cpp:2774
+#: kicad/project_tree_pane.cpp:2777
 msgid "Discarding commit due to empty commit message."
 msgstr "Iesniегums atcelts, jo iesniегuma ziņojums ir tukšs."
 
-#: kicad/project_tree_pane.cpp:2780
+#: kicad/project_tree_pane.cpp:2783
 msgid "Discarding commit due to empty file selection."
 msgstr "Iesniегums atcelts, jo failu atlase ir tukša."
 
-#: kicad/project_tree_pane.cpp:2875
+#: kicad/project_tree_pane.cpp:2878
 #, c-format
 msgid ""
 "The last commit has already been pushed to %s.\n"
@@ -33165,16 +33169,16 @@ msgid ""
 "to reset their copy."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2879
+#: kicad/project_tree_pane.cpp:2882
 msgid "Amend Published Commit?"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2881 kicad/project_tree_pane.cpp:2926
+#: kicad/project_tree_pane.cpp:2884 kicad/project_tree_pane.cpp:2929
 #, fuzzy
 msgid "Amend &Anyway"
 msgstr "Pievienot tāpat"
 
-#: kicad/project_tree_pane.cpp:2920
+#: kicad/project_tree_pane.cpp:2923
 #, fuzzy, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
@@ -33184,31 +33188,31 @@ msgstr ""
 "Šādiem noteikumiem ir nesaglabātas izmaiņas:\n"
 "\n"
 
-#: kicad/project_tree_pane.cpp:2926
+#: kicad/project_tree_pane.cpp:2929
 msgid "&Save and Amend"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:3066
+#: kicad/project_tree_pane.cpp:3069
 #, fuzzy
 msgid "Amend Last Commit"
 msgstr "Pēdējais iesūtījums"
 
-#: kicad/project_tree_pane.cpp:3075
+#: kicad/project_tree_pane.cpp:3078
 #, fuzzy
 msgid "Discarding amend due to empty commit message."
 msgstr "Iesniегums atcelts, jo iesniегuma ziņojums ir tukšs."
 
-#: kicad/project_tree_pane.cpp:3156
+#: kicad/project_tree_pane.cpp:3159
 #, fuzzy
 msgid "Fetched from remote."
 msgstr "Saņemt attālo repozitoriju"
 
-#: kicad/project_tree_pane.cpp:3157
+#: kicad/project_tree_pane.cpp:3160
 #, fuzzy, c-format
 msgid "Fetched from %s."
 msgstr "no %s"
 
-#: kicad/project_tree_pane.cpp:3164
+#: kicad/project_tree_pane.cpp:3167
 #, fuzzy
 msgid "Fetch failed."
 msgstr "Uzdevums neizdevās"
@@ -37915,7 +37919,7 @@ msgstr ""
 "saistīto projekta failu %s neizdevās ielādēt"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:466 pcbnew/files.cpp:563
-#: pcbnew/tools/pcb_control.cpp:2197
+#: pcbnew/tools/pcb_control.cpp:2201
 #: pcbnew/widgets/pcb_design_block_preview_widget.cpp:185
 msgid "Load PCB"
 msgstr "Ielādēt PCB"
@@ -38022,7 +38026,7 @@ msgstr "Atjaunināt korpusu"
 
 #: pcbnew/dialogs/dialog_cleanup_graphics.cpp:57
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias.cpp:94
-#: pcbnew/dialogs/dialog_import_netlist.cpp:74
+#: pcbnew/dialogs/dialog_import_netlist.cpp:73
 #: pcbnew/dialogs/dialog_update_pcb.cpp:54
 msgid "Update PCB"
 msgstr "Atjaunināt PCB"
@@ -40938,7 +40942,7 @@ msgstr "Pieejamie korpusi:"
 msgid "Get and Move Footprint"
 msgstr "Iegūt un pārvietot korpusu"
 
-#: pcbnew/dialogs/dialog_global_deletion.cpp:288
+#: pcbnew/dialogs/dialog_global_deletion.cpp:277
 msgid "Global Delete"
 msgstr "Globālā dzēšana"
 
@@ -41489,39 +41493,39 @@ msgstr "Iestatīt uz tīkla klases / pielāgotu noteikumu vērtībām"
 msgid "Set Track and Via Properties"
 msgstr "Iestatīt celiņa un pārejas rekvizītus"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:72
+#: pcbnew/dialogs/dialog_import_netlist.cpp:71
 msgid "Load and Test Netlist"
 msgstr "Ielādēt un pārbaudīt tīklu sarakstu"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:113
+#: pcbnew/dialogs/dialog_import_netlist.cpp:103
 #: pcbnew/dialogs/dialog_import_netlist_base.h:72
 msgid "Import Netlist"
 msgstr "Importēt tīklu sarakstu"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:139
+#: pcbnew/dialogs/dialog_import_netlist.cpp:129
 msgid "Please choose a valid netlist file."
 msgstr "Lūdzu, izvēlieties derīgu tīklu saraksta failu."
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:145
-#: pcbnew/dialogs/dialog_import_netlist.cpp:182
+#: pcbnew/dialogs/dialog_import_netlist.cpp:135
+#: pcbnew/dialogs/dialog_import_netlist.cpp:172
 msgid "The netlist file does not exist."
 msgstr "Tīklu saraksta fails neeksistē."
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:149
-#: pcbnew/dialogs/dialog_update_pcb.cpp:172
+#: pcbnew/dialogs/dialog_import_netlist.cpp:139
+#: pcbnew/dialogs/dialog_update_pcb.cpp:163
 msgid "Changes Applied to PCB"
 msgstr "Izmaiņas piemērotas PCB"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:217
+#: pcbnew/dialogs/dialog_import_netlist.cpp:207
 #, c-format
 msgid "Reading netlist file '%s'.\n"
 msgstr "Lasa tīklu saraksta failu '%s'.\n"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:221
+#: pcbnew/dialogs/dialog_import_netlist.cpp:211
 msgid "Using reference designators to match symbols and footprints.\n"
 msgstr "Izmanto apzīmējumus, lai saskaņotu simbolus un korpusus.\n"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:223
+#: pcbnew/dialogs/dialog_import_netlist.cpp:213
 msgid "Using tstamps (unique IDs) to match symbols and footprints.\n"
 msgstr "Izmanto tstamps (unikālos ID), lai saskaņotu simbolus un korpusus.\n"
 
@@ -44041,7 +44045,7 @@ msgstr "Mērķa laika nobīde: "
 #: pcbnew/router/router_tool.cpp:2996 pcbnew/router/router_tool.cpp:3001
 #: pcbnew/router/router_tool.cpp:3006 pcbnew/router/router_tool.cpp:3017
 #: pcbnew/router/router_tool.cpp:3025 pcbnew/router/router_tool.cpp:3030
-#: pcbnew/tools/pcb_control.cpp:2499 pcbnew/tools/pcb_control.cpp:2508
+#: pcbnew/tools/pcb_control.cpp:2503 pcbnew/tools/pcb_control.cpp:2512
 #: pcbnew/zone.cpp:1084
 #, c-format
 msgid "(from %s)"
@@ -49177,7 +49181,7 @@ msgstr "Kļūda, rakstot urbumu atskaites failu '%s'"
 msgid "Created Gerber job file '%s'."
 msgstr "Izveidots Gerber darba fails '%s'."
 
-#: pcbnew/exporters/gerber_jobfile_writer.cpp:570
+#: pcbnew/exporters/gerber_jobfile_writer.cpp:573
 msgid "Board stackup settings not up to date."
 msgstr "Plates slāņu struktūras iestatījumi nav aktuāli."
 
@@ -49717,7 +49721,7 @@ msgid "exclude from pos files"
 msgstr "izslēgts no pozīciju failiem"
 
 #: pcbnew/footprint.cpp:2257
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1551
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1564
 msgid "exclude from BOM"
 msgstr "izslēgts no BOM"
 
@@ -49811,7 +49815,7 @@ msgstr "Lodēšanas pastas paplašinājuma attiecības pārdefinējums"
 msgid "Zone Connection Style"
 msgstr "Zonas savienojuma stils"
 
-#: pcbnew/footprint.h:476 pcbnew/footprint.h:495
+#: pcbnew/footprint.h:475 pcbnew/footprint.h:494
 #, c-format
 msgid "footprint %s"
 msgstr "korpuss %s"
@@ -50141,7 +50145,7 @@ msgid "tuned"
 msgstr "pielāgots"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2005
-#: pcbnew/generators/pcb_tuning_pattern.h:118
+#: pcbnew/generators/pcb_tuning_pattern.h:120
 msgid "Edit Tuning Pattern"
 msgstr "Rediģēt pielāgošanas rakstu"
 
@@ -50228,8 +50232,8 @@ msgid "Length Constraints: %s"
 msgstr "Garuma ierobežojumi: %s"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2286
-#: pcbnew/generators/pcb_tuning_pattern.h:103
-#: pcbnew/generators/pcb_tuning_pattern.h:108
+#: pcbnew/generators/pcb_tuning_pattern.h:105
+#: pcbnew/generators/pcb_tuning_pattern.h:110
 msgid "Tuning Pattern"
 msgstr "Pielāgošanas raksts"
 
@@ -50322,11 +50326,11 @@ msgstr "Pārdefinēt pielāgotos noteikumus"
 msgid "Rounded"
 msgstr "Noapaļots"
 
-#: pcbnew/generators/pcb_tuning_pattern.h:113
+#: pcbnew/generators/pcb_tuning_pattern.h:115
 msgid "Tuning Patterns"
 msgstr "Pielāgošanas raksti"
 
-#: pcbnew/generators/pcb_tuning_pattern.h:524
+#: pcbnew/generators/pcb_tuning_pattern.h:526
 msgid "Tuning"
 msgstr "Pielāgošana"
 
@@ -50630,504 +50634,504 @@ msgstr "Korpusā"
 msgid "Net Delay"
 msgstr "Tīkla aizkave"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:155
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:169
 #, c-format
 msgid "Cannot add %s (no footprint assigned)."
 msgstr "Nevar pievienot %s (nav piešķirts korpuss)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:166
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:180
 #, c-format
 msgid "Cannot add %s (footprint '%s' not found)."
 msgstr "Nevar pievienot %s (korpuss '%s' nav atrasts)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:179
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:193
 #, c-format
 msgid "Add %s (footprint '%s')."
 msgstr "Pievienot %s (korpuss '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:209
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:217
 #, c-format
 msgid "Added %s (footprint '%s')."
 msgstr "Pievienots %s (korpuss '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:259
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:267
 #, c-format
 msgid "Change %s component class to '%s'."
 msgstr "Mainīt %s komponenta klasi uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:265
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:273
 #, c-format
 msgid "Remove %s component class (currently '%s')."
 msgstr "Noņemt %s komponenta klasi (pašreizējā '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:271
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:279
 #, c-format
 msgid "Change %s component class from '%s' to '%s'."
 msgstr "Mainīt %s komponenta klasi no '%s' uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:285
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:293
 #, c-format
 msgid "Changed %s component class to '%s'."
 msgstr "Mainīta %s komponenta klase uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:291
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:299
 #, c-format
 msgid "Removed %s component class (was '%s')."
 msgstr "Noņemta %s komponenta klase (bija '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:297
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:305
 #, c-format
 msgid "Changed %s component class from '%s' to '%s'."
 msgstr "Mainīta %s komponenta klase no '%s' uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:320
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:328
 #, c-format
 msgid "Cannot update %s (no footprint assigned)."
 msgstr "Nevar atjaunināt %s (nav piešķirts korpuss)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:331
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:339
 #, c-format
 msgid "Cannot update %s (footprint '%s' not found)."
 msgstr "Nevar atjaunināt %s (korpuss '%s' nav atrasts)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:343
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:351
 #, c-format
 msgid "Cannot change %s footprint from '%s' to '%s' (footprint is locked)."
 msgstr "Nevar mainīt %s korpusu no '%s' uz '%s' (korpuss ir bloķēts)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:354
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:362
 #, c-format
 msgid "Change %s footprint from '%s' to '%s'."
 msgstr "Mainīt %s korpusu no '%s' uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:368
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:376
 #, c-format
 msgid "Could not change %s footprint from '%s' to '%s' (footprint is locked)."
 msgstr "Nevarēja mainīt %s korpusu no '%s' uz '%s' (korpuss ir bloķēts)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:384
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:392
 #, c-format
 msgid "Changed %s footprint from '%s' to '%s'."
 msgstr "Mainīts %s korpuss no '%s' uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:431
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:439
 #, c-format
 msgid "Change %s reference designator to %s."
 msgstr "Mainīt %s apzīmējumu uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:437
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:445
 #, c-format
 msgid "Changed %s reference designator to %s."
 msgstr "Mainīts %s apzīmējums uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:461
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:469
 #, c-format
 msgid "Change %s value from %s to %s."
 msgstr "Mainīt %s vērtību no %s uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:468
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:476
 #, c-format
 msgid "Changed %s value from %s to %s."
 msgstr "Mainīta %s vērtība no %s uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:490
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:498
 #, c-format
 msgid "Update %s symbol association from %s to %s."
 msgstr "Atjaunināt %s simbola saistību no %s uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:497
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:505
 #, c-format
 msgid "Updated %s symbol association from %s to %s."
 msgstr "Atjaunināta %s simbola saistība no %s uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:567
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:575
 #, c-format
 msgid "Update %s fields."
 msgstr "Atjaunināt %s laukus."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:581
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:589
 #, c-format
 msgid "Remove %s footprint fields not in symbol."
 msgstr "Noņemt %s korpusa laukus, kuru nav simbolā."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:593
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:601
 #, c-format
 msgid "Updated %s fields."
 msgstr "Atjaunināti %s lauki."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:643
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:651
 #, c-format
 msgid "Removed %s footprint fields not in symbol."
 msgstr "Noņemti %s korpusa lauki, kas nav simbolā."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:680
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:688
 #, c-format
 msgid "Update %s sheetname to '%s'."
 msgstr "Atjaunināt %s lapas nosaukumu uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:687
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:695
 #, c-format
 msgid "Updated %s sheetname to '%s'."
 msgstr "Atjaunināts %s lapas nosaukums uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:699
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:707
 #, c-format
 msgid "Update %s sheetfile to '%s'."
 msgstr "Atjaunināt %s lapas failu uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:706
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:714
 #, c-format
 msgid "Updated %s sheetfile to '%s'."
 msgstr "Atjaunināts %s lapas fails uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:718
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:726
 #, c-format
 msgid "Update %s footprint filters to '%s'."
 msgstr "Atjaunināt %s korpusu filtrus uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:725
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:733
 #, c-format
 msgid "Updated %s footprint filters to '%s'."
 msgstr "Atjaunināti %s korpusu filtri uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:743
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:751
 #, c-format
 msgid "Add %s 'exclude from BOM' fabrication attribute."
 msgstr "Pievienot %s 'izslēgts no BOM' izgatavošanas atribūtu."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:745
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:753
 #, c-format
 msgid "Remove %s 'exclude from BOM' fabrication attribute."
 msgstr "Noņemt %s 'izslēgts no BOM' izgatavošanas atribūtu."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:754
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:762
 #, c-format
 msgid "Added %s 'exclude from BOM' fabrication attribute."
 msgstr "Pievienots %s 'izslēgts no BOM' izgatavošanas atribūts."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:759
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:767
 #, c-format
 msgid "Removed %s 'exclude from BOM' fabrication attribute."
 msgstr "Noņemts %s 'izslēgts no BOM' izgatavošanas atribūts."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:779
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1467
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:787
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1477
 #, c-format
 msgid "Add %s 'Do not place' fabrication attribute."
 msgstr "Pievienot %s 'Nemontēt' izgatavošanas atribūtu."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:781
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:789
 #, c-format
 msgid "Remove %s 'Do not place' fabrication attribute."
 msgstr "Noņemt %s 'Nemontēt' izgatavošanas atribūtu."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:790
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1468
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:798
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1478
 #, c-format
 msgid "Added %s 'Do not place' fabrication attribute."
 msgstr "Pievienots %s 'Nemontēt' izgatavošanas atribūts."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:795
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:803
 #, c-format
 msgid "Removed %s 'Do not place' fabrication attribute."
 msgstr "Noņemts %s 'Nemontēt' izgatavošanas atribūts."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:817
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:825
 #, c-format
 msgid "Add %s 'exclude from position files' fabrication attribute."
 msgstr "Pievienot %s 'izslēgts no izvietojuma failiem' izgatavošanas atribūtu."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:822
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:830
 #, c-format
 msgid "Remove %s 'exclude from position files' fabrication attribute."
 msgstr "Noņemt %s 'izslēgts no izvietojuma failiem' izgatavošanas atribūtu."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:833
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:841
 #, c-format
 msgid "Added %s 'exclude from position files' fabrication attribute."
 msgstr ""
 "Pievienots %s 'izslēgts no izvietojuma failiem' izgatavošanas atribūts."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:839
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:847
 #, c-format
 msgid "Removed %s 'exclude from position files' fabrication attribute."
 msgstr "Noņemts %s 'izslēgts no izvietojuma failiem' izgatavošanas atribūts."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:862
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:870
 #, c-format
 msgid "Added %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "Pievienots %s 'dublētie kontaktlaukumu numuri ir tiltiņi' atribūts."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:867
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:875
 #, c-format
 msgid "Removed %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "Noņemts %s 'dublētie kontaktlaukumu numuri ir tiltiņi' atribūts."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:875
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:883
 #, c-format
 msgid "Add %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "Pievienot %s 'dublētie kontaktlaukumu numuri ir tiltiņi' atribūtu."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:880
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:888
 #, c-format
 msgid "Remove %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "Noņemt %s 'dublētie kontaktlaukumu numuri ir tiltiņi' atribūtu."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:894
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:902
 #, c-format
 msgid "Updated %s jumper pad groups"
 msgstr "Atjauninātas %s tiltiņa kontaktlaukumu grupas"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:898
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:906
 #, c-format
 msgid "Update %s jumper pad groups"
 msgstr "Atjaunināt %s tiltiņa kontaktlaukumu grupas"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:977
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:985
 #, c-format
 msgid "Remove %s from group '%s'."
 msgstr "Noņemt %s no grupas '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:983
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:991
 #, c-format
 msgid "Removed %s from group '%s'."
 msgstr "Noņemts %s no grupas '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1006
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1014
 #, c-format
 msgid "Add %s to group '%s'."
 msgstr "Pievienot %s grupai '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1012
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1020
 #, c-format
 msgid "Added %s to group '%s'."
 msgstr "Pievienots %s grupai '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1121
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1129
 #, c-format
 msgid "Disconnect %s pin %s."
 msgstr "Atvienot %s izvadu %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1127
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1135
 #, c-format
 msgid "Disconnected %s pin %s."
 msgstr "Atvienots %s izvads %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1137
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1145
 #, c-format
 msgid "No net found for component %s pad %s (no pin %s in symbol)."
 msgstr ""
 "Tīkls nav atrasts komponentam %s kontaktlaukumam %s (nav izvada %s simbolā)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1204
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1212
 #, c-format
 msgid "Add net %s."
 msgstr "Pievienot tīklu %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1215
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1223
 #, c-format
 msgid "Reconnect %s pin %s from %s to %s."
 msgstr "Pārsavienot %s izvadu %s no %s uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1223
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1231
 #, c-format
 msgid "Reconnected %s pin %s from %s to %s."
 msgstr "Pārsavienots %s izvads %s no %s uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1234
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1242
 #, c-format
 msgid "Connect %s pin %s to %s."
 msgstr "Savienot %s izvadu %s ar %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1241
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1249
 #, c-format
 msgid "Connected %s pin %s to %s."
 msgstr "Savienots %s izvads %s ar %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1307
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1315
 #, c-format
 msgid "Update %s unit metadata."
 msgstr "Atjaunināt %s vienības metadatus."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1323
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1331
 #, c-format
 msgid "Updated %s unit metadata."
 msgstr "Atjaunināti %s vienības metadati."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1376
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2240
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1383
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2253
 #, c-format
 msgid "Invalid footprint ID '%s' for variant '%s' on %s."
 msgstr "Nederīgs korpusa ID '%s' variantam '%s' komponentam %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1414
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1421
 #, c-format
 msgid "Add %s '%s' attribute to variant %s (footprint %s)."
 msgstr "Pievienot %s atribūtu '%s' variantam %s (korpuss %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1415
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1422
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s (footprint %s)."
 msgstr "Noņemt %s atribūtu '%s' no varianta %s (korpuss %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1423
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1430
 #, c-format
 msgid "Add %s '%s' attribute to variant %s."
 msgstr "Pievienot %s atribūtu '%s' variantam %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1424
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1431
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s."
 msgstr "Noņemt %s atribūtu '%s' no varianta %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1434
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1441
 #, c-format
 msgid "Added %s '%s' attribute to variant %s (footprint %s)."
 msgstr "Pievienots %s atribūts '%s' variantam %s (korpuss %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1435
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1442
 #, c-format
 msgid "Removed %s '%s' attribute from variant %s (footprint %s)."
 msgstr "Noņemts %s atribūts '%s' no varianta %s (korpuss %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1443
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1450
 #, c-format
 msgid "Added %s '%s' attribute to variant %s."
 msgstr "Pievienots %s atribūts '%s' variantam %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1444
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1451
 #, c-format
 msgid "Removed %s '%s' attribute from variant %s."
 msgstr "Noņemts %s atribūts '%s' no varianta %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1510
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1532
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1523
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1545
 msgid "Do not place"
 msgstr "Nemontēt"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1570
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1583
 msgid "exclude from position files"
 msgstr "izslēgts no izvietojuma failiem"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1596
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1609
 #, c-format
 msgid "Change %s field '%s' to '%s' on variant %s (footprint %s)."
 msgstr "Mainīt %s lauku '%s' uz '%s' variantā %s (korpuss %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1605
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1618
 #, c-format
 msgid "Change %s field '%s' to '%s' on variant %s."
 msgstr "Mainīt %s lauku '%s' uz '%s' variantā %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1616
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1629
 #, c-format
 msgid "Changed %s field '%s' to '%s' on variant %s (footprint %s)."
 msgstr "Mainīts %s lauks '%s' uz '%s' variantā %s (korpuss %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1625
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1638
 #, c-format
 msgid "Changed %s field '%s' to '%s' on variant %s."
 msgstr "Mainīts %s lauks '%s' uz '%s' variantā %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1646
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1659
 #, c-format
 msgid "Remove variant %s:%s no longer associated with footprint %s."
 msgstr "Noņemt variantu %s:%s, kas vairs nav saistīts ar korpusu %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1653
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1666
 #, c-format
 msgid "Removed variant %s:%s no longer associated with footprint %s."
 msgstr "Noņemts variants %s:%s, kas vairs nav saistīts ar korpusu %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1723
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1736
 #, c-format
 msgid "Reconnect via from %s to %s."
 msgstr "Pārsavienot pāreju no %s uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1743
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1756
 #, c-format
 msgid "Reconnected via from %s to %s."
 msgstr "Pārsavienota pāreja no %s uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1753
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1766
 #, c-format
 msgid "Via connected to unknown net (%s)."
 msgstr "Pāreja savienota ar nezināmu tīklu (%s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1818
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1831
 #, c-format
 msgid "Reconnect copper zone '%s' from %s to %s."
 msgstr "Pārsavienot vara zonu '%s' no %s uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1825
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1838
 #, c-format
 msgid "Reconnect copper zone from %s to %s."
 msgstr "Pārsavienot vara zonu no %s uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1848
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1861
 #, c-format
 msgid "Reconnected copper zone '%s' from %s to %s."
 msgstr "Pārsavienota vara zona '%s' no %s uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1855
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1868
 #, c-format
 msgid "Reconnected copper zone from %s to %s."
 msgstr "Pārsavienota vara zona no %s uz %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1868
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1881
 #, c-format
 msgid "Copper zone '%s' has no pads connected."
 msgstr "Vara zonai '%s' nav savienotu kontaktlaukumu."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1885
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1898
 #, c-format
 msgid "Copper zone on %s at (%s, %s) has no pads connected to net \"%s\"."
 msgstr ""
 "Vara zonai slānī %s pozīcijā (%s, %s) nav kontaktlaukumu, kas savienoti ar "
 "tīklu \"%s\"."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1926
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2000
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1939
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2013
 #, c-format
 msgid "Add group '%s' to group '%s'."
 msgstr "Pievienot grupu '%s' grupai '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1946
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1959
 #, c-format
 msgid "Change group name from '%s' to '%s'."
 msgstr "Mainīt grupas nosaukumu no '%s' uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1952
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1965
 #, c-format
 msgid "Changed group name from '%s' to '%s'."
 msgstr "Mainīts grupas nosaukums no '%s' uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1966
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1979
 #, c-format
 msgid "Change group library link from '%s' to '%s'."
 msgstr "Mainīt grupas bibliotēkas saiti no '%s' uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1972
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1985
 #, c-format
 msgid "Changed group library link from '%s' to '%s'."
 msgstr "Mainīta grupas bibliotēkas saite no '%s' uz '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2005
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2018
 #, c-format
 msgid "Added group '%s' to group '%s'."
 msgstr "Grupa '%s' pievienota grupai '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2039
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2052
 #, fuzzy, c-format
 msgid "Remove group '%s' from group '%s'."
 msgstr "Noņemt %s no grupas '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2044
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2057
 #, fuzzy, c-format
 msgid "Removed group '%s' from group '%s'."
 msgstr "Noņemts %s no grupas '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2083
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2096
 #, c-format
 msgid ""
 "Symbol %s has pins with no number.  These pins can not be matched to pads in "
@@ -51136,17 +51140,17 @@ msgstr ""
 "Simbolam %s ir izvadi bez numura.  Šos izvadus nevar saskaņot ar korpusa %s "
 "kontaktlaukumiem."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2093
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2106
 #, c-format
 msgid "%s pad %s not found in %s."
 msgstr "%s kontaktlaukums %s nav atrasts korpusā %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2156
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2169
 #, c-format
 msgid "Processing symbol '%s:%s'."
 msgstr "Apstrādā simbolu '%s:%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2166
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2179
 #, c-format
 msgid ""
 "Warning: %s footprint '%s' is missing a library name. Use the full "
@@ -51156,65 +51160,65 @@ msgstr ""
 "pilno formātu 'Bibliotēka:Korpuss', lai izvairītos no atkārtotiem "
 "paziņojumiem par atjaunināšanu."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2437
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2450
 #, c-format
 msgid "Cannot remove unused footprint %s (footprint is locked)."
 msgstr "Nevar noņemt neizmantoto korpusu %s (korpuss ir bloķēts)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2442
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2455
 #, c-format
 msgid "Could not remove unused footprint %s (footprint is locked)."
 msgstr "Nevarēja noņemt neizmantoto korpusu %s (korpuss ir bloķēts)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2455
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2468
 #, c-format
 msgid "Remove unused footprint %s."
 msgstr "Noņemt neizmantoto korpusu %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2461
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2474
 #, c-format
 msgid "Removed unused footprint %s."
 msgstr "Noņemts neizmantotais korpuss %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2493
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2506
 #, c-format
 msgid "Removed unused net %s."
 msgstr "Noņemts neizmantotais tīkls %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2506
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2519
 msgid "Updating design variants..."
 msgstr "Atjaunina konstrukcijas variantus..."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2534
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2547
 #, c-format
 msgid "Added variant '%s'."
 msgstr "Pievienots variants '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2549
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2562
 #, c-format
 msgid "Updated description for variant '%s'."
 msgstr "Atjaunināts apraksts variantam '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2578
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2591
 #, c-format
 msgid "Removed variant '%s'."
 msgstr "Noņemts variants '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2590
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2605
 msgid "Update Netlist"
 msgstr "Atjaunināt tīklu sarakstu"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2614
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2629
 #, c-format
 msgid "Total warnings: %d, errors: %d."
 msgstr "Kopā brīdinājumi: %d, kļūdas: %d."
 
-#: pcbnew/netlist_reader/netlist.cpp:68
+#: pcbnew/netlist_reader/netlist.cpp:67
 #, c-format
 msgid "Cannot open netlist file '%s'."
 msgstr "Nevar atvērt tīklu saraksta failu '%s'."
 
-#: pcbnew/netlist_reader/netlist.cpp:79
+#: pcbnew/netlist_reader/netlist.cpp:78
 #, c-format
 msgid ""
 "Error loading netlist.\n"
@@ -51223,22 +51227,22 @@ msgstr ""
 "Kļūda, ielādējot tīklu sarakstu.\n"
 "%s"
 
-#: pcbnew/netlist_reader/netlist.cpp:189
+#: pcbnew/netlist_reader/netlist.cpp:202
 #, c-format
 msgid "No footprint defined for symbol %s."
 msgstr "Simbolam %s nav definēts korpuss."
 
-#: pcbnew/netlist_reader/netlist.cpp:231
+#: pcbnew/netlist_reader/netlist.cpp:244
 #, c-format
 msgid "Footprint of %s changed: board footprint '%s', netlist footprint '%s'."
 msgstr "Mainīts %s korpuss: plates korpuss '%s', tīklu saraksta korpuss '%s'."
 
-#: pcbnew/netlist_reader/netlist.cpp:254
+#: pcbnew/netlist_reader/netlist.cpp:267
 #, c-format
 msgid "%s footprint ID '%s' is not valid."
 msgstr "%s korpusa ID '%s' nav derīgs."
 
-#: pcbnew/netlist_reader/netlist.cpp:271
+#: pcbnew/netlist_reader/netlist.cpp:284
 #, c-format
 msgid ""
 "%s footprint '%s' not found in any libraries in the footprint library table."
@@ -51555,7 +51559,7 @@ msgstr "Atpakaļurbšanas rekvizīti"
 msgid "Pad Type"
 msgstr "Kontaktlaukuma tips"
 
-#: pcbnew/pad.cpp:3350 pcbnew/tools/pcb_control.cpp:2691
+#: pcbnew/pad.cpp:3350 pcbnew/tools/pcb_control.cpp:2695
 msgid "Pad Shape"
 msgstr "Kontaktlaukuma forma"
 
@@ -52430,16 +52434,16 @@ msgstr "Importēti garuma pielāgošanas raksti: %d."
 msgid "Loading text..."
 msgstr "Ielādē tekstu..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6106
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6102
 #, c-format
 msgid "Unknown textbox justification %d, aText %s"
 msgstr "Nezināms teksta lodziņa izlīdzinājums %d, aText %s"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6277
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6268
 msgid "Loading rectangles..."
 msgstr "Ielādē taisnstūrus..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6542
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6533
 msgid "Ignored a keep-out area with no restrictions."
 msgstr "Ignorēta aizliegtā zona bez ierobežojumiem."
 
@@ -55063,7 +55067,7 @@ msgstr "Kļūda importēšanas laikā: %s\n"
 msgid "Multiple Layers"
 msgstr "Vairāki slāņi"
 
-#: pcbnew/plot_board_layers.cpp:1351
+#: pcbnew/plot_board_layers.cpp:1352
 msgid "HPGL plotting is no longer supported as of KiCad 10.0"
 msgstr "HPGL izvadīšana vairs netiek atbalstīta, sākot ar KiCad 10.0"
 
@@ -55565,7 +55569,7 @@ msgstr "Celiņa platums: %s"
 msgid "Diff Pair Gap: %s"
 msgstr "Diferenciālā pāra sprauga: %s"
 
-#: pcbnew/router/router_tool.cpp:3015 pcbnew/tools/pcb_control.cpp:2507
+#: pcbnew/router/router_tool.cpp:3015 pcbnew/tools/pcb_control.cpp:2511
 #, c-format
 msgid "DP Max Uncoupled-length: %s"
 msgstr "DP maks. nesaistītais garums: %s"
@@ -55783,84 +55787,84 @@ msgstr ""
 "izveidotu vai atjauninātu PCB no shēmām, jāpalaiž KiCad projektu "
 "pārvaldnieks un jāizveido projekts."
 
-#: pcbnew/tools/board_editor_control.cpp:902
+#: pcbnew/tools/board_editor_control.cpp:908
 #, c-format
 msgid "Schematic file '%s' not found."
 msgstr "Shēmas fails '%s' nav atrasts."
 
-#: pcbnew/tools/board_editor_control.cpp:936
+#: pcbnew/tools/board_editor_control.cpp:942
 msgid "Eeschema failed to load."
 msgstr "Eeschema neizdevās ielādēt."
 
-#: pcbnew/tools/board_editor_control.cpp:1050
+#: pcbnew/tools/board_editor_control.cpp:1056
 msgid "Increase Track Width"
 msgstr "Palielināt celiņa platumu"
 
-#: pcbnew/tools/board_editor_control.cpp:1132
+#: pcbnew/tools/board_editor_control.cpp:1138
 msgid "Decrease Track Width"
 msgstr "Samazināt celiņa platumu"
 
-#: pcbnew/tools/board_editor_control.cpp:1217 pcbnew/tools/pcb_actions.cpp:1394
+#: pcbnew/tools/board_editor_control.cpp:1223 pcbnew/tools/pcb_actions.cpp:1394
 msgid "Increase Via Size"
 msgstr "Palielināt pārejas izmēru"
 
-#: pcbnew/tools/board_editor_control.cpp:1487
+#: pcbnew/tools/board_editor_control.cpp:1493
 msgid "Place Footprint"
 msgstr "Novietot korpusu"
 
-#: pcbnew/tools/board_editor_control.cpp:1631 pcbnew/tools/pcb_actions.cpp:1543
+#: pcbnew/tools/board_editor_control.cpp:1637 pcbnew/tools/pcb_actions.cpp:1543
 msgid "Lock"
 msgstr "Bloķēt"
 
-#: pcbnew/tools/board_editor_control.cpp:1631 pcbnew/tools/pcb_actions.cpp:1550
+#: pcbnew/tools/board_editor_control.cpp:1637 pcbnew/tools/pcb_actions.cpp:1550
 msgid "Unlock"
 msgstr "Atbloķēt"
 
-#: pcbnew/tools/board_editor_control.cpp:1665
+#: pcbnew/tools/board_editor_control.cpp:1671
 msgid "Zones have insufficient overlap for merging."
 msgstr "Zonām nav pietiekamas pārklāšanās apvienošanai."
 
-#: pcbnew/tools/board_editor_control.cpp:1720
+#: pcbnew/tools/board_editor_control.cpp:1726
 msgid "Some zone netcodes did not match and were not merged."
 msgstr "Dažām zonām tīklu kodi neatbilda, tāpēc tās netika apvienotas."
 
-#: pcbnew/tools/board_editor_control.cpp:1726
+#: pcbnew/tools/board_editor_control.cpp:1732
 msgid "Some zones were rule areas and were not merged."
 msgstr "Dažas zonas bija noteikumu zonas un netika apvienotas."
 
-#: pcbnew/tools/board_editor_control.cpp:1732
+#: pcbnew/tools/board_editor_control.cpp:1738
 msgid "Some zone layer sets did not match and were not merged."
 msgstr "Dažām zonām slāņu kopas neatbilda, tāpēc tās netika apvienotas."
 
-#: pcbnew/tools/board_editor_control.cpp:1749
+#: pcbnew/tools/board_editor_control.cpp:1755
 msgid "Some zones did not intersect and were not merged."
 msgstr "Dažas zonas nekrustojās un netika apvienotas."
 
-#: pcbnew/tools/board_editor_control.cpp:1762 pcbnew/tools/pcb_actions.cpp:1429
+#: pcbnew/tools/board_editor_control.cpp:1768 pcbnew/tools/pcb_actions.cpp:1429
 msgid "Merge Zones"
 msgstr "Apvienot zonas"
 
-#: pcbnew/tools/board_editor_control.cpp:1819
+#: pcbnew/tools/board_editor_control.cpp:1825
 msgid "Duplicate Zone"
 msgstr "Dublēt zonu"
 
-#: pcbnew/tools/board_editor_control.cpp:1897
+#: pcbnew/tools/board_editor_control.cpp:1903
 msgid "Move Zone to Top Priority"
 msgstr "Pārvietot zonu uz augstāko prioritāti"
 
-#: pcbnew/tools/board_editor_control.cpp:1951
+#: pcbnew/tools/board_editor_control.cpp:1957
 msgid "Raise Zone Priority"
 msgstr "Paaugstināt zonas prioritāti"
 
-#: pcbnew/tools/board_editor_control.cpp:2005
+#: pcbnew/tools/board_editor_control.cpp:2011
 msgid "Lower Zone Priority"
 msgstr "Pazemināt zonas prioritāti"
 
-#: pcbnew/tools/board_editor_control.cpp:2086
+#: pcbnew/tools/board_editor_control.cpp:2092
 msgid "Move Zone to Bottom Priority"
 msgstr "Pārvietot zonu uz zemāko prioritāti"
 
-#: pcbnew/tools/board_editor_control.cpp:2162
+#: pcbnew/tools/board_editor_control.cpp:2168
 msgid "Selection contains no items with labeled nets."
 msgstr "Atlasē nav elementu, kuru tīkliem ir iezīmes."
 
@@ -56694,7 +56698,7 @@ msgstr ""
 msgid "%s pad %s"
 msgstr "%s kontaktlaukums %s"
 
-#: pcbnew/tools/edit_tool_move_fct.cpp:950
+#: pcbnew/tools/edit_tool_move_fct.cpp:946
 msgid "Select reference point for move..."
 msgstr "Atlasiet atskaites punktu pārvietošanai..."
 
@@ -56845,7 +56849,7 @@ msgid "(none)"
 msgstr "(nav)"
 
 #: pcbnew/tools/multichannel_tool.cpp:139
-#: pcbnew/tools/multichannel_tool.cpp:2272
+#: pcbnew/tools/multichannel_tool.cpp:2281
 msgid "Topology mismatch"
 msgstr "Topoloģijas neatbilstība"
 
@@ -56891,11 +56895,11 @@ msgstr "Atkārtot izkārtojumu"
 msgid "Copied to %d Rule Areas."
 msgstr "Nokopēts uz %d noteikumu zonām."
 
-#: pcbnew/tools/multichannel_tool.cpp:2134
+#: pcbnew/tools/multichannel_tool.cpp:2143
 msgid "Target Rule Area shares components with the reference area"
 msgstr "Mērķa noteikumu zonai ir kopīgi komponenti ar atsauces zonu"
 
-#: pcbnew/tools/multichannel_tool.cpp:2137
+#: pcbnew/tools/multichannel_tool.cpp:2146
 msgid ""
 "This target Rule Area selects the same components as the reference area. "
 "Repeat layout cannot copy a Rule Area onto itself. Give each placement Rule "
@@ -56906,7 +56910,7 @@ msgstr ""
 "katrai izvietojuma noteikumu zonai atšķirīgu lapu, komponentu klasi vai "
 "grupu."
 
-#: pcbnew/tools/multichannel_tool.cpp:2140
+#: pcbnew/tools/multichannel_tool.cpp:2149
 #, c-format
 msgid ""
 "Shared components:\n"
@@ -56915,12 +56919,12 @@ msgstr ""
 "Kopīgie komponenti:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2278
+#: pcbnew/tools/multichannel_tool.cpp:2287
 #, c-format
 msgid "Reference area total components: %d"
 msgstr "Atsauces apgabala komponentu kopskaits: %d"
 
-#: pcbnew/tools/multichannel_tool.cpp:2279
+#: pcbnew/tools/multichannel_tool.cpp:2288
 #, c-format
 msgid ""
 "Reference area components:\n"
@@ -56929,12 +56933,12 @@ msgstr ""
 "Atsauces apgabala komponenti:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2282
+#: pcbnew/tools/multichannel_tool.cpp:2291
 #, c-format
 msgid "Target area total components: %d"
 msgstr "Mērķa apgabala komponentu kopskaits: %d"
 
-#: pcbnew/tools/multichannel_tool.cpp:2283
+#: pcbnew/tools/multichannel_tool.cpp:2292
 #, c-format
 msgid ""
 "Target area components:\n"
@@ -56943,7 +56947,7 @@ msgstr ""
 "Mērķa apgabala komponenti:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2335
+#: pcbnew/tools/multichannel_tool.cpp:2344
 msgid ""
 "Cannot auto-generate any placement areas because the schematic has only one "
 "or no hierarchical sheets, groups, or component classes."
@@ -56951,7 +56955,7 @@ msgstr ""
 "Nevar automātiski ģenerēt izvietojuma apgabalus, jo shēmai ir tikai viena "
 "vai neviena hierarhiskā lapa, grupa vai komponentu klase."
 
-#: pcbnew/tools/multichannel_tool.cpp:2567
+#: pcbnew/tools/multichannel_tool.cpp:2576
 msgid "Auto-generate placement rule areas"
 msgstr "Automātiski ģenerēt izvietojuma noteikumu zonas"
 
@@ -59123,100 +59127,100 @@ msgstr "(nenosaukta grupa)"
 msgid "Design block %s does not have a board file."
 msgstr "Konstrukcijas blokam %s nav plates faila."
 
-#: pcbnew/tools/pcb_control.cpp:2204
+#: pcbnew/tools/pcb_control.cpp:2208
 msgid "Error loading board."
 msgstr "Kļūda, ielādējot plati."
 
-#: pcbnew/tools/pcb_control.cpp:2261
+#: pcbnew/tools/pcb_control.cpp:2265
 #, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
 msgstr ""
 "Plates vara slāņu skaits mainīts no %d uz %d, slāņu struktūra atjaunināta."
 
-#: pcbnew/tools/pcb_control.cpp:2338
+#: pcbnew/tools/pcb_control.cpp:2342
 msgid "Append Board"
 msgstr "Pievienot plati"
 
-#: pcbnew/tools/pcb_control.cpp:2409
+#: pcbnew/tools/pcb_control.cpp:2413
 msgid "Active Layer"
 msgstr "Aktīvais slānis"
 
-#: pcbnew/tools/pcb_control.cpp:2410 pcbnew/widgets/appearance_controls.cpp:386
+#: pcbnew/tools/pcb_control.cpp:2414 pcbnew/widgets/appearance_controls.cpp:386
 #: pcbnew/widgets/appearance_controls_base.cpp:165
 #: pcbnew/zone_manager/dialog_zone_manager.cpp:89
 msgid "All Layers"
 msgstr "Visi slāņi"
 
-#: pcbnew/tools/pcb_control.cpp:2421
+#: pcbnew/tools/pcb_control.cpp:2425
 msgid "Object Snapping"
 msgstr "Objektu pievilkšana"
 
-#: pcbnew/tools/pcb_control.cpp:2498
+#: pcbnew/tools/pcb_control.cpp:2502
 #, c-format
 msgid "DP Gap Constraints: %s"
 msgstr "DP spraugas ierobežojumi: %s"
 
-#: pcbnew/tools/pcb_control.cpp:2542
+#: pcbnew/tools/pcb_control.cpp:2546
 msgid "Resolved Clearance"
 msgstr "Noteiktā atstarpe"
 
-#: pcbnew/tools/pcb_control.cpp:2553
+#: pcbnew/tools/pcb_control.cpp:2557
 msgid "Actual Clearance"
 msgstr "Faktiskā atstarpe"
 
-#: pcbnew/tools/pcb_control.cpp:2596
+#: pcbnew/tools/pcb_control.cpp:2600
 msgid "Resolved Hole Clearance"
 msgstr "Noteiktā cauruma atstarpe"
 
-#: pcbnew/tools/pcb_control.cpp:2601
+#: pcbnew/tools/pcb_control.cpp:2605
 msgid "Actual Hole Clearance"
 msgstr "Faktiskā cauruma atstarpe"
 
-#: pcbnew/tools/pcb_control.cpp:2636
+#: pcbnew/tools/pcb_control.cpp:2640
 msgid "Resolved Edge Clearance"
 msgstr "Noteiktā malas atstarpe"
 
-#: pcbnew/tools/pcb_control.cpp:2641
+#: pcbnew/tools/pcb_control.cpp:2645
 msgid "Resolved Margin Clearance"
 msgstr "Noteiktā Margin slāņa atstarpe"
 
-#: pcbnew/tools/pcb_control.cpp:2698
+#: pcbnew/tools/pcb_control.cpp:2702
 msgid "Pad Size"
 msgstr "Kontaktlaukuma izmērs"
 
-#: pcbnew/tools/pcb_control.cpp:2730
+#: pcbnew/tools/pcb_control.cpp:2734
 msgid "Selected Items"
 msgstr "Atlasītie elementi"
 
-#: pcbnew/tools/pcb_control.cpp:2816
+#: pcbnew/tools/pcb_control.cpp:2820
 msgid "Selected 2D Length"
 msgstr "Atlasītais 2D garums"
 
-#: pcbnew/tools/pcb_control.cpp:2905
+#: pcbnew/tools/pcb_control.cpp:2909
 msgid "Selected 2D Copper Area"
 msgstr "Atlasītais 2D vara laukums"
 
-#: pcbnew/tools/pcb_control.cpp:2907
+#: pcbnew/tools/pcb_control.cpp:2911
 msgid "Selected 2D Area"
 msgstr "Atlasītais 2D laukums"
 
-#: pcbnew/tools/pcb_control.cpp:2909
+#: pcbnew/tools/pcb_control.cpp:2913
 msgid "Selected 2D Total Area"
 msgstr "Atlasītais 2D kopējais laukums"
 
-#: pcbnew/tools/pcb_control.cpp:2967
+#: pcbnew/tools/pcb_control.cpp:2971
 msgid "Place Board Characteristics"
 msgstr "Novietot plates raksturlielumus"
 
-#: pcbnew/tools/pcb_control.cpp:2987
+#: pcbnew/tools/pcb_control.cpp:2991
 msgid "Place Board Stackup Table"
 msgstr "Novietot plates slāņu struktūras tabulu"
 
-#: pcbnew/tools/pcb_control.cpp:3118
+#: pcbnew/tools/pcb_control.cpp:3122
 msgid "Embed 3D Models"
 msgstr "Iegult 3D modeļus"
 
-#: pcbnew/tools/pcb_control.cpp:3119
+#: pcbnew/tools/pcb_control.cpp:3123
 #, c-format
 msgid "%d 3D model(s) successfully embedded."
 msgstr "Veiksmīgi iegulto 3D modeļu skaits: %d."

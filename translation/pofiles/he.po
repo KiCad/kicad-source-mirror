@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 17:50-0800\n"
+"POT-Creation-Date: 2026-12-28 19:31-0800\n"
 "PO-Revision-Date: 2026-12-04 00:51+0000\n"
 "Last-Translator: Seth Hillbrand "
 "<sethhillbrand@users.noreply.hosted.weblate.org>\n"
@@ -20,7 +20,7 @@ msgstr ""
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:58
 #: common/dialogs/panel_embedded_files.cpp:383
 #: common/properties/pg_editors.cpp:643
-#: common/widgets/grid_text_button_helpers.cpp:255
+#: common/widgets/grid_text_button_helpers.cpp:262
 msgid "All Files"
 msgstr "כל הקבצים"
 
@@ -321,8 +321,8 @@ msgstr "אין מספיק הרשאות לשמירת קובץ '%s'."
 #: common/kidialog.cpp:124 eeschema/dialogs/dialog_erc.cpp:999
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1986
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2392
-#: eeschema/erc/erc_item.cpp:83 eeschema/files-io.cpp:1229
-#: eeschema/files-io.cpp:1257 eeschema/sch_marker.cpp:379
+#: eeschema/erc/erc_item.cpp:83 eeschema/files-io.cpp:1233
+#: eeschema/files-io.cpp:1261 eeschema/sch_marker.cpp:379
 #: kicad/import_project.cpp:144 kicad/tools/kicad_manager_control.cpp:276
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664.cpp:143
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664.cpp:216
@@ -1111,6 +1111,7 @@ msgstr "גודל תמונה"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:66
 #: common/dialogs/dialog_page_settings_base.cpp:93
+#: eeschema/dialogs/dialog_image_properties_base.cpp:62
 #: eeschema/dialogs/dialog_line_properties_base.cpp:30
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:79
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:184
@@ -1326,6 +1327,7 @@ msgstr "in"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:87
 #: common/dialogs/dialog_page_settings_base.cpp:72
+#: eeschema/dialogs/dialog_image_properties_base.cpp:51
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:299
 #: pcbnew/dialogs/dialog_reference_image_properties_base.cpp:63
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:187
@@ -1759,7 +1761,7 @@ msgid "KiCad Image Converter"
 msgstr "ממיר תמונה KiCad"
 
 #: bitmap2component/bitmap2cmp_frame.cpp:238
-#: common/wildcards_and_files_ext.cpp:587
+#: common/wildcards_and_files_ext.cpp:588
 msgid "Image files"
 msgstr "קבצי תמונה"
 
@@ -2868,7 +2870,7 @@ msgstr "משתני סביבה"
 #: eeschema/dialogs/panel_bom_presets_base.cpp:83
 #: eeschema/dialogs/panel_sym_lib_table.cpp:375
 #: eeschema/dialogs/panel_template_fieldnames_base.cpp:42
-#: eeschema/fields_grid_table.cpp:525 eeschema/sch_group.cpp:464
+#: eeschema/fields_grid_table.cpp:542 eeschema/sch_group.cpp:464
 #: eeschema/sch_pin.cpp:1434 eeschema/sch_symbol.cpp:2749
 #: eeschema/sch_symbol.cpp:2797 eeschema/symbol_editor/symbol_editor.cpp:1767
 #: eeschema/symbol_viewer_frame.cpp:395
@@ -2929,7 +2931,7 @@ msgstr "שדות ברירת מחדל"
 #: eeschema/dialogs/dialog_sim_format_value.cpp:77
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:57
 #: eeschema/dialogs/panel_sym_lib_table.cpp:376
-#: eeschema/fields_grid_table.cpp:526 eeschema/lib_symbol.cpp:2796
+#: eeschema/fields_grid_table.cpp:543 eeschema/lib_symbol.cpp:2796
 #: eeschema/sch_symbol.cpp:1493 eeschema/sch_symbol.cpp:2746
 #: eeschema/sch_symbol.cpp:2795 eeschema/sch_symbol.cpp:3971
 #: eeschema/sim/simulator_frame_ui.cpp:754
@@ -3065,6 +3067,8 @@ msgstr "(אופציונלי)"
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:396
 #: eeschema/dialogs/dialog_image_properties_base.cpp:36
 #: eeschema/dialogs/dialog_image_properties_base.cpp:47
+#: eeschema/dialogs/dialog_image_properties_base.cpp:58
+#: eeschema/dialogs/dialog_image_properties_base.cpp:69
 #: eeschema/dialogs/dialog_line_properties_base.cpp:39
 #: eeschema/dialogs/dialog_wire_bus_properties_base.cpp:40
 #: eeschema/dialogs/dialog_wire_bus_properties_base.cpp:81
@@ -3554,7 +3558,7 @@ msgstr "תצוגת הדפסה מקדימה"
 #: pcbnew/dialogs/dialog_global_edit_teardrops.cpp:155
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:169
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias.cpp:102
-#: pcbnew/dialogs/dialog_import_netlist.cpp:73
+#: pcbnew/dialogs/dialog_import_netlist.cpp:72
 #: pcbnew/dialogs/dialog_plot.cpp:256 pcbnew/dialogs/dialog_update_pcb.cpp:55
 msgid "Close"
 msgstr "סגור"
@@ -3614,7 +3618,7 @@ msgstr "מצב פלט:"
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:90
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:72
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:69
-#: eeschema/fields_grid_table.cpp:538
+#: eeschema/fields_grid_table.cpp:555
 #: eeschema/printing/dialog_print_base.cpp:46 eeschema/sch_bus_entry.cpp:658
 #: eeschema/sch_junction.cpp:381 eeschema/sch_line.cpp:1293
 #: eeschema/sim/simulator_frame_ui.cpp:747
@@ -3757,7 +3761,7 @@ msgid "Count"
 msgstr "ספירה"
 
 #: common/dialogs/dialog_restore_local_history.cpp:55
-#: common/local_history.cpp:2405 kicad/kicad_manager_frame.cpp:1000
+#: common/local_history.cpp:2402 kicad/kicad_manager_frame.cpp:1011
 msgid "Restore"
 msgstr "שחזר"
 
@@ -3913,15 +3917,15 @@ msgstr "מחבר:"
 #: gerbview/dialogs/dialog_select_one_pcb_layer.cpp:147
 #: kicad/dialogs/dialog_edit_cfg.cpp:181
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:136
-#: pcbnew/tools/multichannel_tool.cpp:2115
-#: pcbnew/tools/multichannel_tool.cpp:2242
+#: pcbnew/tools/multichannel_tool.cpp:2124
+#: pcbnew/tools/multichannel_tool.cpp:2251
 msgid "OK"
 msgstr "אישור"
 
 #: common/dialogs/git/dialog_git_commit.cpp:154
 #: common/dialogs/git/dialog_git_switch.cpp:83
 #: common/dialogs/panel_embedded_files.cpp:486
-#: common/dialogs/rule_editor_dialog_base.cpp:470 common/local_history.cpp:2405
+#: common/dialogs/rule_editor_dialog_base.cpp:470 common/local_history.cpp:2402
 #: common/tool/actions.cpp:255 eeschema/dialogs/dialog_erc.cpp:522
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1543 eeschema/sheet.cpp:1023
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1074
@@ -3929,9 +3933,9 @@ msgstr "אישור"
 #: eeschema/symbol_editor/symbol_editor.cpp:1297
 #: gerbview/dialogs/dialog_select_one_pcb_layer.cpp:151
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:66
-#: kicad/project_tree_pane.cpp:2135 kicad/project_tree_pane.cpp:2223
-#: kicad/project_tree_pane.cpp:2640 kicad/project_tree_pane.cpp:2881
-#: kicad/project_tree_pane.cpp:2926 pcbnew/dialogs/dialog_drc.cpp:452
+#: kicad/project_tree_pane.cpp:2138 kicad/project_tree_pane.cpp:2226
+#: kicad/project_tree_pane.cpp:2643 kicad/project_tree_pane.cpp:2884
+#: kicad/project_tree_pane.cpp:2929 pcbnew/dialogs/dialog_drc.cpp:452
 #: pcbnew/dialogs/dialog_unused_pad_layers.cpp:53
 msgid "Cancel"
 msgstr "בטל"
@@ -4765,7 +4769,7 @@ msgstr "יש לשנות את אחד הכינויים."
 #: eeschema/dialogs/dialog_import_symbol_select.cpp:591
 #: eeschema/dialogs/dialog_import_symbol_select.cpp:611
 #: eeschema/dialogs/panel_sym_lib_table.cpp:622
-#: kicad/project_tree_pane.cpp:1960 pcbnew/dialogs/panel_fp_lib_table.cpp:721
+#: kicad/project_tree_pane.cpp:1963 pcbnew/dialogs/panel_fp_lib_table.cpp:721
 #: pcbnew/tools/pcb_actions.cpp:739
 msgid "Skip"
 msgstr "דלג"
@@ -5965,7 +5969,7 @@ msgstr "מחלקת רשת"
 #: common/paths.cpp:572 eeschema/dialogs/dialog_erc.cpp:1000
 #: eeschema/dialogs/panel_eeschema_color_settings.cpp:152
 #: eeschema/dialogs/panel_template_fieldnames.cpp:217
-#: eeschema/erc/erc_item.cpp:79 eeschema/files-io.cpp:649
+#: eeschema/erc/erc_item.cpp:79 eeschema/files-io.cpp:653
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:216
 #: eeschema/sch_marker.cpp:376 eeschema/sheet.cpp:1019
 #: eeschema/symbol_editor/symbol_editor.cpp:135
@@ -6186,8 +6190,8 @@ msgstr "החלפת טקסט"
 #: common/dialogs/panel_toolbar_customization.cpp:53 common/eda_text.cpp:1309
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:238
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
-#: eeschema/fields_grid_table.cpp:352 eeschema/fields_grid_table.cpp:796
-#: eeschema/fields_grid_table.cpp:937 eeschema/pin_type.cpp:113
+#: eeschema/fields_grid_table.cpp:369 eeschema/fields_grid_table.cpp:813
+#: eeschema/fields_grid_table.cpp:954 eeschema/pin_type.cpp:113
 #: eeschema/sch_field.cpp:967 eeschema/sch_field.cpp:1713
 #: eeschema/sch_pin.cpp:2009 pcbnew/dialogs/dialog_render_job.cpp:40
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2659
@@ -6197,8 +6201,8 @@ msgstr "שמאל"
 #: common/dialogs/panel_toolbar_customization.cpp:54 common/eda_text.cpp:1311
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:238
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
-#: eeschema/fields_grid_table.cpp:354 eeschema/fields_grid_table.cpp:798
-#: eeschema/fields_grid_table.cpp:941 eeschema/pin_type.cpp:112
+#: eeschema/fields_grid_table.cpp:371 eeschema/fields_grid_table.cpp:815
+#: eeschema/fields_grid_table.cpp:958 eeschema/pin_type.cpp:112
 #: eeschema/sch_field.cpp:969 eeschema/sch_field.cpp:1715
 #: eeschema/sch_pin.cpp:2008 pcbnew/dialogs/dialog_render_job.cpp:41
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2660
@@ -6267,7 +6271,7 @@ msgstr "שמור"
 
 #: common/dialogs/rule_editor_dialog_base.cpp:474
 #: common/dialogs/rule_editor_dialog_base.cpp:492
-#: kicad/kicad_manager_frame.cpp:1000
+#: kicad/kicad_manager_frame.cpp:1011
 msgid "Discard"
 msgstr "השלך"
 
@@ -6589,7 +6593,7 @@ msgstr "SpaceMouse"
 msgid "Hotkeys"
 msgstr "קיצורי מקשים"
 
-#: common/eda_base_frame.cpp:1628 kicad/project_tree_pane.cpp:1113
+#: common/eda_base_frame.cpp:1628 kicad/project_tree_pane.cpp:1116
 msgid "Version Control"
 msgstr "בקרת גרסאות"
 
@@ -6627,8 +6631,8 @@ msgstr "סרגלי כלים"
 
 #: common/eda_base_frame.cpp:1665 common/hotkey_store.cpp:77
 #: common/tool/common_tools.cpp:596 eeschema/menubar.cpp:129
-#: eeschema/sch_edit_frame.cpp:1863 kicad/project_tree_pane.cpp:2612
-#: kicad/project_tree_pane.cpp:2898 kicad/tools/kicad_manager_actions.cpp:105
+#: eeschema/sch_edit_frame.cpp:1863 kicad/project_tree_pane.cpp:2615
+#: kicad/project_tree_pane.cpp:2901 kicad/tools/kicad_manager_actions.cpp:105
 msgid "Schematic Editor"
 msgstr "עורך סכימה"
 
@@ -6673,8 +6677,8 @@ msgid "User Layer Names"
 msgstr "שמות שכבות משתמש"
 
 #: common/eda_base_frame.cpp:1703 common/hotkey_store.cpp:78
-#: common/tool/common_tools.cpp:598 kicad/project_tree_pane.cpp:2613
-#: kicad/project_tree_pane.cpp:2899 kicad/tools/kicad_manager_actions.cpp:127
+#: common/tool/common_tools.cpp:598 kicad/project_tree_pane.cpp:2616
+#: kicad/project_tree_pane.cpp:2902 kicad/tools/kicad_manager_actions.cpp:127
 #: pcbnew/dialogs/panel_display_options_base.cpp:214
 #: pcbnew/menubar_pcb_editor.cpp:165 pcbnew/pcb_edit_frame.cpp:204
 #: pcbnew/pcb_edit_frame.cpp:2142 pcbnew/tools/zone_filler_tool.cpp:292
@@ -7274,7 +7278,7 @@ msgstr "צבע מילוי"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:62
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:194
 #: eeschema/dialogs/dialog_text_properties_base.cpp:113
-#: eeschema/fields_grid_table.cpp:531 eeschema/sch_label.cpp:1415
+#: eeschema/fields_grid_table.cpp:548 eeschema/sch_label.cpp:1415
 #: eeschema/sch_label.cpp:2510 eeschema/sch_tablecell.cpp:366
 #: eeschema/sch_text.cpp:638 eeschema/sch_textbox.cpp:467
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:98
@@ -7299,7 +7303,7 @@ msgstr "נטוי"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:63
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:190
 #: eeschema/dialogs/dialog_text_properties_base.cpp:108
-#: eeschema/fields_grid_table.cpp:532 eeschema/sch_label.cpp:1415
+#: eeschema/fields_grid_table.cpp:549 eeschema/sch_label.cpp:1415
 #: eeschema/sch_label.cpp:2511 eeschema/sch_tablecell.cpp:366
 #: eeschema/sch_text.cpp:638 eeschema/sch_textbox.cpp:467
 #: eeschema/widgets/tuner_slider_base.cpp:67
@@ -7328,9 +7332,9 @@ msgstr "גופן ברירת מחדל"
 #: common/eda_text.cpp:1310 common/eda_text.cpp:1319
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:345 eeschema/fields_grid_table.cpp:353
-#: eeschema/fields_grid_table.cpp:797 eeschema/fields_grid_table.cpp:808
-#: eeschema/fields_grid_table.cpp:939 eeschema/fields_grid_table.cpp:961
+#: eeschema/fields_grid_table.cpp:362 eeschema/fields_grid_table.cpp:370
+#: eeschema/fields_grid_table.cpp:814 eeschema/fields_grid_table.cpp:825
+#: eeschema/fields_grid_table.cpp:956 eeschema/fields_grid_table.cpp:978
 #: eeschema/sch_field.cpp:968 eeschema/sch_field.cpp:978
 #: eeschema/sch_field.cpp:1714 eeschema/sch_field.cpp:1723
 #: eeschema/sch_text.cpp:659 gerbview/gerber_file_image.cpp:423
@@ -7344,8 +7348,8 @@ msgstr "מרכז"
 
 #: common/eda_text.cpp:1318
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:344 eeschema/fields_grid_table.cpp:807
-#: eeschema/fields_grid_table.cpp:959 eeschema/sch_field.cpp:977
+#: eeschema/fields_grid_table.cpp:361 eeschema/fields_grid_table.cpp:824
+#: eeschema/fields_grid_table.cpp:976 eeschema/sch_field.cpp:977
 #: eeschema/sch_field.cpp:1722 eeschema/sch_text.cpp:658
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1199
 #: pcbnew/dialogs/dialog_render_job.cpp:42
@@ -7356,8 +7360,8 @@ msgstr "עליון"
 
 #: common/eda_text.cpp:1320
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:346 eeschema/fields_grid_table.cpp:809
-#: eeschema/fields_grid_table.cpp:963 eeschema/sch_field.cpp:979
+#: eeschema/fields_grid_table.cpp:363 eeschema/fields_grid_table.cpp:826
+#: eeschema/fields_grid_table.cpp:980 eeschema/sch_field.cpp:979
 #: eeschema/sch_field.cpp:1724 eeschema/sch_text.cpp:660
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1199
 #: pcbnew/dialogs/dialog_render_job.cpp:38
@@ -7373,7 +7377,7 @@ msgstr "תחתון"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:68
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:68
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:65
-#: eeschema/fields_grid_table.cpp:534 eeschema/sch_field.cpp:1770
+#: eeschema/fields_grid_table.cpp:551 eeschema/sch_field.cpp:1770
 #: eeschema/sch_pin.cpp:1444 eeschema/sch_pin.cpp:2052
 #: eeschema/sch_symbol.cpp:3944 eeschema/sch_tablecell.cpp:447
 #: eeschema/sch_text.cpp:781 eeschema/sch_textbox.cpp:631
@@ -7400,7 +7404,7 @@ msgstr "מאפייני טקסט"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:71
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:71
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:68
-#: eeschema/fields_grid_table.cpp:537 eeschema/sch_field.cpp:959
+#: eeschema/fields_grid_table.cpp:554 eeschema/sch_field.cpp:959
 #: eeschema/sch_label.cpp:1413 eeschema/sch_tablecell.cpp:364
 #: eeschema/sch_text.cpp:636 eeschema/sch_textbox.cpp:465
 #: pcbnew/pcb_dimension.cpp:666 pcbnew/pcb_tablecell.cpp:266
@@ -7854,12 +7858,12 @@ msgstr "קבלת commit נכשלה: %s"
 msgid "Failed to create author signature: %s"
 msgstr "יצירת חתימת מחבר נכשלה: %s"
 
-#: common/git/libgit_backend.cpp:306 kicad/project_tree_pane.cpp:2790
+#: common/git/libgit_backend.cpp:306 kicad/project_tree_pane.cpp:2793
 #, c-format
 msgid "Failed to create commit: %s"
 msgstr "יצירת commit נכשלה: %s"
 
-#: common/git/libgit_backend.cpp:326 kicad/project_tree_pane.cpp:2832
+#: common/git/libgit_backend.cpp:326 kicad/project_tree_pane.cpp:2835
 msgid "Cannot amend: the branch has no commits yet."
 msgstr "לא ניתן לתקן: לענף אין עדיין commits."
 
@@ -7888,7 +7892,7 @@ msgstr "איפוס האינדקס נכשל: %s"
 msgid "Failed to get parent tree: %s"
 msgstr "קבלת עץ האב נכשלה: %s"
 
-#: common/git/libgit_backend.cpp:480 kicad/project_tree_pane.cpp:3085
+#: common/git/libgit_backend.cpp:480 kicad/project_tree_pane.cpp:3088
 #, c-format
 msgid "Failed to amend commit: %s"
 msgstr "תיקון ה-commit נכשל: %s"
@@ -8173,7 +8177,7 @@ msgstr "הדבק תאים מלוח הגזירים למטריצה בתא הנוכ
 #: common/grid_tricks.cpp:388 common/tool/actions.cpp:408
 #: common/widgets/listbox_tricks.cpp:212 eeschema/tools/sch_edit_tool.cpp:2341
 #: eeschema/tools/symbol_editor_edit_tool.cpp:859
-#: kicad/dialogs/panel_jobset.cpp:445 kicad/project_tree_pane.cpp:1021
+#: kicad/dialogs/panel_jobset.cpp:445 kicad/project_tree_pane.cpp:1024
 #: pcbnew/dialogs/panel_setup_rules.cpp:146
 #: pcbnew/drc/rule_editor/dialog_drc_rule_editor.cpp:589
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1000
@@ -8448,7 +8452,7 @@ msgid "Cannot open file '%s'"
 msgstr "לא ניתן לפתוח את הקובץ '%s'"
 
 #: common/io/cadstar/cadstar_archive_parser.cpp:2513
-#: common/io/cadstar/cadstar_archive_parser.cpp:2837 eeschema/files-io.cpp:1617
+#: common/io/cadstar/cadstar_archive_parser.cpp:2837 eeschema/files-io.cpp:1621
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1293
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:505
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:316
@@ -9440,7 +9444,7 @@ msgstr "אפשר"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:61
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:62
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:58
-#: eeschema/fields_grid_table.cpp:527
+#: eeschema/fields_grid_table.cpp:544
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:53
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:53
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:110
@@ -9504,36 +9508,36 @@ msgstr "שגיאת תחביר בשורה %zu, עמודה %zu"
 msgid "An unexpected error occurred while reading library table"
 msgstr "אירעה שגיאה בלתי צפויה בעת קריאת טבלת ספריות"
 
-#: common/local_history.cpp:1701
+#: common/local_history.cpp:1698
 msgid "Compacting local history..."
 msgstr "מכווץ היסטוריה מקומית..."
 
-#: common/local_history.cpp:1917
+#: common/local_history.cpp:1914
 msgid "Trimming local history..."
 msgstr "מקצץ היסטוריה מקומית..."
 
-#: common/local_history.cpp:2004
+#: common/local_history.cpp:2001
 msgid "Compacting trimmed history..."
 msgstr "מכווץ היסטוריה מקוצצת..."
 
-#: common/local_history.cpp:2354
+#: common/local_history.cpp:2351
 msgid "Cannot restore - the following files are open by another user:"
 msgstr "לא ניתן לשחזר - הקבצים הבאים פתוחים על ידי משתמש אחר:"
 
-#: common/local_history.cpp:2356
+#: common/local_history.cpp:2353
 msgid "Restore Failed"
 msgstr "השחזור נכשל"
 
-#: common/local_history.cpp:2401
+#: common/local_history.cpp:2398
 #, c-format
 msgid "Restore the project to the version from %s?"
 msgstr "לשחזר את הפרויקט לגרסה מ-%s?"
 
-#: common/local_history.cpp:2403
+#: common/local_history.cpp:2400
 msgid "Restore Version"
 msgstr "שחזר גרסה"
 
-#: common/local_history.cpp:2406
+#: common/local_history.cpp:2403
 msgid ""
 "Your current files are backed up first so you can undo the restore. Files "
 "that are not part of this version are left untouched."
@@ -9842,7 +9846,7 @@ msgid "Error extracting file!"
 msgstr "שגיאה בחילוץ קובץ!"
 
 #: common/project/project_archiver.cpp:264
-#: common/project/project_archiver.cpp:391 eeschema/dialogs/dialog_erc.cpp:1188
+#: common/project/project_archiver.cpp:395 eeschema/dialogs/dialog_erc.cpp:1188
 #: eeschema/netlist_exporters/netlist_exporter_allegro.cpp:61
 #: eeschema/netlist_exporters/netlist_exporter_cadstar.cpp:50
 #: eeschema/netlist_exporters/netlist_exporter_orcadpcb2.cpp:55
@@ -9877,28 +9881,28 @@ msgstr "יצירת הקובץ '%s' נכשלה."
 msgid "Error opening directory: '%s'."
 msgstr "שגיאה בפתיחת תיקייה: '%s'."
 
-#: common/project/project_archiver.cpp:345
+#: common/project/project_archiver.cpp:349
 #, c-format
 msgid "Archived file '%s'."
 msgstr "קובץ '%s' אורכב."
 
-#: common/project/project_archiver.cpp:354
+#: common/project/project_archiver.cpp:358
 #, c-format
 msgid "Failed to archive file '%s'."
 msgstr "נכשל בארכוב קובץ '%s'."
 
-#: common/project/project_archiver.cpp:356
+#: common/project/project_archiver.cpp:360
 #, c-format
 msgid "Failed to archive file '%s': %s"
 msgstr "העברת הקובץ '%s' לארכיון נכשלה: %s"
 
-#: common/project/project_archiver.cpp:384
+#: common/project/project_archiver.cpp:388
 #, c-format
 msgid "Zip archive '%s' created (%s uncompressed, %s compressed)."
 msgstr "ארכיון Zip ‏'%s' נוצר (%s לא דחוס, %s דחוס)."
 
 #: common/properties/pg_editors.cpp:642
-#: common/widgets/grid_text_button_helpers.cpp:255
+#: common/widgets/grid_text_button_helpers.cpp:262
 msgid "Open file"
 msgstr "פתח קובץ"
 
@@ -11191,7 +11195,7 @@ msgstr "הצג/הסתר את מנהל המאפיינים"
 #: common/tool/actions.cpp:1330
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:143
-#: eeschema/fields_grid_table.cpp:1210
+#: eeschema/fields_grid_table.cpp:1254
 msgid "Show Datasheet"
 msgstr "הצג גיליון נתונים"
 
@@ -11516,7 +11520,7 @@ msgid "The reference designator cannot contain text variable references"
 msgstr "מזהה ההפניה לא יכול להכיל הפניות למשתני טקסט"
 
 #: common/validators.cpp:393
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:453
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:458
 msgid "References must start with a letter."
 msgstr "הפניות חייבות להתחיל באות."
 
@@ -11606,8 +11610,8 @@ msgid "Overwrite existing design block?"
 msgstr "לדרוס את בלוק העיצוב הקיים?"
 
 #: common/widgets/filter_combobox.cpp:72
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1122
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1149
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1127
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1154
 msgid "Filter:"
 msgstr "סינון:"
 
@@ -11642,11 +11646,11 @@ msgstr "תצורת הרכיב לא נמצאה."
 msgid "No default footprint"
 msgstr "אין תצורת רכיב ברירת מחדל"
 
-#: common/widgets/grid_text_button_helpers.cpp:392
+#: common/widgets/grid_text_button_helpers.cpp:407
 msgid "Select a File"
 msgstr "בחר קובץ"
 
-#: common/widgets/grid_text_button_helpers.cpp:439
+#: common/widgets/grid_text_button_helpers.cpp:454
 msgid "Select Path"
 msgstr "בחר נתיב"
 
@@ -11969,240 +11973,240 @@ msgstr "צפיפות פיקסלים: "
 msgid "Detect"
 msgstr "זהה"
 
-#: common/wildcards_and_files_ext.cpp:236
+#: common/wildcards_and_files_ext.cpp:237
 msgid "All files"
 msgstr "כל הקבצים"
 
-#: common/wildcards_and_files_ext.cpp:242
+#: common/wildcards_and_files_ext.cpp:243
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.h:82
 msgid "KiCad symbol library files"
 msgstr "קבצי ספריית סמלים של KiCad"
 
-#: common/wildcards_and_files_ext.cpp:249
+#: common/wildcards_and_files_ext.cpp:250
 msgid "KiCad project files"
 msgstr "קבצי פרויקט KiCad"
 
-#: common/wildcards_and_files_ext.cpp:255
+#: common/wildcards_and_files_ext.cpp:256
 msgid "KiCad legacy project files"
 msgstr "קבצי פרויקט KiCad ישנים"
 
-#: common/wildcards_and_files_ext.cpp:262
+#: common/wildcards_and_files_ext.cpp:263
 msgid "All KiCad project files"
 msgstr "כל קבצי פרויקט KiCad"
 
-#: common/wildcards_and_files_ext.cpp:269
+#: common/wildcards_and_files_ext.cpp:270
 msgid "All KiCad schematic files"
 msgstr "כל קבצי הסכימה של KiCad"
 
-#: common/wildcards_and_files_ext.cpp:276
+#: common/wildcards_and_files_ext.cpp:277
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.h:74
 msgid "KiCad legacy schematic files"
 msgstr "קבצי סכימה מדור קודם של KiCad"
 
-#: common/wildcards_and_files_ext.cpp:283
+#: common/wildcards_and_files_ext.cpp:284
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.h:76
 msgid "KiCad s-expression schematic files"
 msgstr "קבצי סכימה בתחביר s-expression של KiCad"
 
-#: common/wildcards_and_files_ext.cpp:290
+#: common/wildcards_and_files_ext.cpp:291
 msgid "Altium Project files"
 msgstr "קבצי פרויקט Altium"
 
-#: common/wildcards_and_files_ext.cpp:296
+#: common/wildcards_and_files_ext.cpp:297
 msgid "CADSTAR Archive files"
 msgstr "קבצי ארכיון CADSTAR"
 
-#: common/wildcards_and_files_ext.cpp:302
+#: common/wildcards_and_files_ext.cpp:303
 msgid "Eagle XML files"
 msgstr "קבצי Eagle XML"
 
-#: common/wildcards_and_files_ext.cpp:308
+#: common/wildcards_and_files_ext.cpp:309
 msgid "PADS ASCII files"
 msgstr "קבצי PADS ASCII"
 
-#: common/wildcards_and_files_ext.cpp:314
+#: common/wildcards_and_files_ext.cpp:315
 msgid "gEDA / Lepton EDA project files"
 msgstr "קבצי פרויקט gEDA / Lepton EDA"
 
-#: common/wildcards_and_files_ext.cpp:320
+#: common/wildcards_and_files_ext.cpp:321
 msgid "OrcadPCB2 netlist files"
 msgstr "קבצי רשימת רשתות OrcadPCB2"
 
-#: common/wildcards_and_files_ext.cpp:327
+#: common/wildcards_and_files_ext.cpp:328
 msgid "KiCad netlist files"
 msgstr "קבצי רשימת רשתות KiCad"
 
-#: common/wildcards_and_files_ext.cpp:333
+#: common/wildcards_and_files_ext.cpp:334
 msgid "Allegro netlist files"
 msgstr "קבצי רשימת רשתות Allegro"
 
-#: common/wildcards_and_files_ext.cpp:340
+#: common/wildcards_and_files_ext.cpp:341
 msgid "PADS netlist files"
 msgstr "קבצי רשימת רשתות PADS"
 
-#: common/wildcards_and_files_ext.cpp:346
+#: common/wildcards_and_files_ext.cpp:347
 msgid "EasyEDA (JLCEDA) Std backup archive"
 msgstr "ארכיון גיבוי EasyEDA (JLCEDA) Std"
 
-#: common/wildcards_and_files_ext.cpp:352
+#: common/wildcards_and_files_ext.cpp:353
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro.h:46
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro.h:51
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.h:51
 msgid "EasyEDA (JLCEDA) Pro files"
 msgstr "קבצי EasyEDA (JLCEDA) Pro"
 
-#: common/wildcards_and_files_ext.cpp:358
+#: common/wildcards_and_files_ext.cpp:359
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h:330
 msgid "KiCad printed circuit board files"
 msgstr "קבצי מעגל מודפס של KiCad"
 
-#: common/wildcards_and_files_ext.cpp:365
+#: common/wildcards_and_files_ext.cpp:366
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h:340
 msgid "KiCad footprint files"
 msgstr "קבצי תצורת רכיב של KiCad"
 
-#: common/wildcards_and_files_ext.cpp:371
+#: common/wildcards_and_files_ext.cpp:372
 msgid "KiCad footprint library paths"
 msgstr "נתיבי ספריית תצורות רכיבים של KiCad"
 
-#: common/wildcards_and_files_ext.cpp:378
+#: common/wildcards_and_files_ext.cpp:379
 msgid "KiCad design block path"
 msgstr "נתיב בלוק עיצוב של KiCad"
 
-#: common/wildcards_and_files_ext.cpp:385
+#: common/wildcards_and_files_ext.cpp:386
 msgid "KiCad design block library paths"
 msgstr "נתיבי ספריית בלוקי עיצוב של KiCad"
 
-#: common/wildcards_and_files_ext.cpp:392
+#: common/wildcards_and_files_ext.cpp:393
 msgid "Drawing sheet files"
 msgstr "קבצי גיליון שרטוט"
 
-#: common/wildcards_and_files_ext.cpp:400
+#: common/wildcards_and_files_ext.cpp:401
 msgid "KiCad symbol footprint link files"
 msgstr "קבצי קישור סמל-תצורת רכיב של KiCad"
 
-#: common/wildcards_and_files_ext.cpp:408 gerbview/files.cpp:68
+#: common/wildcards_and_files_ext.cpp:409 gerbview/files.cpp:68
 msgid "Drill files"
 msgstr "קבצי קידוח"
 
-#: common/wildcards_and_files_ext.cpp:415
+#: common/wildcards_and_files_ext.cpp:416
 msgid "SVG files"
 msgstr "קבצי SVG"
 
-#: common/wildcards_and_files_ext.cpp:421
+#: common/wildcards_and_files_ext.cpp:422
 msgid "HTML files"
 msgstr "קבצי HTML"
 
-#: common/wildcards_and_files_ext.cpp:427
+#: common/wildcards_and_files_ext.cpp:428
 msgid "CSV Files"
 msgstr "קבצי CSV"
 
-#: common/wildcards_and_files_ext.cpp:433
+#: common/wildcards_and_files_ext.cpp:434
 msgid "CSV/TSV Files"
 msgstr "קבצי CSV/TSV"
 
-#: common/wildcards_and_files_ext.cpp:439
+#: common/wildcards_and_files_ext.cpp:440
 msgid "Portable document format files"
 msgstr "קבצי מסמך נייד (PDF)"
 
-#: common/wildcards_and_files_ext.cpp:445
+#: common/wildcards_and_files_ext.cpp:446
 msgid "PostScript files"
 msgstr "קבצי PostScript"
 
-#: common/wildcards_and_files_ext.cpp:451
+#: common/wildcards_and_files_ext.cpp:452
 msgid "Json files"
 msgstr "קבצי Json"
 
-#: common/wildcards_and_files_ext.cpp:457
+#: common/wildcards_and_files_ext.cpp:458
 msgid "Report files"
 msgstr "קבצי דוח"
 
-#: common/wildcards_and_files_ext.cpp:463
+#: common/wildcards_and_files_ext.cpp:464
 msgid "Component placement files"
 msgstr "קבצי מיקום רכיבים"
 
-#: common/wildcards_and_files_ext.cpp:469
+#: common/wildcards_and_files_ext.cpp:470
 msgid "VRML and X3D files"
 msgstr "קבצי VRML ו-X3D"
 
-#: common/wildcards_and_files_ext.cpp:475
+#: common/wildcards_and_files_ext.cpp:476
 msgid "IDFv3 footprint files"
 msgstr "קבצי תצורת רכיב IDFv3"
 
-#: common/wildcards_and_files_ext.cpp:481
+#: common/wildcards_and_files_ext.cpp:482
 msgid "Text files"
 msgstr "קבצי טקסט"
 
-#: common/wildcards_and_files_ext.cpp:487
+#: common/wildcards_and_files_ext.cpp:488
 msgid "Legacy footprint export files"
 msgstr "קבצי ייצוא תצורות רכיבים מדור קודם"
 
-#: common/wildcards_and_files_ext.cpp:493
+#: common/wildcards_and_files_ext.cpp:494
 msgid "Electrical rule check file"
 msgstr "קובץ בדיקת כללי חשמל"
 
-#: common/wildcards_and_files_ext.cpp:499
+#: common/wildcards_and_files_ext.cpp:500
 msgid "SPICE library file"
 msgstr "קובץ ספריית SPICE"
 
-#: common/wildcards_and_files_ext.cpp:505
+#: common/wildcards_and_files_ext.cpp:506
 msgid "SPICE netlist file"
 msgstr "קובץ רשימת רשתות SPICE"
 
-#: common/wildcards_and_files_ext.cpp:511
+#: common/wildcards_and_files_ext.cpp:512
 msgid "CadStar netlist file"
 msgstr "קובץ רשימת רשתות CadStar"
 
-#: common/wildcards_and_files_ext.cpp:517
+#: common/wildcards_and_files_ext.cpp:518
 msgid "Symbol footprint association files"
 msgstr "קבצי שיוך סמל-תצורת רכיב"
 
-#: common/wildcards_and_files_ext.cpp:523
+#: common/wildcards_and_files_ext.cpp:524
 msgid "Zip file"
 msgstr "קובץ Zip"
 
-#: common/wildcards_and_files_ext.cpp:529
+#: common/wildcards_and_files_ext.cpp:530
 msgid "GenCAD 1.4 board files"
 msgstr "קבצי לוח GenCAD 1.4"
 
-#: common/wildcards_and_files_ext.cpp:535
+#: common/wildcards_and_files_ext.cpp:536
 msgid "DXF Files"
 msgstr "קבצי DXF"
 
-#: common/wildcards_and_files_ext.cpp:541
+#: common/wildcards_and_files_ext.cpp:542
 #: resources/linux/mime/kicad-gerbers.xml.in:22
 msgid "Gerber job file"
 msgstr "קובץ עבודת גרבר"
 
-#: common/wildcards_and_files_ext.cpp:547
+#: common/wildcards_and_files_ext.cpp:548
 msgid "Specctra DSN file"
 msgstr "קובץ Specctra DSN"
 
-#: common/wildcards_and_files_ext.cpp:554
+#: common/wildcards_and_files_ext.cpp:555
 msgid "Specctra Session file"
 msgstr "קובץ Specctra Session"
 
-#: common/wildcards_and_files_ext.cpp:561
+#: common/wildcards_and_files_ext.cpp:562
 msgid "IPC-D-356 Test Files"
 msgstr "קבצי בדיקה IPC-D-356"
 
-#: common/wildcards_and_files_ext.cpp:568
+#: common/wildcards_and_files_ext.cpp:569
 msgid "Workbook file"
 msgstr "קובץ חוברת עבודה"
 
-#: common/wildcards_and_files_ext.cpp:575
+#: common/wildcards_and_files_ext.cpp:576
 msgid "PNG file"
 msgstr "קובץ PNG"
 
-#: common/wildcards_and_files_ext.cpp:581
+#: common/wildcards_and_files_ext.cpp:582
 msgid "Jpeg file"
 msgstr "קובץ Jpeg"
 
-#: common/wildcards_and_files_ext.cpp:593
+#: common/wildcards_and_files_ext.cpp:594
 msgid "Hotkey file"
 msgstr "קובץ מקשי קיצור"
 
-#: common/wildcards_and_files_ext.cpp:599
+#: common/wildcards_and_files_ext.cpp:600
 msgid "KiCad jobset files"
 msgstr "קבצי ערכת משימות של KiCad"
 
@@ -12336,7 +12340,7 @@ msgstr "קובץ פרויקט: '%s'"
 #: cvpcb/dialogs/dialog_config_equfiles.cpp:95
 #: eeschema/dialogs/dialog_bom.cpp:403
 #: gerbview/tools/gerbview_inspection_tool.cpp:183
-#: kicad/project_tree_pane.cpp:1127
+#: kicad/project_tree_pane.cpp:1130
 msgid "No text editor selected in KiCad.  Please choose one."
 msgstr "לא נבחר עורך טקסט ב-KiCad. נא לבחור אחד."
 
@@ -14233,8 +14237,8 @@ msgstr "יומן מנתח Ibis"
 msgid "Ibis parser"
 msgstr "מנתח Ibis"
 
-#: eeschema/dialogs/dialog_image_properties.cpp:81
-#: eeschema/dialogs/dialog_image_properties_base.h:48
+#: eeschema/dialogs/dialog_image_properties.cpp:94
+#: eeschema/dialogs/dialog_image_properties_base.h:54
 #: eeschema/sch_bitmap.cpp:317 pcbnew/pcb_reference_image.cpp:463
 msgid "Image Properties"
 msgstr "מאפייני תמונה"
@@ -14384,7 +14388,7 @@ msgid "Label can not be empty."
 msgstr "התווית לא יכולה להיות ריקה."
 
 #: eeschema/dialogs/dialog_label_properties.cpp:572
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:651
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:656
 #: eeschema/dialogs/dialog_sheet_properties.cpp:412
 #: eeschema/dialogs/dialog_symbol_properties.cpp:774 include/project.h:45
 msgid "untitled"
@@ -14464,7 +14468,7 @@ msgstr "שדות"
 #: eeschema/dialogs/dialog_label_properties_base.cpp:112
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:62
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:59
-#: eeschema/fields_grid_table.cpp:528
+#: eeschema/fields_grid_table.cpp:545
 msgid "Show Name"
 msgstr "הצג שם"
 
@@ -14472,7 +14476,7 @@ msgstr "הצג שם"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:63
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:63
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:60
-#: eeschema/fields_grid_table.cpp:529
+#: eeschema/fields_grid_table.cpp:546
 msgid "H Align"
 msgstr "יישור אופקי"
 
@@ -14480,7 +14484,7 @@ msgstr "יישור אופקי"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:64
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:64
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:61
-#: eeschema/fields_grid_table.cpp:530
+#: eeschema/fields_grid_table.cpp:547
 msgid "V Align"
 msgstr "יישור אנכי"
 
@@ -14488,7 +14492,7 @@ msgstr "יישור אנכי"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:67
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:67
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:64
-#: eeschema/fields_grid_table.cpp:533 eeschema/sch_field.cpp:963
+#: eeschema/fields_grid_table.cpp:550 eeschema/sch_field.cpp:963
 #: eeschema/sch_field.cpp:1766 eeschema/sch_label.cpp:1419
 #: eeschema/sch_tablecell.cpp:370 eeschema/sch_text.cpp:642
 #: eeschema/sch_text.cpp:776 eeschema/sch_textbox.cpp:471
@@ -14503,7 +14507,7 @@ msgstr "גודל טקסט"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:69
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:69
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:66
-#: eeschema/fields_grid_table.cpp:535
+#: eeschema/fields_grid_table.cpp:552
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp:83
 msgid "X Position"
 msgstr "מיקום X"
@@ -14514,7 +14518,7 @@ msgstr "מיקום X"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:70
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:70
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:67
-#: eeschema/fields_grid_table.cpp:536
+#: eeschema/fields_grid_table.cpp:553
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp:84
 msgid "Y Position"
 msgstr "מיקום Y"
@@ -14672,7 +14676,7 @@ msgid "Unknown columns in data: %s. These columns will be ignored."
 msgstr "עמודות לא ידועות בנתונים: %s. עמודות אלו לא ייכללו."
 
 #: eeschema/dialogs/dialog_lib_edit_pin_table.cpp:1216
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:154
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:159
 #: eeschema/dialogs/dialog_shape_properties.cpp:89
 msgid "Read Only"
 msgstr "קריאה בלבד"
@@ -14834,19 +14838,19 @@ msgstr "צור סמל חדש הנגזר מהסמל הנבחר"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:157
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:138
-#: eeschema/fields_grid_table.cpp:1203
+#: eeschema/fields_grid_table.cpp:1247
 msgid "Select Footprint..."
 msgstr "בחר תצורת רכיב..."
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:157
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:138
-#: eeschema/fields_grid_table.cpp:1203
+#: eeschema/fields_grid_table.cpp:1247
 msgid "Browse for footprint"
 msgstr "חפש תצורת רכיב"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:143
-#: eeschema/fields_grid_table.cpp:1210
+#: eeschema/fields_grid_table.cpp:1254
 msgid "Show datasheet in browser"
 msgstr "הצג גיליון נתונים בדפדפן"
 
@@ -15092,7 +15096,7 @@ msgstr "שם פין בפנים"
 msgid "New Symbol"
 msgstr "סמל חדש"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:478
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:483
 #: eeschema/dialogs/dialog_sheet_properties.cpp:220
 #: eeschema/dialogs/dialog_symbol_properties.cpp:684
 #: pcbnew/dialogs/dialog_footprint_properties.cpp:414
@@ -15100,60 +15104,60 @@ msgstr "סמל חדש"
 msgid "Fields must have a name."
 msgstr "שדות חייבים להכיל שם."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:495
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:500
 msgid "Derived symbol must have a parent selected"
 msgstr "לסמל נגזר חייב להיות סמל אב נבחר"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:514
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:519
 #, c-format
 msgid "The unit name '%s' is already in use."
 msgstr "שם היחידה '%s' כבר בשימוש."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:529
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:534
 msgid "Delete extra units from symbol?"
 msgstr "למחוק יחידות עודפות מהסמל?"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:557
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:562
 msgid "Custom body styles must have at least 2 entries"
 msgstr "סגנונות גוף מותאמים אישית חייבים לכלול לפחות 2 רשומות"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:563
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:568
 msgid "Delete extra body styles from symbol?"
 msgstr "למחוק סגנונות גוף עודפים מהסמל?"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:587
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:592
 #: eeschema/symbol_editor/symbol_editor.cpp:374
 #: eeschema/symbol_editor/symbol_editor.cpp:923
 #: eeschema/tools/symbol_editor_control.cpp:577
 msgid "Symbol must have a name."
 msgstr "לסמל חייב להיות שם."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:601
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:606
 #, c-format
 msgid "Symbol name '%s' already in use in library '%s'."
 msgstr "שם הסמל '%s' כבר בשימוש בספרייה '%s'."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:618
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:623
 #: eeschema/dialogs/dialog_symbol_properties.cpp:860
 msgid "Edit Symbol Properties"
 msgstr "ערוך מאפייני סמל"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:781
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:786
 #, c-format
 msgid "Pin '%s' in jumper pin group %d does not exist in this symbol."
 msgstr "פין '%s' בקבוצת פיני מגשר %d לא קיים בסמל זה."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:819
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:824
 #, c-format
 msgid "This field is inherited from '%s'."
 msgstr "שדה זה עובר בירושה מ-'%s'."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:849
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:854
 #, c-format
 msgid "The name '%s' is already in use."
 msgstr "השם '%s' כבר בשימוש."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:929
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:934
 #: eeschema/dialogs/dialog_sheet_properties.cpp:582
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:852
 #: eeschema/dialogs/dialog_symbol_properties.cpp:955
@@ -15163,11 +15167,11 @@ msgstr "השם '%s' כבר בשימוש."
 msgid "The first %d fields are mandatory."
 msgstr "%d השדות הראשונים הם חובה."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1122
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1127
 msgid "Add Footprint Filter"
 msgstr "הוסף מסנן תצורת רכיב"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1149
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1154
 msgid "Edit Footprint Filter"
 msgstr "ערוך מסנן תצורת רכיב"
 
@@ -17738,7 +17742,7 @@ msgid "Private to symbol editor"
 msgstr "פרטי לעורך הסמלים"
 
 #: eeschema/dialogs/dialog_update_from_pcb.cpp:36
-#: pcbnew/dialogs/dialog_import_netlist.cpp:69
+#: pcbnew/dialogs/dialog_import_netlist.cpp:68
 #: pcbnew/dialogs/dialog_update_pcb.cpp:46
 msgid "Changes to Be Applied"
 msgstr "שינויים שיוחלו"
@@ -18840,7 +18844,7 @@ msgstr ""
 msgid "Failed to save drawing sheet '%s': %s"
 msgstr "טעינת העמוד '%s' נכשלה: %s"
 
-#: eeschema/eeschema_helpers.cpp:194 eeschema/files-io.cpp:361
+#: eeschema/eeschema_helpers.cpp:194 eeschema/files-io.cpp:365
 #: eeschema/picksymbol.cpp:127
 msgid "Root"
 msgstr "שורש"
@@ -18978,8 +18982,8 @@ msgstr "דוח ERC נשמר אל %s\n"
 msgid "Schematic file was not updated\n"
 msgstr "קובץ הסכימה לא עודכן\n"
 
-#: eeschema/eeschema_jobs_handler.cpp:1423 eeschema/files-io.cpp:1017
-#: eeschema/files-io.cpp:1066
+#: eeschema/eeschema_jobs_handler.cpp:1423 eeschema/files-io.cpp:1021
+#: eeschema/files-io.cpp:1070
 #, c-format
 msgid ""
 "Error saving schematic file '%s'.\n"
@@ -19464,28 +19468,28 @@ msgstr "נדרשת כניסת אפיק"
 msgid "Label"
 msgstr "תווית"
 
-#: eeschema/fields_grid_table.cpp:329 eeschema/files-io.cpp:1203
+#: eeschema/fields_grid_table.cpp:346 eeschema/files-io.cpp:1207
 #: eeschema/tools/sch_editor_control.cpp:430
 msgid "Schematic Files"
 msgstr "קבצי סכימה"
 
-#: eeschema/fields_grid_table.cpp:360 eeschema/fields_grid_table.cpp:826
-#: eeschema/fields_grid_table.cpp:990
+#: eeschema/fields_grid_table.cpp:377 eeschema/fields_grid_table.cpp:843
+#: eeschema/fields_grid_table.cpp:1007
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:157
 msgid "Horizontal"
 msgstr "אופקי"
 
-#: eeschema/fields_grid_table.cpp:361 eeschema/fields_grid_table.cpp:828
-#: eeschema/fields_grid_table.cpp:992
+#: eeschema/fields_grid_table.cpp:378 eeschema/fields_grid_table.cpp:845
+#: eeschema/fields_grid_table.cpp:1009
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:157
 msgid "Vertical"
 msgstr "אנכי"
 
-#: eeschema/fields_grid_table.cpp:539 eeschema/sch_field.cpp:1756
+#: eeschema/fields_grid_table.cpp:556 eeschema/sch_field.cpp:1756
 msgid "Allow Autoplacement"
 msgstr "אפשר מיקום אוטומטי"
 
-#: eeschema/fields_grid_table.cpp:540 eeschema/sch_field.cpp:1792
+#: eeschema/fields_grid_table.cpp:557 eeschema/sch_field.cpp:1792
 #: eeschema/sch_item.cpp:837 eeschema/sch_item.cpp:938
 msgid "Private"
 msgstr "פרטי"
@@ -19508,11 +19512,11 @@ msgstr "יצירת סכימה"
 msgid "Load Schematic"
 msgstr "טעינת סכימה"
 
-#: eeschema/files-io.cpp:249
+#: eeschema/files-io.cpp:253
 msgid "Schematic file changes are unsaved"
 msgstr "שינויים בקובץ הסכימה לא נשמרו"
 
-#: eeschema/files-io.cpp:267
+#: eeschema/files-io.cpp:271
 #, c-format
 msgid ""
 "'%s' is not a KiCad schematic file.\n"
@@ -19521,31 +19525,31 @@ msgstr ""
 "'%s' אינו קובץ סכימה של KiCad.\n"
 "השתמש בקובץ -> ייבוא עבור קבצי סכימה שאינם של KiCad."
 
-#: eeschema/files-io.cpp:382
+#: eeschema/files-io.cpp:386
 msgid ""
 "The entire schematic could not be loaded.  Errors occurred attempting to "
 "load hierarchical sheets."
 msgstr ""
 "לא ניתן היה לטעון את כל הסכימה. אירעו שגיאות בניסיון לטעון גיליונות היררכיים."
 
-#: eeschema/files-io.cpp:390 eeschema/files-io.cpp:399
-#: eeschema/files-io.cpp:1636 eeschema/sheet.cpp:474
+#: eeschema/files-io.cpp:394 eeschema/files-io.cpp:403
+#: eeschema/files-io.cpp:1640 eeschema/sheet.cpp:474
 #, c-format
 msgid "Error loading schematic '%s'."
 msgstr "שגיאה בטעינת סכימה '%s'."
 
-#: eeschema/files-io.cpp:408
+#: eeschema/files-io.cpp:412
 #, c-format
 msgid "Memory exhausted loading schematic '%s'."
 msgstr "הזיכרון אזל בעת טעינת הסכימה '%s'."
 
-#: eeschema/files-io.cpp:433 eeschema/files-io.cpp:1639
-#: eeschema/files-io.cpp:1651 eeschema/sheet.cpp:477
+#: eeschema/files-io.cpp:437 eeschema/files-io.cpp:1643
+#: eeschema/files-io.cpp:1655 eeschema/sheet.cpp:477
 #, c-format
 msgid "Failed to load '%s'."
 msgstr "טעינת '%s' נכשלה."
 
-#: eeschema/files-io.cpp:458
+#: eeschema/files-io.cpp:462
 msgid ""
 "An error was found when loading the schematic that has been automatically "
 "fixed.  Please save the schematic to repair the broken file or it may not be "
@@ -19554,15 +19558,15 @@ msgstr ""
 "נמצאה שגיאה בעת טעינת הסכימה שתוקנה אוטומטית. אנא שמור את הסכימה כדי לתקן את "
 "הקובץ הפגום, אחרת ייתכן שלא ניתן יהיה להשתמש בו עם גרסאות אחרות של KiCad."
 
-#: eeschema/files-io.cpp:522
+#: eeschema/files-io.cpp:526
 msgid "Illegal entry found in project file symbol library list."
 msgstr "נמצאה רשומה לא חוקית ברשימת ספריות הסמלים של קובץ הפרויקט."
 
-#: eeschema/files-io.cpp:523
+#: eeschema/files-io.cpp:527
 msgid "Project Load Warning"
 msgstr "אזהרת טעינת פרויקט"
 
-#: eeschema/files-io.cpp:526
+#: eeschema/files-io.cpp:530
 msgid ""
 "Symbol libraries defined in the project file symbol library list are no "
 "longer supported and will be removed.\n"
@@ -19574,20 +19578,20 @@ msgstr ""
 "\n"
 "דבר זה עלול לגרום לקישורי ספריות סמלים שבורים בתנאים מסוימים."
 
-#: eeschema/files-io.cpp:530
+#: eeschema/files-io.cpp:534
 msgid "Do not show this dialog again."
 msgstr "אל תציג דו-שיח זה שוב."
 
-#: eeschema/files-io.cpp:562
+#: eeschema/files-io.cpp:566
 msgid "Legacy project cache library"
 msgstr "ספריית מטמון פרויקט מדור קודם"
 
-#: eeschema/files-io.cpp:640
+#: eeschema/files-io.cpp:644
 #, c-format
 msgid "The project symbol library cache file '%s' was not found."
 msgstr "קובץ מטמון ספריית הסמלים של הפרויקט '%s' לא נמצא."
 
-#: eeschema/files-io.cpp:642
+#: eeschema/files-io.cpp:646
 msgid ""
 "This can result in a broken schematic under certain conditions.  If the "
 "schematic does not have any missing symbols upon opening, save it "
@@ -19600,15 +19604,15 @@ msgstr ""
 "חסרים, נדרש שחזור ידני של הסכימה או שחזור קובץ מטמון ספריית הסמלים וטעינה "
 "מחדש של הסכימה."
 
-#: eeschema/files-io.cpp:652
+#: eeschema/files-io.cpp:656
 msgid "Load Without Cache File"
 msgstr "טען ללא קובץ מטמון"
 
-#: eeschema/files-io.cpp:653
+#: eeschema/files-io.cpp:657
 msgid "Abort"
 msgstr "ביטול"
 
-#: eeschema/files-io.cpp:668 eeschema/files-io.cpp:694
+#: eeschema/files-io.cpp:672 eeschema/files-io.cpp:698
 #: pagelayout_editor/files.cpp:271 pcbnew/files.cpp:859
 msgid ""
 "This file was created by an older version of KiCad. It will be converted to "
@@ -19616,21 +19620,21 @@ msgid ""
 msgstr ""
 "קובץ זה נוצר על ידי גרסה ישנה יותר של KiCad. הוא יומר לפורמט החדש בעת השמירה."
 
-#: eeschema/files-io.cpp:765 eeschema/files-io.cpp:1614
+#: eeschema/files-io.cpp:769 eeschema/files-io.cpp:1618
 msgid "Updating connections..."
 msgstr "מעדכן חיבורים..."
 
-#: eeschema/files-io.cpp:772
+#: eeschema/files-io.cpp:776
 msgid ""
 "This schematic contains symbols that have leading and/or trailing white "
 "space field names."
 msgstr "סכימה זו מכילה סמלים עם שמות שדות שיש להם רווחים מובילים ו/או נגררים."
 
-#: eeschema/files-io.cpp:848
+#: eeschema/files-io.cpp:852
 msgid "Schematic is read only."
 msgstr "הסכימה היא לקריאה בלבד."
 
-#: eeschema/files-io.cpp:878
+#: eeschema/files-io.cpp:882
 msgid ""
 "This operation replaces the contents of the current schematic, which will be "
 "permanently lost.\n"
@@ -19641,35 +19645,35 @@ msgstr ""
 "\n"
 "האם ברצונך להמשיך?"
 
-#: eeschema/files-io.cpp:917 eeschema/import_gfx/dialog_import_gfx_sch.cpp:153
+#: eeschema/files-io.cpp:921 eeschema/import_gfx/dialog_import_gfx_sch.cpp:153
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:76
 #: pcbnew/files.cpp:169 pcbnew/footprint_libraries_utils.cpp:128
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:151
 msgid "All supported formats"
 msgstr "כל הפורמטים הנתמכים"
 
-#: eeschema/files-io.cpp:920 eeschema/files-io.cpp:1555
+#: eeschema/files-io.cpp:924 eeschema/files-io.cpp:1559
 msgid "Import Schematic"
 msgstr "ייבוא סכימה"
 
-#: eeschema/files-io.cpp:957
+#: eeschema/files-io.cpp:961
 #, c-format
 msgid "Insufficient permissions to read file '%s'."
 msgstr "אין הרשאות מספיקות לקריאת הקובץ '%s'."
 
-#: eeschema/files-io.cpp:979
+#: eeschema/files-io.cpp:983
 #, c-format
 msgid "No loader can read the specified file: '%s'."
 msgstr "אין טוען שיכול לקרוא את הקובץ שצוין: '%s'."
 
-#: eeschema/files-io.cpp:1079 pagelayout_editor/files.cpp:179
+#: eeschema/files-io.cpp:1083 pagelayout_editor/files.cpp:179
 #: pagelayout_editor/files.cpp:194 pagelayout_editor/files.cpp:229
 #: pcbnew/files.cpp:1065
 #, c-format
 msgid "File '%s' saved."
 msgstr "הקובץ '%s' נשמר."
 
-#: eeschema/files-io.cpp:1132 eeschema/files-io.cpp:1225
+#: eeschema/files-io.cpp:1136 eeschema/files-io.cpp:1229
 #: kicad/import_project.cpp:111 kicad/tools/kicad_manager_control.cpp:125
 #: kicad/tools/kicad_manager_control.cpp:318
 #, c-format
@@ -19682,16 +19686,16 @@ msgstr ""
 "\n"
 "וודא שיש לך הרשאות כתיבה ונסה שוב."
 
-#: eeschema/files-io.cpp:1322
+#: eeschema/files-io.cpp:1326
 #, c-format
 msgid "Failed to save %s."
 msgstr "שמירת %s נכשלה."
 
-#: eeschema/files-io.cpp:1324
+#: eeschema/files-io.cpp:1328
 msgid "Locked File Warning"
 msgstr "אזהרת קובץ נעול"
 
-#: eeschema/files-io.cpp:1326
+#: eeschema/files-io.cpp:1330
 msgid ""
 "You do not have write permissions to:\n"
 "\n"
@@ -19699,15 +19703,15 @@ msgstr ""
 "אין לך הרשאות כתיבה אל:\n"
 "\n"
 
-#: eeschema/files-io.cpp:1342
+#: eeschema/files-io.cpp:1346
 msgid "Saving will overwrite existing files."
 msgstr "השמירה תכתוב על קבצים קיימים."
 
-#: eeschema/files-io.cpp:1343
+#: eeschema/files-io.cpp:1347
 msgid "Save Warning"
 msgstr "אזהרת שמירה"
 
-#: eeschema/files-io.cpp:1346
+#: eeschema/files-io.cpp:1350
 msgid ""
 "The following files will be overwritten:\n"
 "\n"
@@ -19715,20 +19719,20 @@ msgstr ""
 "הקבצים הבאים ייכתבו מחדש:\n"
 "\n"
 
-#: eeschema/files-io.cpp:1347
+#: eeschema/files-io.cpp:1351
 msgid "Overwrite Files"
 msgstr "כתוב על קבצים"
 
-#: eeschema/files-io.cpp:1348
+#: eeschema/files-io.cpp:1352
 msgid "Abort Project Save"
 msgstr "ביטול שמירת פרויקט"
 
-#: eeschema/files-io.cpp:1647
+#: eeschema/files-io.cpp:1651
 #, c-format
 msgid "Unhandled exception occurred loading schematic '%s'."
 msgstr "אירע חריג לא מטופל בעת טעינת הסכימה '%s'."
 
-#: eeschema/files-io.cpp:1724
+#: eeschema/files-io.cpp:1728
 msgid "The current schematic has been modified.  Save changes?"
 msgstr "הסכימה הנוכחית שונתה. לשמור שינויים?"
 
@@ -20654,7 +20658,7 @@ msgstr "סוג כניסת אפיק"
 #: eeschema/sch_bus_entry.cpp:526 eeschema/sch_junction.cpp:317
 #: eeschema/sch_label.cpp:1443 eeschema/sch_line.cpp:979
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2148 pcbnew/pad.cpp:1800
-#: pcbnew/pcb_track.cpp:2475 pcbnew/tools/pcb_control.cpp:2759
+#: pcbnew/pcb_track.cpp:2475 pcbnew/tools/pcb_control.cpp:2763
 #: pcbnew/zone.cpp:1017
 msgid "Resolved Netclass"
 msgstr "מחלקת רשת שנפתרה"
@@ -20782,7 +20786,7 @@ msgid "Could not open CvPcb"
 msgstr "לא ניתן לפתוח את CvPcb"
 
 #: eeschema/sch_edit_frame.cpp:1853 eeschema/sim/simulator_frame.cpp:351
-#: kicad/kicad_manager_frame.cpp:1293 pcbnew/footprint_edit_frame.cpp:1119
+#: kicad/kicad_manager_frame.cpp:1304 pcbnew/footprint_edit_frame.cpp:1119
 #: pcbnew/pcb_edit_frame.cpp:2137
 msgid "[Read Only]"
 msgstr "[קריאה בלבד]"
@@ -22042,10 +22046,10 @@ msgstr "יישור"
 #: pcbnew/drc/rule_editor/drc_re_object_selector_panel.cpp:27
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2144
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2689
-#: pcbnew/generators/pcb_tuning_pattern.h:523 pcbnew/pad.cpp:1798
+#: pcbnew/generators/pcb_tuning_pattern.h:525 pcbnew/pad.cpp:1798
 #: pcbnew/pad.cpp:3337 pcbnew/pcb_shape.cpp:735 pcbnew/pcb_shape.cpp:1074
 #: pcbnew/pcb_tablecell.cpp:341 pcbnew/pcb_track.cpp:2473
-#: pcbnew/tools/pcb_control.cpp:2756
+#: pcbnew/tools/pcb_control.cpp:2760
 #: pcbnew/widgets/pcb_properties_panel.cpp:692
 #: pcbnew/widgets/pcb_properties_panel.cpp:695
 #: pcbnew/widgets/search_handlers.cpp:227 pcbnew/zone.cpp:1015
@@ -25855,7 +25859,7 @@ msgstr "הצג חלון הדמיה להרצת הדמיות SPICE או IBIS."
 msgid "Create Corner"
 msgstr "צור פינה"
 
-#: eeschema/tools/sch_actions.cpp:93 eeschema/tools/sch_point_editor.cpp:1538
+#: eeschema/tools/sch_actions.cpp:93 eeschema/tools/sch_point_editor.cpp:1521
 #: pcbnew/tools/pcb_actions.cpp:2345
 msgid "Remove Corner"
 msgstr "הסר פינה"
@@ -26192,7 +26196,7 @@ msgid "Place Power Symbols"
 msgstr "מקם סמלי הספקה"
 
 #: eeschema/tools/sch_actions.cpp:492 pcbnew/tools/pcb_actions.cpp:472
-#: pcbnew/tools/pcb_control.cpp:2338
+#: pcbnew/tools/pcb_control.cpp:2342
 msgid "Place Design Block"
 msgstr "מקם בלוק עיצוב"
 
@@ -27812,7 +27816,7 @@ msgstr "לא הוגדר גיליון נתונים."
 
 #: eeschema/tools/sch_inspection_tool.cpp:543
 #: pagelayout_editor/tools/pl_editor_control.cpp:161
-#: pcbnew/tools/pcb_control.cpp:2464
+#: pcbnew/tools/pcb_control.cpp:2468
 msgid "UUID"
 msgstr "UUID"
 
@@ -27858,12 +27862,12 @@ msgstr "לחץ <ESC> לביטול חיתוך."
 msgid "Page '%s' not found."
 msgstr "העמוד '%s' לא נמצא."
 
-#: eeschema/tools/sch_point_editor.cpp:1244
+#: eeschema/tools/sch_point_editor.cpp:1227
 #: pcbnew/tools/pcb_point_editor.cpp:2754
 msgid "Move Point"
 msgstr "הזז נקודה"
 
-#: eeschema/tools/sch_point_editor.cpp:1497
+#: eeschema/tools/sch_point_editor.cpp:1480
 msgid "Add Corner"
 msgstr "הוסף פינה"
 
@@ -28687,7 +28691,7 @@ msgstr "בחר שכבה: %s"
 #: pcbnew/pcb_target.cpp:156 pcbnew/pcb_text.cpp:346 pcbnew/pcb_textbox.cpp:499
 #: pcbnew/pcb_track.cpp:2347 pcbnew/pcb_track.cpp:2453
 #: pcbnew/pcb_track.cpp:3207 pcbnew/tools/board_inspection_tool.cpp:443
-#: pcbnew/tools/pcb_control.cpp:2686
+#: pcbnew/tools/pcb_control.cpp:2690
 #: pcbnew/widgets/pcb_properties_panel.cpp:662
 #: pcbnew/widgets/pcb_properties_panel.cpp:663
 #: pcbnew/widgets/pcb_properties_panel.cpp:666
@@ -31575,16 +31579,16 @@ msgstr "עורכים"
 msgid "Project Files"
 msgstr "קבצי פרויקט"
 
-#: kicad/kicad_manager_frame.cpp:244 kicad/kicad_manager_frame.cpp:837
+#: kicad/kicad_manager_frame.cpp:244 kicad/kicad_manager_frame.cpp:848
 #: kicad/tools/kicad_manager_actions.cpp:245
 msgid "Local History"
 msgstr "היסטוריה מקומית"
 
-#: kicad/kicad_manager_frame.cpp:404 kicad/project_tree_pane.cpp:1530
+#: kicad/kicad_manager_frame.cpp:404 kicad/project_tree_pane.cpp:1533
 msgid "Local path: monitoring folder changes"
 msgstr "נתיב מקומי: מנטר שינויים בתיקייה"
 
-#: kicad/kicad_manager_frame.cpp:405 kicad/project_tree_pane.cpp:1524
+#: kicad/kicad_manager_frame.cpp:405 kicad/project_tree_pane.cpp:1527
 msgid "Network path: not monitoring folder changes"
 msgstr "נתיב רשת: לא מנטר שינויים בתיקייה"
 
@@ -31597,16 +31601,16 @@ msgstr "עדכוני PCM זמינים"
 msgid "%d package update(s) available"
 msgstr "%d עדכוני חבילות זמינים"
 
-#: kicad/kicad_manager_frame.cpp:908
+#: kicad/kicad_manager_frame.cpp:919
 msgid "Error opening jobs file"
 msgstr "שגיאה בפתיחת קובץ משימות"
 
-#: kicad/kicad_manager_frame.cpp:950 kicad/kicad_manager_frame.cpp:1269
+#: kicad/kicad_manager_frame.cpp:961 kicad/kicad_manager_frame.cpp:1280
 #, c-format
 msgid "Project '%s' is already open by '%s' at '%s'."
 msgstr "הפרויקט '%s' כבר פתוח על ידי '%s' ב-'%s'."
 
-#: kicad/kicad_manager_frame.cpp:992
+#: kicad/kicad_manager_frame.cpp:1003
 msgid ""
 "KiCad found unsaved changes from your last session that are newer than the "
 "saved project files."
@@ -31614,11 +31618,11 @@ msgstr ""
 "KiCad מצא שינויים שלא נשמרו מהפגישה האחרונה שלך שהם חדשים יותר מקבצי הפרויקט "
 "השמורים."
 
-#: kicad/kicad_manager_frame.cpp:994
+#: kicad/kicad_manager_frame.cpp:1005
 msgid "Recover Unsaved Changes"
 msgstr "שחזר שינויים שלא נשמרו"
 
-#: kicad/kicad_manager_frame.cpp:996
+#: kicad/kicad_manager_frame.cpp:1007
 msgid ""
 "This can happen if your previous session ended unexpectedly.\n"
 "\n"
@@ -31629,24 +31633,24 @@ msgstr ""
 "\n"
 "בחר 'שחזר' לשחזור השינויים, או 'השלך' לשמירה על הקבצים השמורים הנוכחיים."
 
-#: kicad/kicad_manager_frame.cpp:1172
+#: kicad/kicad_manager_frame.cpp:1183
 msgid "Edit File in Text Editor"
 msgstr "ערוך קובץ בעורך טקסט"
 
-#: kicad/kicad_manager_frame.cpp:1297
+#: kicad/kicad_manager_frame.cpp:1308
 msgid "[no project loaded]"
 msgstr "[לא נטען פרויקט]"
 
-#: kicad/kicad_manager_frame.cpp:1349
+#: kicad/kicad_manager_frame.cpp:1360
 #, c-format
 msgid "Project: %s"
 msgstr "פרויקט: %s"
 
-#: kicad/kicad_manager_frame.cpp:1383
+#: kicad/kicad_manager_frame.cpp:1394
 msgid "Restoring session"
 msgstr "משחזר פגישה"
 
-#: kicad/kicad_manager_frame.cpp:1394
+#: kicad/kicad_manager_frame.cpp:1405
 #, c-format
 msgid "Restoring '%s'"
 msgstr "משחזר '%s'"
@@ -32304,214 +32308,214 @@ msgstr "לא ניתן להעביר את '%s' לסל המחזור."
 msgid "Can not move '%s' to trash."
 msgstr "לא ניתן להעביר את '%s' לאשפה."
 
-#: kicad/project_tree_pane.cpp:366
+#: kicad/project_tree_pane.cpp:367
 msgid "Directory name:"
 msgstr "שם תיקייה:"
 
-#: kicad/project_tree_pane.cpp:366
+#: kicad/project_tree_pane.cpp:367
 msgid "Create New Directory"
 msgstr "צור תיקייה חדשה"
 
-#: kicad/project_tree_pane.cpp:931
+#: kicad/project_tree_pane.cpp:934
 msgid "Switch to this Project"
 msgstr "עבור לפרויקט זה"
 
-#: kicad/project_tree_pane.cpp:932
+#: kicad/project_tree_pane.cpp:935
 msgid "Close all editors, and switch to the selected project"
 msgstr "סגור את כל העורכים ועבור לפרויקט שנבחר"
 
-#: kicad/project_tree_pane.cpp:939
+#: kicad/project_tree_pane.cpp:942
 msgid "New Directory..."
 msgstr "תיקייה חדשה..."
 
-#: kicad/project_tree_pane.cpp:940
+#: kicad/project_tree_pane.cpp:943
 msgid "Create a New Directory"
 msgstr "צור תיקייה חדשה"
 
-#: kicad/project_tree_pane.cpp:948 kicad/project_tree_pane.cpp:958
+#: kicad/project_tree_pane.cpp:951 kicad/project_tree_pane.cpp:961
 msgid "Reveal in Finder"
 msgstr "הצג ב-Finder"
 
-#: kicad/project_tree_pane.cpp:949
+#: kicad/project_tree_pane.cpp:952
 msgid "Reveals the directory in a Finder window"
 msgstr "מציג את התיקייה בחלון Finder"
 
-#: kicad/project_tree_pane.cpp:951
+#: kicad/project_tree_pane.cpp:954
 msgid "Open Directory in File Explorer"
 msgstr "פתח תיקייה בסייר הקבצים"
 
-#: kicad/project_tree_pane.cpp:952 pcbnew/tools/pcb_actions.cpp:1204
+#: kicad/project_tree_pane.cpp:955 pcbnew/tools/pcb_actions.cpp:1204
 msgid "Opens the directory in the default system file manager"
 msgstr "פותח את התיקייה במנהל הקבצים של המערכת"
 
-#: kicad/project_tree_pane.cpp:959
+#: kicad/project_tree_pane.cpp:962
 msgid "Reveals the directories in a Finder window"
 msgstr "מציג את התיקיות בחלון Finder"
 
-#: kicad/project_tree_pane.cpp:961
+#: kicad/project_tree_pane.cpp:964
 msgid "Open Directories in File Explorer"
 msgstr "פתח תיקיות בסייר הקבצים"
 
-#: kicad/project_tree_pane.cpp:962
+#: kicad/project_tree_pane.cpp:965
 msgid "Opens the directories in the default system file manager"
 msgstr "פותח את התיקיות במנהל הקבצים של המערכת"
 
-#: kicad/project_tree_pane.cpp:973
+#: kicad/project_tree_pane.cpp:976
 msgid "Open the file in a Text Editor"
 msgstr "פתח את הקובץ בעורך טקסט"
 
-#: kicad/project_tree_pane.cpp:975
+#: kicad/project_tree_pane.cpp:978
 msgid "Open files in a Text Editor"
 msgstr "פתח קבצים בעורך טקסט"
 
-#: kicad/project_tree_pane.cpp:977
+#: kicad/project_tree_pane.cpp:980
 msgid "Edit in a Text Editor"
 msgstr "ערוך בעורך טקסט"
 
-#: kicad/project_tree_pane.cpp:983
+#: kicad/project_tree_pane.cpp:986
 msgid "Run Jobs"
 msgstr "הרץ משימות"
 
-#: kicad/project_tree_pane.cpp:991
+#: kicad/project_tree_pane.cpp:994
 msgid "Rename File..."
 msgstr "שנה שם קובץ..."
 
-#: kicad/project_tree_pane.cpp:992
+#: kicad/project_tree_pane.cpp:995
 msgid "Rename file"
 msgstr "שנה שם קובץ"
 
-#: kicad/project_tree_pane.cpp:996
+#: kicad/project_tree_pane.cpp:999
 msgid "Rename Files..."
 msgstr "שנה שמות קבצים..."
 
-#: kicad/project_tree_pane.cpp:997
+#: kicad/project_tree_pane.cpp:1000
 msgid "Rename files"
 msgstr "שנה שמות קבצים"
 
-#: kicad/project_tree_pane.cpp:1007
+#: kicad/project_tree_pane.cpp:1010
 msgid "Delete the file and its content"
 msgstr "מחק את הקובץ ואת תוכנו"
 
-#: kicad/project_tree_pane.cpp:1009
+#: kicad/project_tree_pane.cpp:1012
 msgid "Delete the files and their contents"
 msgstr "מחק את הקבצים ואת תוכנם"
 
-#: kicad/project_tree_pane.cpp:1024
+#: kicad/project_tree_pane.cpp:1027
 msgid "Move to Trash"
 msgstr "העבר לאשפה"
 
-#: kicad/project_tree_pane.cpp:1036
+#: kicad/project_tree_pane.cpp:1039
 msgid "Add Project to Version Control..."
 msgstr "הוסף פרויקט לבקרת גרסאות..."
 
-#: kicad/project_tree_pane.cpp:1037
+#: kicad/project_tree_pane.cpp:1040
 msgid "Initialize a new repository"
 msgstr "אתחל מאגר חדש"
 
-#: kicad/project_tree_pane.cpp:1040
+#: kicad/project_tree_pane.cpp:1043
 msgid "Configure Default Remote..."
 msgstr "הגדר מאגר מרוחק כברירת מחדל..."
 
-#: kicad/project_tree_pane.cpp:1041
+#: kicad/project_tree_pane.cpp:1044
 msgid "Set or change the default remote URL and credentials"
 msgstr "הגדר או שנה את כתובת ה-URL וההרשאות של המאגר המרוחק כברירת מחדל"
 
-#: kicad/project_tree_pane.cpp:1044
+#: kicad/project_tree_pane.cpp:1047
 msgid "Commit Project..."
 msgstr "בצע Commit לפרויקט..."
 
-#: kicad/project_tree_pane.cpp:1045 kicad/project_tree_pane.cpp:1072
+#: kicad/project_tree_pane.cpp:1048 kicad/project_tree_pane.cpp:1075
 msgid "Commit changes to the local repository"
 msgstr "בצע Commit של שינויים למאגר המקומי"
 
-#: kicad/project_tree_pane.cpp:1048
+#: kicad/project_tree_pane.cpp:1051
 msgid "Amend Last Commit..."
 msgstr "תקן את ה-commit האחרון..."
 
-#: kicad/project_tree_pane.cpp:1049
+#: kicad/project_tree_pane.cpp:1052
 msgid "Rewrite the most recent commit on the current branch"
 msgstr "כתוב מחדש את ה-commit האחרון בענף הנוכחי"
 
-#: kicad/project_tree_pane.cpp:1052
+#: kicad/project_tree_pane.cpp:1055
 msgid "Push"
 msgstr "דחיפה"
 
-#: kicad/project_tree_pane.cpp:1053
+#: kicad/project_tree_pane.cpp:1056
 msgid "Pull"
 msgstr "משיכה"
 
-#: kicad/project_tree_pane.cpp:1057
+#: kicad/project_tree_pane.cpp:1060
 #, c-format
 msgid "Push %s to %s"
 msgstr "דחוף את %s אל %s"
 
-#: kicad/project_tree_pane.cpp:1058
+#: kicad/project_tree_pane.cpp:1061
 #, c-format
 msgid "Pull from %s"
 msgstr "משוך מ-%s"
 
-#: kicad/project_tree_pane.cpp:1062
+#: kicad/project_tree_pane.cpp:1065
 msgid "Push committed local changes to remote repository"
 msgstr "דחוף שינויים מקומיים שבוצע להם Commit למאגר מרוחק"
 
-#: kicad/project_tree_pane.cpp:1066
+#: kicad/project_tree_pane.cpp:1069
 msgid "Pull changes from remote repository into local"
 msgstr "משוך שינויים ממאגר מרוחק למאגר מקומי"
 
-#: kicad/project_tree_pane.cpp:1071
+#: kicad/project_tree_pane.cpp:1074
 msgid "Commit File..."
 msgstr "בצע Commit לקובץ..."
 
-#: kicad/project_tree_pane.cpp:1086
+#: kicad/project_tree_pane.cpp:1089
 msgid "Switch to branch "
 msgstr "עבור לענף "
 
-#: kicad/project_tree_pane.cpp:1091
+#: kicad/project_tree_pane.cpp:1094
 msgid "Other..."
 msgstr "אחר..."
 
-#: kicad/project_tree_pane.cpp:1092
+#: kicad/project_tree_pane.cpp:1095
 msgid "Switch to a different branch"
 msgstr "עבור לענף אחר"
 
-#: kicad/project_tree_pane.cpp:1095
+#: kicad/project_tree_pane.cpp:1098
 msgid "Switch to Branch"
 msgstr "עבור לענף"
 
-#: kicad/project_tree_pane.cpp:1101
+#: kicad/project_tree_pane.cpp:1104
 msgid "Enable Git Integration"
 msgstr "אפשר שילוב Git"
 
-#: kicad/project_tree_pane.cpp:1102
+#: kicad/project_tree_pane.cpp:1105
 msgid "Re-enable Git integration for this project"
 msgstr "אפשר מחדש שילוב Git עבור פרויקט זה"
 
-#: kicad/project_tree_pane.cpp:1106
+#: kicad/project_tree_pane.cpp:1109
 msgid "Disable Git Integration"
 msgstr "השבת שילוב Git"
 
-#: kicad/project_tree_pane.cpp:1107
+#: kicad/project_tree_pane.cpp:1110
 msgid "Disable Git integration for this project"
 msgstr "השבת שילוב Git עבור פרויקט זה"
 
-#: kicad/project_tree_pane.cpp:1164
+#: kicad/project_tree_pane.cpp:1167
 #, c-format
 msgid "Change filename: '%s'"
 msgstr "שנה שם קובץ: '%s'"
 
-#: kicad/project_tree_pane.cpp:1166
+#: kicad/project_tree_pane.cpp:1169
 msgid "Change filename"
 msgstr "שנה שם קובץ"
 
-#: kicad/project_tree_pane.cpp:1728
+#: kicad/project_tree_pane.cpp:1731
 msgid "Please wait"
 msgstr "אנא המתן"
 
-#: kicad/project_tree_pane.cpp:1729
+#: kicad/project_tree_pane.cpp:1732
 msgid "Closing project..."
 msgstr "סוגר פרויקט..."
 
-#: kicad/project_tree_pane.cpp:1746
+#: kicad/project_tree_pane.cpp:1749
 msgid ""
 "A Git operation is still running.\n"
 "Keep waiting, or abandon?"
@@ -32519,75 +32523,75 @@ msgstr ""
 "פעולת Git עדיין מתבצעת.\n"
 "להמשיך להמתין, או לנטוש?"
 
-#: kicad/project_tree_pane.cpp:1748
+#: kicad/project_tree_pane.cpp:1751
 msgid "Git Operation Delayed"
 msgstr "פעולת Git מתעכבת"
 
-#: kicad/project_tree_pane.cpp:1750
+#: kicad/project_tree_pane.cpp:1753
 msgid "Keep Waiting"
 msgstr "המשך להמתין"
 
-#: kicad/project_tree_pane.cpp:1750
+#: kicad/project_tree_pane.cpp:1753
 msgid "Abandon"
 msgstr "נטוש"
 
-#: kicad/project_tree_pane.cpp:1933
+#: kicad/project_tree_pane.cpp:1936
 msgid "The selected directory is already a Git project."
 msgstr "התיקייה שנבחרה היא כבר פרויקט Git."
 
-#: kicad/project_tree_pane.cpp:1940
+#: kicad/project_tree_pane.cpp:1943
 msgid "Failed to initialize Git project."
 msgstr "נכשל באתחול פרויקט Git."
 
-#: kicad/project_tree_pane.cpp:1959
+#: kicad/project_tree_pane.cpp:1962
 msgid "Set default remote"
 msgstr "הגדר מאגר מרוחק ברירת מחדל"
 
-#: kicad/project_tree_pane.cpp:1975
+#: kicad/project_tree_pane.cpp:1978
 msgid "Failed to set default remote."
 msgstr "נכשל בהגדרת מאגר מרוחק ברירת מחדל."
 
-#: kicad/project_tree_pane.cpp:1990 kicad/project_tree_pane.cpp:2092
-#: kicad/project_tree_pane.cpp:2191
+#: kicad/project_tree_pane.cpp:1993 kicad/project_tree_pane.cpp:2095
+#: kicad/project_tree_pane.cpp:2194
 msgid "Fetch Remote"
 msgstr "אחזר ממאגר מרוחק"
 
-#: kicad/project_tree_pane.cpp:2035
+#: kicad/project_tree_pane.cpp:2038
 msgid "Configure Default Remote"
 msgstr "הגדר מאגר מרוחק כברירת מחדל"
 
-#: kicad/project_tree_pane.cpp:2051
+#: kicad/project_tree_pane.cpp:2054
 msgid "Failed to configure remote."
 msgstr "הגדרת המאגר המרוחק נכשלה."
 
-#: kicad/project_tree_pane.cpp:2104
+#: kicad/project_tree_pane.cpp:2107
 msgid "Already up to date."
 msgstr "כבר מעודכן."
 
-#: kicad/project_tree_pane.cpp:2105
+#: kicad/project_tree_pane.cpp:2108
 #, c-format
 msgid "Already up to date with %s."
 msgstr "כבר מעודכן מול %s."
 
-#: kicad/project_tree_pane.cpp:2111
+#: kicad/project_tree_pane.cpp:2114
 msgid "Pulled changes (fast-forward)."
 msgstr "השינויים נמשכו (קידום מהיר)."
 
-#: kicad/project_tree_pane.cpp:2112
+#: kicad/project_tree_pane.cpp:2115
 #, c-format
 msgid "Pulled %s into %s (fast-forward)."
 msgstr "‏%s נמשך אל %s (קידום מהיר)."
 
-#: kicad/project_tree_pane.cpp:2117
+#: kicad/project_tree_pane.cpp:2120
 msgid "Pulled changes."
 msgstr "השינויים נמשכו."
 
-#: kicad/project_tree_pane.cpp:2118
+#: kicad/project_tree_pane.cpp:2121
 #, c-format
 msgid "Pulled %s into %s."
 msgstr "‏%s נמשך אל %s."
 
-#: kicad/project_tree_pane.cpp:2128
+#: kicad/project_tree_pane.cpp:2131
 msgid ""
 "Your local changes and the remote changes conflict, so the pull was "
 "cancelled and nothing was changed.\n"
@@ -32601,56 +32605,56 @@ msgstr ""
 "ניתן לבטל את ה-commits המקומיים ולהשתמש בגרסה המרוחקת, או לבצע rebase של "
 "ה-commits שלך מעל הגרסה המרוחקת."
 
-#: kicad/project_tree_pane.cpp:2132
+#: kicad/project_tree_pane.cpp:2135
 msgid "Pull Conflict"
 msgstr "התנגשות במשיכה"
 
-#: kicad/project_tree_pane.cpp:2135
+#: kicad/project_tree_pane.cpp:2138
 msgid "&Use Remote (discard my changes)"
 msgstr "&השתמש במרוחק (בטל את השינויים שלי)"
 
-#: kicad/project_tree_pane.cpp:2135
+#: kicad/project_tree_pane.cpp:2138
 msgid "&Rebase"
 msgstr "&Rebase"
 
-#: kicad/project_tree_pane.cpp:2142
+#: kicad/project_tree_pane.cpp:2145
 msgid "Reset to the remote version."
 msgstr "אופס לגרסה המרוחקת."
 
-#: kicad/project_tree_pane.cpp:2144
+#: kicad/project_tree_pane.cpp:2147
 msgid "Failed to reset to remote"
 msgstr "האיפוס לגרסה המרוחקת נכשל"
 
-#: kicad/project_tree_pane.cpp:2151
+#: kicad/project_tree_pane.cpp:2154
 msgid "Rebased your changes onto the remote."
 msgstr "השינויים שלך עברו rebase מעל הגרסה המרוחקת."
 
-#: kicad/project_tree_pane.cpp:2153
+#: kicad/project_tree_pane.cpp:2156
 msgid "Could not rebase"
 msgstr "לא ניתן היה לבצע rebase"
 
-#: kicad/project_tree_pane.cpp:2157
+#: kicad/project_tree_pane.cpp:2160
 msgid "Pull cancelled."
 msgstr "המשיכה בוטלה."
 
-#: kicad/project_tree_pane.cpp:2166
+#: kicad/project_tree_pane.cpp:2169
 msgid "Pull failed."
 msgstr "המשיכה נכשלה."
 
-#: kicad/project_tree_pane.cpp:2167
+#: kicad/project_tree_pane.cpp:2170
 msgid "Failed to pull project"
 msgstr "נכשל במשיכת פרויקט"
 
-#: kicad/project_tree_pane.cpp:2201
+#: kicad/project_tree_pane.cpp:2204
 msgid "Pushed to remote."
 msgstr "נדחף למאגר המרוחק."
 
-#: kicad/project_tree_pane.cpp:2202
+#: kicad/project_tree_pane.cpp:2205
 #, c-format
 msgid "Pushed %s to %s."
 msgstr "‏%s נדחף אל %s."
 
-#: kicad/project_tree_pane.cpp:2215
+#: kicad/project_tree_pane.cpp:2218
 #, c-format
 msgid ""
 "Push rejected: your local branch and %s have diverged.\n"
@@ -32667,27 +32671,27 @@ msgstr ""
 "\n"
 "כל מי שכבר משך את הגרסה הקודמת יצטרך לאפס את העותק שלו."
 
-#: kicad/project_tree_pane.cpp:2221
+#: kicad/project_tree_pane.cpp:2224
 msgid "Force Push?"
 msgstr "לדחוף בכוח?"
 
-#: kicad/project_tree_pane.cpp:2223
+#: kicad/project_tree_pane.cpp:2226
 msgid "&Force Push"
 msgstr "&דחוף בכוח"
 
-#: kicad/project_tree_pane.cpp:2232
+#: kicad/project_tree_pane.cpp:2235
 msgid "Push failed."
 msgstr "הדחיפה נכשלה."
 
-#: kicad/project_tree_pane.cpp:2233
+#: kicad/project_tree_pane.cpp:2236
 msgid "Failed to push project"
 msgstr "נכשל בדחיפת פרויקט"
 
-#: kicad/project_tree_pane.cpp:2597 kicad/project_tree_pane.cpp:2806
+#: kicad/project_tree_pane.cpp:2600 kicad/project_tree_pane.cpp:2809
 msgid "The selected directory is not a Git project."
 msgstr "התיקייה שנבחרה אינה פרויקט Git."
 
-#: kicad/project_tree_pane.cpp:2634
+#: kicad/project_tree_pane.cpp:2637
 #, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
@@ -32698,32 +32702,32 @@ msgstr ""
 "\n"
 "לשמור אותם לפני ה-commit?"
 
-#: kicad/project_tree_pane.cpp:2637 kicad/project_tree_pane.cpp:2923
+#: kicad/project_tree_pane.cpp:2640 kicad/project_tree_pane.cpp:2926
 msgid "Unsaved Changes"
 msgstr "שינויים שלא נשמרו"
 
-#: kicad/project_tree_pane.cpp:2640
+#: kicad/project_tree_pane.cpp:2643
 msgid "&Save and Commit"
 msgstr "&שמור ובצע commit"
 
-#: kicad/project_tree_pane.cpp:2640
+#: kicad/project_tree_pane.cpp:2643
 msgid "Commit &Anyway"
 msgstr "בצע commit &בכל זאת"
 
-#: kicad/project_tree_pane.cpp:2657 kicad/project_tree_pane.cpp:2943
+#: kicad/project_tree_pane.cpp:2660 kicad/project_tree_pane.cpp:2946
 #, c-format
 msgid "Could not save %s."
 msgstr "לא ניתן היה לשמור את %s."
 
-#: kicad/project_tree_pane.cpp:2774
+#: kicad/project_tree_pane.cpp:2777
 msgid "Discarding commit due to empty commit message."
 msgstr "מבטל Commit עקב הודעת Commit ריקה."
 
-#: kicad/project_tree_pane.cpp:2780
+#: kicad/project_tree_pane.cpp:2783
 msgid "Discarding commit due to empty file selection."
 msgstr "מבטל Commit עקב בחירת קבצים ריקה."
 
-#: kicad/project_tree_pane.cpp:2875
+#: kicad/project_tree_pane.cpp:2878
 #, c-format
 msgid ""
 "The last commit has already been pushed to %s.\n"
@@ -32736,15 +32740,15 @@ msgstr ""
 "תיקון כותב מחדש היסטוריה ציבורית. כל מי שמשך commit זה יצטרך לאפס את העותק "
 "שלו."
 
-#: kicad/project_tree_pane.cpp:2879
+#: kicad/project_tree_pane.cpp:2882
 msgid "Amend Published Commit?"
 msgstr "לתקן commit שפורסם?"
 
-#: kicad/project_tree_pane.cpp:2881 kicad/project_tree_pane.cpp:2926
+#: kicad/project_tree_pane.cpp:2884 kicad/project_tree_pane.cpp:2929
 msgid "Amend &Anyway"
 msgstr "תקן &בכל זאת"
 
-#: kicad/project_tree_pane.cpp:2920
+#: kicad/project_tree_pane.cpp:2923
 #, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
@@ -32755,28 +32759,28 @@ msgstr ""
 "\n"
 "לשמור אותם לפני התיקון?"
 
-#: kicad/project_tree_pane.cpp:2926
+#: kicad/project_tree_pane.cpp:2929
 msgid "&Save and Amend"
 msgstr "&שמור ותקן"
 
-#: kicad/project_tree_pane.cpp:3066
+#: kicad/project_tree_pane.cpp:3069
 msgid "Amend Last Commit"
 msgstr "תקן את ה-commit האחרון"
 
-#: kicad/project_tree_pane.cpp:3075
+#: kicad/project_tree_pane.cpp:3078
 msgid "Discarding amend due to empty commit message."
 msgstr "מבטל את התיקון עקב הודעת commit ריקה."
 
-#: kicad/project_tree_pane.cpp:3156
+#: kicad/project_tree_pane.cpp:3159
 msgid "Fetched from remote."
 msgstr "נשלף מהמאגר המרוחק."
 
-#: kicad/project_tree_pane.cpp:3157
+#: kicad/project_tree_pane.cpp:3160
 #, c-format
 msgid "Fetched from %s."
 msgstr "נשלף מ-%s."
 
-#: kicad/project_tree_pane.cpp:3164
+#: kicad/project_tree_pane.cpp:3167
 msgid "Fetch failed."
 msgstr "השליפה נכשלה."
 
@@ -37438,7 +37442,7 @@ msgstr ""
 "קובץ הפרויקט המשויך %s לא ניתן לטעינה"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:466 pcbnew/files.cpp:563
-#: pcbnew/tools/pcb_control.cpp:2197
+#: pcbnew/tools/pcb_control.cpp:2201
 #: pcbnew/widgets/pcb_design_block_preview_widget.cpp:185
 msgid "Load PCB"
 msgstr "טען מעגל מודפס"
@@ -37545,7 +37549,7 @@ msgstr "עדכן תצורת רכיב"
 
 #: pcbnew/dialogs/dialog_cleanup_graphics.cpp:57
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias.cpp:94
-#: pcbnew/dialogs/dialog_import_netlist.cpp:74
+#: pcbnew/dialogs/dialog_import_netlist.cpp:73
 #: pcbnew/dialogs/dialog_update_pcb.cpp:54
 msgid "Update PCB"
 msgstr "עדכן מעגל מודפס"
@@ -40412,7 +40416,7 @@ msgstr "תצורות רכיב זמינות:"
 msgid "Get and Move Footprint"
 msgstr "קבל והזז תצורת רכיב"
 
-#: pcbnew/dialogs/dialog_global_deletion.cpp:288
+#: pcbnew/dialogs/dialog_global_deletion.cpp:277
 msgid "Global Delete"
 msgstr "מחיקה גלובלית"
 
@@ -40955,39 +40959,39 @@ msgstr "הגדר לערכי מחלקת רשת / כלל מותאם אישית"
 msgid "Set Track and Via Properties"
 msgstr "הגדר מאפייני מוליך וקדח מעבר"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:72
+#: pcbnew/dialogs/dialog_import_netlist.cpp:71
 msgid "Load and Test Netlist"
 msgstr "טען ובדוק רשימת רשתות"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:113
+#: pcbnew/dialogs/dialog_import_netlist.cpp:103
 #: pcbnew/dialogs/dialog_import_netlist_base.h:72
 msgid "Import Netlist"
 msgstr "ייבא רשימת רשתות"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:139
+#: pcbnew/dialogs/dialog_import_netlist.cpp:129
 msgid "Please choose a valid netlist file."
 msgstr "אנא בחר קובץ רשימת רשתות חוקי."
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:145
-#: pcbnew/dialogs/dialog_import_netlist.cpp:182
+#: pcbnew/dialogs/dialog_import_netlist.cpp:135
+#: pcbnew/dialogs/dialog_import_netlist.cpp:172
 msgid "The netlist file does not exist."
 msgstr "קובץ רשימת הרשתות אינו קיים."
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:149
-#: pcbnew/dialogs/dialog_update_pcb.cpp:172
+#: pcbnew/dialogs/dialog_import_netlist.cpp:139
+#: pcbnew/dialogs/dialog_update_pcb.cpp:163
 msgid "Changes Applied to PCB"
 msgstr "שינויים שהוחלו על המעגל המודפס"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:217
+#: pcbnew/dialogs/dialog_import_netlist.cpp:207
 #, c-format
 msgid "Reading netlist file '%s'.\n"
 msgstr "קורא קובץ רשימת רשתות '%s'.\n"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:221
+#: pcbnew/dialogs/dialog_import_netlist.cpp:211
 msgid "Using reference designators to match symbols and footprints.\n"
 msgstr "שימוש במזהי הפניה להתאמת סמלים ותצורות רכיב.\n"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:223
+#: pcbnew/dialogs/dialog_import_netlist.cpp:213
 msgid "Using tstamps (unique IDs) to match symbols and footprints.\n"
 msgstr "שימוש ב-tstamps (מזהים ייחודיים) להתאמת סמלים ותצורות רכיב.\n"
 
@@ -43450,7 +43454,7 @@ msgstr "השהיית סטיית יעד: "
 #: pcbnew/router/router_tool.cpp:2996 pcbnew/router/router_tool.cpp:3001
 #: pcbnew/router/router_tool.cpp:3006 pcbnew/router/router_tool.cpp:3017
 #: pcbnew/router/router_tool.cpp:3025 pcbnew/router/router_tool.cpp:3030
-#: pcbnew/tools/pcb_control.cpp:2499 pcbnew/tools/pcb_control.cpp:2508
+#: pcbnew/tools/pcb_control.cpp:2503 pcbnew/tools/pcb_control.cpp:2512
 #: pcbnew/zone.cpp:1084
 #, c-format
 msgid "(from %s)"
@@ -48945,7 +48949,7 @@ msgstr "שגיאה בכתיבת קובץ דוח קידוח '%s'"
 msgid "Created Gerber job file '%s'."
 msgstr "נוצר קובץ עבודת Gerber '%s'."
 
-#: pcbnew/exporters/gerber_jobfile_writer.cpp:570
+#: pcbnew/exporters/gerber_jobfile_writer.cpp:573
 msgid "Board stackup settings not up to date."
 msgstr "הגדרות מבנה שכבות הלוח אינן מעודכנות."
 
@@ -49476,7 +49480,7 @@ msgid "exclude from pos files"
 msgstr "החרג מקבצי מיקום"
 
 #: pcbnew/footprint.cpp:2257
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1551
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1564
 msgid "exclude from BOM"
 msgstr "החרג מ-BOM"
 
@@ -49567,7 +49571,7 @@ msgstr "דריסת יחס שוליים של משחת הלחמה"
 msgid "Zone Connection Style"
 msgstr "סגנון חיבור אזור מילוי"
 
-#: pcbnew/footprint.h:476 pcbnew/footprint.h:495
+#: pcbnew/footprint.h:475 pcbnew/footprint.h:494
 #, c-format
 msgid "footprint %s"
 msgstr "תצורת רכיב %s"
@@ -49894,7 +49898,7 @@ msgid "tuned"
 msgstr "מכוונן"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2005
-#: pcbnew/generators/pcb_tuning_pattern.h:118
+#: pcbnew/generators/pcb_tuning_pattern.h:120
 msgid "Edit Tuning Pattern"
 msgstr "ערוך תבנית כוונון"
 
@@ -49981,8 +49985,8 @@ msgid "Length Constraints: %s"
 msgstr "אילוצי אורך: %s"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2286
-#: pcbnew/generators/pcb_tuning_pattern.h:103
-#: pcbnew/generators/pcb_tuning_pattern.h:108
+#: pcbnew/generators/pcb_tuning_pattern.h:105
+#: pcbnew/generators/pcb_tuning_pattern.h:110
 msgid "Tuning Pattern"
 msgstr "תבנית כוונון"
 
@@ -50075,11 +50079,11 @@ msgstr "דרוס כללים מותאמים אישית"
 msgid "Rounded"
 msgstr "מעוגל"
 
-#: pcbnew/generators/pcb_tuning_pattern.h:113
+#: pcbnew/generators/pcb_tuning_pattern.h:115
 msgid "Tuning Patterns"
 msgstr "תבניות כוונון"
 
-#: pcbnew/generators/pcb_tuning_pattern.h:524
+#: pcbnew/generators/pcb_tuning_pattern.h:526
 msgid "Tuning"
 msgstr "כוונון"
 
@@ -50381,518 +50385,518 @@ msgstr "בחבילה"
 msgid "Net Delay"
 msgstr "השהיית רשת"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:155
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:169
 #, c-format
 msgid "Cannot add %s (no footprint assigned)."
 msgstr "לא ניתן להוסיף את %s (לא שויכה תצורת רכיב)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:166
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:180
 #, c-format
 msgid "Cannot add %s (footprint '%s' not found)."
 msgstr "לא ניתן להוסיף את %s (תצורת הרכיב '%s' לא נמצאה)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:179
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:193
 #, c-format
 msgid "Add %s (footprint '%s')."
 msgstr "הוסף את %s (תצורת רכיב '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:209
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:217
 #, c-format
 msgid "Added %s (footprint '%s')."
 msgstr "%s נוסף (תצורת רכיב '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:259
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:267
 #, c-format
 msgid "Change %s component class to '%s'."
 msgstr "שנה מחלקת רכיב של %s ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:265
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:273
 #, c-format
 msgid "Remove %s component class (currently '%s')."
 msgstr "הסר מחלקת רכיב של %s (כרגע '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:271
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:279
 #, c-format
 msgid "Change %s component class from '%s' to '%s'."
 msgstr "שנה מחלקת רכיב של %s מ-'%s' ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:285
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:293
 #, c-format
 msgid "Changed %s component class to '%s'."
 msgstr "מחלקת רכיב של %s שונתה ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:291
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:299
 #, c-format
 msgid "Removed %s component class (was '%s')."
 msgstr "מחלקת רכיב של %s הוסרה (הייתה '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:297
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:305
 #, c-format
 msgid "Changed %s component class from '%s' to '%s'."
 msgstr "מחלקת רכיב של %s שונתה מ-'%s' ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:320
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:328
 #, c-format
 msgid "Cannot update %s (no footprint assigned)."
 msgstr "לא ניתן לעדכן את %s (לא שויכה תצורת רכיב)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:331
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:339
 #, c-format
 msgid "Cannot update %s (footprint '%s' not found)."
 msgstr "לא ניתן לעדכן את %s (תצורת הרכיב '%s' לא נמצאה)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:343
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:351
 #, c-format
 msgid "Cannot change %s footprint from '%s' to '%s' (footprint is locked)."
 msgstr "לא ניתן לשנות את תצורת הרכיב של %s מ-'%s' ל-'%s' (תצורת הרכיב נעולה)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:354
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:362
 #, c-format
 msgid "Change %s footprint from '%s' to '%s'."
 msgstr "שנה את תצורת הרכיב של %s מ-'%s' ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:368
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:376
 #, c-format
 msgid "Could not change %s footprint from '%s' to '%s' (footprint is locked)."
 msgstr ""
 "לא ניתן היה לשנות את תצורת הרכיב של %s מ-'%s' ל-'%s' (תצורת הרכיב נעולה)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:384
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:392
 #, c-format
 msgid "Changed %s footprint from '%s' to '%s'."
 msgstr "תצורת הרכיב של %s שונתה מ-'%s' ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:431
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:439
 #, c-format
 msgid "Change %s reference designator to %s."
 msgstr "שנה מזהה הפניה של %s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:437
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:445
 #, c-format
 msgid "Changed %s reference designator to %s."
 msgstr "מזהה ההפניה של %s שונה ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:461
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:469
 #, c-format
 msgid "Change %s value from %s to %s."
 msgstr "שנה ערך של %s מ-%s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:468
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:476
 #, c-format
 msgid "Changed %s value from %s to %s."
 msgstr "ערך של %s שונה מ-%s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:490
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:498
 #, c-format
 msgid "Update %s symbol association from %s to %s."
 msgstr "עדכן שיוך סמל של %s מ-%s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:497
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:505
 #, c-format
 msgid "Updated %s symbol association from %s to %s."
 msgstr "שיוך סמל של %s עודכן מ-%s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:567
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:575
 #, c-format
 msgid "Update %s fields."
 msgstr "עדכן שדות של %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:581
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:589
 #, c-format
 msgid "Remove %s footprint fields not in symbol."
 msgstr "הסר שדות תצורת רכיב של %s שאינם בסמל."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:593
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:601
 #, c-format
 msgid "Updated %s fields."
 msgstr "שדות של %s עודכנו."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:643
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:651
 #, c-format
 msgid "Removed %s footprint fields not in symbol."
 msgstr "שדות תצורת רכיב של %s שאינם בסמל הוסרו."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:680
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:688
 #, c-format
 msgid "Update %s sheetname to '%s'."
 msgstr "עדכן שם גיליון של %s ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:687
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:695
 #, c-format
 msgid "Updated %s sheetname to '%s'."
 msgstr "שם גיליון של %s עודכן ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:699
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:707
 #, c-format
 msgid "Update %s sheetfile to '%s'."
 msgstr "עדכן קובץ גיליון של %s ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:706
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:714
 #, c-format
 msgid "Updated %s sheetfile to '%s'."
 msgstr "קובץ גיליון של %s עודכן ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:718
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:726
 #, c-format
 msgid "Update %s footprint filters to '%s'."
 msgstr "עדכן מסנני תצורת רכיב של %s ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:725
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:733
 #, c-format
 msgid "Updated %s footprint filters to '%s'."
 msgstr "מסנני תצורת רכיב של %s עודכנו ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:743
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:751
 #, c-format
 msgid "Add %s 'exclude from BOM' fabrication attribute."
 msgstr "הוסף תכונת ייצור 'החרג מ-BOM' ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:745
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:753
 #, c-format
 msgid "Remove %s 'exclude from BOM' fabrication attribute."
 msgstr "הסר תכונת ייצור 'החרג מ-BOM' מ-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:754
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:762
 #, c-format
 msgid "Added %s 'exclude from BOM' fabrication attribute."
 msgstr "תכונת ייצור 'החרג מ-BOM' נוספה ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:759
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:767
 #, c-format
 msgid "Removed %s 'exclude from BOM' fabrication attribute."
 msgstr "תכונת ייצור 'החרג מ-BOM' הוסרה מ-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:779
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1467
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:787
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1477
 #, c-format
 msgid "Add %s 'Do not place' fabrication attribute."
 msgstr "הוסף תכונת ייצור 'אל תמקם' ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:781
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:789
 #, c-format
 msgid "Remove %s 'Do not place' fabrication attribute."
 msgstr "הסר תכונת ייצור 'אל תמקם' מ-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:790
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1468
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:798
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1478
 #, c-format
 msgid "Added %s 'Do not place' fabrication attribute."
 msgstr "תכונת ייצור 'אל תמקם' נוספה ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:795
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:803
 #, c-format
 msgid "Removed %s 'Do not place' fabrication attribute."
 msgstr "תכונת ייצור 'אל תמקם' הוסרה מ-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:817
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:825
 #, c-format
 msgid "Add %s 'exclude from position files' fabrication attribute."
 msgstr "הוסף תכונת ייצור 'החרג מקבצי מיקום' ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:822
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:830
 #, c-format
 msgid "Remove %s 'exclude from position files' fabrication attribute."
 msgstr "הסר תכונת ייצור 'החרג מקבצי מיקום' מ-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:833
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:841
 #, c-format
 msgid "Added %s 'exclude from position files' fabrication attribute."
 msgstr "תכונת ייצור 'החרג מקבצי מיקום' נוספה ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:839
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:847
 #, c-format
 msgid "Removed %s 'exclude from position files' fabrication attribute."
 msgstr "תכונת ייצור 'החרג מקבצי מיקום' הוסרה מ-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:862
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:870
 #, c-format
 msgid "Added %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "נוספה תכונת 'מספרי פד כפולים הם מגשרים' ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:867
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:875
 #, c-format
 msgid "Removed %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "הוסרה תכונת 'מספרי פד כפולים הם מגשרים' מ-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:875
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:883
 #, c-format
 msgid "Add %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "הוסף תכונת 'מספרי פד כפולים הם מגשרים' ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:880
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:888
 #, c-format
 msgid "Remove %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "הסר תכונת 'מספרי פד כפולים הם מגשרים' מ-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:894
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:902
 #, c-format
 msgid "Updated %s jumper pad groups"
 msgstr "עודכנו קבוצות פדי מגשר של %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:898
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:906
 #, c-format
 msgid "Update %s jumper pad groups"
 msgstr "עדכן קבוצות פדי מגשר של %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:977
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:985
 #, c-format
 msgid "Remove %s from group '%s'."
 msgstr "הסר %s מקבוצה '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:983
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:991
 #, c-format
 msgid "Removed %s from group '%s'."
 msgstr "%s הוסר מקבוצה '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1006
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1014
 #, c-format
 msgid "Add %s to group '%s'."
 msgstr "הוסף %s לקבוצה '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1012
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1020
 #, c-format
 msgid "Added %s to group '%s'."
 msgstr "%s נוסף לקבוצה '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1121
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1129
 #, c-format
 msgid "Disconnect %s pin %s."
 msgstr "נתק ב-%s את פין %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1127
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1135
 #, c-format
 msgid "Disconnected %s pin %s."
 msgstr "ב-%s נותק פין %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1137
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1145
 #, c-format
 msgid "No net found for component %s pad %s (no pin %s in symbol)."
 msgstr "לא נמצאה רשת עבור רכיב %s פד %s (אין פין %s בסמל)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1204
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1212
 #, c-format
 msgid "Add net %s."
 msgstr "הוסף רשת %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1215
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1223
 #, c-format
 msgid "Reconnect %s pin %s from %s to %s."
 msgstr "חבר מחדש ב-%s את פין %s מ-%s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1223
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1231
 #, c-format
 msgid "Reconnected %s pin %s from %s to %s."
 msgstr "ב-%s פין %s חובר מחדש מ-%s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1234
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1242
 #, c-format
 msgid "Connect %s pin %s to %s."
 msgstr "חבר ב-%s את פין %s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1241
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1249
 #, c-format
 msgid "Connected %s pin %s to %s."
 msgstr "ב-%s פין %s חובר ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1307
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1315
 #, c-format
 msgid "Update %s unit metadata."
 msgstr "עדכן מטא-נתוני יחידה של %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1323
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1331
 #, c-format
 msgid "Updated %s unit metadata."
 msgstr "מטא-נתוני יחידה של %s עודכנו."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1376
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2240
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1383
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2253
 #, c-format
 msgid "Invalid footprint ID '%s' for variant '%s' on %s."
 msgstr "מזהה תצורת רכיב לא חוקי '%s' עבור וריאנט '%s' ב-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1414
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1421
 #, c-format
 msgid "Add %s '%s' attribute to variant %s (footprint %s)."
 msgstr "הוסף ל-%s את התכונה '%s' בווריאנט %s (תצורת רכיב %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1415
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1422
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s (footprint %s)."
 msgstr "הסר מ-%s את התכונה '%s' בווריאנט %s (תצורת רכיב %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1423
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1430
 #, c-format
 msgid "Add %s '%s' attribute to variant %s."
 msgstr "הוסף ל-%s את התכונה '%s' בווריאנט %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1424
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1431
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s."
 msgstr "הסר מ-%s את התכונה '%s' בווריאנט %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1434
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1441
 #, c-format
 msgid "Added %s '%s' attribute to variant %s (footprint %s)."
 msgstr "ל-%s נוספה התכונה '%s' בווריאנט %s (תצורת רכיב %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1435
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1442
 #, c-format
 msgid "Removed %s '%s' attribute from variant %s (footprint %s)."
 msgstr "מ-%s הוסרה התכונה '%s' בווריאנט %s (תצורת רכיב %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1443
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1450
 #, c-format
 msgid "Added %s '%s' attribute to variant %s."
 msgstr "ל-%s נוספה התכונה '%s' בווריאנט %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1444
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1451
 #, c-format
 msgid "Removed %s '%s' attribute from variant %s."
 msgstr "מ-%s הוסרה התכונה '%s' בווריאנט %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1510
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1532
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1523
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1545
 msgid "Do not place"
 msgstr "אל תמקם"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1570
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1583
 msgid "exclude from position files"
 msgstr "החרג מקבצי מיקום"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1596
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1609
 #, c-format
 msgid "Change %s field '%s' to '%s' on variant %s (footprint %s)."
 msgstr "שנה ב-%s את השדה '%s' ל-'%s' בווריאנט %s (תצורת רכיב %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1605
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1618
 #, c-format
 msgid "Change %s field '%s' to '%s' on variant %s."
 msgstr "שנה ב-%s את השדה '%s' ל-'%s' בווריאנט %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1616
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1629
 #, c-format
 msgid "Changed %s field '%s' to '%s' on variant %s (footprint %s)."
 msgstr "ב-%s השדה '%s' שונה ל-'%s' בווריאנט %s (תצורת רכיב %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1625
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1638
 #, c-format
 msgid "Changed %s field '%s' to '%s' on variant %s."
 msgstr "ב-%s השדה '%s' שונה ל-'%s' בווריאנט %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1646
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1659
 #, c-format
 msgid "Remove variant %s:%s no longer associated with footprint %s."
 msgstr "הסר וריאנט %s:%s שאינו משויך עוד לתצורת רכיב %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1653
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1666
 #, c-format
 msgid "Removed variant %s:%s no longer associated with footprint %s."
 msgstr "וריאנט %s:%s שאינו משויך עוד לתצורת רכיב %s הוסר."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1723
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1736
 #, c-format
 msgid "Reconnect via from %s to %s."
 msgstr "חבר מחדש קדח מעבר מ-%s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1743
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1756
 #, c-format
 msgid "Reconnected via from %s to %s."
 msgstr "קדח מעבר חובר מחדש מ-%s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1753
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1766
 #, c-format
 msgid "Via connected to unknown net (%s)."
 msgstr "קדח מעבר מחובר לרשת לא ידועה (%s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1818
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1831
 #, c-format
 msgid "Reconnect copper zone '%s' from %s to %s."
 msgstr "חבר מחדש אזור נחושת '%s' מ-%s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1825
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1838
 #, c-format
 msgid "Reconnect copper zone from %s to %s."
 msgstr "חבר מחדש אזור נחושת מ-%s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1848
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1861
 #, c-format
 msgid "Reconnected copper zone '%s' from %s to %s."
 msgstr "אזור נחושת '%s' חובר מחדש מ-%s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1855
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1868
 #, c-format
 msgid "Reconnected copper zone from %s to %s."
 msgstr "אזור נחושת חובר מחדש מ-%s ל-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1868
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1881
 #, c-format
 msgid "Copper zone '%s' has no pads connected."
 msgstr "לאזור נחושת '%s' אין פדים מחוברים."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1885
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1898
 #, c-format
 msgid "Copper zone on %s at (%s, %s) has no pads connected to net \"%s\"."
 msgstr "לאזור נחושת ב-%s במיקום (%s, %s) אין פדים מחוברים לרשת \"%s\"."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1926
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2000
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1939
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2013
 #, c-format
 msgid "Add group '%s' to group '%s'."
 msgstr "הוסף את הקבוצה '%s' לקבוצה '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1946
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1959
 #, c-format
 msgid "Change group name from '%s' to '%s'."
 msgstr "שנה שם קבוצה מ-'%s' ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1952
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1965
 #, c-format
 msgid "Changed group name from '%s' to '%s'."
 msgstr "שם קבוצה שונה מ-'%s' ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1966
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1979
 #, c-format
 msgid "Change group library link from '%s' to '%s'."
 msgstr "שנה קישור ספרייה של קבוצה מ-'%s' ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1972
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1985
 #, c-format
 msgid "Changed group library link from '%s' to '%s'."
 msgstr "קישור ספרייה של קבוצה שונה מ-'%s' ל-'%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2005
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2018
 #, c-format
 msgid "Added group '%s' to group '%s'."
 msgstr "הקבוצה '%s' נוספה לקבוצה '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2039
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2052
 #, fuzzy, c-format
 msgid "Remove group '%s' from group '%s'."
 msgstr "הסר %s מקבוצה '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2044
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2057
 #, fuzzy, c-format
 msgid "Removed group '%s' from group '%s'."
 msgstr "%s הוסר מקבוצה '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2083
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2096
 #, c-format
 msgid ""
 "Symbol %s has pins with no number.  These pins can not be matched to pads in "
 "%s."
 msgstr "לסמל %s יש פינים ללא מספר. לא ניתן להתאים פינים אלה לפדים ב-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2093
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2106
 #, c-format
 msgid "%s pad %s not found in %s."
 msgstr "עבור %s, פד %s לא נמצא ב-%s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2156
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2169
 #, c-format
 msgid "Processing symbol '%s:%s'."
 msgstr "מעבד סמל '%s:%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2166
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2179
 #, c-format
 msgid ""
 "Warning: %s footprint '%s' is missing a library name. Use the full "
@@ -50901,65 +50905,65 @@ msgstr ""
 "אזהרה: עבור %s, לתצורת הרכיב '%s' חסר שם ספרייה. השתמש בפורמט המלא "
 "'ספרייה:תצורת רכיב' כדי למנוע התראות עדכון חוזרות."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2437
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2450
 #, c-format
 msgid "Cannot remove unused footprint %s (footprint is locked)."
 msgstr "לא ניתן להסיר את תצורת הרכיב הלא בשימוש %s (תצורת הרכיב נעולה)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2442
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2455
 #, c-format
 msgid "Could not remove unused footprint %s (footprint is locked)."
 msgstr "לא ניתן היה להסיר את תצורת הרכיב הלא בשימוש %s (תצורת הרכיב נעולה)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2455
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2468
 #, c-format
 msgid "Remove unused footprint %s."
 msgstr "הסר תצורת רכיב לא בשימוש %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2461
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2474
 #, c-format
 msgid "Removed unused footprint %s."
 msgstr "תצורת הרכיב הלא בשימוש %s הוסרה."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2493
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2506
 #, c-format
 msgid "Removed unused net %s."
 msgstr "רשת לא בשימוש %s הוסרה."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2506
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2519
 msgid "Updating design variants..."
 msgstr "מעדכן וריאנטים של עיצוב..."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2534
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2547
 #, c-format
 msgid "Added variant '%s'."
 msgstr "וריאנט '%s' נוסף."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2549
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2562
 #, c-format
 msgid "Updated description for variant '%s'."
 msgstr "תיאור וריאנט '%s' עודכן."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2578
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2591
 #, c-format
 msgid "Removed variant '%s'."
 msgstr "וריאנט '%s' הוסר."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2590
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2605
 msgid "Update Netlist"
 msgstr "עדכן רשימת רשתות"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2614
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2629
 #, c-format
 msgid "Total warnings: %d, errors: %d."
 msgstr "סה\"כ אזהרות: %d, שגיאות: %d."
 
-#: pcbnew/netlist_reader/netlist.cpp:68
+#: pcbnew/netlist_reader/netlist.cpp:67
 #, c-format
 msgid "Cannot open netlist file '%s'."
 msgstr "לא ניתן לפתוח קובץ רשימת רשתות '%s'."
 
-#: pcbnew/netlist_reader/netlist.cpp:79
+#: pcbnew/netlist_reader/netlist.cpp:78
 #, c-format
 msgid ""
 "Error loading netlist.\n"
@@ -50968,23 +50972,23 @@ msgstr ""
 "שגיאה בטעינת רשימת רשתות.\n"
 "%s"
 
-#: pcbnew/netlist_reader/netlist.cpp:189
+#: pcbnew/netlist_reader/netlist.cpp:202
 #, c-format
 msgid "No footprint defined for symbol %s."
 msgstr "לא הוגדרה תצורת רכיב עבור הסמל %s."
 
-#: pcbnew/netlist_reader/netlist.cpp:231
+#: pcbnew/netlist_reader/netlist.cpp:244
 #, c-format
 msgid "Footprint of %s changed: board footprint '%s', netlist footprint '%s'."
 msgstr ""
 "תצורת הרכיב של %s שונתה: תצורת רכיב בלוח '%s', תצורת רכיב ברשימת רשתות '%s'."
 
-#: pcbnew/netlist_reader/netlist.cpp:254
+#: pcbnew/netlist_reader/netlist.cpp:267
 #, c-format
 msgid "%s footprint ID '%s' is not valid."
 msgstr "עבור %s, מזהה תצורת הרכיב '%s' אינו חוקי."
 
-#: pcbnew/netlist_reader/netlist.cpp:271
+#: pcbnew/netlist_reader/netlist.cpp:284
 #, c-format
 msgid ""
 "%s footprint '%s' not found in any libraries in the footprint library table."
@@ -51291,7 +51295,7 @@ msgstr "מאפייני קידוח גב"
 msgid "Pad Type"
 msgstr "סוג פד"
 
-#: pcbnew/pad.cpp:3350 pcbnew/tools/pcb_control.cpp:2691
+#: pcbnew/pad.cpp:3350 pcbnew/tools/pcb_control.cpp:2695
 msgid "Pad Shape"
 msgstr "צורת פד"
 
@@ -52154,16 +52158,16 @@ msgstr "יובאו %d תבניות כוונון אורך."
 msgid "Loading text..."
 msgstr "טוען טקסט..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6106
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6102
 #, c-format
 msgid "Unknown textbox justification %d, aText %s"
 msgstr "יישור לא ידוע %d בתיבת טקסט, aText %s"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6277
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6268
 msgid "Loading rectangles..."
 msgstr "טוען מלבנים..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6542
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6533
 msgid "Ignored a keep-out area with no restrictions."
 msgstr "אזור אסור ללא הגבלות הושמט."
 
@@ -54731,7 +54735,7 @@ msgstr "שגיאה במהלך ייבוא: %s\n"
 msgid "Multiple Layers"
 msgstr "שכבות מרובות"
 
-#: pcbnew/plot_board_layers.cpp:1351
+#: pcbnew/plot_board_layers.cpp:1352
 msgid "HPGL plotting is no longer supported as of KiCad 10.0"
 msgstr "שרטוט HPGL אינו נתמך עוד החל מ-KiCad 10.0"
 
@@ -55223,7 +55227,7 @@ msgstr "רוחב מוליך: %s"
 msgid "Diff Pair Gap: %s"
 msgstr "רווח זוג דיפרנציאלי: %s"
 
-#: pcbnew/router/router_tool.cpp:3015 pcbnew/tools/pcb_control.cpp:2507
+#: pcbnew/router/router_tool.cpp:3015 pcbnew/tools/pcb_control.cpp:2511
 #, c-format
 msgid "DP Max Uncoupled-length: %s"
 msgstr "אורך מקסימלי לא מצומד של זוג דיפרנציאלי: %s"
@@ -55438,84 +55442,84 @@ msgstr ""
 "לא ניתן לעדכן סכימה כי Pcbnew פועל במצב עצמאי. כדי ליצור או לעדכן מעגלים "
 "מודפסים מסכימות, יש להפעיל את מנהל הפרויקטים של KiCad וליצור פרויקט."
 
-#: pcbnew/tools/board_editor_control.cpp:902
+#: pcbnew/tools/board_editor_control.cpp:908
 #, c-format
 msgid "Schematic file '%s' not found."
 msgstr "קובץ סכימה '%s' לא נמצא."
 
-#: pcbnew/tools/board_editor_control.cpp:936
+#: pcbnew/tools/board_editor_control.cpp:942
 msgid "Eeschema failed to load."
 msgstr "טעינת Eeschema נכשלה."
 
-#: pcbnew/tools/board_editor_control.cpp:1050
+#: pcbnew/tools/board_editor_control.cpp:1056
 msgid "Increase Track Width"
 msgstr "הגדל רוחב מוליך"
 
-#: pcbnew/tools/board_editor_control.cpp:1132
+#: pcbnew/tools/board_editor_control.cpp:1138
 msgid "Decrease Track Width"
 msgstr "הקטן רוחב מוליך"
 
-#: pcbnew/tools/board_editor_control.cpp:1217 pcbnew/tools/pcb_actions.cpp:1394
+#: pcbnew/tools/board_editor_control.cpp:1223 pcbnew/tools/pcb_actions.cpp:1394
 msgid "Increase Via Size"
 msgstr "הגדל קוטר קדח מעבר"
 
-#: pcbnew/tools/board_editor_control.cpp:1487
+#: pcbnew/tools/board_editor_control.cpp:1493
 msgid "Place Footprint"
 msgstr "מקם תצורת רכיב"
 
-#: pcbnew/tools/board_editor_control.cpp:1631 pcbnew/tools/pcb_actions.cpp:1543
+#: pcbnew/tools/board_editor_control.cpp:1637 pcbnew/tools/pcb_actions.cpp:1543
 msgid "Lock"
 msgstr "נעל"
 
-#: pcbnew/tools/board_editor_control.cpp:1631 pcbnew/tools/pcb_actions.cpp:1550
+#: pcbnew/tools/board_editor_control.cpp:1637 pcbnew/tools/pcb_actions.cpp:1550
 msgid "Unlock"
 msgstr "שחרר"
 
-#: pcbnew/tools/board_editor_control.cpp:1665
+#: pcbnew/tools/board_editor_control.cpp:1671
 msgid "Zones have insufficient overlap for merging."
 msgstr "לאזורי המילוי אין חפיפה מספקת למיזוג."
 
-#: pcbnew/tools/board_editor_control.cpp:1720
+#: pcbnew/tools/board_editor_control.cpp:1726
 msgid "Some zone netcodes did not match and were not merged."
 msgstr "חלק מקודי הרשת של אזורי המילוי לא תאמו ולא מוזגו."
 
-#: pcbnew/tools/board_editor_control.cpp:1726
+#: pcbnew/tools/board_editor_control.cpp:1732
 msgid "Some zones were rule areas and were not merged."
 msgstr "חלק מאזורי המילוי היו אזורי כלל ולא מוזגו."
 
-#: pcbnew/tools/board_editor_control.cpp:1732
+#: pcbnew/tools/board_editor_control.cpp:1738
 msgid "Some zone layer sets did not match and were not merged."
 msgstr "חלק מקבוצות השכבות של אזורי המילוי לא תאמו ולא מוזגו."
 
-#: pcbnew/tools/board_editor_control.cpp:1749
+#: pcbnew/tools/board_editor_control.cpp:1755
 msgid "Some zones did not intersect and were not merged."
 msgstr "חלק מאזורי המילוי לא הצטלבו ולא מוזגו."
 
-#: pcbnew/tools/board_editor_control.cpp:1762 pcbnew/tools/pcb_actions.cpp:1429
+#: pcbnew/tools/board_editor_control.cpp:1768 pcbnew/tools/pcb_actions.cpp:1429
 msgid "Merge Zones"
 msgstr "מזג אזורי מילוי"
 
-#: pcbnew/tools/board_editor_control.cpp:1819
+#: pcbnew/tools/board_editor_control.cpp:1825
 msgid "Duplicate Zone"
 msgstr "שכפל אזור מילוי"
 
-#: pcbnew/tools/board_editor_control.cpp:1897
+#: pcbnew/tools/board_editor_control.cpp:1903
 msgid "Move Zone to Top Priority"
 msgstr "העבר את אזור המילוי לעדיפות עליונה"
 
-#: pcbnew/tools/board_editor_control.cpp:1951
+#: pcbnew/tools/board_editor_control.cpp:1957
 msgid "Raise Zone Priority"
 msgstr "העלה את עדיפות אזור המילוי"
 
-#: pcbnew/tools/board_editor_control.cpp:2005
+#: pcbnew/tools/board_editor_control.cpp:2011
 msgid "Lower Zone Priority"
 msgstr "הורד את עדיפות אזור המילוי"
 
-#: pcbnew/tools/board_editor_control.cpp:2086
+#: pcbnew/tools/board_editor_control.cpp:2092
 msgid "Move Zone to Bottom Priority"
 msgstr "העבר את אזור המילוי לעדיפות תחתונה"
 
-#: pcbnew/tools/board_editor_control.cpp:2162
+#: pcbnew/tools/board_editor_control.cpp:2168
 msgid "Selection contains no items with labeled nets."
 msgstr "הבחירה אינה מכילה פריטים עם רשתות מתויגות."
 
@@ -56330,7 +56334,7 @@ msgstr ""
 msgid "%s pad %s"
 msgstr "%s פד %s"
 
-#: pcbnew/tools/edit_tool_move_fct.cpp:950
+#: pcbnew/tools/edit_tool_move_fct.cpp:946
 msgid "Select reference point for move..."
 msgstr "בחר נקודת ייחוס להזזה..."
 
@@ -56479,7 +56483,7 @@ msgid "(none)"
 msgstr "(ללא)"
 
 #: pcbnew/tools/multichannel_tool.cpp:139
-#: pcbnew/tools/multichannel_tool.cpp:2272
+#: pcbnew/tools/multichannel_tool.cpp:2281
 msgid "Topology mismatch"
 msgstr "אי-התאמת טופולוגיה"
 
@@ -56525,11 +56529,11 @@ msgstr "חזור על פריסה"
 msgid "Copied to %d Rule Areas."
 msgstr "הועתק ל-%d אזורי כלל."
 
-#: pcbnew/tools/multichannel_tool.cpp:2134
+#: pcbnew/tools/multichannel_tool.cpp:2143
 msgid "Target Rule Area shares components with the reference area"
 msgstr "אזור הכלל המשמש כיעד חולק רכיבים עם אזור הייחוס"
 
-#: pcbnew/tools/multichannel_tool.cpp:2137
+#: pcbnew/tools/multichannel_tool.cpp:2146
 msgid ""
 "This target Rule Area selects the same components as the reference area. "
 "Repeat layout cannot copy a Rule Area onto itself. Give each placement Rule "
@@ -56539,7 +56543,7 @@ msgstr ""
 "יכולה להעתיק אזור כלל על עצמו. תן גיליון, מחלקת רכיבים או קבוצה נפרדים לכל "
 "אזור כלל מיקום."
 
-#: pcbnew/tools/multichannel_tool.cpp:2140
+#: pcbnew/tools/multichannel_tool.cpp:2149
 #, c-format
 msgid ""
 "Shared components:\n"
@@ -56548,12 +56552,12 @@ msgstr ""
 "רכיבים משותפים:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2278
+#: pcbnew/tools/multichannel_tool.cpp:2287
 #, c-format
 msgid "Reference area total components: %d"
 msgstr "סה\"כ רכיבים באזור הייחוס: %d"
 
-#: pcbnew/tools/multichannel_tool.cpp:2279
+#: pcbnew/tools/multichannel_tool.cpp:2288
 #, c-format
 msgid ""
 "Reference area components:\n"
@@ -56562,12 +56566,12 @@ msgstr ""
 "רכיבים באזור הייחוס:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2282
+#: pcbnew/tools/multichannel_tool.cpp:2291
 #, c-format
 msgid "Target area total components: %d"
 msgstr "סה\"כ רכיבים באזור היעד: %d"
 
-#: pcbnew/tools/multichannel_tool.cpp:2283
+#: pcbnew/tools/multichannel_tool.cpp:2292
 #, c-format
 msgid ""
 "Target area components:\n"
@@ -56576,7 +56580,7 @@ msgstr ""
 "רכיבים באזור היעד:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2335
+#: pcbnew/tools/multichannel_tool.cpp:2344
 msgid ""
 "Cannot auto-generate any placement areas because the schematic has only one "
 "or no hierarchical sheets, groups, or component classes."
@@ -56584,7 +56588,7 @@ msgstr ""
 "לא ניתן ליצור אוטומטית אזורי מיקום כיוון שלסכימה יש גיליון היררכי אחד בלבד "
 "או פחות, קבוצות או מחלקות רכיבים."
 
-#: pcbnew/tools/multichannel_tool.cpp:2567
+#: pcbnew/tools/multichannel_tool.cpp:2576
 msgid "Auto-generate placement rule areas"
 msgstr "יצירה אוטומטית של אזורי כלל מיקום"
 
@@ -58706,99 +58710,99 @@ msgstr "(קבוצה ללא שם)"
 msgid "Design block %s does not have a board file."
 msgstr "לבלוק העיצוב %s אין קובץ לוח."
 
-#: pcbnew/tools/pcb_control.cpp:2204
+#: pcbnew/tools/pcb_control.cpp:2208
 msgid "Error loading board."
 msgstr "שגיאה בטעינת הלוח."
 
-#: pcbnew/tools/pcb_control.cpp:2261
+#: pcbnew/tools/pcb_control.cpp:2265
 #, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
 msgstr ""
 
-#: pcbnew/tools/pcb_control.cpp:2338
+#: pcbnew/tools/pcb_control.cpp:2342
 msgid "Append Board"
 msgstr "הוסף לוח"
 
-#: pcbnew/tools/pcb_control.cpp:2409
+#: pcbnew/tools/pcb_control.cpp:2413
 msgid "Active Layer"
 msgstr "שכבה פעילה"
 
-#: pcbnew/tools/pcb_control.cpp:2410 pcbnew/widgets/appearance_controls.cpp:386
+#: pcbnew/tools/pcb_control.cpp:2414 pcbnew/widgets/appearance_controls.cpp:386
 #: pcbnew/widgets/appearance_controls_base.cpp:165
 #: pcbnew/zone_manager/dialog_zone_manager.cpp:89
 msgid "All Layers"
 msgstr "כל השכבות"
 
-#: pcbnew/tools/pcb_control.cpp:2421
+#: pcbnew/tools/pcb_control.cpp:2425
 msgid "Object Snapping"
 msgstr "הצמדה לאובייקטים"
 
-#: pcbnew/tools/pcb_control.cpp:2498
+#: pcbnew/tools/pcb_control.cpp:2502
 #, c-format
 msgid "DP Gap Constraints: %s"
 msgstr "אילוצי רווח זוג דיפרנציאלי: %s"
 
-#: pcbnew/tools/pcb_control.cpp:2542
+#: pcbnew/tools/pcb_control.cpp:2546
 msgid "Resolved Clearance"
 msgstr "מרווח מחושב"
 
-#: pcbnew/tools/pcb_control.cpp:2553
+#: pcbnew/tools/pcb_control.cpp:2557
 msgid "Actual Clearance"
 msgstr "מרווח בפועל"
 
-#: pcbnew/tools/pcb_control.cpp:2596
+#: pcbnew/tools/pcb_control.cpp:2600
 msgid "Resolved Hole Clearance"
 msgstr "מרווח חור מחושב"
 
-#: pcbnew/tools/pcb_control.cpp:2601
+#: pcbnew/tools/pcb_control.cpp:2605
 msgid "Actual Hole Clearance"
 msgstr "מרווח חור בפועל"
 
-#: pcbnew/tools/pcb_control.cpp:2636
+#: pcbnew/tools/pcb_control.cpp:2640
 msgid "Resolved Edge Clearance"
 msgstr "מרווח קצה מחושב"
 
-#: pcbnew/tools/pcb_control.cpp:2641
+#: pcbnew/tools/pcb_control.cpp:2645
 msgid "Resolved Margin Clearance"
 msgstr "מרווח שוליים מחושב"
 
-#: pcbnew/tools/pcb_control.cpp:2698
+#: pcbnew/tools/pcb_control.cpp:2702
 msgid "Pad Size"
 msgstr "גודל פד"
 
-#: pcbnew/tools/pcb_control.cpp:2730
+#: pcbnew/tools/pcb_control.cpp:2734
 msgid "Selected Items"
 msgstr "פריטים נבחרים"
 
-#: pcbnew/tools/pcb_control.cpp:2816
+#: pcbnew/tools/pcb_control.cpp:2820
 msgid "Selected 2D Length"
 msgstr "אורך דו-ממדי נבחר"
 
-#: pcbnew/tools/pcb_control.cpp:2905
+#: pcbnew/tools/pcb_control.cpp:2909
 msgid "Selected 2D Copper Area"
 msgstr "שטח נחושת דו-ממדי נבחר"
 
-#: pcbnew/tools/pcb_control.cpp:2907
+#: pcbnew/tools/pcb_control.cpp:2911
 msgid "Selected 2D Area"
 msgstr "שטח דו-ממדי נבחר"
 
-#: pcbnew/tools/pcb_control.cpp:2909
+#: pcbnew/tools/pcb_control.cpp:2913
 msgid "Selected 2D Total Area"
 msgstr "שטח דו-ממדי כולל נבחר"
 
-#: pcbnew/tools/pcb_control.cpp:2967
+#: pcbnew/tools/pcb_control.cpp:2971
 msgid "Place Board Characteristics"
 msgstr "מקם מאפייני לוח"
 
-#: pcbnew/tools/pcb_control.cpp:2987
+#: pcbnew/tools/pcb_control.cpp:2991
 msgid "Place Board Stackup Table"
 msgstr "מקם טבלת מבנה שכבות הלוח"
 
-#: pcbnew/tools/pcb_control.cpp:3118
+#: pcbnew/tools/pcb_control.cpp:3122
 msgid "Embed 3D Models"
 msgstr "הטמע מודלים תלת-ממדיים"
 
-#: pcbnew/tools/pcb_control.cpp:3119
+#: pcbnew/tools/pcb_control.cpp:3123
 #, c-format
 msgid "%d 3D model(s) successfully embedded."
 msgstr "%d מודלים תלת-ממדיים הוטמעו בהצלחה."

@@ -24,7 +24,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 17:50-0800\n"
+"POT-Creation-Date: 2026-12-28 19:31-0800\n"
 "PO-Revision-Date: 2026-12-23 11:52+0000\n"
 "Last-Translator: Nikita Zimin <nzeemin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/kicad/v10/ru/>\n"
@@ -56,7 +56,7 @@ msgstr ""
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:58
 #: common/dialogs/panel_embedded_files.cpp:383
 #: common/properties/pg_editors.cpp:643
-#: common/widgets/grid_text_button_helpers.cpp:255
+#: common/widgets/grid_text_button_helpers.cpp:262
 msgid "All Files"
 msgstr "Все файлы"
 
@@ -360,8 +360,8 @@ msgstr "Недостаточно прав для сохранения файла
 #: common/kidialog.cpp:124 eeschema/dialogs/dialog_erc.cpp:999
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1986
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2392
-#: eeschema/erc/erc_item.cpp:83 eeschema/files-io.cpp:1229
-#: eeschema/files-io.cpp:1257 eeschema/sch_marker.cpp:379
+#: eeschema/erc/erc_item.cpp:83 eeschema/files-io.cpp:1233
+#: eeschema/files-io.cpp:1261 eeschema/sch_marker.cpp:379
 #: kicad/import_project.cpp:144 kicad/tools/kicad_manager_control.cpp:276
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664.cpp:143
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664.cpp:216
@@ -1160,6 +1160,7 @@ msgstr "Размер изображения"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:66
 #: common/dialogs/dialog_page_settings_base.cpp:93
+#: eeschema/dialogs/dialog_image_properties_base.cpp:62
 #: eeschema/dialogs/dialog_line_properties_base.cpp:30
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:79
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:184
@@ -1375,6 +1376,7 @@ msgstr "дюймы"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:87
 #: common/dialogs/dialog_page_settings_base.cpp:72
+#: eeschema/dialogs/dialog_image_properties_base.cpp:51
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:299
 #: pcbnew/dialogs/dialog_reference_image_properties_base.cpp:63
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:187
@@ -1817,7 +1819,7 @@ msgid "KiCad Image Converter"
 msgstr "Преобразователь изображений KiCad"
 
 #: bitmap2component/bitmap2cmp_frame.cpp:238
-#: common/wildcards_and_files_ext.cpp:587
+#: common/wildcards_and_files_ext.cpp:588
 msgid "Image files"
 msgstr "Файлы изображений"
 
@@ -2943,7 +2945,7 @@ msgstr "Переменные окружения"
 #: eeschema/dialogs/panel_bom_presets_base.cpp:83
 #: eeschema/dialogs/panel_sym_lib_table.cpp:375
 #: eeschema/dialogs/panel_template_fieldnames_base.cpp:42
-#: eeschema/fields_grid_table.cpp:525 eeschema/sch_group.cpp:464
+#: eeschema/fields_grid_table.cpp:542 eeschema/sch_group.cpp:464
 #: eeschema/sch_pin.cpp:1434 eeschema/sch_symbol.cpp:2749
 #: eeschema/sch_symbol.cpp:2797 eeschema/symbol_editor/symbol_editor.cpp:1767
 #: eeschema/symbol_viewer_frame.cpp:395
@@ -3004,7 +3006,7 @@ msgstr "Поля по умолчанию"
 #: eeschema/dialogs/dialog_sim_format_value.cpp:77
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:57
 #: eeschema/dialogs/panel_sym_lib_table.cpp:376
-#: eeschema/fields_grid_table.cpp:526 eeschema/lib_symbol.cpp:2796
+#: eeschema/fields_grid_table.cpp:543 eeschema/lib_symbol.cpp:2796
 #: eeschema/sch_symbol.cpp:1493 eeschema/sch_symbol.cpp:2746
 #: eeschema/sch_symbol.cpp:2795 eeschema/sch_symbol.cpp:3971
 #: eeschema/sim/simulator_frame_ui.cpp:754
@@ -3140,6 +3142,8 @@ msgstr "(не обязательно)"
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:396
 #: eeschema/dialogs/dialog_image_properties_base.cpp:36
 #: eeschema/dialogs/dialog_image_properties_base.cpp:47
+#: eeschema/dialogs/dialog_image_properties_base.cpp:58
+#: eeschema/dialogs/dialog_image_properties_base.cpp:69
 #: eeschema/dialogs/dialog_line_properties_base.cpp:39
 #: eeschema/dialogs/dialog_wire_bus_properties_base.cpp:40
 #: eeschema/dialogs/dialog_wire_bus_properties_base.cpp:81
@@ -3644,7 +3648,7 @@ msgstr "Предварительный просмотр печати"
 #: pcbnew/dialogs/dialog_global_edit_teardrops.cpp:155
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:169
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias.cpp:102
-#: pcbnew/dialogs/dialog_import_netlist.cpp:73
+#: pcbnew/dialogs/dialog_import_netlist.cpp:72
 #: pcbnew/dialogs/dialog_plot.cpp:256 pcbnew/dialogs/dialog_update_pcb.cpp:55
 msgid "Close"
 msgstr "Закрыть"
@@ -3704,7 +3708,7 @@ msgstr "Режим вывода:"
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:90
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:72
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:69
-#: eeschema/fields_grid_table.cpp:538
+#: eeschema/fields_grid_table.cpp:555
 #: eeschema/printing/dialog_print_base.cpp:46 eeschema/sch_bus_entry.cpp:658
 #: eeschema/sch_junction.cpp:381 eeschema/sch_line.cpp:1293
 #: eeschema/sim/simulator_frame_ui.cpp:747
@@ -3847,7 +3851,7 @@ msgid "Count"
 msgstr "Кол."
 
 #: common/dialogs/dialog_restore_local_history.cpp:55
-#: common/local_history.cpp:2405 kicad/kicad_manager_frame.cpp:1000
+#: common/local_history.cpp:2402 kicad/kicad_manager_frame.cpp:1011
 msgid "Restore"
 msgstr "Восстановить"
 
@@ -4003,15 +4007,15 @@ msgstr "Автор:"
 #: gerbview/dialogs/dialog_select_one_pcb_layer.cpp:147
 #: kicad/dialogs/dialog_edit_cfg.cpp:181
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:136
-#: pcbnew/tools/multichannel_tool.cpp:2115
-#: pcbnew/tools/multichannel_tool.cpp:2242
+#: pcbnew/tools/multichannel_tool.cpp:2124
+#: pcbnew/tools/multichannel_tool.cpp:2251
 msgid "OK"
 msgstr "OK"
 
 #: common/dialogs/git/dialog_git_commit.cpp:154
 #: common/dialogs/git/dialog_git_switch.cpp:83
 #: common/dialogs/panel_embedded_files.cpp:486
-#: common/dialogs/rule_editor_dialog_base.cpp:470 common/local_history.cpp:2405
+#: common/dialogs/rule_editor_dialog_base.cpp:470 common/local_history.cpp:2402
 #: common/tool/actions.cpp:255 eeschema/dialogs/dialog_erc.cpp:522
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1543 eeschema/sheet.cpp:1023
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1074
@@ -4019,9 +4023,9 @@ msgstr "OK"
 #: eeschema/symbol_editor/symbol_editor.cpp:1297
 #: gerbview/dialogs/dialog_select_one_pcb_layer.cpp:151
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:66
-#: kicad/project_tree_pane.cpp:2135 kicad/project_tree_pane.cpp:2223
-#: kicad/project_tree_pane.cpp:2640 kicad/project_tree_pane.cpp:2881
-#: kicad/project_tree_pane.cpp:2926 pcbnew/dialogs/dialog_drc.cpp:452
+#: kicad/project_tree_pane.cpp:2138 kicad/project_tree_pane.cpp:2226
+#: kicad/project_tree_pane.cpp:2643 kicad/project_tree_pane.cpp:2884
+#: kicad/project_tree_pane.cpp:2929 pcbnew/dialogs/dialog_drc.cpp:452
 #: pcbnew/dialogs/dialog_unused_pad_layers.cpp:53
 msgid "Cancel"
 msgstr "Отмена"
@@ -4879,7 +4883,7 @@ msgstr "Один из псевдонимов необходимо будет и�
 #: eeschema/dialogs/dialog_import_symbol_select.cpp:591
 #: eeschema/dialogs/dialog_import_symbol_select.cpp:611
 #: eeschema/dialogs/panel_sym_lib_table.cpp:622
-#: kicad/project_tree_pane.cpp:1960 pcbnew/dialogs/panel_fp_lib_table.cpp:721
+#: kicad/project_tree_pane.cpp:1963 pcbnew/dialogs/panel_fp_lib_table.cpp:721
 #: pcbnew/tools/pcb_actions.cpp:739
 msgid "Skip"
 msgstr "Пропустить"
@@ -6097,7 +6101,7 @@ msgstr "Класс цепей"
 #: common/paths.cpp:572 eeschema/dialogs/dialog_erc.cpp:1000
 #: eeschema/dialogs/panel_eeschema_color_settings.cpp:152
 #: eeschema/dialogs/panel_template_fieldnames.cpp:217
-#: eeschema/erc/erc_item.cpp:79 eeschema/files-io.cpp:649
+#: eeschema/erc/erc_item.cpp:79 eeschema/files-io.cpp:653
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:216
 #: eeschema/sch_marker.cpp:376 eeschema/sheet.cpp:1019
 #: eeschema/symbol_editor/symbol_editor.cpp:135
@@ -6327,8 +6331,8 @@ msgstr "Текст подстановки"
 #: common/dialogs/panel_toolbar_customization.cpp:53 common/eda_text.cpp:1309
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:238
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
-#: eeschema/fields_grid_table.cpp:352 eeschema/fields_grid_table.cpp:796
-#: eeschema/fields_grid_table.cpp:937 eeschema/pin_type.cpp:113
+#: eeschema/fields_grid_table.cpp:369 eeschema/fields_grid_table.cpp:813
+#: eeschema/fields_grid_table.cpp:954 eeschema/pin_type.cpp:113
 #: eeschema/sch_field.cpp:967 eeschema/sch_field.cpp:1713
 #: eeschema/sch_pin.cpp:2009 pcbnew/dialogs/dialog_render_job.cpp:40
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2659
@@ -6338,8 +6342,8 @@ msgstr "Слева"
 #: common/dialogs/panel_toolbar_customization.cpp:54 common/eda_text.cpp:1311
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:238
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
-#: eeschema/fields_grid_table.cpp:354 eeschema/fields_grid_table.cpp:798
-#: eeschema/fields_grid_table.cpp:941 eeschema/pin_type.cpp:112
+#: eeschema/fields_grid_table.cpp:371 eeschema/fields_grid_table.cpp:815
+#: eeschema/fields_grid_table.cpp:958 eeschema/pin_type.cpp:112
 #: eeschema/sch_field.cpp:969 eeschema/sch_field.cpp:1715
 #: eeschema/sch_pin.cpp:2008 pcbnew/dialogs/dialog_render_job.cpp:41
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2660
@@ -6408,7 +6412,7 @@ msgstr "Сохранить"
 
 #: common/dialogs/rule_editor_dialog_base.cpp:474
 #: common/dialogs/rule_editor_dialog_base.cpp:492
-#: kicad/kicad_manager_frame.cpp:1000
+#: kicad/kicad_manager_frame.cpp:1011
 msgid "Discard"
 msgstr "Отбросить"
 
@@ -6735,7 +6739,7 @@ msgstr "SpaceMouse"
 msgid "Hotkeys"
 msgstr "Горячие клавиши"
 
-#: common/eda_base_frame.cpp:1628 kicad/project_tree_pane.cpp:1113
+#: common/eda_base_frame.cpp:1628 kicad/project_tree_pane.cpp:1116
 msgid "Version Control"
 msgstr "Контроль версий"
 
@@ -6773,8 +6777,8 @@ msgstr "Панели инструментов"
 
 #: common/eda_base_frame.cpp:1665 common/hotkey_store.cpp:77
 #: common/tool/common_tools.cpp:596 eeschema/menubar.cpp:129
-#: eeschema/sch_edit_frame.cpp:1863 kicad/project_tree_pane.cpp:2612
-#: kicad/project_tree_pane.cpp:2898 kicad/tools/kicad_manager_actions.cpp:105
+#: eeschema/sch_edit_frame.cpp:1863 kicad/project_tree_pane.cpp:2615
+#: kicad/project_tree_pane.cpp:2901 kicad/tools/kicad_manager_actions.cpp:105
 msgid "Schematic Editor"
 msgstr "Редактор схем"
 
@@ -6819,8 +6823,8 @@ msgid "User Layer Names"
 msgstr "Имена пользовательских слоев"
 
 #: common/eda_base_frame.cpp:1703 common/hotkey_store.cpp:78
-#: common/tool/common_tools.cpp:598 kicad/project_tree_pane.cpp:2613
-#: kicad/project_tree_pane.cpp:2899 kicad/tools/kicad_manager_actions.cpp:127
+#: common/tool/common_tools.cpp:598 kicad/project_tree_pane.cpp:2616
+#: kicad/project_tree_pane.cpp:2902 kicad/tools/kicad_manager_actions.cpp:127
 #: pcbnew/dialogs/panel_display_options_base.cpp:214
 #: pcbnew/menubar_pcb_editor.cpp:165 pcbnew/pcb_edit_frame.cpp:204
 #: pcbnew/pcb_edit_frame.cpp:2142 pcbnew/tools/zone_filler_tool.cpp:292
@@ -7420,7 +7424,7 @@ msgstr "Цвет заливки"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:62
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:194
 #: eeschema/dialogs/dialog_text_properties_base.cpp:113
-#: eeschema/fields_grid_table.cpp:531 eeschema/sch_label.cpp:1415
+#: eeschema/fields_grid_table.cpp:548 eeschema/sch_label.cpp:1415
 #: eeschema/sch_label.cpp:2510 eeschema/sch_tablecell.cpp:366
 #: eeschema/sch_text.cpp:638 eeschema/sch_textbox.cpp:467
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:98
@@ -7445,7 +7449,7 @@ msgstr "Курсив"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:63
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:190
 #: eeschema/dialogs/dialog_text_properties_base.cpp:108
-#: eeschema/fields_grid_table.cpp:532 eeschema/sch_label.cpp:1415
+#: eeschema/fields_grid_table.cpp:549 eeschema/sch_label.cpp:1415
 #: eeschema/sch_label.cpp:2511 eeschema/sch_tablecell.cpp:366
 #: eeschema/sch_text.cpp:638 eeschema/sch_textbox.cpp:467
 #: eeschema/widgets/tuner_slider_base.cpp:67
@@ -7474,9 +7478,9 @@ msgstr "Шрифт по умолчанию"
 #: common/eda_text.cpp:1310 common/eda_text.cpp:1319
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:345 eeschema/fields_grid_table.cpp:353
-#: eeschema/fields_grid_table.cpp:797 eeschema/fields_grid_table.cpp:808
-#: eeschema/fields_grid_table.cpp:939 eeschema/fields_grid_table.cpp:961
+#: eeschema/fields_grid_table.cpp:362 eeschema/fields_grid_table.cpp:370
+#: eeschema/fields_grid_table.cpp:814 eeschema/fields_grid_table.cpp:825
+#: eeschema/fields_grid_table.cpp:956 eeschema/fields_grid_table.cpp:978
 #: eeschema/sch_field.cpp:968 eeschema/sch_field.cpp:978
 #: eeschema/sch_field.cpp:1714 eeschema/sch_field.cpp:1723
 #: eeschema/sch_text.cpp:659 gerbview/gerber_file_image.cpp:423
@@ -7490,8 +7494,8 @@ msgstr "Центр"
 
 #: common/eda_text.cpp:1318
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:344 eeschema/fields_grid_table.cpp:807
-#: eeschema/fields_grid_table.cpp:959 eeschema/sch_field.cpp:977
+#: eeschema/fields_grid_table.cpp:361 eeschema/fields_grid_table.cpp:824
+#: eeschema/fields_grid_table.cpp:976 eeschema/sch_field.cpp:977
 #: eeschema/sch_field.cpp:1722 eeschema/sch_text.cpp:658
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1199
 #: pcbnew/dialogs/dialog_render_job.cpp:42
@@ -7502,8 +7506,8 @@ msgstr "Сверху"
 
 #: common/eda_text.cpp:1320
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:346 eeschema/fields_grid_table.cpp:809
-#: eeschema/fields_grid_table.cpp:963 eeschema/sch_field.cpp:979
+#: eeschema/fields_grid_table.cpp:363 eeschema/fields_grid_table.cpp:826
+#: eeschema/fields_grid_table.cpp:980 eeschema/sch_field.cpp:979
 #: eeschema/sch_field.cpp:1724 eeschema/sch_text.cpp:660
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1199
 #: pcbnew/dialogs/dialog_render_job.cpp:38
@@ -7519,7 +7523,7 @@ msgstr "Снизу"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:68
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:68
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:65
-#: eeschema/fields_grid_table.cpp:534 eeschema/sch_field.cpp:1770
+#: eeschema/fields_grid_table.cpp:551 eeschema/sch_field.cpp:1770
 #: eeschema/sch_pin.cpp:1444 eeschema/sch_pin.cpp:2052
 #: eeschema/sch_symbol.cpp:3944 eeschema/sch_tablecell.cpp:447
 #: eeschema/sch_text.cpp:781 eeschema/sch_textbox.cpp:631
@@ -7546,7 +7550,7 @@ msgstr "Свойства текста"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:71
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:71
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:68
-#: eeschema/fields_grid_table.cpp:537 eeschema/sch_field.cpp:959
+#: eeschema/fields_grid_table.cpp:554 eeschema/sch_field.cpp:959
 #: eeschema/sch_label.cpp:1413 eeschema/sch_tablecell.cpp:364
 #: eeschema/sch_text.cpp:636 eeschema/sch_textbox.cpp:465
 #: pcbnew/pcb_dimension.cpp:666 pcbnew/pcb_tablecell.cpp:266
@@ -8008,12 +8012,12 @@ msgstr "Не удалось получить коммит: %s"
 msgid "Failed to create author signature: %s"
 msgstr "Не удалось создать подпись автора: %s"
 
-#: common/git/libgit_backend.cpp:306 kicad/project_tree_pane.cpp:2790
+#: common/git/libgit_backend.cpp:306 kicad/project_tree_pane.cpp:2793
 #, c-format
 msgid "Failed to create commit: %s"
 msgstr "Не удалось создать коммит: %s"
 
-#: common/git/libgit_backend.cpp:326 kicad/project_tree_pane.cpp:2832
+#: common/git/libgit_backend.cpp:326 kicad/project_tree_pane.cpp:2835
 msgid "Cannot amend: the branch has no commits yet."
 msgstr "Невозможно исправить: в ветке пока нет коммитов."
 
@@ -8042,7 +8046,7 @@ msgstr "Не удалось сбросить индекс: %s"
 msgid "Failed to get parent tree: %s"
 msgstr "Не удалось получить родительское дерево: %s"
 
-#: common/git/libgit_backend.cpp:480 kicad/project_tree_pane.cpp:3085
+#: common/git/libgit_backend.cpp:480 kicad/project_tree_pane.cpp:3088
 #, c-format
 msgid "Failed to amend commit: %s"
 msgstr "Не удалось исправить коммит: %s"
@@ -8334,7 +8338,7 @@ msgstr "Вставить элементы из буфера обмена в те
 #: common/grid_tricks.cpp:388 common/tool/actions.cpp:408
 #: common/widgets/listbox_tricks.cpp:212 eeschema/tools/sch_edit_tool.cpp:2341
 #: eeschema/tools/symbol_editor_edit_tool.cpp:859
-#: kicad/dialogs/panel_jobset.cpp:445 kicad/project_tree_pane.cpp:1021
+#: kicad/dialogs/panel_jobset.cpp:445 kicad/project_tree_pane.cpp:1024
 #: pcbnew/dialogs/panel_setup_rules.cpp:146
 #: pcbnew/drc/rule_editor/dialog_drc_rule_editor.cpp:589
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1000
@@ -8616,7 +8620,7 @@ msgid "Cannot open file '%s'"
 msgstr "Не удалось открыть файл '%s'"
 
 #: common/io/cadstar/cadstar_archive_parser.cpp:2513
-#: common/io/cadstar/cadstar_archive_parser.cpp:2837 eeschema/files-io.cpp:1617
+#: common/io/cadstar/cadstar_archive_parser.cpp:2837 eeschema/files-io.cpp:1621
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1293
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:505
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:316
@@ -9608,7 +9612,7 @@ msgstr "Включить"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:61
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:62
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:58
-#: eeschema/fields_grid_table.cpp:527
+#: eeschema/fields_grid_table.cpp:544
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:53
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:53
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:110
@@ -9672,37 +9676,37 @@ msgstr "Синтаксическая ошибка в строке %zu, стол�
 msgid "An unexpected error occurred while reading library table"
 msgstr "При чтении таблицы библиотек произошла неожиданная ошибка"
 
-#: common/local_history.cpp:1701
+#: common/local_history.cpp:1698
 msgid "Compacting local history..."
 msgstr "Сжатие локальной истории..."
 
-#: common/local_history.cpp:1917
+#: common/local_history.cpp:1914
 msgid "Trimming local history..."
 msgstr "Чистка локальной истории..."
 
-#: common/local_history.cpp:2004
+#: common/local_history.cpp:2001
 msgid "Compacting trimmed history..."
 msgstr "Сжатие очищенной истории..."
 
-#: common/local_history.cpp:2354
+#: common/local_history.cpp:2351
 msgid "Cannot restore - the following files are open by another user:"
 msgstr ""
 "Невозможно восстановить - следующие файлы открыты другим пользователем:"
 
-#: common/local_history.cpp:2356
+#: common/local_history.cpp:2353
 msgid "Restore Failed"
 msgstr "Не удалось восстановить"
 
-#: common/local_history.cpp:2401
+#: common/local_history.cpp:2398
 #, c-format
 msgid "Restore the project to the version from %s?"
 msgstr "Восстановить проект до версии из %s?"
 
-#: common/local_history.cpp:2403
+#: common/local_history.cpp:2400
 msgid "Restore Version"
 msgstr "Восстановить версию"
 
-#: common/local_history.cpp:2406
+#: common/local_history.cpp:2403
 msgid ""
 "Your current files are backed up first so you can undo the restore. Files "
 "that are not part of this version are left untouched."
@@ -10015,7 +10019,7 @@ msgid "Error extracting file!"
 msgstr "Ошибка извлечения файла!"
 
 #: common/project/project_archiver.cpp:264
-#: common/project/project_archiver.cpp:391 eeschema/dialogs/dialog_erc.cpp:1188
+#: common/project/project_archiver.cpp:395 eeschema/dialogs/dialog_erc.cpp:1188
 #: eeschema/netlist_exporters/netlist_exporter_allegro.cpp:61
 #: eeschema/netlist_exporters/netlist_exporter_cadstar.cpp:50
 #: eeschema/netlist_exporters/netlist_exporter_orcadpcb2.cpp:55
@@ -10050,28 +10054,28 @@ msgstr "Не удалось создать файл '%s'."
 msgid "Error opening directory: '%s'."
 msgstr "Ошибка открытия каталога: '%s'."
 
-#: common/project/project_archiver.cpp:345
+#: common/project/project_archiver.cpp:349
 #, c-format
 msgid "Archived file '%s'."
 msgstr "Файл '%s' архивирован."
 
-#: common/project/project_archiver.cpp:354
+#: common/project/project_archiver.cpp:358
 #, c-format
 msgid "Failed to archive file '%s'."
 msgstr "Не удалось архивировать файл '%s'."
 
-#: common/project/project_archiver.cpp:356
+#: common/project/project_archiver.cpp:360
 #, c-format
 msgid "Failed to archive file '%s': %s"
 msgstr "Не удалось архивировать файл '%s': %s"
 
-#: common/project/project_archiver.cpp:384
+#: common/project/project_archiver.cpp:388
 #, c-format
 msgid "Zip archive '%s' created (%s uncompressed, %s compressed)."
 msgstr "Zip архив '%s' создан (%s несжатым, %s сжатым)."
 
 #: common/properties/pg_editors.cpp:642
-#: common/widgets/grid_text_button_helpers.cpp:255
+#: common/widgets/grid_text_button_helpers.cpp:262
 msgid "Open file"
 msgstr "Открыть файл"
 
@@ -11396,7 +11400,7 @@ msgstr "Показать/скрыть менеджер свойств"
 #: common/tool/actions.cpp:1330
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:143
-#: eeschema/fields_grid_table.cpp:1210
+#: eeschema/fields_grid_table.cpp:1254
 msgid "Show Datasheet"
 msgstr "Показать документацию"
 
@@ -11725,7 +11729,7 @@ msgid "The reference designator cannot contain text variable references"
 msgstr "Обозначение не может содержать текстовые переменные"
 
 #: common/validators.cpp:393
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:453
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:458
 msgid "References must start with a letter."
 msgstr "Обозначения должны начинаться с буквы."
 
@@ -11815,8 +11819,8 @@ msgid "Overwrite existing design block?"
 msgstr "Перезаписать существующий дизайн-блок?"
 
 #: common/widgets/filter_combobox.cpp:72
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1122
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1149
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1127
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1154
 msgid "Filter:"
 msgstr "Фильтр:"
 
@@ -11851,11 +11855,11 @@ msgstr "Посад. место не найдено."
 msgid "No default footprint"
 msgstr "Нет посад. места по умолчанию"
 
-#: common/widgets/grid_text_button_helpers.cpp:392
+#: common/widgets/grid_text_button_helpers.cpp:407
 msgid "Select a File"
 msgstr "Выбор файла"
 
-#: common/widgets/grid_text_button_helpers.cpp:439
+#: common/widgets/grid_text_button_helpers.cpp:454
 msgid "Select Path"
 msgstr "Выбор каталога"
 
@@ -12178,240 +12182,240 @@ msgstr "PPI дисплея: "
 msgid "Detect"
 msgstr "Определить"
 
-#: common/wildcards_and_files_ext.cpp:236
+#: common/wildcards_and_files_ext.cpp:237
 msgid "All files"
 msgstr "Все файлы"
 
-#: common/wildcards_and_files_ext.cpp:242
+#: common/wildcards_and_files_ext.cpp:243
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.h:82
 msgid "KiCad symbol library files"
 msgstr "Файлы библиотек символов KiCad"
 
-#: common/wildcards_and_files_ext.cpp:249
+#: common/wildcards_and_files_ext.cpp:250
 msgid "KiCad project files"
 msgstr "Файлы проекта KiCad"
 
-#: common/wildcards_and_files_ext.cpp:255
+#: common/wildcards_and_files_ext.cpp:256
 msgid "KiCad legacy project files"
 msgstr "Файлы проекта KiCad (устаревшие)"
 
-#: common/wildcards_and_files_ext.cpp:262
+#: common/wildcards_and_files_ext.cpp:263
 msgid "All KiCad project files"
 msgstr "Файлы проекта KiCad (все версии)"
 
-#: common/wildcards_and_files_ext.cpp:269
+#: common/wildcards_and_files_ext.cpp:270
 msgid "All KiCad schematic files"
 msgstr "Все файлы схем KiCad"
 
-#: common/wildcards_and_files_ext.cpp:276
+#: common/wildcards_and_files_ext.cpp:277
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.h:74
 msgid "KiCad legacy schematic files"
 msgstr "Файлы схемы KiCad (устаревшие)"
 
-#: common/wildcards_and_files_ext.cpp:283
+#: common/wildcards_and_files_ext.cpp:284
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.h:76
 msgid "KiCad s-expression schematic files"
 msgstr "Файлы схемы KiCad (s-expression)"
 
-#: common/wildcards_and_files_ext.cpp:290
+#: common/wildcards_and_files_ext.cpp:291
 msgid "Altium Project files"
 msgstr "Файлы проекта Altium"
 
-#: common/wildcards_and_files_ext.cpp:296
+#: common/wildcards_and_files_ext.cpp:297
 msgid "CADSTAR Archive files"
 msgstr "Файлы архивов CADSTAR"
 
-#: common/wildcards_and_files_ext.cpp:302
+#: common/wildcards_and_files_ext.cpp:303
 msgid "Eagle XML files"
 msgstr "Файлы Eagle XML"
 
-#: common/wildcards_and_files_ext.cpp:308
+#: common/wildcards_and_files_ext.cpp:309
 msgid "PADS ASCII files"
 msgstr "Файлы PADS ASCII"
 
-#: common/wildcards_and_files_ext.cpp:314
+#: common/wildcards_and_files_ext.cpp:315
 msgid "gEDA / Lepton EDA project files"
 msgstr "Файлы проектов gEDA / Lepton EDA"
 
-#: common/wildcards_and_files_ext.cpp:320
+#: common/wildcards_and_files_ext.cpp:321
 msgid "OrcadPCB2 netlist files"
 msgstr "Файлы списка цепей OrcadPCB2"
 
-#: common/wildcards_and_files_ext.cpp:327
+#: common/wildcards_and_files_ext.cpp:328
 msgid "KiCad netlist files"
 msgstr "Файлы списка цепей KiCad"
 
-#: common/wildcards_and_files_ext.cpp:333
+#: common/wildcards_and_files_ext.cpp:334
 msgid "Allegro netlist files"
 msgstr "Файлы списка цепей Allegro"
 
-#: common/wildcards_and_files_ext.cpp:340
+#: common/wildcards_and_files_ext.cpp:341
 msgid "PADS netlist files"
 msgstr "Файлы списка цепей PADS"
 
-#: common/wildcards_and_files_ext.cpp:346
+#: common/wildcards_and_files_ext.cpp:347
 msgid "EasyEDA (JLCEDA) Std backup archive"
 msgstr "Архив EasyEDA (JLCEDA) Std бэкапа"
 
-#: common/wildcards_and_files_ext.cpp:352
+#: common/wildcards_and_files_ext.cpp:353
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro.h:46
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro.h:51
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.h:51
 msgid "EasyEDA (JLCEDA) Pro files"
 msgstr "Файлы EasyEDA (JLCEDA) Pro"
 
-#: common/wildcards_and_files_ext.cpp:358
+#: common/wildcards_and_files_ext.cpp:359
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h:330
 msgid "KiCad printed circuit board files"
 msgstr "Файлы печатной платы KiCad"
 
-#: common/wildcards_and_files_ext.cpp:365
+#: common/wildcards_and_files_ext.cpp:366
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h:340
 msgid "KiCad footprint files"
 msgstr "Файлы печатной платы s-формата"
 
-#: common/wildcards_and_files_ext.cpp:371
+#: common/wildcards_and_files_ext.cpp:372
 msgid "KiCad footprint library paths"
 msgstr "Каталоги библиотек посад. мест KiCad"
 
-#: common/wildcards_and_files_ext.cpp:378
+#: common/wildcards_and_files_ext.cpp:379
 msgid "KiCad design block path"
 msgstr "Путь к дизайн-блокам KiCad"
 
-#: common/wildcards_and_files_ext.cpp:385
+#: common/wildcards_and_files_ext.cpp:386
 msgid "KiCad design block library paths"
 msgstr "Пути библиотек дизайн-блоков KiCad"
 
-#: common/wildcards_and_files_ext.cpp:392
+#: common/wildcards_and_files_ext.cpp:393
 msgid "Drawing sheet files"
 msgstr "Файлы форматной рамки"
 
-#: common/wildcards_and_files_ext.cpp:400
+#: common/wildcards_and_files_ext.cpp:401
 msgid "KiCad symbol footprint link files"
 msgstr "Файлы связей символов с посад. местом"
 
-#: common/wildcards_and_files_ext.cpp:408 gerbview/files.cpp:68
+#: common/wildcards_and_files_ext.cpp:409 gerbview/files.cpp:68
 msgid "Drill files"
 msgstr "Файлы сверловки"
 
-#: common/wildcards_and_files_ext.cpp:415
+#: common/wildcards_and_files_ext.cpp:416
 msgid "SVG files"
 msgstr "SVG файлы"
 
-#: common/wildcards_and_files_ext.cpp:421
+#: common/wildcards_and_files_ext.cpp:422
 msgid "HTML files"
 msgstr "HTML файлы"
 
-#: common/wildcards_and_files_ext.cpp:427
+#: common/wildcards_and_files_ext.cpp:428
 msgid "CSV Files"
 msgstr "CSV файлы"
 
-#: common/wildcards_and_files_ext.cpp:433
+#: common/wildcards_and_files_ext.cpp:434
 msgid "CSV/TSV Files"
 msgstr "CSV/TSV файлы"
 
-#: common/wildcards_and_files_ext.cpp:439
+#: common/wildcards_and_files_ext.cpp:440
 msgid "Portable document format files"
 msgstr "Файлы PDF"
 
-#: common/wildcards_and_files_ext.cpp:445
+#: common/wildcards_and_files_ext.cpp:446
 msgid "PostScript files"
 msgstr "Файлы PostScript"
 
-#: common/wildcards_and_files_ext.cpp:451
+#: common/wildcards_and_files_ext.cpp:452
 msgid "Json files"
 msgstr "Файлы JSON"
 
-#: common/wildcards_and_files_ext.cpp:457
+#: common/wildcards_and_files_ext.cpp:458
 msgid "Report files"
 msgstr "Файлы отчёта"
 
-#: common/wildcards_and_files_ext.cpp:463
+#: common/wildcards_and_files_ext.cpp:464
 msgid "Component placement files"
 msgstr "Файлы расположения компонентов"
 
-#: common/wildcards_and_files_ext.cpp:469
+#: common/wildcards_and_files_ext.cpp:470
 msgid "VRML and X3D files"
 msgstr "VRML и X3D файлы"
 
-#: common/wildcards_and_files_ext.cpp:475
+#: common/wildcards_and_files_ext.cpp:476
 msgid "IDFv3 footprint files"
 msgstr "Файлы посадочных мест IDFv3"
 
-#: common/wildcards_and_files_ext.cpp:481
+#: common/wildcards_and_files_ext.cpp:482
 msgid "Text files"
 msgstr "Текстовые файлы"
 
-#: common/wildcards_and_files_ext.cpp:487
+#: common/wildcards_and_files_ext.cpp:488
 msgid "Legacy footprint export files"
 msgstr "Файлы экспорта посад. мест"
 
-#: common/wildcards_and_files_ext.cpp:493
+#: common/wildcards_and_files_ext.cpp:494
 msgid "Electrical rule check file"
 msgstr "Файлы проверки электрических правил"
 
-#: common/wildcards_and_files_ext.cpp:499
+#: common/wildcards_and_files_ext.cpp:500
 msgid "SPICE library file"
 msgstr "Файл библиотеки SPICE"
 
-#: common/wildcards_and_files_ext.cpp:505
+#: common/wildcards_and_files_ext.cpp:506
 msgid "SPICE netlist file"
 msgstr "Файл цепей SPICE"
 
-#: common/wildcards_and_files_ext.cpp:511
+#: common/wildcards_and_files_ext.cpp:512
 msgid "CadStar netlist file"
 msgstr "Файл цепей CadStar"
 
-#: common/wildcards_and_files_ext.cpp:517
+#: common/wildcards_and_files_ext.cpp:518
 msgid "Symbol footprint association files"
 msgstr "Файлы соответствий символ/посад. место"
 
-#: common/wildcards_and_files_ext.cpp:523
+#: common/wildcards_and_files_ext.cpp:524
 msgid "Zip file"
 msgstr "Zip файл"
 
-#: common/wildcards_and_files_ext.cpp:529
+#: common/wildcards_and_files_ext.cpp:530
 msgid "GenCAD 1.4 board files"
 msgstr "GenCAD 1.4 файлы платы"
 
-#: common/wildcards_and_files_ext.cpp:535
+#: common/wildcards_and_files_ext.cpp:536
 msgid "DXF Files"
 msgstr "Файлы DXF"
 
-#: common/wildcards_and_files_ext.cpp:541
+#: common/wildcards_and_files_ext.cpp:542
 #: resources/linux/mime/kicad-gerbers.xml.in:22
 msgid "Gerber job file"
 msgstr "Файлы задания Gerber"
 
-#: common/wildcards_and_files_ext.cpp:547
+#: common/wildcards_and_files_ext.cpp:548
 msgid "Specctra DSN file"
 msgstr "Файлы Specctra DSN"
 
-#: common/wildcards_and_files_ext.cpp:554
+#: common/wildcards_and_files_ext.cpp:555
 msgid "Specctra Session file"
 msgstr "Файл сеанса Specctra"
 
-#: common/wildcards_and_files_ext.cpp:561
+#: common/wildcards_and_files_ext.cpp:562
 msgid "IPC-D-356 Test Files"
 msgstr "IPC-D-356 тестовые файлы"
 
-#: common/wildcards_and_files_ext.cpp:568
+#: common/wildcards_and_files_ext.cpp:569
 msgid "Workbook file"
 msgstr "Файл рабочей книги симуляции"
 
-#: common/wildcards_and_files_ext.cpp:575
+#: common/wildcards_and_files_ext.cpp:576
 msgid "PNG file"
 msgstr "PNG файл"
 
-#: common/wildcards_and_files_ext.cpp:581
+#: common/wildcards_and_files_ext.cpp:582
 msgid "Jpeg file"
 msgstr "Jpeg файл"
 
-#: common/wildcards_and_files_ext.cpp:593
+#: common/wildcards_and_files_ext.cpp:594
 msgid "Hotkey file"
 msgstr "Файл горячих клавиш"
 
-#: common/wildcards_and_files_ext.cpp:599
+#: common/wildcards_and_files_ext.cpp:600
 msgid "KiCad jobset files"
 msgstr "Файлы списка заданий KiCad"
 
@@ -12542,7 +12546,7 @@ msgstr "Файл проекта: '%s'"
 #: cvpcb/dialogs/dialog_config_equfiles.cpp:95
 #: eeschema/dialogs/dialog_bom.cpp:403
 #: gerbview/tools/gerbview_inspection_tool.cpp:183
-#: kicad/project_tree_pane.cpp:1127
+#: kicad/project_tree_pane.cpp:1130
 msgid "No text editor selected in KiCad.  Please choose one."
 msgstr "Не выбран текстовый редактор для KiCad. Пожалуйста, выберите его."
 
@@ -14474,8 +14478,8 @@ msgstr "Лог парсера Ibis"
 msgid "Ibis parser"
 msgstr "Парсер Ibis"
 
-#: eeschema/dialogs/dialog_image_properties.cpp:81
-#: eeschema/dialogs/dialog_image_properties_base.h:48
+#: eeschema/dialogs/dialog_image_properties.cpp:94
+#: eeschema/dialogs/dialog_image_properties_base.h:54
 #: eeschema/sch_bitmap.cpp:317 pcbnew/pcb_reference_image.cpp:463
 msgid "Image Properties"
 msgstr "Свойства изображения"
@@ -14627,7 +14631,7 @@ msgid "Label can not be empty."
 msgstr "Имя метки не может быть пустой."
 
 #: eeschema/dialogs/dialog_label_properties.cpp:572
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:651
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:656
 #: eeschema/dialogs/dialog_sheet_properties.cpp:412
 #: eeschema/dialogs/dialog_symbol_properties.cpp:774 include/project.h:45
 msgid "untitled"
@@ -14707,7 +14711,7 @@ msgstr "Поля"
 #: eeschema/dialogs/dialog_label_properties_base.cpp:112
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:62
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:59
-#: eeschema/fields_grid_table.cpp:528
+#: eeschema/fields_grid_table.cpp:545
 msgid "Show Name"
 msgstr "Показать имя"
 
@@ -14715,7 +14719,7 @@ msgstr "Показать имя"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:63
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:63
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:60
-#: eeschema/fields_grid_table.cpp:529
+#: eeschema/fields_grid_table.cpp:546
 msgid "H Align"
 msgstr "Гориз. выравн."
 
@@ -14723,7 +14727,7 @@ msgstr "Гориз. выравн."
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:64
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:64
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:61
-#: eeschema/fields_grid_table.cpp:530
+#: eeschema/fields_grid_table.cpp:547
 msgid "V Align"
 msgstr "Верт. выравн."
 
@@ -14731,7 +14735,7 @@ msgstr "Верт. выравн."
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:67
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:67
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:64
-#: eeschema/fields_grid_table.cpp:533 eeschema/sch_field.cpp:963
+#: eeschema/fields_grid_table.cpp:550 eeschema/sch_field.cpp:963
 #: eeschema/sch_field.cpp:1766 eeschema/sch_label.cpp:1419
 #: eeschema/sch_tablecell.cpp:370 eeschema/sch_text.cpp:642
 #: eeschema/sch_text.cpp:776 eeschema/sch_textbox.cpp:471
@@ -14746,7 +14750,7 @@ msgstr "Разм. текста"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:69
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:69
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:66
-#: eeschema/fields_grid_table.cpp:535
+#: eeschema/fields_grid_table.cpp:552
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp:83
 msgid "X Position"
 msgstr "Поз. X"
@@ -14757,7 +14761,7 @@ msgstr "Поз. X"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:70
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:70
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:67
-#: eeschema/fields_grid_table.cpp:536
+#: eeschema/fields_grid_table.cpp:553
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp:84
 msgid "Y Position"
 msgstr "Поз. Y"
@@ -14917,7 +14921,7 @@ msgid "Unknown columns in data: %s. These columns will be ignored."
 msgstr "Неизвестные столбцы в данных: %s. Эти столбцы будут проигнорированы."
 
 #: eeschema/dialogs/dialog_lib_edit_pin_table.cpp:1216
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:154
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:159
 #: eeschema/dialogs/dialog_shape_properties.cpp:89
 msgid "Read Only"
 msgstr "Только чтение"
@@ -15079,19 +15083,19 @@ msgstr "Создать новый символ, производный от вы
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:157
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:138
-#: eeschema/fields_grid_table.cpp:1203
+#: eeschema/fields_grid_table.cpp:1247
 msgid "Select Footprint..."
 msgstr "Выбрать посад. место..."
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:157
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:138
-#: eeschema/fields_grid_table.cpp:1203
+#: eeschema/fields_grid_table.cpp:1247
 msgid "Browse for footprint"
 msgstr "Просмотреть доступные посад. места и выбрать одно из них"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:143
-#: eeschema/fields_grid_table.cpp:1210
+#: eeschema/fields_grid_table.cpp:1254
 msgid "Show datasheet in browser"
 msgstr "Показать информацию о компоненте в вэб-браузере"
 
@@ -15337,7 +15341,7 @@ msgstr "Имя вывода внутри"
 msgid "New Symbol"
 msgstr "Создать символ"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:478
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:483
 #: eeschema/dialogs/dialog_sheet_properties.cpp:220
 #: eeschema/dialogs/dialog_symbol_properties.cpp:684
 #: pcbnew/dialogs/dialog_footprint_properties.cpp:414
@@ -15345,60 +15349,60 @@ msgstr "Создать символ"
 msgid "Fields must have a name."
 msgstr "У поля должно быть имя."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:495
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:500
 msgid "Derived symbol must have a parent selected"
 msgstr "У производного символа должен быть выбран родитель"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:514
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:519
 #, c-format
 msgid "The unit name '%s' is already in use."
 msgstr "Имя части '%s' уже используется."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:529
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:534
 msgid "Delete extra units from symbol?"
 msgstr "Удалить остальные части из символа?"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:557
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:562
 msgid "Custom body styles must have at least 2 entries"
 msgstr "Пользовательские стили корпуса должны содержать хотя бы 2 элемента"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:563
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:568
 msgid "Delete extra body styles from symbol?"
 msgstr "Удалить лишние стили корпуса из символа?"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:587
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:592
 #: eeschema/symbol_editor/symbol_editor.cpp:374
 #: eeschema/symbol_editor/symbol_editor.cpp:923
 #: eeschema/tools/symbol_editor_control.cpp:577
 msgid "Symbol must have a name."
 msgstr "У символа должно быть имя."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:601
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:606
 #, c-format
 msgid "Symbol name '%s' already in use in library '%s'."
 msgstr "Символ '%s' уже существует в библиотеке '%s'."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:618
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:623
 #: eeschema/dialogs/dialog_symbol_properties.cpp:860
 msgid "Edit Symbol Properties"
 msgstr "Править свойства символа"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:781
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:786
 #, c-format
 msgid "Pin '%s' in jumper pin group %d does not exist in this symbol."
 msgstr "Вывод '%s' в группе перемычек %d не существует в этом символе."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:819
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:824
 #, c-format
 msgid "This field is inherited from '%s'."
 msgstr "Это поле унаследовано от '%s'."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:849
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:854
 #, c-format
 msgid "The name '%s' is already in use."
 msgstr "Имя '%s' уже используется."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:929
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:934
 #: eeschema/dialogs/dialog_sheet_properties.cpp:582
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:852
 #: eeschema/dialogs/dialog_symbol_properties.cpp:955
@@ -15408,11 +15412,11 @@ msgstr "Имя '%s' уже используется."
 msgid "The first %d fields are mandatory."
 msgstr "Первые %d полей - обязательны."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1122
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1127
 msgid "Add Footprint Filter"
 msgstr "Добавить фильтр посад. мест"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1149
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1154
 msgid "Edit Footprint Filter"
 msgstr "Правка фильтра посад. мест"
 
@@ -18019,7 +18023,7 @@ msgid "Private to symbol editor"
 msgstr "Только для редактора символов"
 
 #: eeschema/dialogs/dialog_update_from_pcb.cpp:36
-#: pcbnew/dialogs/dialog_import_netlist.cpp:69
+#: pcbnew/dialogs/dialog_import_netlist.cpp:68
 #: pcbnew/dialogs/dialog_update_pcb.cpp:46
 msgid "Changes to Be Applied"
 msgstr "Изменения, которые будут применены"
@@ -19139,7 +19143,7 @@ msgstr ""
 msgid "Failed to save drawing sheet '%s': %s"
 msgstr "Не удалось сохранить форматную рамку '%s': %s"
 
-#: eeschema/eeschema_helpers.cpp:194 eeschema/files-io.cpp:361
+#: eeschema/eeschema_helpers.cpp:194 eeschema/files-io.cpp:365
 #: eeschema/picksymbol.cpp:127
 msgid "Root"
 msgstr "Корневой лист"
@@ -19281,8 +19285,8 @@ msgstr "Отчёт ERC сохранен в %s\n"
 msgid "Schematic file was not updated\n"
 msgstr "Файл схемы не был обновлен.\n"
 
-#: eeschema/eeschema_jobs_handler.cpp:1423 eeschema/files-io.cpp:1017
-#: eeschema/files-io.cpp:1066
+#: eeschema/eeschema_jobs_handler.cpp:1423 eeschema/files-io.cpp:1021
+#: eeschema/files-io.cpp:1070
 #, c-format
 msgid ""
 "Error saving schematic file '%s'.\n"
@@ -19768,28 +19772,28 @@ msgstr "Нужен отвод шины"
 msgid "Label"
 msgstr "Метка"
 
-#: eeschema/fields_grid_table.cpp:329 eeschema/files-io.cpp:1203
+#: eeschema/fields_grid_table.cpp:346 eeschema/files-io.cpp:1207
 #: eeschema/tools/sch_editor_control.cpp:430
 msgid "Schematic Files"
 msgstr "Файлы схемы"
 
-#: eeschema/fields_grid_table.cpp:360 eeschema/fields_grid_table.cpp:826
-#: eeschema/fields_grid_table.cpp:990
+#: eeschema/fields_grid_table.cpp:377 eeschema/fields_grid_table.cpp:843
+#: eeschema/fields_grid_table.cpp:1007
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:157
 msgid "Horizontal"
 msgstr "Гориз."
 
-#: eeschema/fields_grid_table.cpp:361 eeschema/fields_grid_table.cpp:828
-#: eeschema/fields_grid_table.cpp:992
+#: eeschema/fields_grid_table.cpp:378 eeschema/fields_grid_table.cpp:845
+#: eeschema/fields_grid_table.cpp:1009
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:157
 msgid "Vertical"
 msgstr "Верт."
 
-#: eeschema/fields_grid_table.cpp:539 eeschema/sch_field.cpp:1756
+#: eeschema/fields_grid_table.cpp:556 eeschema/sch_field.cpp:1756
 msgid "Allow Autoplacement"
 msgstr "Разрешить авторазмещение"
 
-#: eeschema/fields_grid_table.cpp:540 eeschema/sch_field.cpp:1792
+#: eeschema/fields_grid_table.cpp:557 eeschema/sch_field.cpp:1792
 #: eeschema/sch_item.cpp:837 eeschema/sch_item.cpp:938
 msgid "Private"
 msgstr "Приватный"
@@ -19812,11 +19816,11 @@ msgstr "Создание схемы"
 msgid "Load Schematic"
 msgstr "Загрузка схемы"
 
-#: eeschema/files-io.cpp:249
+#: eeschema/files-io.cpp:253
 msgid "Schematic file changes are unsaved"
 msgstr "Изменения файла схемы не сохранены"
 
-#: eeschema/files-io.cpp:267
+#: eeschema/files-io.cpp:271
 #, c-format
 msgid ""
 "'%s' is not a KiCad schematic file.\n"
@@ -19825,7 +19829,7 @@ msgstr ""
 "'%s' не является файлом схемы KiCad.\n"
 "Используйте Файл -> Импорт -> Схема из другой САПР..."
 
-#: eeschema/files-io.cpp:382
+#: eeschema/files-io.cpp:386
 msgid ""
 "The entire schematic could not be loaded.  Errors occurred attempting to "
 "load hierarchical sheets."
@@ -19833,24 +19837,24 @@ msgstr ""
 "Не удалось полностью загрузить схему. Возникла ошибка при попытке загрузить "
 "схему иерархического листа."
 
-#: eeschema/files-io.cpp:390 eeschema/files-io.cpp:399
-#: eeschema/files-io.cpp:1636 eeschema/sheet.cpp:474
+#: eeschema/files-io.cpp:394 eeschema/files-io.cpp:403
+#: eeschema/files-io.cpp:1640 eeschema/sheet.cpp:474
 #, c-format
 msgid "Error loading schematic '%s'."
 msgstr "Ошибка загрузки схемы '%s'."
 
-#: eeschema/files-io.cpp:408
+#: eeschema/files-io.cpp:412
 #, c-format
 msgid "Memory exhausted loading schematic '%s'."
 msgstr "Закончилась память при загрузке файла схемы '%s'."
 
-#: eeschema/files-io.cpp:433 eeschema/files-io.cpp:1639
-#: eeschema/files-io.cpp:1651 eeschema/sheet.cpp:477
+#: eeschema/files-io.cpp:437 eeschema/files-io.cpp:1643
+#: eeschema/files-io.cpp:1655 eeschema/sheet.cpp:477
 #, c-format
 msgid "Failed to load '%s'."
 msgstr "Не удалось загрузить '%s'."
 
-#: eeschema/files-io.cpp:458
+#: eeschema/files-io.cpp:462
 msgid ""
 "An error was found when loading the schematic that has been automatically "
 "fixed.  Please save the schematic to repair the broken file or it may not be "
@@ -19860,15 +19864,15 @@ msgstr ""
 "исправить. Пожалуйста сохраните схему для устранения повреждения файла, так "
 "как он может быть не пригоден в других версиях KiCad."
 
-#: eeschema/files-io.cpp:522
+#: eeschema/files-io.cpp:526
 msgid "Illegal entry found in project file symbol library list."
 msgstr "В перечне библиотек символов файла проекта найдена неверная запись."
 
-#: eeschema/files-io.cpp:523
+#: eeschema/files-io.cpp:527
 msgid "Project Load Warning"
 msgstr "Предупреждение о загрузке проекта"
 
-#: eeschema/files-io.cpp:526
+#: eeschema/files-io.cpp:530
 msgid ""
 "Symbol libraries defined in the project file symbol library list are no "
 "longer supported and will be removed.\n"
@@ -19880,20 +19884,20 @@ msgstr ""
 "\n"
 "Это может повредить связи символов с библиотеками при определённых условиях."
 
-#: eeschema/files-io.cpp:530
+#: eeschema/files-io.cpp:534
 msgid "Do not show this dialog again."
 msgstr "Не показывать снова."
 
-#: eeschema/files-io.cpp:562
+#: eeschema/files-io.cpp:566
 msgid "Legacy project cache library"
 msgstr "Кэш-библиотека устаревшего проекта"
 
-#: eeschema/files-io.cpp:640
+#: eeschema/files-io.cpp:644
 #, c-format
 msgid "The project symbol library cache file '%s' was not found."
 msgstr "Файл кэша библиотеки символов проекта '%s' не найден."
 
-#: eeschema/files-io.cpp:642
+#: eeschema/files-io.cpp:646
 msgid ""
 "This can result in a broken schematic under certain conditions.  If the "
 "schematic does not have any missing symbols upon opening, save it "
@@ -19907,15 +19911,15 @@ msgstr ""
 "символы обнаружатся, либо вручную поправьте схему, либо восстановите файл "
 "кэша библиотеки символов и перезагрузите схему."
 
-#: eeschema/files-io.cpp:652
+#: eeschema/files-io.cpp:656
 msgid "Load Without Cache File"
 msgstr "Загрузить без кэша"
 
-#: eeschema/files-io.cpp:653
+#: eeschema/files-io.cpp:657
 msgid "Abort"
 msgstr "Отмена"
 
-#: eeschema/files-io.cpp:668 eeschema/files-io.cpp:694
+#: eeschema/files-io.cpp:672 eeschema/files-io.cpp:698
 #: pagelayout_editor/files.cpp:271 pcbnew/files.cpp:859
 msgid ""
 "This file was created by an older version of KiCad. It will be converted to "
@@ -19924,11 +19928,11 @@ msgstr ""
 "Этот файл создан в старой версии KiCad. При сохранении он будет записан в "
 "новом формате."
 
-#: eeschema/files-io.cpp:765 eeschema/files-io.cpp:1614
+#: eeschema/files-io.cpp:769 eeschema/files-io.cpp:1618
 msgid "Updating connections..."
 msgstr "Обновление соединений..."
 
-#: eeschema/files-io.cpp:772
+#: eeschema/files-io.cpp:776
 msgid ""
 "This schematic contains symbols that have leading and/or trailing white "
 "space field names."
@@ -19936,11 +19940,11 @@ msgstr ""
 "Эта схема содержит символы, в названиях которых есть ведущие и/или "
 "завершающие белые пробелы."
 
-#: eeschema/files-io.cpp:848
+#: eeschema/files-io.cpp:852
 msgid "Schematic is read only."
 msgstr "Файл схемы доступен только для чтения."
 
-#: eeschema/files-io.cpp:878
+#: eeschema/files-io.cpp:882
 msgid ""
 "This operation replaces the contents of the current schematic, which will be "
 "permanently lost.\n"
@@ -19952,35 +19956,35 @@ msgstr ""
 "\n"
 "Вы хотите продолжить?"
 
-#: eeschema/files-io.cpp:917 eeschema/import_gfx/dialog_import_gfx_sch.cpp:153
+#: eeschema/files-io.cpp:921 eeschema/import_gfx/dialog_import_gfx_sch.cpp:153
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:76
 #: pcbnew/files.cpp:169 pcbnew/footprint_libraries_utils.cpp:128
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:151
 msgid "All supported formats"
 msgstr "Все поддерживаемые форматы"
 
-#: eeschema/files-io.cpp:920 eeschema/files-io.cpp:1555
+#: eeschema/files-io.cpp:924 eeschema/files-io.cpp:1559
 msgid "Import Schematic"
 msgstr "Импорт схемы"
 
-#: eeschema/files-io.cpp:957
+#: eeschema/files-io.cpp:961
 #, c-format
 msgid "Insufficient permissions to read file '%s'."
 msgstr "Недостаточно прав для чтения файла '%s'."
 
-#: eeschema/files-io.cpp:979
+#: eeschema/files-io.cpp:983
 #, c-format
 msgid "No loader can read the specified file: '%s'."
 msgstr "Ни один из загрузчиков не может прочитать файл: '%s'."
 
-#: eeschema/files-io.cpp:1079 pagelayout_editor/files.cpp:179
+#: eeschema/files-io.cpp:1083 pagelayout_editor/files.cpp:179
 #: pagelayout_editor/files.cpp:194 pagelayout_editor/files.cpp:229
 #: pcbnew/files.cpp:1065
 #, c-format
 msgid "File '%s' saved."
 msgstr "Файл '%s' сохранён."
 
-#: eeschema/files-io.cpp:1132 eeschema/files-io.cpp:1225
+#: eeschema/files-io.cpp:1136 eeschema/files-io.cpp:1229
 #: kicad/import_project.cpp:111 kicad/tools/kicad_manager_control.cpp:125
 #: kicad/tools/kicad_manager_control.cpp:318
 #, c-format
@@ -19993,16 +19997,16 @@ msgstr ""
 "\n"
 "Убедитесь, что имеете права на запись и попробуйте снова."
 
-#: eeschema/files-io.cpp:1322
+#: eeschema/files-io.cpp:1326
 #, c-format
 msgid "Failed to save %s."
 msgstr "Не удалось сохранить %s."
 
-#: eeschema/files-io.cpp:1324
+#: eeschema/files-io.cpp:1328
 msgid "Locked File Warning"
 msgstr "Предупреждение о файле блокировки"
 
-#: eeschema/files-io.cpp:1326
+#: eeschema/files-io.cpp:1330
 msgid ""
 "You do not have write permissions to:\n"
 "\n"
@@ -20010,15 +20014,15 @@ msgstr ""
 "У вас нет прав на запись в:\n"
 "\n"
 
-#: eeschema/files-io.cpp:1342
+#: eeschema/files-io.cpp:1346
 msgid "Saving will overwrite existing files."
 msgstr "При сохранении будут перезаписаны существующие файлы."
 
-#: eeschema/files-io.cpp:1343
+#: eeschema/files-io.cpp:1347
 msgid "Save Warning"
 msgstr "Предупреждение о сохранении"
 
-#: eeschema/files-io.cpp:1346
+#: eeschema/files-io.cpp:1350
 msgid ""
 "The following files will be overwritten:\n"
 "\n"
@@ -20026,20 +20030,20 @@ msgstr ""
 "Следующие файлы будут перезаписаны:\n"
 "\n"
 
-#: eeschema/files-io.cpp:1347
+#: eeschema/files-io.cpp:1351
 msgid "Overwrite Files"
 msgstr "Перезаписать файлы"
 
-#: eeschema/files-io.cpp:1348
+#: eeschema/files-io.cpp:1352
 msgid "Abort Project Save"
 msgstr "Отменить сохранение проекта"
 
-#: eeschema/files-io.cpp:1647
+#: eeschema/files-io.cpp:1651
 #, c-format
 msgid "Unhandled exception occurred loading schematic '%s'."
 msgstr "Произошло необработанное исключение при загрузке схемы '%s'."
 
-#: eeschema/files-io.cpp:1724
+#: eeschema/files-io.cpp:1728
 msgid "The current schematic has been modified.  Save changes?"
 msgstr "Текущая схема изменена. Сохранить?"
 
@@ -20975,7 +20979,7 @@ msgstr "Тип элемента шины"
 #: eeschema/sch_bus_entry.cpp:526 eeschema/sch_junction.cpp:317
 #: eeschema/sch_label.cpp:1443 eeschema/sch_line.cpp:979
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2148 pcbnew/pad.cpp:1800
-#: pcbnew/pcb_track.cpp:2475 pcbnew/tools/pcb_control.cpp:2759
+#: pcbnew/pcb_track.cpp:2475 pcbnew/tools/pcb_control.cpp:2763
 #: pcbnew/zone.cpp:1017
 msgid "Resolved Netclass"
 msgstr "Разрешенный класс цепи"
@@ -21106,7 +21110,7 @@ msgid "Could not open CvPcb"
 msgstr "Не удалось открыть CvPcb"
 
 #: eeschema/sch_edit_frame.cpp:1853 eeschema/sim/simulator_frame.cpp:351
-#: kicad/kicad_manager_frame.cpp:1293 pcbnew/footprint_edit_frame.cpp:1119
+#: kicad/kicad_manager_frame.cpp:1304 pcbnew/footprint_edit_frame.cpp:1119
 #: pcbnew/pcb_edit_frame.cpp:2137
 msgid "[Read Only]"
 msgstr "[Только чтение]"
@@ -22399,10 +22403,10 @@ msgstr "Выравнивание"
 #: pcbnew/drc/rule_editor/drc_re_object_selector_panel.cpp:27
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2144
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2689
-#: pcbnew/generators/pcb_tuning_pattern.h:523 pcbnew/pad.cpp:1798
+#: pcbnew/generators/pcb_tuning_pattern.h:525 pcbnew/pad.cpp:1798
 #: pcbnew/pad.cpp:3337 pcbnew/pcb_shape.cpp:735 pcbnew/pcb_shape.cpp:1074
 #: pcbnew/pcb_tablecell.cpp:341 pcbnew/pcb_track.cpp:2473
-#: pcbnew/tools/pcb_control.cpp:2756
+#: pcbnew/tools/pcb_control.cpp:2760
 #: pcbnew/widgets/pcb_properties_panel.cpp:692
 #: pcbnew/widgets/pcb_properties_panel.cpp:695
 #: pcbnew/widgets/search_handlers.cpp:227 pcbnew/zone.cpp:1015
@@ -25869,7 +25873,7 @@ msgstr "Показать окно симуляции для SPICE или IBIS."
 msgid "Create Corner"
 msgstr "Создать угол"
 
-#: eeschema/tools/sch_actions.cpp:93 eeschema/tools/sch_point_editor.cpp:1538
+#: eeschema/tools/sch_actions.cpp:93 eeschema/tools/sch_point_editor.cpp:1521
 #: pcbnew/tools/pcb_actions.cpp:2345
 msgid "Remove Corner"
 msgstr "Удалить угол"
@@ -26211,7 +26215,7 @@ msgid "Place Power Symbols"
 msgstr "Разместить символы питания"
 
 #: eeschema/tools/sch_actions.cpp:492 pcbnew/tools/pcb_actions.cpp:472
-#: pcbnew/tools/pcb_control.cpp:2338
+#: pcbnew/tools/pcb_control.cpp:2342
 msgid "Place Design Block"
 msgstr "Разместить дизайн-блок"
 
@@ -27866,7 +27870,7 @@ msgstr "Документация не указана."
 
 #: eeschema/tools/sch_inspection_tool.cpp:543
 #: pagelayout_editor/tools/pl_editor_control.cpp:161
-#: pcbnew/tools/pcb_control.cpp:2464
+#: pcbnew/tools/pcb_control.cpp:2468
 msgid "UUID"
 msgstr "UUID"
 
@@ -27912,12 +27916,12 @@ msgstr "Нажмите <ESC> для отмены разреза."
 msgid "Page '%s' not found."
 msgstr "Страница '%s' не найдена."
 
-#: eeschema/tools/sch_point_editor.cpp:1244
+#: eeschema/tools/sch_point_editor.cpp:1227
 #: pcbnew/tools/pcb_point_editor.cpp:2754
 msgid "Move Point"
 msgstr "Переместить точку"
 
-#: eeschema/tools/sch_point_editor.cpp:1497
+#: eeschema/tools/sch_point_editor.cpp:1480
 msgid "Add Corner"
 msgstr "Добавить угол"
 
@@ -28755,7 +28759,7 @@ msgstr "Выбор слоя: %s"
 #: pcbnew/pcb_target.cpp:156 pcbnew/pcb_text.cpp:346 pcbnew/pcb_textbox.cpp:499
 #: pcbnew/pcb_track.cpp:2347 pcbnew/pcb_track.cpp:2453
 #: pcbnew/pcb_track.cpp:3207 pcbnew/tools/board_inspection_tool.cpp:443
-#: pcbnew/tools/pcb_control.cpp:2686
+#: pcbnew/tools/pcb_control.cpp:2690
 #: pcbnew/widgets/pcb_properties_panel.cpp:662
 #: pcbnew/widgets/pcb_properties_panel.cpp:663
 #: pcbnew/widgets/pcb_properties_panel.cpp:666
@@ -31721,16 +31725,16 @@ msgstr "Редакторы"
 msgid "Project Files"
 msgstr "Файлы проекта"
 
-#: kicad/kicad_manager_frame.cpp:244 kicad/kicad_manager_frame.cpp:837
+#: kicad/kicad_manager_frame.cpp:244 kicad/kicad_manager_frame.cpp:848
 #: kicad/tools/kicad_manager_actions.cpp:245
 msgid "Local History"
 msgstr "Локальная история"
 
-#: kicad/kicad_manager_frame.cpp:404 kicad/project_tree_pane.cpp:1530
+#: kicad/kicad_manager_frame.cpp:404 kicad/project_tree_pane.cpp:1533
 msgid "Local path: monitoring folder changes"
 msgstr "Локальный каталог: изменения отслеживаются"
 
-#: kicad/kicad_manager_frame.cpp:405 kicad/project_tree_pane.cpp:1524
+#: kicad/kicad_manager_frame.cpp:405 kicad/project_tree_pane.cpp:1527
 msgid "Network path: not monitoring folder changes"
 msgstr "Сетевой каталог: изменения не отслеживаются"
 
@@ -31743,16 +31747,16 @@ msgstr "Доступны обновления пакетов"
 msgid "%d package update(s) available"
 msgstr "Доступно %d обновлений пакетов"
 
-#: kicad/kicad_manager_frame.cpp:908
+#: kicad/kicad_manager_frame.cpp:919
 msgid "Error opening jobs file"
 msgstr "Ошибка открытия файла заданий"
 
-#: kicad/kicad_manager_frame.cpp:950 kicad/kicad_manager_frame.cpp:1269
+#: kicad/kicad_manager_frame.cpp:961 kicad/kicad_manager_frame.cpp:1280
 #, c-format
 msgid "Project '%s' is already open by '%s' at '%s'."
 msgstr "Проект '%s' уже открыт пользователем '%s' на '%s'."
 
-#: kicad/kicad_manager_frame.cpp:992
+#: kicad/kicad_manager_frame.cpp:1003
 msgid ""
 "KiCad found unsaved changes from your last session that are newer than the "
 "saved project files."
@@ -31760,11 +31764,11 @@ msgstr ""
 "KiCad обнаружил несохраненные изменения с вашего последнего сеанса, которые "
 "новее сохраненных файлов проекта."
 
-#: kicad/kicad_manager_frame.cpp:994
+#: kicad/kicad_manager_frame.cpp:1005
 msgid "Recover Unsaved Changes"
 msgstr "Восстановить несохраненные изменения"
 
-#: kicad/kicad_manager_frame.cpp:996
+#: kicad/kicad_manager_frame.cpp:1007
 msgid ""
 "This can happen if your previous session ended unexpectedly.\n"
 "\n"
@@ -31776,24 +31780,24 @@ msgstr ""
 "Выберите 'Восстановить', чтобы вернуть эти изменения, или 'Отбросить', чтобы "
 "оставить текущие сохраненные файлы."
 
-#: kicad/kicad_manager_frame.cpp:1172
+#: kicad/kicad_manager_frame.cpp:1183
 msgid "Edit File in Text Editor"
 msgstr "Править в текстовом редакторе"
 
-#: kicad/kicad_manager_frame.cpp:1297
+#: kicad/kicad_manager_frame.cpp:1308
 msgid "[no project loaded]"
 msgstr "[проект не загружен]"
 
-#: kicad/kicad_manager_frame.cpp:1349
+#: kicad/kicad_manager_frame.cpp:1360
 #, c-format
 msgid "Project: %s"
 msgstr "Проект: %s"
 
-#: kicad/kicad_manager_frame.cpp:1383
+#: kicad/kicad_manager_frame.cpp:1394
 msgid "Restoring session"
 msgstr "Восстановление сессии"
 
-#: kicad/kicad_manager_frame.cpp:1394
+#: kicad/kicad_manager_frame.cpp:1405
 #, c-format
 msgid "Restoring '%s'"
 msgstr "Восстановление '%s'"
@@ -32458,216 +32462,216 @@ msgstr "Не удалось поместить '%s' в корзину."
 msgid "Can not move '%s' to trash."
 msgstr "Не удалось поместить '%s' в корзину."
 
-#: kicad/project_tree_pane.cpp:366
+#: kicad/project_tree_pane.cpp:367
 msgid "Directory name:"
 msgstr "Имя каталога:"
 
-#: kicad/project_tree_pane.cpp:366
+#: kicad/project_tree_pane.cpp:367
 msgid "Create New Directory"
 msgstr "Создание нового каталога"
 
-#: kicad/project_tree_pane.cpp:931
+#: kicad/project_tree_pane.cpp:934
 msgid "Switch to this Project"
 msgstr "Переключиться на этот проект"
 
-#: kicad/project_tree_pane.cpp:932
+#: kicad/project_tree_pane.cpp:935
 msgid "Close all editors, and switch to the selected project"
 msgstr "Закрыть все редакторы и переключиться на выбранный проект"
 
-#: kicad/project_tree_pane.cpp:939
+#: kicad/project_tree_pane.cpp:942
 msgid "New Directory..."
 msgstr "Создать каталог..."
 
-#: kicad/project_tree_pane.cpp:940
+#: kicad/project_tree_pane.cpp:943
 msgid "Create a New Directory"
 msgstr "Создать новый каталог"
 
-#: kicad/project_tree_pane.cpp:948 kicad/project_tree_pane.cpp:958
+#: kicad/project_tree_pane.cpp:951 kicad/project_tree_pane.cpp:961
 msgid "Reveal in Finder"
 msgstr "Показать в Finder"
 
-#: kicad/project_tree_pane.cpp:949
+#: kicad/project_tree_pane.cpp:952
 msgid "Reveals the directory in a Finder window"
 msgstr "Показать каталог в окне Finder"
 
-#: kicad/project_tree_pane.cpp:951
+#: kicad/project_tree_pane.cpp:954
 msgid "Open Directory in File Explorer"
 msgstr "Открыть каталог в менеджере файлов"
 
-#: kicad/project_tree_pane.cpp:952 pcbnew/tools/pcb_actions.cpp:1204
+#: kicad/project_tree_pane.cpp:955 pcbnew/tools/pcb_actions.cpp:1204
 msgid "Opens the directory in the default system file manager"
 msgstr "Открыть каталог в системном менеджере файлов"
 
-#: kicad/project_tree_pane.cpp:959
+#: kicad/project_tree_pane.cpp:962
 msgid "Reveals the directories in a Finder window"
 msgstr "Показать каталоги в окне Finder"
 
-#: kicad/project_tree_pane.cpp:961
+#: kicad/project_tree_pane.cpp:964
 msgid "Open Directories in File Explorer"
 msgstr "Открыть каталоги в менеджере файлов"
 
-#: kicad/project_tree_pane.cpp:962
+#: kicad/project_tree_pane.cpp:965
 msgid "Opens the directories in the default system file manager"
 msgstr "Открыть каталоги в системном менеджере файлов"
 
-#: kicad/project_tree_pane.cpp:973
+#: kicad/project_tree_pane.cpp:976
 msgid "Open the file in a Text Editor"
 msgstr "Открыть файл в текстовом редакторе"
 
-#: kicad/project_tree_pane.cpp:975
+#: kicad/project_tree_pane.cpp:978
 msgid "Open files in a Text Editor"
 msgstr "Открыть файл в текстовом редакторе"
 
-#: kicad/project_tree_pane.cpp:977
+#: kicad/project_tree_pane.cpp:980
 msgid "Edit in a Text Editor"
 msgstr "Править в текстовом редакторе"
 
-#: kicad/project_tree_pane.cpp:983
+#: kicad/project_tree_pane.cpp:986
 msgid "Run Jobs"
 msgstr "Выполнять задания"
 
-#: kicad/project_tree_pane.cpp:991
+#: kicad/project_tree_pane.cpp:994
 msgid "Rename File..."
 msgstr "Переименовать файл..."
 
-#: kicad/project_tree_pane.cpp:992
+#: kicad/project_tree_pane.cpp:995
 msgid "Rename file"
 msgstr "Переименовать файл"
 
-#: kicad/project_tree_pane.cpp:996
+#: kicad/project_tree_pane.cpp:999
 msgid "Rename Files..."
 msgstr "Переименовать файлы..."
 
-#: kicad/project_tree_pane.cpp:997
+#: kicad/project_tree_pane.cpp:1000
 msgid "Rename files"
 msgstr "Переименовать файлы"
 
-#: kicad/project_tree_pane.cpp:1007
+#: kicad/project_tree_pane.cpp:1010
 msgid "Delete the file and its content"
 msgstr "Удалить файл и всё его содержимое"
 
-#: kicad/project_tree_pane.cpp:1009
+#: kicad/project_tree_pane.cpp:1012
 msgid "Delete the files and their contents"
 msgstr "Удалить файлы и их содержимое"
 
-#: kicad/project_tree_pane.cpp:1024
+#: kicad/project_tree_pane.cpp:1027
 msgid "Move to Trash"
 msgstr "Поместить в корзину"
 
-#: kicad/project_tree_pane.cpp:1036
+#: kicad/project_tree_pane.cpp:1039
 msgid "Add Project to Version Control..."
 msgstr "Добавить проект в систему контроля версий..."
 
-#: kicad/project_tree_pane.cpp:1037
+#: kicad/project_tree_pane.cpp:1040
 msgid "Initialize a new repository"
 msgstr "Инициализировать новый репозиторий"
 
-#: kicad/project_tree_pane.cpp:1040
+#: kicad/project_tree_pane.cpp:1043
 msgid "Configure Default Remote..."
 msgstr "Настроить удаленный репозиторий по умолчанию..."
 
-#: kicad/project_tree_pane.cpp:1041
+#: kicad/project_tree_pane.cpp:1044
 msgid "Set or change the default remote URL and credentials"
 msgstr ""
 "Установить или изменить URL-адрес удаленного репозитория и учетные данные по "
 "умолчанию"
 
-#: kicad/project_tree_pane.cpp:1044
+#: kicad/project_tree_pane.cpp:1047
 msgid "Commit Project..."
 msgstr "Закоммитить проект..."
 
-#: kicad/project_tree_pane.cpp:1045 kicad/project_tree_pane.cpp:1072
+#: kicad/project_tree_pane.cpp:1048 kicad/project_tree_pane.cpp:1075
 msgid "Commit changes to the local repository"
 msgstr "Закоммитить изменения в локальный репозиторий"
 
-#: kicad/project_tree_pane.cpp:1048
+#: kicad/project_tree_pane.cpp:1051
 msgid "Amend Last Commit..."
 msgstr "Исправить последний коммит..."
 
-#: kicad/project_tree_pane.cpp:1049
+#: kicad/project_tree_pane.cpp:1052
 msgid "Rewrite the most recent commit on the current branch"
 msgstr "Переписать последний коммит в текущей ветке"
 
-#: kicad/project_tree_pane.cpp:1052
+#: kicad/project_tree_pane.cpp:1055
 msgid "Push"
 msgstr "Отправить (Push)"
 
-#: kicad/project_tree_pane.cpp:1053
+#: kicad/project_tree_pane.cpp:1056
 msgid "Pull"
 msgstr "Получить (Pull)"
 
-#: kicad/project_tree_pane.cpp:1057
+#: kicad/project_tree_pane.cpp:1060
 #, c-format
 msgid "Push %s to %s"
 msgstr "Отправить %s в %s"
 
-#: kicad/project_tree_pane.cpp:1058
+#: kicad/project_tree_pane.cpp:1061
 #, c-format
 msgid "Pull from %s"
 msgstr "Подтянуть из %s"
 
-#: kicad/project_tree_pane.cpp:1062
+#: kicad/project_tree_pane.cpp:1065
 msgid "Push committed local changes to remote repository"
 msgstr "Отправить закоммиченные локальные изменения в удаленный репозиторий"
 
-#: kicad/project_tree_pane.cpp:1066
+#: kicad/project_tree_pane.cpp:1069
 msgid "Pull changes from remote repository into local"
 msgstr "Получить изменения из удаленного репозитория в локальный"
 
-#: kicad/project_tree_pane.cpp:1071
+#: kicad/project_tree_pane.cpp:1074
 msgid "Commit File..."
 msgstr "Закоммитить файл..."
 
-#: kicad/project_tree_pane.cpp:1086
+#: kicad/project_tree_pane.cpp:1089
 msgid "Switch to branch "
 msgstr "Переключиться на ветку "
 
-#: kicad/project_tree_pane.cpp:1091
+#: kicad/project_tree_pane.cpp:1094
 msgid "Other..."
 msgstr "Другое..."
 
-#: kicad/project_tree_pane.cpp:1092
+#: kicad/project_tree_pane.cpp:1095
 msgid "Switch to a different branch"
 msgstr "Переключиться на другую ветку"
 
-#: kicad/project_tree_pane.cpp:1095
+#: kicad/project_tree_pane.cpp:1098
 msgid "Switch to Branch"
 msgstr "Переключиться на ветку"
 
-#: kicad/project_tree_pane.cpp:1101
+#: kicad/project_tree_pane.cpp:1104
 msgid "Enable Git Integration"
 msgstr "Включить интеграцию с Git"
 
-#: kicad/project_tree_pane.cpp:1102
+#: kicad/project_tree_pane.cpp:1105
 msgid "Re-enable Git integration for this project"
 msgstr "Повторно включить интеграцию с Git для этого проекта"
 
-#: kicad/project_tree_pane.cpp:1106
+#: kicad/project_tree_pane.cpp:1109
 msgid "Disable Git Integration"
 msgstr "Отключить интеграцию с Git"
 
-#: kicad/project_tree_pane.cpp:1107
+#: kicad/project_tree_pane.cpp:1110
 msgid "Disable Git integration for this project"
 msgstr "Отключить интеграцию с Git для этого проекта"
 
-#: kicad/project_tree_pane.cpp:1164
+#: kicad/project_tree_pane.cpp:1167
 #, c-format
 msgid "Change filename: '%s'"
 msgstr "Изменить имя файла: '%s'"
 
-#: kicad/project_tree_pane.cpp:1166
+#: kicad/project_tree_pane.cpp:1169
 msgid "Change filename"
 msgstr "Переименование файла"
 
-#: kicad/project_tree_pane.cpp:1728
+#: kicad/project_tree_pane.cpp:1731
 msgid "Please wait"
 msgstr "Пожалуйста подождите"
 
-#: kicad/project_tree_pane.cpp:1729
+#: kicad/project_tree_pane.cpp:1732
 msgid "Closing project..."
 msgstr "Закрытие проекта..."
 
-#: kicad/project_tree_pane.cpp:1746
+#: kicad/project_tree_pane.cpp:1749
 msgid ""
 "A Git operation is still running.\n"
 "Keep waiting, or abandon?"
@@ -32675,75 +32679,75 @@ msgstr ""
 "Операция Git ещё не завершена.\n"
 "Продолжить ожидание или отменить?"
 
-#: kicad/project_tree_pane.cpp:1748
+#: kicad/project_tree_pane.cpp:1751
 msgid "Git Operation Delayed"
 msgstr "Операция Git задержана"
 
-#: kicad/project_tree_pane.cpp:1750
+#: kicad/project_tree_pane.cpp:1753
 msgid "Keep Waiting"
 msgstr "Продолжить ожидание"
 
-#: kicad/project_tree_pane.cpp:1750
+#: kicad/project_tree_pane.cpp:1753
 msgid "Abandon"
 msgstr "Отменить"
 
-#: kicad/project_tree_pane.cpp:1933
+#: kicad/project_tree_pane.cpp:1936
 msgid "The selected directory is already a Git project."
 msgstr "Выбранный каталог уже является проектом Git."
 
-#: kicad/project_tree_pane.cpp:1940
+#: kicad/project_tree_pane.cpp:1943
 msgid "Failed to initialize Git project."
 msgstr "Не удалось инициализировать проект Git."
 
-#: kicad/project_tree_pane.cpp:1959
+#: kicad/project_tree_pane.cpp:1962
 msgid "Set default remote"
 msgstr "Установить внешний репозиторий по умолчанию"
 
-#: kicad/project_tree_pane.cpp:1975
+#: kicad/project_tree_pane.cpp:1978
 msgid "Failed to set default remote."
 msgstr "Не удалось задать внешний репозиторий по умолчанию."
 
-#: kicad/project_tree_pane.cpp:1990 kicad/project_tree_pane.cpp:2092
-#: kicad/project_tree_pane.cpp:2191
+#: kicad/project_tree_pane.cpp:1993 kicad/project_tree_pane.cpp:2095
+#: kicad/project_tree_pane.cpp:2194
 msgid "Fetch Remote"
 msgstr "Получить из внешнего репозитория"
 
-#: kicad/project_tree_pane.cpp:2035
+#: kicad/project_tree_pane.cpp:2038
 msgid "Configure Default Remote"
 msgstr "Настроить удаленный репозиторий по умолчанию"
 
-#: kicad/project_tree_pane.cpp:2051
+#: kicad/project_tree_pane.cpp:2054
 msgid "Failed to configure remote."
 msgstr "Не удалось настроить удаленный репозиторий."
 
-#: kicad/project_tree_pane.cpp:2104
+#: kicad/project_tree_pane.cpp:2107
 msgid "Already up to date."
 msgstr "Уже обновлено."
 
-#: kicad/project_tree_pane.cpp:2105
+#: kicad/project_tree_pane.cpp:2108
 #, c-format
 msgid "Already up to date with %s."
 msgstr "Уже обновлено до %s."
 
-#: kicad/project_tree_pane.cpp:2111
+#: kicad/project_tree_pane.cpp:2114
 msgid "Pulled changes (fast-forward)."
 msgstr "Полученные изменения (fast-forward)."
 
-#: kicad/project_tree_pane.cpp:2112
+#: kicad/project_tree_pane.cpp:2115
 #, c-format
 msgid "Pulled %s into %s (fast-forward)."
 msgstr "Получено %s в %s (fast-forward)."
 
-#: kicad/project_tree_pane.cpp:2117
+#: kicad/project_tree_pane.cpp:2120
 msgid "Pulled changes."
 msgstr "Получены изменения."
 
-#: kicad/project_tree_pane.cpp:2118
+#: kicad/project_tree_pane.cpp:2121
 #, c-format
 msgid "Pulled %s into %s."
 msgstr "Получено %s в %s"
 
-#: kicad/project_tree_pane.cpp:2128
+#: kicad/project_tree_pane.cpp:2131
 msgid ""
 "Your local changes and the remote changes conflict, so the pull was "
 "cancelled and nothing was changed.\n"
@@ -32757,56 +32761,56 @@ msgstr ""
 "Вы можете отменить локальные коммиты и использовать удалённую версию или "
 "выполнить перебазирование коммитов поверх удалённой версии."
 
-#: kicad/project_tree_pane.cpp:2132
+#: kicad/project_tree_pane.cpp:2135
 msgid "Pull Conflict"
 msgstr "Конфликт при получении изменений"
 
-#: kicad/project_tree_pane.cpp:2135
+#: kicad/project_tree_pane.cpp:2138
 msgid "&Use Remote (discard my changes)"
 msgstr "Использовать удаленное (отменить мои изменения)"
 
-#: kicad/project_tree_pane.cpp:2135
+#: kicad/project_tree_pane.cpp:2138
 msgid "&Rebase"
 msgstr "Перебазировать"
 
-#: kicad/project_tree_pane.cpp:2142
+#: kicad/project_tree_pane.cpp:2145
 msgid "Reset to the remote version."
 msgstr "Сбросить до версии из удалённого репозитория."
 
-#: kicad/project_tree_pane.cpp:2144
+#: kicad/project_tree_pane.cpp:2147
 msgid "Failed to reset to remote"
 msgstr "Не удалось выполнить сброс до удалённой версии"
 
-#: kicad/project_tree_pane.cpp:2151
+#: kicad/project_tree_pane.cpp:2154
 msgid "Rebased your changes onto the remote."
 msgstr "Изменения перебазированы на удалённый репозиторий."
 
-#: kicad/project_tree_pane.cpp:2153
+#: kicad/project_tree_pane.cpp:2156
 msgid "Could not rebase"
 msgstr "Невозможно перебазировать"
 
-#: kicad/project_tree_pane.cpp:2157
+#: kicad/project_tree_pane.cpp:2160
 msgid "Pull cancelled."
 msgstr "Получение отменено."
 
-#: kicad/project_tree_pane.cpp:2166
+#: kicad/project_tree_pane.cpp:2169
 msgid "Pull failed."
 msgstr "Получение не удалось."
 
-#: kicad/project_tree_pane.cpp:2167
+#: kicad/project_tree_pane.cpp:2170
 msgid "Failed to pull project"
 msgstr "Не удалось вытащить проект"
 
-#: kicad/project_tree_pane.cpp:2201
+#: kicad/project_tree_pane.cpp:2204
 msgid "Pushed to remote."
 msgstr "Отправлено во внешний репозиторий."
 
-#: kicad/project_tree_pane.cpp:2202
+#: kicad/project_tree_pane.cpp:2205
 #, c-format
 msgid "Pushed %s to %s."
 msgstr "Отправлено %s в %s."
 
-#: kicad/project_tree_pane.cpp:2215
+#: kicad/project_tree_pane.cpp:2218
 #, c-format
 msgid ""
 "Push rejected: your local branch and %s have diverged.\n"
@@ -32825,27 +32829,27 @@ msgstr ""
 "Всем, кто уже получил предыдущую версию, необходимо будет сбросить свою "
 "копию."
 
-#: kicad/project_tree_pane.cpp:2221
+#: kicad/project_tree_pane.cpp:2224
 msgid "Force Push?"
 msgstr "Отправить принудительно?"
 
-#: kicad/project_tree_pane.cpp:2223
+#: kicad/project_tree_pane.cpp:2226
 msgid "&Force Push"
 msgstr "Отправить принудительно"
 
-#: kicad/project_tree_pane.cpp:2232
+#: kicad/project_tree_pane.cpp:2235
 msgid "Push failed."
 msgstr "Отправка не удалась."
 
-#: kicad/project_tree_pane.cpp:2233
+#: kicad/project_tree_pane.cpp:2236
 msgid "Failed to push project"
 msgstr "Не удалось отправить данные проекта"
 
-#: kicad/project_tree_pane.cpp:2597 kicad/project_tree_pane.cpp:2806
+#: kicad/project_tree_pane.cpp:2600 kicad/project_tree_pane.cpp:2809
 msgid "The selected directory is not a Git project."
 msgstr "Выбранный каталог не является проектом Git."
 
-#: kicad/project_tree_pane.cpp:2634
+#: kicad/project_tree_pane.cpp:2637
 #, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
@@ -32856,32 +32860,32 @@ msgstr ""
 "\n"
 "Сохранить их перед коммитом?"
 
-#: kicad/project_tree_pane.cpp:2637 kicad/project_tree_pane.cpp:2923
+#: kicad/project_tree_pane.cpp:2640 kicad/project_tree_pane.cpp:2926
 msgid "Unsaved Changes"
 msgstr "Несохранённые изменения"
 
-#: kicad/project_tree_pane.cpp:2640
+#: kicad/project_tree_pane.cpp:2643
 msgid "&Save and Commit"
 msgstr "Сохранить и закоммитить"
 
-#: kicad/project_tree_pane.cpp:2640
+#: kicad/project_tree_pane.cpp:2643
 msgid "Commit &Anyway"
 msgstr "Все равно закоммитить"
 
-#: kicad/project_tree_pane.cpp:2657 kicad/project_tree_pane.cpp:2943
+#: kicad/project_tree_pane.cpp:2660 kicad/project_tree_pane.cpp:2946
 #, c-format
 msgid "Could not save %s."
 msgstr "Не удалось сохранить %s."
 
-#: kicad/project_tree_pane.cpp:2774
+#: kicad/project_tree_pane.cpp:2777
 msgid "Discarding commit due to empty commit message."
 msgstr "Отмена коммита из-за пустого сообщения."
 
-#: kicad/project_tree_pane.cpp:2780
+#: kicad/project_tree_pane.cpp:2783
 msgid "Discarding commit due to empty file selection."
 msgstr "Отмена коммита из-за пустого выбора файлов."
 
-#: kicad/project_tree_pane.cpp:2875
+#: kicad/project_tree_pane.cpp:2878
 #, c-format
 msgid ""
 "The last commit has already been pushed to %s.\n"
@@ -32894,15 +32898,15 @@ msgstr ""
 "Изменение коммита перезаписывает публичную историю.  Всем, кто получил этот "
 "коммит, необходимо будет сбросить свою копию."
 
-#: kicad/project_tree_pane.cpp:2879
+#: kicad/project_tree_pane.cpp:2882
 msgid "Amend Published Commit?"
 msgstr "Исправить опубликованный коммит?"
 
-#: kicad/project_tree_pane.cpp:2881 kicad/project_tree_pane.cpp:2926
+#: kicad/project_tree_pane.cpp:2884 kicad/project_tree_pane.cpp:2929
 msgid "Amend &Anyway"
 msgstr "Всё равно исправить"
 
-#: kicad/project_tree_pane.cpp:2920
+#: kicad/project_tree_pane.cpp:2923
 #, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
@@ -32913,28 +32917,28 @@ msgstr ""
 "\n"
 "Сохранить их перед исправлением?"
 
-#: kicad/project_tree_pane.cpp:2926
+#: kicad/project_tree_pane.cpp:2929
 msgid "&Save and Amend"
 msgstr "Сохранить и исправить"
 
-#: kicad/project_tree_pane.cpp:3066
+#: kicad/project_tree_pane.cpp:3069
 msgid "Amend Last Commit"
 msgstr "Исправить последний коммит"
 
-#: kicad/project_tree_pane.cpp:3075
+#: kicad/project_tree_pane.cpp:3078
 msgid "Discarding amend due to empty commit message."
 msgstr "Отмена исправления из-за пустого сообщения."
 
-#: kicad/project_tree_pane.cpp:3156
+#: kicad/project_tree_pane.cpp:3159
 msgid "Fetched from remote."
 msgstr "Получено из внешнего репозитория."
 
-#: kicad/project_tree_pane.cpp:3157
+#: kicad/project_tree_pane.cpp:3160
 #, c-format
 msgid "Fetched from %s."
 msgstr "Получено из %s."
 
-#: kicad/project_tree_pane.cpp:3164
+#: kicad/project_tree_pane.cpp:3167
 msgid "Fetch failed."
 msgstr "Получение не удалось."
 
@@ -37667,7 +37671,7 @@ msgstr ""
 "Не удалось загрузить соответствующий файл проекта %s"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:466 pcbnew/files.cpp:563
-#: pcbnew/tools/pcb_control.cpp:2197
+#: pcbnew/tools/pcb_control.cpp:2201
 #: pcbnew/widgets/pcb_design_block_preview_widget.cpp:185
 msgid "Load PCB"
 msgstr "Загрузить плату"
@@ -37774,7 +37778,7 @@ msgstr "Обновить посад. места"
 
 #: pcbnew/dialogs/dialog_cleanup_graphics.cpp:57
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias.cpp:94
-#: pcbnew/dialogs/dialog_import_netlist.cpp:74
+#: pcbnew/dialogs/dialog_import_netlist.cpp:73
 #: pcbnew/dialogs/dialog_update_pcb.cpp:54
 msgid "Update PCB"
 msgstr "Обновить плату"
@@ -40702,7 +40706,7 @@ msgstr "Доступные посад. места:"
 msgid "Get and Move Footprint"
 msgstr "Найти и переместить посад. место"
 
-#: pcbnew/dialogs/dialog_global_deletion.cpp:288
+#: pcbnew/dialogs/dialog_global_deletion.cpp:277
 msgid "Global Delete"
 msgstr "Глобальное удаление"
 
@@ -41251,40 +41255,40 @@ msgstr "Установить значения из класса цепей / о�
 msgid "Set Track and Via Properties"
 msgstr "Правка свойств дорожек и перех. отв."
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:72
+#: pcbnew/dialogs/dialog_import_netlist.cpp:71
 msgid "Load and Test Netlist"
 msgstr "Загрузить и проверить список цепей"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:113
+#: pcbnew/dialogs/dialog_import_netlist.cpp:103
 #: pcbnew/dialogs/dialog_import_netlist_base.h:72
 msgid "Import Netlist"
 msgstr "Импорт списка цепей"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:139
+#: pcbnew/dialogs/dialog_import_netlist.cpp:129
 msgid "Please choose a valid netlist file."
 msgstr "Пожалуйста укажите корректный файл списка цепей."
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:145
-#: pcbnew/dialogs/dialog_import_netlist.cpp:182
+#: pcbnew/dialogs/dialog_import_netlist.cpp:135
+#: pcbnew/dialogs/dialog_import_netlist.cpp:172
 msgid "The netlist file does not exist."
 msgstr "Файл списка цепей не существует."
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:149
-#: pcbnew/dialogs/dialog_update_pcb.cpp:172
+#: pcbnew/dialogs/dialog_import_netlist.cpp:139
+#: pcbnew/dialogs/dialog_update_pcb.cpp:163
 msgid "Changes Applied to PCB"
 msgstr "Изменения применены к плате"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:217
+#: pcbnew/dialogs/dialog_import_netlist.cpp:207
 #, c-format
 msgid "Reading netlist file '%s'.\n"
 msgstr "Чтение файла списка цепей '%s'.\n"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:221
+#: pcbnew/dialogs/dialog_import_netlist.cpp:211
 msgid "Using reference designators to match symbols and footprints.\n"
 msgstr ""
 "Для сопоставление компонентов и посад. мест используются обозначения.\n"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:223
+#: pcbnew/dialogs/dialog_import_netlist.cpp:213
 msgid "Using tstamps (unique IDs) to match symbols and footprints.\n"
 msgstr ""
 "Для сопоставления компонентов и посад. мест используются временные метки "
@@ -43807,7 +43811,7 @@ msgstr "Целевой перекос (задержка) "
 #: pcbnew/router/router_tool.cpp:2996 pcbnew/router/router_tool.cpp:3001
 #: pcbnew/router/router_tool.cpp:3006 pcbnew/router/router_tool.cpp:3017
 #: pcbnew/router/router_tool.cpp:3025 pcbnew/router/router_tool.cpp:3030
-#: pcbnew/tools/pcb_control.cpp:2499 pcbnew/tools/pcb_control.cpp:2508
+#: pcbnew/tools/pcb_control.cpp:2503 pcbnew/tools/pcb_control.cpp:2512
 #: pcbnew/zone.cpp:1084
 #, c-format
 msgid "(from %s)"
@@ -49339,7 +49343,7 @@ msgstr "Ошибка записи в файл отчета о сверлении
 msgid "Created Gerber job file '%s'."
 msgstr "Создан файл Gerber Job '%s'."
 
-#: pcbnew/exporters/gerber_jobfile_writer.cpp:570
+#: pcbnew/exporters/gerber_jobfile_writer.cpp:573
 msgid "Board stackup settings not up to date."
 msgstr "Параметры структуры платы не обновлены."
 
@@ -49884,7 +49888,7 @@ msgid "exclude from pos files"
 msgstr "исключить из файлов размещения"
 
 #: pcbnew/footprint.cpp:2257
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1551
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1564
 msgid "exclude from BOM"
 msgstr "исключить из перечня элементов"
 
@@ -49977,7 +49981,7 @@ msgstr "Установка относительных отступов паял�
 msgid "Zone Connection Style"
 msgstr "Стиль соединения с зоной"
 
-#: pcbnew/footprint.h:476 pcbnew/footprint.h:495
+#: pcbnew/footprint.h:475 pcbnew/footprint.h:494
 #, c-format
 msgid "footprint %s"
 msgstr "посад. место %s"
@@ -50318,7 +50322,7 @@ msgid "tuned"
 msgstr "настроено"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2005
-#: pcbnew/generators/pcb_tuning_pattern.h:118
+#: pcbnew/generators/pcb_tuning_pattern.h:120
 msgid "Edit Tuning Pattern"
 msgstr "Править паттерн настройки длины"
 
@@ -50405,8 +50409,8 @@ msgid "Length Constraints: %s"
 msgstr "Ограничения длины: %s"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2286
-#: pcbnew/generators/pcb_tuning_pattern.h:103
-#: pcbnew/generators/pcb_tuning_pattern.h:108
+#: pcbnew/generators/pcb_tuning_pattern.h:105
+#: pcbnew/generators/pcb_tuning_pattern.h:110
 msgid "Tuning Pattern"
 msgstr "Паттерн настройки длины"
 
@@ -50500,11 +50504,11 @@ msgstr "Переопр. особые правила"
 msgid "Rounded"
 msgstr "Скругленный"
 
-#: pcbnew/generators/pcb_tuning_pattern.h:113
+#: pcbnew/generators/pcb_tuning_pattern.h:115
 msgid "Tuning Patterns"
 msgstr "Паттерны настройки длины"
 
-#: pcbnew/generators/pcb_tuning_pattern.h:524
+#: pcbnew/generators/pcb_tuning_pattern.h:526
 msgid "Tuning"
 msgstr "Настройка длины"
 
@@ -50809,515 +50813,515 @@ msgstr "В корпусе"
 msgid "Net Delay"
 msgstr "Задержка цепи"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:155
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:169
 #, c-format
 msgid "Cannot add %s (no footprint assigned)."
 msgstr "Не удалось добавить %s (посад. место не назначено)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:166
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:180
 #, c-format
 msgid "Cannot add %s (footprint '%s' not found)."
 msgstr "Не удалось добавить %s (посад. место '%s' не найдено)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:179
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:193
 #, c-format
 msgid "Add %s (footprint '%s')."
 msgstr "Добавлено %s (посад. место '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:209
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:217
 #, c-format
 msgid "Added %s (footprint '%s')."
 msgstr "Добавлено %s (посад. место '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:259
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:267
 #, c-format
 msgid "Change %s component class to '%s'."
 msgstr "Измените класс компонента %s на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:265
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:273
 #, c-format
 msgid "Remove %s component class (currently '%s')."
 msgstr "Удалите класс компонента %s (в настоящее время '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:271
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:279
 #, c-format
 msgid "Change %s component class from '%s' to '%s'."
 msgstr "Измените класс компонента %s с '%s' на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:285
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:293
 #, c-format
 msgid "Changed %s component class to '%s'."
 msgstr "Измените класс компонента %s на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:291
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:299
 #, c-format
 msgid "Removed %s component class (was '%s')."
 msgstr "Удален класс компонента %s (был '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:297
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:305
 #, c-format
 msgid "Changed %s component class from '%s' to '%s'."
 msgstr "Изменен класс компонента %s с '%s' на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:320
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:328
 #, c-format
 msgid "Cannot update %s (no footprint assigned)."
 msgstr "Не удалось обновить %s (не назначено посад. место)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:331
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:339
 #, c-format
 msgid "Cannot update %s (footprint '%s' not found)."
 msgstr "Не удалось обновить %s (посад. место '%s' не найдено)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:343
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:351
 #, c-format
 msgid "Cannot change %s footprint from '%s' to '%s' (footprint is locked)."
 msgstr "Невозможно изменить посад. место %s с '%s' на '%s' (заблокировано)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:354
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:362
 #, c-format
 msgid "Change %s footprint from '%s' to '%s'."
 msgstr "Заменить посад. место %s с '%s' на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:368
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:376
 #, c-format
 msgid "Could not change %s footprint from '%s' to '%s' (footprint is locked)."
 msgstr "Не удалось изменить посад. место %s с '%s' на '%s' (заблокировано)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:384
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:392
 #, c-format
 msgid "Changed %s footprint from '%s' to '%s'."
 msgstr "Заменено посад. место %s с '%s' на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:431
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:439
 #, c-format
 msgid "Change %s reference designator to %s."
 msgstr "Обозначение %s изменено на %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:437
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:445
 #, c-format
 msgid "Changed %s reference designator to %s."
 msgstr "Обозначение %s изменено на %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:461
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:469
 #, c-format
 msgid "Change %s value from %s to %s."
 msgstr "Значение %s изменено с %s на %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:468
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:476
 #, c-format
 msgid "Changed %s value from %s to %s."
 msgstr "Значение %s изменено с %s на %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:490
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:498
 #, c-format
 msgid "Update %s symbol association from %s to %s."
 msgstr "У символа %s сменилось посад. место с %s на %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:497
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:505
 #, c-format
 msgid "Updated %s symbol association from %s to %s."
 msgstr "У символа %s сменилось посад. место с %s на %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:567
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:575
 #, c-format
 msgid "Update %s fields."
 msgstr "Обновить поля %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:581
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:589
 #, c-format
 msgid "Remove %s footprint fields not in symbol."
 msgstr "Удалить %s полей посад. мест, отсутствующие в символе."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:593
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:601
 #, c-format
 msgid "Updated %s fields."
 msgstr "Обновлено %s полей."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:643
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:651
 #, c-format
 msgid "Removed %s footprint fields not in symbol."
 msgstr "Удалено %s полей посад. мест, отсутствующих в символе."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:680
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:688
 #, c-format
 msgid "Update %s sheetname to '%s'."
 msgstr "Обновить название листа %s на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:687
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:695
 #, c-format
 msgid "Updated %s sheetname to '%s'."
 msgstr "Обновлено название листа %s на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:699
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:707
 #, c-format
 msgid "Update %s sheetfile to '%s'."
 msgstr "Обновить файл листа %s на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:706
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:714
 #, c-format
 msgid "Updated %s sheetfile to '%s'."
 msgstr "Обновлен файл листа %s на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:718
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:726
 #, c-format
 msgid "Update %s footprint filters to '%s'."
 msgstr "Обновить фильтры посад. места %s на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:725
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:733
 #, c-format
 msgid "Updated %s footprint filters to '%s'."
 msgstr "Обновлены фильтры посад. места %s на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:743
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:751
 #, c-format
 msgid "Add %s 'exclude from BOM' fabrication attribute."
 msgstr ""
 "Установить производственный атрибут 'исключён из перечня элементов' для %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:745
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:753
 #, c-format
 msgid "Remove %s 'exclude from BOM' fabrication attribute."
 msgstr ""
 "Удалить производственный атрибут 'исключён из перечня элементов' для %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:754
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:762
 #, c-format
 msgid "Added %s 'exclude from BOM' fabrication attribute."
 msgstr ""
 "Установлен производственный атрибут 'исключён из перечня элементов' для %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:759
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:767
 #, c-format
 msgid "Removed %s 'exclude from BOM' fabrication attribute."
 msgstr ""
 "Удален производственный атрибут 'исключён из перечня элементов' для %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:779
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1467
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:787
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1477
 #, c-format
 msgid "Add %s 'Do not place' fabrication attribute."
 msgstr "Установить производственный атрибут 'Не устанавливать (DNP)' для %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:781
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:789
 #, c-format
 msgid "Remove %s 'Do not place' fabrication attribute."
 msgstr "Удалить производственный атрибут 'Не устанавливать (DNP)' для %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:790
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1468
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:798
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1478
 #, c-format
 msgid "Added %s 'Do not place' fabrication attribute."
 msgstr "Установлен производственный атрибут 'Не устанавливать (DNP)' для %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:795
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:803
 #, c-format
 msgid "Removed %s 'Do not place' fabrication attribute."
 msgstr "Удален производственный атрибут 'Не устанавливать (DNP)' для %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:817
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:825
 #, c-format
 msgid "Add %s 'exclude from position files' fabrication attribute."
 msgstr ""
 "Добавить производственный атрибут 'исключён из файлов размещения' для %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:822
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:830
 #, c-format
 msgid "Remove %s 'exclude from position files' fabrication attribute."
 msgstr ""
 "Удалить производственный атрибут 'исключён из файлов размещения' для %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:833
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:841
 #, c-format
 msgid "Added %s 'exclude from position files' fabrication attribute."
 msgstr ""
 "Добавлен производственный атрибут 'исключён из файлов размещения' для %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:839
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:847
 #, c-format
 msgid "Removed %s 'exclude from position files' fabrication attribute."
 msgstr ""
 "Удален производственный атрибут 'исключён из файлов размещения' для %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:862
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:870
 #, c-format
 msgid "Added %s 'duplicate pad numbers are jumpers' attribute."
 msgstr ""
 "Добавлен атрибут %s 'повторяющиеся номера конт. пл. являются перемычками'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:867
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:875
 #, c-format
 msgid "Removed %s 'duplicate pad numbers are jumpers' attribute."
 msgstr ""
 "Удален атрибут %s 'повторяющиеся номера конт. пл. являются перемычками'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:875
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:883
 #, c-format
 msgid "Add %s 'duplicate pad numbers are jumpers' attribute."
 msgstr ""
 "Добавить атрибут %s 'повторяющиеся номера конт. пл. являются перемычками'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:880
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:888
 #, c-format
 msgid "Remove %s 'duplicate pad numbers are jumpers' attribute."
 msgstr ""
 "Удалить атрибут %s 'повторяющиеся номера конт. пл. являются перемычками'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:894
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:902
 #, c-format
 msgid "Updated %s jumper pad groups"
 msgstr "Обновлены группы перемычек %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:898
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:906
 #, c-format
 msgid "Update %s jumper pad groups"
 msgstr "Обновить группы перемычек %s"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:977
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:985
 #, c-format
 msgid "Remove %s from group '%s'."
 msgstr "Удалить %s из группы '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:983
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:991
 #, c-format
 msgid "Removed %s from group '%s'."
 msgstr "Удален %s из группы '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1006
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1014
 #, c-format
 msgid "Add %s to group '%s'."
 msgstr "Добавить %s в группу '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1012
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1020
 #, c-format
 msgid "Added %s to group '%s'."
 msgstr "Добавлен %s в группу '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1121
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1129
 #, c-format
 msgid "Disconnect %s pin %s."
 msgstr "Отключена цепь от %s вывод %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1127
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1135
 #, c-format
 msgid "Disconnected %s pin %s."
 msgstr "Отключена цепь от %s вывод %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1137
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1145
 #, c-format
 msgid "No net found for component %s pad %s (no pin %s in symbol)."
 msgstr ""
 "Не найдена цепь для компонента %s конт. пл. %s (в символе нет вывода %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1204
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1212
 #, c-format
 msgid "Add net %s."
 msgstr "Добавлена цепь %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1215
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1223
 #, c-format
 msgid "Reconnect %s pin %s from %s to %s."
 msgstr "Переподключено %s вывод %s от %s к %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1223
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1231
 #, c-format
 msgid "Reconnected %s pin %s from %s to %s."
 msgstr "Переподключено %s вывод %s от %s к %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1234
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1242
 #, c-format
 msgid "Connect %s pin %s to %s."
 msgstr "Подключить вывод %s %s к %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1241
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1249
 #, c-format
 msgid "Connected %s pin %s to %s."
 msgstr "Подключён вывод %s %s к %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1307
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1315
 #, c-format
 msgid "Update %s unit metadata."
 msgstr "Обновить метаданные части %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1323
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1331
 #, c-format
 msgid "Updated %s unit metadata."
 msgstr "Обновлены метаданные части %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1376
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2240
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1383
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2253
 #, c-format
 msgid "Invalid footprint ID '%s' for variant '%s' on %s."
 msgstr "Недопустимый ID посад. места '%s' для варианта '%s' на %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1414
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1421
 #, c-format
 msgid "Add %s '%s' attribute to variant %s (footprint %s)."
 msgstr "Добавить атрибут %s '%s' к варианту %s (посад. место %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1415
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1422
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s (footprint %s)."
 msgstr "Удалить атрибут %s '%s' из варианта %s (посад. место %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1423
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1430
 #, c-format
 msgid "Add %s '%s' attribute to variant %s."
 msgstr "Добавить атрибут %s '%s' к варианту %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1424
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1431
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s."
 msgstr "Удалить атрибут %s '%s' из варианта %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1434
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1441
 #, c-format
 msgid "Added %s '%s' attribute to variant %s (footprint %s)."
 msgstr "Добавлен атрибут %s '%s' к варианту %s (посад. место %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1435
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1442
 #, c-format
 msgid "Removed %s '%s' attribute from variant %s (footprint %s)."
 msgstr "Удален атрибут %s '%s' из варианта %s (посад. место %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1443
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1450
 #, c-format
 msgid "Added %s '%s' attribute to variant %s."
 msgstr "Добавлен атрибут %s '%s' к варианту %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1444
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1451
 #, c-format
 msgid "Removed %s '%s' attribute from variant %s."
 msgstr "Удален атрибут %s '%s' из варианта %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1510
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1532
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1523
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1545
 msgid "Do not place"
 msgstr "Не устанавливать (DNP)"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1570
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1583
 msgid "exclude from position files"
 msgstr "исключить из файлов размещения"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1596
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1609
 #, c-format
 msgid "Change %s field '%s' to '%s' on variant %s (footprint %s)."
 msgstr "Изменить поле %s '%s' на '%s' в варианте %s (посад. место %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1605
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1618
 #, c-format
 msgid "Change %s field '%s' to '%s' on variant %s."
 msgstr "Изменить поле %s '%s' на '%s' в варианте %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1616
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1629
 #, c-format
 msgid "Changed %s field '%s' to '%s' on variant %s (footprint %s)."
 msgstr "Изменено поле %s '%s' на '%s' в варианте %s (посад. место %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1625
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1638
 #, c-format
 msgid "Changed %s field '%s' to '%s' on variant %s."
 msgstr "Изменено поле %s '%s' на '%s' в варианте %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1646
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1659
 #, c-format
 msgid "Remove variant %s:%s no longer associated with footprint %s."
 msgstr "Удалить вариант %s:%s, больше не связанный с посад. местом %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1653
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1666
 #, c-format
 msgid "Removed variant %s:%s no longer associated with footprint %s."
 msgstr "Удален вариант %s:%s, больше не связанный с посад. местом %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1723
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1736
 #, c-format
 msgid "Reconnect via from %s to %s."
 msgstr "Переподключено перех. отв. от %s к %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1743
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1756
 #, c-format
 msgid "Reconnected via from %s to %s."
 msgstr "Переподключено перех. отв. от %s к %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1753
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1766
 #, c-format
 msgid "Via connected to unknown net (%s)."
 msgstr "Перех. отв. подключено к неизвестной цепи (%s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1818
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1831
 #, c-format
 msgid "Reconnect copper zone '%s' from %s to %s."
 msgstr "Переподключить зону меди '%s' от %s к %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1825
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1838
 #, c-format
 msgid "Reconnect copper zone from %s to %s."
 msgstr "Переподключить зону меди от %s к %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1848
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1861
 #, c-format
 msgid "Reconnected copper zone '%s' from %s to %s."
 msgstr "Переподключена зона меди '%s' от %s к %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1855
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1868
 #, c-format
 msgid "Reconnected copper zone from %s to %s."
 msgstr "Переподключена зона меди от %s к %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1868
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1881
 #, c-format
 msgid "Copper zone '%s' has no pads connected."
 msgstr "Зона меди '%s' не подключена ни к одному выводу."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1885
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1898
 #, c-format
 msgid "Copper zone on %s at (%s, %s) has no pads connected to net \"%s\"."
 msgstr ""
 "Медная зона на слое %s в точке (%s, %s) не имеет конт. пл., подключенных к "
 "цепи \"%s\"."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1926
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2000
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1939
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2013
 #, c-format
 msgid "Add group '%s' to group '%s'."
 msgstr "Добавить группу '%s' в группу '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1946
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1959
 #, c-format
 msgid "Change group name from '%s' to '%s'."
 msgstr "Изменить имя группы с '%s' на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1952
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1965
 #, c-format
 msgid "Changed group name from '%s' to '%s'."
 msgstr "Изменено имя группы с '%s' на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1966
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1979
 #, c-format
 msgid "Change group library link from '%s' to '%s'."
 msgstr "Изменить ссылку на библиотеку группы с '%s' на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1972
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1985
 #, c-format
 msgid "Changed group library link from '%s' to '%s'."
 msgstr "Изменена ссылка на библиотеку группы с '%s' на '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2005
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2018
 #, c-format
 msgid "Added group '%s' to group '%s'."
 msgstr "Добавлена группа '%s' в группу '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2039
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2052
 #, fuzzy, c-format
 msgid "Remove group '%s' from group '%s'."
 msgstr "Удалить %s из группы '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2044
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2057
 #, fuzzy, c-format
 msgid "Removed group '%s' from group '%s'."
 msgstr "Удален %s из группы '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2083
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2096
 #, c-format
 msgid ""
 "Symbol %s has pins with no number.  These pins can not be matched to pads in "
@@ -51326,17 +51330,17 @@ msgstr ""
 "Символ %s имеет выводы без номера. Эти выводы не могут быть сопоставлены с "
 "конт. пл. в %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2093
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2106
 #, c-format
 msgid "%s pad %s not found in %s."
 msgstr "%s конт. пл. %s не найдена в %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2156
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2169
 #, c-format
 msgid "Processing symbol '%s:%s'."
 msgstr "Обработка компонента '%s:%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2166
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2179
 #, c-format
 msgid ""
 "Warning: %s footprint '%s' is missing a library name. Use the full "
@@ -51346,65 +51350,65 @@ msgstr ""
 "Используйте полный формат 'Библиотека:Посадочное_место' для избежания "
 "повторных уведомлений."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2437
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2450
 #, c-format
 msgid "Cannot remove unused footprint %s (footprint is locked)."
 msgstr "Невозможно удалить неиспользуемое посад. место %s (заблокировано)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2442
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2455
 #, c-format
 msgid "Could not remove unused footprint %s (footprint is locked)."
 msgstr "Не удалось удалить неиспользуемое посад. место %s (заблокировано)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2455
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2468
 #, c-format
 msgid "Remove unused footprint %s."
 msgstr "Удалено неиспользуемое посад. место %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2461
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2474
 #, c-format
 msgid "Removed unused footprint %s."
 msgstr "Удалено неиспользуемое посад. место %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2493
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2506
 #, c-format
 msgid "Removed unused net %s."
 msgstr "Удалена неиспользуемая цепь %s."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2506
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2519
 msgid "Updating design variants..."
 msgstr "Обновление вариантов проекта..."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2534
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2547
 #, c-format
 msgid "Added variant '%s'."
 msgstr "Добавлен вариант '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2549
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2562
 #, c-format
 msgid "Updated description for variant '%s'."
 msgstr "Обновлено описание для варианта '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2578
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2591
 #, c-format
 msgid "Removed variant '%s'."
 msgstr "Удален вариант '%s'."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2590
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2605
 msgid "Update Netlist"
 msgstr "Обновить список цепей"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2614
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2629
 #, c-format
 msgid "Total warnings: %d, errors: %d."
 msgstr "Всего предупреждений: %d, ошибок: %d."
 
-#: pcbnew/netlist_reader/netlist.cpp:68
+#: pcbnew/netlist_reader/netlist.cpp:67
 #, c-format
 msgid "Cannot open netlist file '%s'."
 msgstr "Не удалось открыть файл списка цепей '%s'."
 
-#: pcbnew/netlist_reader/netlist.cpp:79
+#: pcbnew/netlist_reader/netlist.cpp:78
 #, c-format
 msgid ""
 "Error loading netlist.\n"
@@ -51413,24 +51417,24 @@ msgstr ""
 "Ошибка загрузки списка цепей.\n"
 "%s"
 
-#: pcbnew/netlist_reader/netlist.cpp:189
+#: pcbnew/netlist_reader/netlist.cpp:202
 #, c-format
 msgid "No footprint defined for symbol %s."
 msgstr "Не задано посад. место для символа %s."
 
-#: pcbnew/netlist_reader/netlist.cpp:231
+#: pcbnew/netlist_reader/netlist.cpp:244
 #, c-format
 msgid "Footprint of %s changed: board footprint '%s', netlist footprint '%s'."
 msgstr ""
 "Заменено посад. место для %s: посад. место на плате '%s', посад. место в "
 "списке цепей '%s'."
 
-#: pcbnew/netlist_reader/netlist.cpp:254
+#: pcbnew/netlist_reader/netlist.cpp:267
 #, c-format
 msgid "%s footprint ID '%s' is not valid."
 msgstr "У %s неверный ID посад. места '%s'."
 
-#: pcbnew/netlist_reader/netlist.cpp:271
+#: pcbnew/netlist_reader/netlist.cpp:284
 #, c-format
 msgid ""
 "%s footprint '%s' not found in any libraries in the footprint library table."
@@ -51751,7 +51755,7 @@ msgstr "Свойства обратного сверления"
 msgid "Pad Type"
 msgstr "Тип конт. пл."
 
-#: pcbnew/pad.cpp:3350 pcbnew/tools/pcb_control.cpp:2691
+#: pcbnew/pad.cpp:3350 pcbnew/tools/pcb_control.cpp:2695
 msgid "Pad Shape"
 msgstr "Форма конт. пл."
 
@@ -52628,16 +52632,16 @@ msgstr "Импортировано %d паттернов настройки дл
 msgid "Loading text..."
 msgstr "Загрузка надписей..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6106
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6102
 #, c-format
 msgid "Unknown textbox justification %d, aText %s"
 msgstr "Неизвестное выравнивание текстового поля %d, aText %s"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6277
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6268
 msgid "Loading rectangles..."
 msgstr "Загрузка прямоугольников..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6542
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6533
 msgid "Ignored a keep-out area with no restrictions."
 msgstr "Проигнорирована зона запрета без ограничений."
 
@@ -54981,7 +54985,7 @@ msgstr "Ошибка во время импорта: %s\n"
 msgid "Multiple Layers"
 msgstr "Несколько слоёв"
 
-#: pcbnew/plot_board_layers.cpp:1351
+#: pcbnew/plot_board_layers.cpp:1352
 msgid "HPGL plotting is no longer supported as of KiCad 10.0"
 msgstr "Построение в HPGL больше не поддерживается, начиная с KiCad 10.0"
 
@@ -55487,7 +55491,7 @@ msgstr "Ширина дорожки: %s"
 msgid "Diff Pair Gap: %s"
 msgstr "Зазор диф.пары: %s"
 
-#: pcbnew/router/router_tool.cpp:3015 pcbnew/tools/pcb_control.cpp:2507
+#: pcbnew/router/router_tool.cpp:3015 pcbnew/tools/pcb_control.cpp:2511
 #, c-format
 msgid "DP Max Uncoupled-length: %s"
 msgstr "Макс. разрешенная длина диф.пары без взаимной связи: %s"
@@ -55707,84 +55711,84 @@ msgstr ""
 "проектов. Для того чтобы создать или обновить плату из редактора схем, нужно "
 "запустить менеджер проектов KiCad и создать проект."
 
-#: pcbnew/tools/board_editor_control.cpp:902
+#: pcbnew/tools/board_editor_control.cpp:908
 #, c-format
 msgid "Schematic file '%s' not found."
 msgstr "Файл схемы '%s' не найден."
 
-#: pcbnew/tools/board_editor_control.cpp:936
+#: pcbnew/tools/board_editor_control.cpp:942
 msgid "Eeschema failed to load."
 msgstr "Не удалось загрузить Eeschema."
 
-#: pcbnew/tools/board_editor_control.cpp:1050
+#: pcbnew/tools/board_editor_control.cpp:1056
 msgid "Increase Track Width"
 msgstr "Увеличить ширину дорожки"
 
-#: pcbnew/tools/board_editor_control.cpp:1132
+#: pcbnew/tools/board_editor_control.cpp:1138
 msgid "Decrease Track Width"
 msgstr "Уменьшить ширину дорожки"
 
-#: pcbnew/tools/board_editor_control.cpp:1217 pcbnew/tools/pcb_actions.cpp:1394
+#: pcbnew/tools/board_editor_control.cpp:1223 pcbnew/tools/pcb_actions.cpp:1394
 msgid "Increase Via Size"
 msgstr "Увеличить размер перех. отв."
 
-#: pcbnew/tools/board_editor_control.cpp:1487
+#: pcbnew/tools/board_editor_control.cpp:1493
 msgid "Place Footprint"
 msgstr "Место следа"
 
-#: pcbnew/tools/board_editor_control.cpp:1631 pcbnew/tools/pcb_actions.cpp:1543
+#: pcbnew/tools/board_editor_control.cpp:1637 pcbnew/tools/pcb_actions.cpp:1543
 msgid "Lock"
 msgstr "Заблокировать"
 
-#: pcbnew/tools/board_editor_control.cpp:1631 pcbnew/tools/pcb_actions.cpp:1550
+#: pcbnew/tools/board_editor_control.cpp:1637 pcbnew/tools/pcb_actions.cpp:1550
 msgid "Unlock"
 msgstr "Разблокировать"
 
-#: pcbnew/tools/board_editor_control.cpp:1665
+#: pcbnew/tools/board_editor_control.cpp:1671
 msgid "Zones have insufficient overlap for merging."
 msgstr "Зоны недостаточно пересекаются для слияния."
 
-#: pcbnew/tools/board_editor_control.cpp:1720
+#: pcbnew/tools/board_editor_control.cpp:1726
 msgid "Some zone netcodes did not match and were not merged."
 msgstr "Цепи некоторых зон не совпадают, они не были объединены."
 
-#: pcbnew/tools/board_editor_control.cpp:1726
+#: pcbnew/tools/board_editor_control.cpp:1732
 msgid "Some zones were rule areas and were not merged."
 msgstr "Некоторые зоны являются зонами запрета, они не были объединены."
 
-#: pcbnew/tools/board_editor_control.cpp:1732
+#: pcbnew/tools/board_editor_control.cpp:1738
 msgid "Some zone layer sets did not match and were not merged."
 msgstr "Наборы слоёв некоторых зон не совпадают, они не были объединены."
 
-#: pcbnew/tools/board_editor_control.cpp:1749
+#: pcbnew/tools/board_editor_control.cpp:1755
 msgid "Some zones did not intersect and were not merged."
 msgstr "Некоторые зоны не пересекаются, они не были объединены."
 
-#: pcbnew/tools/board_editor_control.cpp:1762 pcbnew/tools/pcb_actions.cpp:1429
+#: pcbnew/tools/board_editor_control.cpp:1768 pcbnew/tools/pcb_actions.cpp:1429
 msgid "Merge Zones"
 msgstr "Объединить зоны"
 
-#: pcbnew/tools/board_editor_control.cpp:1819
+#: pcbnew/tools/board_editor_control.cpp:1825
 msgid "Duplicate Zone"
 msgstr "Дублировать зону"
 
-#: pcbnew/tools/board_editor_control.cpp:1897
+#: pcbnew/tools/board_editor_control.cpp:1903
 msgid "Move Zone to Top Priority"
 msgstr "Назначить наивысш. приоритет зоне"
 
-#: pcbnew/tools/board_editor_control.cpp:1951
+#: pcbnew/tools/board_editor_control.cpp:1957
 msgid "Raise Zone Priority"
 msgstr "Повысить приоритет зоны"
 
-#: pcbnew/tools/board_editor_control.cpp:2005
+#: pcbnew/tools/board_editor_control.cpp:2011
 msgid "Lower Zone Priority"
 msgstr "Понизить приоритет зоны"
 
-#: pcbnew/tools/board_editor_control.cpp:2086
+#: pcbnew/tools/board_editor_control.cpp:2092
 msgid "Move Zone to Bottom Priority"
 msgstr "Назначить наинизш. приоритет зоне"
 
-#: pcbnew/tools/board_editor_control.cpp:2162
+#: pcbnew/tools/board_editor_control.cpp:2168
 msgid "Selection contains no items with labeled nets."
 msgstr "Выделение не содержит элементов с именованными цепями."
 
@@ -56621,7 +56625,7 @@ msgstr ""
 msgid "%s pad %s"
 msgstr "%s конт. пл. %s"
 
-#: pcbnew/tools/edit_tool_move_fct.cpp:950
+#: pcbnew/tools/edit_tool_move_fct.cpp:946
 msgid "Select reference point for move..."
 msgstr "Выбор опорной точку для перемещения..."
 
@@ -56772,7 +56776,7 @@ msgid "(none)"
 msgstr "(нет)"
 
 #: pcbnew/tools/multichannel_tool.cpp:139
-#: pcbnew/tools/multichannel_tool.cpp:2272
+#: pcbnew/tools/multichannel_tool.cpp:2281
 msgid "Topology mismatch"
 msgstr "Несоответствие топологии"
 
@@ -56820,11 +56824,11 @@ msgstr "Повтор разводки"
 msgid "Copied to %d Rule Areas."
 msgstr "Скопировано в %d областей правил."
 
-#: pcbnew/tools/multichannel_tool.cpp:2134
+#: pcbnew/tools/multichannel_tool.cpp:2143
 msgid "Target Rule Area shares components with the reference area"
 msgstr "Целевая зона правил имеет общие компоненты с эталонной зоной"
 
-#: pcbnew/tools/multichannel_tool.cpp:2137
+#: pcbnew/tools/multichannel_tool.cpp:2146
 msgid ""
 "This target Rule Area selects the same components as the reference area. "
 "Repeat layout cannot copy a Rule Area onto itself. Give each placement Rule "
@@ -56835,7 +56839,7 @@ msgstr ""
 "саму себя. Для каждой области правил размещения следует использовать "
 "отдельный лист, класс компонентов или группу."
 
-#: pcbnew/tools/multichannel_tool.cpp:2140
+#: pcbnew/tools/multichannel_tool.cpp:2149
 #, c-format
 msgid ""
 "Shared components:\n"
@@ -56844,12 +56848,12 @@ msgstr ""
 "Общие компоненты:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2278
+#: pcbnew/tools/multichannel_tool.cpp:2287
 #, c-format
 msgid "Reference area total components: %d"
 msgstr "Эталонная область, всего компонентов: %d"
 
-#: pcbnew/tools/multichannel_tool.cpp:2279
+#: pcbnew/tools/multichannel_tool.cpp:2288
 #, c-format
 msgid ""
 "Reference area components:\n"
@@ -56858,12 +56862,12 @@ msgstr ""
 "Компоненты эталонной области:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2282
+#: pcbnew/tools/multichannel_tool.cpp:2291
 #, c-format
 msgid "Target area total components: %d"
 msgstr "Целевая область, всего компонентов: %d"
 
-#: pcbnew/tools/multichannel_tool.cpp:2283
+#: pcbnew/tools/multichannel_tool.cpp:2292
 #, c-format
 msgid ""
 "Target area components:\n"
@@ -56872,7 +56876,7 @@ msgstr ""
 "Компоненты целевой области:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2335
+#: pcbnew/tools/multichannel_tool.cpp:2344
 msgid ""
 "Cannot auto-generate any placement areas because the schematic has only one "
 "or no hierarchical sheets, groups, or component classes."
@@ -56881,7 +56885,7 @@ msgstr ""
 "имеет только один или ни одного иерархического листа, группы или класса "
 "компонентов."
 
-#: pcbnew/tools/multichannel_tool.cpp:2567
+#: pcbnew/tools/multichannel_tool.cpp:2576
 msgid "Auto-generate placement rule areas"
 msgstr "Автоматическая генерация областей правил размещения"
 
@@ -59056,100 +59060,100 @@ msgstr "(безымянная группа)"
 msgid "Design block %s does not have a board file."
 msgstr "Дизайн-блок %s не имеет файла платы."
 
-#: pcbnew/tools/pcb_control.cpp:2204
+#: pcbnew/tools/pcb_control.cpp:2208
 msgid "Error loading board."
 msgstr "Ошибка загрузки платы."
 
-#: pcbnew/tools/pcb_control.cpp:2261
+#: pcbnew/tools/pcb_control.cpp:2265
 #, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
 msgstr ""
 "Количество медных слоёв платы изменено с %d на %d, структура слоёв обновлена."
 
-#: pcbnew/tools/pcb_control.cpp:2338
+#: pcbnew/tools/pcb_control.cpp:2342
 msgid "Append Board"
 msgstr "Добавить плату"
 
-#: pcbnew/tools/pcb_control.cpp:2409
+#: pcbnew/tools/pcb_control.cpp:2413
 msgid "Active Layer"
 msgstr "Активный слой"
 
-#: pcbnew/tools/pcb_control.cpp:2410 pcbnew/widgets/appearance_controls.cpp:386
+#: pcbnew/tools/pcb_control.cpp:2414 pcbnew/widgets/appearance_controls.cpp:386
 #: pcbnew/widgets/appearance_controls_base.cpp:165
 #: pcbnew/zone_manager/dialog_zone_manager.cpp:89
 msgid "All Layers"
 msgstr "Все слои"
 
-#: pcbnew/tools/pcb_control.cpp:2421
+#: pcbnew/tools/pcb_control.cpp:2425
 msgid "Object Snapping"
 msgstr "Привязка объектов"
 
-#: pcbnew/tools/pcb_control.cpp:2498
+#: pcbnew/tools/pcb_control.cpp:2502
 #, c-format
 msgid "DP Gap Constraints: %s"
 msgstr "Ограничения зазора диф.пары: %s"
 
-#: pcbnew/tools/pcb_control.cpp:2542
+#: pcbnew/tools/pcb_control.cpp:2546
 msgid "Resolved Clearance"
 msgstr "Разрешенный зазор"
 
-#: pcbnew/tools/pcb_control.cpp:2553
+#: pcbnew/tools/pcb_control.cpp:2557
 msgid "Actual Clearance"
 msgstr "Фактический зазор"
 
-#: pcbnew/tools/pcb_control.cpp:2596
+#: pcbnew/tools/pcb_control.cpp:2600
 msgid "Resolved Hole Clearance"
 msgstr "Разрешенный зазор отверстия"
 
-#: pcbnew/tools/pcb_control.cpp:2601
+#: pcbnew/tools/pcb_control.cpp:2605
 msgid "Actual Hole Clearance"
 msgstr "Фактический зазор отверстия"
 
-#: pcbnew/tools/pcb_control.cpp:2636
+#: pcbnew/tools/pcb_control.cpp:2640
 msgid "Resolved Edge Clearance"
 msgstr "Разрешенный отступ у края"
 
-#: pcbnew/tools/pcb_control.cpp:2641
+#: pcbnew/tools/pcb_control.cpp:2645
 msgid "Resolved Margin Clearance"
 msgstr "Разрешенный отступ от Margin"
 
-#: pcbnew/tools/pcb_control.cpp:2698
+#: pcbnew/tools/pcb_control.cpp:2702
 msgid "Pad Size"
 msgstr "Размер конт. пл."
 
-#: pcbnew/tools/pcb_control.cpp:2730
+#: pcbnew/tools/pcb_control.cpp:2734
 msgid "Selected Items"
 msgstr "Выбранные элементы"
 
-#: pcbnew/tools/pcb_control.cpp:2816
+#: pcbnew/tools/pcb_control.cpp:2820
 msgid "Selected 2D Length"
 msgstr "2D длина выделенного"
 
-#: pcbnew/tools/pcb_control.cpp:2905
+#: pcbnew/tools/pcb_control.cpp:2909
 msgid "Selected 2D Copper Area"
 msgstr "2D площадь выбранной меди"
 
-#: pcbnew/tools/pcb_control.cpp:2907
+#: pcbnew/tools/pcb_control.cpp:2911
 msgid "Selected 2D Area"
 msgstr "2D площадь выбранного"
 
-#: pcbnew/tools/pcb_control.cpp:2909
+#: pcbnew/tools/pcb_control.cpp:2913
 msgid "Selected 2D Total Area"
 msgstr "Общая 2D площадь выбранного"
 
-#: pcbnew/tools/pcb_control.cpp:2967
+#: pcbnew/tools/pcb_control.cpp:2971
 msgid "Place Board Characteristics"
 msgstr "Разместить характеристики платы"
 
-#: pcbnew/tools/pcb_control.cpp:2987
+#: pcbnew/tools/pcb_control.cpp:2991
 msgid "Place Board Stackup Table"
 msgstr "Разместить таблицу структуры платы"
 
-#: pcbnew/tools/pcb_control.cpp:3118
+#: pcbnew/tools/pcb_control.cpp:3122
 msgid "Embed 3D Models"
 msgstr "Внедрить 3D-модели"
 
-#: pcbnew/tools/pcb_control.cpp:3119
+#: pcbnew/tools/pcb_control.cpp:3123
 #, c-format
 msgid "%d 3D model(s) successfully embedded."
 msgstr "%d 3D-моделей успешно внедрены."

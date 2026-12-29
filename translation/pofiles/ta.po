@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 17:50-0800\n"
+"POT-Creation-Date: 2026-12-28 19:31-0800\n"
 "PO-Revision-Date: 2026-12-04 00:52+0000\n"
 "Last-Translator: Seth Hillbrand "
 "<sethhillbrand@users.noreply.hosted.weblate.org>\n"
@@ -21,7 +21,7 @@ msgstr ""
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:58
 #: common/dialogs/panel_embedded_files.cpp:383
 #: common/properties/pg_editors.cpp:643
-#: common/widgets/grid_text_button_helpers.cpp:255
+#: common/widgets/grid_text_button_helpers.cpp:262
 msgid "All Files"
 msgstr "அனைத்து கோப்புகள்"
 
@@ -324,8 +324,8 @@ msgstr "கோப்பை '%s' சேமிக்க போதுமான அ�
 #: common/kidialog.cpp:124 eeschema/dialogs/dialog_erc.cpp:999
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1986
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2392
-#: eeschema/erc/erc_item.cpp:83 eeschema/files-io.cpp:1229
-#: eeschema/files-io.cpp:1257 eeschema/sch_marker.cpp:379
+#: eeschema/erc/erc_item.cpp:83 eeschema/files-io.cpp:1233
+#: eeschema/files-io.cpp:1261 eeschema/sch_marker.cpp:379
 #: kicad/import_project.cpp:144 kicad/tools/kicad_manager_control.cpp:276
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664.cpp:143
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664.cpp:216
@@ -1119,6 +1119,7 @@ msgstr "படத்தின் அளவு"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:66
 #: common/dialogs/dialog_page_settings_base.cpp:93
+#: eeschema/dialogs/dialog_image_properties_base.cpp:62
 #: eeschema/dialogs/dialog_line_properties_base.cpp:30
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:79
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:184
@@ -1334,6 +1335,7 @@ msgstr "in"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:87
 #: common/dialogs/dialog_page_settings_base.cpp:72
+#: eeschema/dialogs/dialog_image_properties_base.cpp:51
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:299
 #: pcbnew/dialogs/dialog_reference_image_properties_base.cpp:63
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:187
@@ -1770,7 +1772,7 @@ msgid "KiCad Image Converter"
 msgstr "கிகாட் பட மாற்றி"
 
 #: bitmap2component/bitmap2cmp_frame.cpp:238
-#: common/wildcards_and_files_ext.cpp:587
+#: common/wildcards_and_files_ext.cpp:588
 msgid "Image files"
 msgstr "படக் கோப்புகள்"
 
@@ -2890,7 +2892,7 @@ msgstr "சூழல் மாறிகள்"
 #: eeschema/dialogs/panel_bom_presets_base.cpp:83
 #: eeschema/dialogs/panel_sym_lib_table.cpp:375
 #: eeschema/dialogs/panel_template_fieldnames_base.cpp:42
-#: eeschema/fields_grid_table.cpp:525 eeschema/sch_group.cpp:464
+#: eeschema/fields_grid_table.cpp:542 eeschema/sch_group.cpp:464
 #: eeschema/sch_pin.cpp:1434 eeschema/sch_symbol.cpp:2749
 #: eeschema/sch_symbol.cpp:2797 eeschema/symbol_editor/symbol_editor.cpp:1767
 #: eeschema/symbol_viewer_frame.cpp:395
@@ -2951,7 +2953,7 @@ msgstr "இயல்புநிலை புலங்கள்"
 #: eeschema/dialogs/dialog_sim_format_value.cpp:77
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:57
 #: eeschema/dialogs/panel_sym_lib_table.cpp:376
-#: eeschema/fields_grid_table.cpp:526 eeschema/lib_symbol.cpp:2796
+#: eeschema/fields_grid_table.cpp:543 eeschema/lib_symbol.cpp:2796
 #: eeschema/sch_symbol.cpp:1493 eeschema/sch_symbol.cpp:2746
 #: eeschema/sch_symbol.cpp:2795 eeschema/sch_symbol.cpp:3971
 #: eeschema/sim/simulator_frame_ui.cpp:754
@@ -3087,6 +3089,8 @@ msgstr "(விரும்பினால்)"
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:396
 #: eeschema/dialogs/dialog_image_properties_base.cpp:36
 #: eeschema/dialogs/dialog_image_properties_base.cpp:47
+#: eeschema/dialogs/dialog_image_properties_base.cpp:58
+#: eeschema/dialogs/dialog_image_properties_base.cpp:69
 #: eeschema/dialogs/dialog_line_properties_base.cpp:39
 #: eeschema/dialogs/dialog_wire_bus_properties_base.cpp:40
 #: eeschema/dialogs/dialog_wire_bus_properties_base.cpp:81
@@ -3578,7 +3582,7 @@ msgstr "அச்சு முன்னோட்டம்"
 #: pcbnew/dialogs/dialog_global_edit_teardrops.cpp:155
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:169
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias.cpp:102
-#: pcbnew/dialogs/dialog_import_netlist.cpp:73
+#: pcbnew/dialogs/dialog_import_netlist.cpp:72
 #: pcbnew/dialogs/dialog_plot.cpp:256 pcbnew/dialogs/dialog_update_pcb.cpp:55
 msgid "Close"
 msgstr "மூடு"
@@ -3638,7 +3642,7 @@ msgstr "வெளியீட்டு முறை:"
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:90
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:72
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:69
-#: eeschema/fields_grid_table.cpp:538
+#: eeschema/fields_grid_table.cpp:555
 #: eeschema/printing/dialog_print_base.cpp:46 eeschema/sch_bus_entry.cpp:658
 #: eeschema/sch_junction.cpp:381 eeschema/sch_line.cpp:1293
 #: eeschema/sim/simulator_frame_ui.cpp:747
@@ -3781,7 +3785,7 @@ msgid "Count"
 msgstr "எண்ணிக்கை"
 
 #: common/dialogs/dialog_restore_local_history.cpp:55
-#: common/local_history.cpp:2405 kicad/kicad_manager_frame.cpp:1000
+#: common/local_history.cpp:2402 kicad/kicad_manager_frame.cpp:1011
 msgid "Restore"
 msgstr "மீட்டெடு"
 
@@ -3937,15 +3941,15 @@ msgstr "ஆசிரியர்:"
 #: gerbview/dialogs/dialog_select_one_pcb_layer.cpp:147
 #: kicad/dialogs/dialog_edit_cfg.cpp:181
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:136
-#: pcbnew/tools/multichannel_tool.cpp:2115
-#: pcbnew/tools/multichannel_tool.cpp:2242
+#: pcbnew/tools/multichannel_tool.cpp:2124
+#: pcbnew/tools/multichannel_tool.cpp:2251
 msgid "OK"
 msgstr "சரி"
 
 #: common/dialogs/git/dialog_git_commit.cpp:154
 #: common/dialogs/git/dialog_git_switch.cpp:83
 #: common/dialogs/panel_embedded_files.cpp:486
-#: common/dialogs/rule_editor_dialog_base.cpp:470 common/local_history.cpp:2405
+#: common/dialogs/rule_editor_dialog_base.cpp:470 common/local_history.cpp:2402
 #: common/tool/actions.cpp:255 eeschema/dialogs/dialog_erc.cpp:522
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1543 eeschema/sheet.cpp:1023
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1074
@@ -3953,9 +3957,9 @@ msgstr "சரி"
 #: eeschema/symbol_editor/symbol_editor.cpp:1297
 #: gerbview/dialogs/dialog_select_one_pcb_layer.cpp:151
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:66
-#: kicad/project_tree_pane.cpp:2135 kicad/project_tree_pane.cpp:2223
-#: kicad/project_tree_pane.cpp:2640 kicad/project_tree_pane.cpp:2881
-#: kicad/project_tree_pane.cpp:2926 pcbnew/dialogs/dialog_drc.cpp:452
+#: kicad/project_tree_pane.cpp:2138 kicad/project_tree_pane.cpp:2226
+#: kicad/project_tree_pane.cpp:2643 kicad/project_tree_pane.cpp:2884
+#: kicad/project_tree_pane.cpp:2929 pcbnew/dialogs/dialog_drc.cpp:452
 #: pcbnew/dialogs/dialog_unused_pad_layers.cpp:53
 msgid "Cancel"
 msgstr "ரத்துசெய்"
@@ -4812,7 +4816,7 @@ msgstr "புனைப்பெயர்களில் ஒன்றை மா�
 #: eeschema/dialogs/dialog_import_symbol_select.cpp:591
 #: eeschema/dialogs/dialog_import_symbol_select.cpp:611
 #: eeschema/dialogs/panel_sym_lib_table.cpp:622
-#: kicad/project_tree_pane.cpp:1960 pcbnew/dialogs/panel_fp_lib_table.cpp:721
+#: kicad/project_tree_pane.cpp:1963 pcbnew/dialogs/panel_fp_lib_table.cpp:721
 #: pcbnew/tools/pcb_actions.cpp:739
 msgid "Skip"
 msgstr "தவிர்"
@@ -6023,7 +6027,7 @@ msgstr "வலை வகுப்பு"
 #: common/paths.cpp:572 eeschema/dialogs/dialog_erc.cpp:1000
 #: eeschema/dialogs/panel_eeschema_color_settings.cpp:152
 #: eeschema/dialogs/panel_template_fieldnames.cpp:217
-#: eeschema/erc/erc_item.cpp:79 eeschema/files-io.cpp:649
+#: eeschema/erc/erc_item.cpp:79 eeschema/files-io.cpp:653
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:216
 #: eeschema/sch_marker.cpp:376 eeschema/sheet.cpp:1019
 #: eeschema/symbol_editor/symbol_editor.cpp:135
@@ -6250,8 +6254,8 @@ msgstr "உரை மாற்றீடு"
 #: common/dialogs/panel_toolbar_customization.cpp:53 common/eda_text.cpp:1309
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:238
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
-#: eeschema/fields_grid_table.cpp:352 eeschema/fields_grid_table.cpp:796
-#: eeschema/fields_grid_table.cpp:937 eeschema/pin_type.cpp:113
+#: eeschema/fields_grid_table.cpp:369 eeschema/fields_grid_table.cpp:813
+#: eeschema/fields_grid_table.cpp:954 eeschema/pin_type.cpp:113
 #: eeschema/sch_field.cpp:967 eeschema/sch_field.cpp:1713
 #: eeschema/sch_pin.cpp:2009 pcbnew/dialogs/dialog_render_job.cpp:40
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2659
@@ -6261,8 +6265,8 @@ msgstr "இடது"
 #: common/dialogs/panel_toolbar_customization.cpp:54 common/eda_text.cpp:1311
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:238
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
-#: eeschema/fields_grid_table.cpp:354 eeschema/fields_grid_table.cpp:798
-#: eeschema/fields_grid_table.cpp:941 eeschema/pin_type.cpp:112
+#: eeschema/fields_grid_table.cpp:371 eeschema/fields_grid_table.cpp:815
+#: eeschema/fields_grid_table.cpp:958 eeschema/pin_type.cpp:112
 #: eeschema/sch_field.cpp:969 eeschema/sch_field.cpp:1715
 #: eeschema/sch_pin.cpp:2008 pcbnew/dialogs/dialog_render_job.cpp:41
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2660
@@ -6331,7 +6335,7 @@ msgstr "சேமி"
 
 #: common/dialogs/rule_editor_dialog_base.cpp:474
 #: common/dialogs/rule_editor_dialog_base.cpp:492
-#: kicad/kicad_manager_frame.cpp:1000
+#: kicad/kicad_manager_frame.cpp:1011
 msgid "Discard"
 msgstr "கைவிடு"
 
@@ -6654,7 +6658,7 @@ msgstr "SpaceMouse"
 msgid "Hotkeys"
 msgstr "குறுக்குவிசைகள்"
 
-#: common/eda_base_frame.cpp:1628 kicad/project_tree_pane.cpp:1113
+#: common/eda_base_frame.cpp:1628 kicad/project_tree_pane.cpp:1116
 msgid "Version Control"
 msgstr "பதிப்பு கட்டுப்பாடு"
 
@@ -6692,8 +6696,8 @@ msgstr "கருவிப்பட்டிகள்"
 
 #: common/eda_base_frame.cpp:1665 common/hotkey_store.cpp:77
 #: common/tool/common_tools.cpp:596 eeschema/menubar.cpp:129
-#: eeschema/sch_edit_frame.cpp:1863 kicad/project_tree_pane.cpp:2612
-#: kicad/project_tree_pane.cpp:2898 kicad/tools/kicad_manager_actions.cpp:105
+#: eeschema/sch_edit_frame.cpp:1863 kicad/project_tree_pane.cpp:2615
+#: kicad/project_tree_pane.cpp:2901 kicad/tools/kicad_manager_actions.cpp:105
 msgid "Schematic Editor"
 msgstr "சுற்றுவரைபடத் திருத்தி"
 
@@ -6738,8 +6742,8 @@ msgid "User Layer Names"
 msgstr "பயனர் அடுக்கு பெயர்கள்"
 
 #: common/eda_base_frame.cpp:1703 common/hotkey_store.cpp:78
-#: common/tool/common_tools.cpp:598 kicad/project_tree_pane.cpp:2613
-#: kicad/project_tree_pane.cpp:2899 kicad/tools/kicad_manager_actions.cpp:127
+#: common/tool/common_tools.cpp:598 kicad/project_tree_pane.cpp:2616
+#: kicad/project_tree_pane.cpp:2902 kicad/tools/kicad_manager_actions.cpp:127
 #: pcbnew/dialogs/panel_display_options_base.cpp:214
 #: pcbnew/menubar_pcb_editor.cpp:165 pcbnew/pcb_edit_frame.cpp:204
 #: pcbnew/pcb_edit_frame.cpp:2142 pcbnew/tools/zone_filler_tool.cpp:292
@@ -7339,7 +7343,7 @@ msgstr "நிரப்பு நிறம்"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:62
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:194
 #: eeschema/dialogs/dialog_text_properties_base.cpp:113
-#: eeschema/fields_grid_table.cpp:531 eeschema/sch_label.cpp:1415
+#: eeschema/fields_grid_table.cpp:548 eeschema/sch_label.cpp:1415
 #: eeschema/sch_label.cpp:2510 eeschema/sch_tablecell.cpp:366
 #: eeschema/sch_text.cpp:638 eeschema/sch_textbox.cpp:467
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:98
@@ -7364,7 +7368,7 @@ msgstr "சாய்வு"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:63
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:190
 #: eeschema/dialogs/dialog_text_properties_base.cpp:108
-#: eeschema/fields_grid_table.cpp:532 eeschema/sch_label.cpp:1415
+#: eeschema/fields_grid_table.cpp:549 eeschema/sch_label.cpp:1415
 #: eeschema/sch_label.cpp:2511 eeschema/sch_tablecell.cpp:366
 #: eeschema/sch_text.cpp:638 eeschema/sch_textbox.cpp:467
 #: eeschema/widgets/tuner_slider_base.cpp:67
@@ -7393,9 +7397,9 @@ msgstr "இயல்புநிலை எழுத்துரு"
 #: common/eda_text.cpp:1310 common/eda_text.cpp:1319
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:345 eeschema/fields_grid_table.cpp:353
-#: eeschema/fields_grid_table.cpp:797 eeschema/fields_grid_table.cpp:808
-#: eeschema/fields_grid_table.cpp:939 eeschema/fields_grid_table.cpp:961
+#: eeschema/fields_grid_table.cpp:362 eeschema/fields_grid_table.cpp:370
+#: eeschema/fields_grid_table.cpp:814 eeschema/fields_grid_table.cpp:825
+#: eeschema/fields_grid_table.cpp:956 eeschema/fields_grid_table.cpp:978
 #: eeschema/sch_field.cpp:968 eeschema/sch_field.cpp:978
 #: eeschema/sch_field.cpp:1714 eeschema/sch_field.cpp:1723
 #: eeschema/sch_text.cpp:659 gerbview/gerber_file_image.cpp:423
@@ -7409,8 +7413,8 @@ msgstr "நடுவண்"
 
 #: common/eda_text.cpp:1318
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:344 eeschema/fields_grid_table.cpp:807
-#: eeschema/fields_grid_table.cpp:959 eeschema/sch_field.cpp:977
+#: eeschema/fields_grid_table.cpp:361 eeschema/fields_grid_table.cpp:824
+#: eeschema/fields_grid_table.cpp:976 eeschema/sch_field.cpp:977
 #: eeschema/sch_field.cpp:1722 eeschema/sch_text.cpp:658
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1199
 #: pcbnew/dialogs/dialog_render_job.cpp:42
@@ -7421,8 +7425,8 @@ msgstr "மேலே"
 
 #: common/eda_text.cpp:1320
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:303
-#: eeschema/fields_grid_table.cpp:346 eeschema/fields_grid_table.cpp:809
-#: eeschema/fields_grid_table.cpp:963 eeschema/sch_field.cpp:979
+#: eeschema/fields_grid_table.cpp:363 eeschema/fields_grid_table.cpp:826
+#: eeschema/fields_grid_table.cpp:980 eeschema/sch_field.cpp:979
 #: eeschema/sch_field.cpp:1724 eeschema/sch_text.cpp:660
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1199
 #: pcbnew/dialogs/dialog_render_job.cpp:38
@@ -7438,7 +7442,7 @@ msgstr "கீழே"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:68
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:68
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:65
-#: eeschema/fields_grid_table.cpp:534 eeschema/sch_field.cpp:1770
+#: eeschema/fields_grid_table.cpp:551 eeschema/sch_field.cpp:1770
 #: eeschema/sch_pin.cpp:1444 eeschema/sch_pin.cpp:2052
 #: eeschema/sch_symbol.cpp:3944 eeschema/sch_tablecell.cpp:447
 #: eeschema/sch_text.cpp:781 eeschema/sch_textbox.cpp:631
@@ -7465,7 +7469,7 @@ msgstr "உரை பண்புகள்"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:71
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:71
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:68
-#: eeschema/fields_grid_table.cpp:537 eeschema/sch_field.cpp:959
+#: eeschema/fields_grid_table.cpp:554 eeschema/sch_field.cpp:959
 #: eeschema/sch_label.cpp:1413 eeschema/sch_tablecell.cpp:364
 #: eeschema/sch_text.cpp:636 eeschema/sch_textbox.cpp:465
 #: pcbnew/pcb_dimension.cpp:666 pcbnew/pcb_tablecell.cpp:266
@@ -7926,12 +7930,12 @@ msgstr "உறுதிப்பாட்டைப் பெறுவதில�
 msgid "Failed to create author signature: %s"
 msgstr "ஆசிரியர் கையொப்பத்தை உருவாக்குவதில் தோல்வி: %s"
 
-#: common/git/libgit_backend.cpp:306 kicad/project_tree_pane.cpp:2790
+#: common/git/libgit_backend.cpp:306 kicad/project_tree_pane.cpp:2793
 #, c-format
 msgid "Failed to create commit: %s"
 msgstr "உறுதிப்பாட்டை உருவாக்குவதில் தோல்வி: %s"
 
-#: common/git/libgit_backend.cpp:326 kicad/project_tree_pane.cpp:2832
+#: common/git/libgit_backend.cpp:326 kicad/project_tree_pane.cpp:2835
 msgid "Cannot amend: the branch has no commits yet."
 msgstr "திருத்த முடியாது: கிளையில் இன்னும் உறுதிப்பதிவுகள் இல்லை."
 
@@ -7960,7 +7964,7 @@ msgstr "குறியீட்டை எழுதுவதில் தோல�
 msgid "Failed to get parent tree: %s"
 msgstr "மரம் எழுதத் தவறிவிட்டது: %s"
 
-#: common/git/libgit_backend.cpp:480 kicad/project_tree_pane.cpp:3085
+#: common/git/libgit_backend.cpp:480 kicad/project_tree_pane.cpp:3088
 #, fuzzy, c-format
 msgid "Failed to amend commit: %s"
 msgstr "உறுதிப்பாட்டைப் பெறுவதில் தோல்வி: %s"
@@ -8251,7 +8255,7 @@ msgstr "இடைநிலைப்பலகைக் கலங்களைத�
 #: common/grid_tricks.cpp:388 common/tool/actions.cpp:408
 #: common/widgets/listbox_tricks.cpp:212 eeschema/tools/sch_edit_tool.cpp:2341
 #: eeschema/tools/symbol_editor_edit_tool.cpp:859
-#: kicad/dialogs/panel_jobset.cpp:445 kicad/project_tree_pane.cpp:1021
+#: kicad/dialogs/panel_jobset.cpp:445 kicad/project_tree_pane.cpp:1024
 #: pcbnew/dialogs/panel_setup_rules.cpp:146
 #: pcbnew/drc/rule_editor/dialog_drc_rule_editor.cpp:589
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1000
@@ -8527,7 +8531,7 @@ msgid "Cannot open file '%s'"
 msgstr "'%s' கோப்பைத் திறக்க முடியாது"
 
 #: common/io/cadstar/cadstar_archive_parser.cpp:2513
-#: common/io/cadstar/cadstar_archive_parser.cpp:2837 eeschema/files-io.cpp:1617
+#: common/io/cadstar/cadstar_archive_parser.cpp:2837 eeschema/files-io.cpp:1621
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1293
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:505
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:316
@@ -9519,7 +9523,7 @@ msgstr "இயக்கு"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:61
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:62
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:58
-#: eeschema/fields_grid_table.cpp:527
+#: eeschema/fields_grid_table.cpp:544
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:53
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:53
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:110
@@ -9583,36 +9587,36 @@ msgstr "%zu வரி, %zu நெடுவரிசையில் தொடர�
 msgid "An unexpected error occurred while reading library table"
 msgstr "நூலக அட்டவணையைப் படிக்கும்போது எதிர்பாராத பிழை ஏற்பட்டது"
 
-#: common/local_history.cpp:1701
+#: common/local_history.cpp:1698
 msgid "Compacting local history..."
 msgstr "உள்ளூர் வரலாற்றைச் சுருக்குகிறது..."
 
-#: common/local_history.cpp:1917
+#: common/local_history.cpp:1914
 msgid "Trimming local history..."
 msgstr "உள்ளூர் வரலாற்றை ஒழுங்கமைக்கிறது..."
 
-#: common/local_history.cpp:2004
+#: common/local_history.cpp:2001
 msgid "Compacting trimmed history..."
 msgstr "ஒழுங்கமைத்த வரலாற்றைச் சுருக்குகிறது..."
 
-#: common/local_history.cpp:2354
+#: common/local_history.cpp:2351
 msgid "Cannot restore - the following files are open by another user:"
 msgstr "மீட்டெடுக்க இயலாது - பின்வரும் கோப்புகள் மற்றொரு பயனரால் திறக்கப்பட்டுள்ளன:"
 
-#: common/local_history.cpp:2356
+#: common/local_history.cpp:2353
 msgid "Restore Failed"
 msgstr "மீட்டெடுத்தல் தோல்வியடைந்தது"
 
-#: common/local_history.cpp:2401
+#: common/local_history.cpp:2398
 #, c-format
 msgid "Restore the project to the version from %s?"
 msgstr "திட்டத்தை %s இல் இருந்த பதிப்புக்கு மீட்டெடுக்கவா?"
 
-#: common/local_history.cpp:2403
+#: common/local_history.cpp:2400
 msgid "Restore Version"
 msgstr "பதிப்பை மீட்டெடு"
 
-#: common/local_history.cpp:2406
+#: common/local_history.cpp:2403
 msgid ""
 "Your current files are backed up first so you can undo the restore. Files "
 "that are not part of this version are left untouched."
@@ -9925,7 +9929,7 @@ msgid "Error extracting file!"
 msgstr "கோப்பைப் பிரித்தெடுப்பதில் பிழை!"
 
 #: common/project/project_archiver.cpp:264
-#: common/project/project_archiver.cpp:391 eeschema/dialogs/dialog_erc.cpp:1188
+#: common/project/project_archiver.cpp:395 eeschema/dialogs/dialog_erc.cpp:1188
 #: eeschema/netlist_exporters/netlist_exporter_allegro.cpp:61
 #: eeschema/netlist_exporters/netlist_exporter_cadstar.cpp:50
 #: eeschema/netlist_exporters/netlist_exporter_orcadpcb2.cpp:55
@@ -9960,28 +9964,28 @@ msgstr "'%s' கோப்பை உருவாக்கத் தவறிவ�
 msgid "Error opening directory: '%s'."
 msgstr "கோப்பகத்தைத் திறப்பதில் பிழை: '%s'."
 
-#: common/project/project_archiver.cpp:345
+#: common/project/project_archiver.cpp:349
 #, c-format
 msgid "Archived file '%s'."
 msgstr "காப்பகப்படுத்தப்பட்ட கோப்பு '%s'."
 
-#: common/project/project_archiver.cpp:354
+#: common/project/project_archiver.cpp:358
 #, c-format
 msgid "Failed to archive file '%s'."
 msgstr "கோப்பை '%s' காப்பகப்படுத்தத் தவறிவிட்டது."
 
-#: common/project/project_archiver.cpp:356
+#: common/project/project_archiver.cpp:360
 #, c-format
 msgid "Failed to archive file '%s': %s"
 msgstr "'%s' கோப்பைக் காப்பகப்படுத்த முடியவில்லை: %s"
 
-#: common/project/project_archiver.cpp:384
+#: common/project/project_archiver.cpp:388
 #, c-format
 msgid "Zip archive '%s' created (%s uncompressed, %s compressed)."
 msgstr "Zip காப்பகம் '%s' உருவாக்கப்பட்டது (%s சுருக்கப்படாதது, %s சுருக்கப்பட்டது)."
 
 #: common/properties/pg_editors.cpp:642
-#: common/widgets/grid_text_button_helpers.cpp:255
+#: common/widgets/grid_text_button_helpers.cpp:262
 msgid "Open file"
 msgstr "கோப்பை திற"
 
@@ -11286,7 +11290,7 @@ msgstr "பண்புகள் மேலாளரைக் காட்டவ�
 #: common/tool/actions.cpp:1330
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:143
-#: eeschema/fields_grid_table.cpp:1210
+#: eeschema/fields_grid_table.cpp:1254
 msgid "Show Datasheet"
 msgstr "தரவுத்தாள் காட்டு"
 
@@ -11614,7 +11618,7 @@ msgid "The reference designator cannot contain text variable references"
 msgstr "குறிப்புப் பெயரில் உரை மாறி குறிப்புகள் இருக்க முடியாது"
 
 #: common/validators.cpp:393
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:453
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:458
 msgid "References must start with a letter."
 msgstr "குறிப்புகள் ஒரு எழுத்துடன் தொடங்க வேண்டும்."
 
@@ -11704,8 +11708,8 @@ msgid "Overwrite existing design block?"
 msgstr "இருக்கும் வடிவமைப்புத் தொகுதியை மேலெழுதவா?"
 
 #: common/widgets/filter_combobox.cpp:72
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1122
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1149
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1127
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1154
 msgid "Filter:"
 msgstr "வடிகட்டி:"
 
@@ -11740,11 +11744,11 @@ msgstr "கால்தடம் கிடைக்கவில்லை."
 msgid "No default footprint"
 msgstr "இயல்புநிலைக் கால்தடம் இல்லை"
 
-#: common/widgets/grid_text_button_helpers.cpp:392
+#: common/widgets/grid_text_button_helpers.cpp:407
 msgid "Select a File"
 msgstr "ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்"
 
-#: common/widgets/grid_text_button_helpers.cpp:439
+#: common/widgets/grid_text_button_helpers.cpp:454
 msgid "Select Path"
 msgstr "பாதையைத் தேர்ந்தெடுக்கவும்"
 
@@ -12067,240 +12071,240 @@ msgstr "காட்சி PPI: "
 msgid "Detect"
 msgstr "கண்டறி"
 
-#: common/wildcards_and_files_ext.cpp:236
+#: common/wildcards_and_files_ext.cpp:237
 msgid "All files"
 msgstr "அனைத்து கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:242
+#: common/wildcards_and_files_ext.cpp:243
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.h:82
 msgid "KiCad symbol library files"
 msgstr "KiCad சின்ன நூலகக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:249
+#: common/wildcards_and_files_ext.cpp:250
 msgid "KiCad project files"
 msgstr "KiCad திட்டக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:255
+#: common/wildcards_and_files_ext.cpp:256
 msgid "KiCad legacy project files"
 msgstr "KiCad மரபு திட்டக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:262
+#: common/wildcards_and_files_ext.cpp:263
 msgid "All KiCad project files"
 msgstr "அனைத்து KiCad திட்டக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:269
+#: common/wildcards_and_files_ext.cpp:270
 msgid "All KiCad schematic files"
 msgstr "அனைத்து KiCad சுற்றுவரைபடக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:276
+#: common/wildcards_and_files_ext.cpp:277
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.h:74
 msgid "KiCad legacy schematic files"
 msgstr "KiCad மரபு சுற்றுவரைபடக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:283
+#: common/wildcards_and_files_ext.cpp:284
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.h:76
 msgid "KiCad s-expression schematic files"
 msgstr "KiCad s-expression சுற்றுவரைபடக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:290
+#: common/wildcards_and_files_ext.cpp:291
 msgid "Altium Project files"
 msgstr "Altium திட்டக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:296
+#: common/wildcards_and_files_ext.cpp:297
 msgid "CADSTAR Archive files"
 msgstr "CADSTAR காப்பகக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:302
+#: common/wildcards_and_files_ext.cpp:303
 msgid "Eagle XML files"
 msgstr "Eagle XML கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:308
+#: common/wildcards_and_files_ext.cpp:309
 msgid "PADS ASCII files"
 msgstr "PADS ASCII கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:314
+#: common/wildcards_and_files_ext.cpp:315
 msgid "gEDA / Lepton EDA project files"
 msgstr "gEDA / Lepton EDA திட்டக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:320
+#: common/wildcards_and_files_ext.cpp:321
 msgid "OrcadPCB2 netlist files"
 msgstr "OrcadPCB2 வலைப்பட்டியல் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:327
+#: common/wildcards_and_files_ext.cpp:328
 msgid "KiCad netlist files"
 msgstr "KiCad வலைப்பட்டியல் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:333
+#: common/wildcards_and_files_ext.cpp:334
 msgid "Allegro netlist files"
 msgstr "Allegro வலைப்பட்டியல் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:340
+#: common/wildcards_and_files_ext.cpp:341
 msgid "PADS netlist files"
 msgstr "PADS வலைப்பட்டியல் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:346
+#: common/wildcards_and_files_ext.cpp:347
 msgid "EasyEDA (JLCEDA) Std backup archive"
 msgstr "EasyEDA (JLCEDA) Std காப்புப்பிரதி காப்பகம்"
 
-#: common/wildcards_and_files_ext.cpp:352
+#: common/wildcards_and_files_ext.cpp:353
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro.h:46
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro.h:51
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.h:51
 msgid "EasyEDA (JLCEDA) Pro files"
 msgstr "EasyEDA (JLCEDA) Pro கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:358
+#: common/wildcards_and_files_ext.cpp:359
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h:330
 msgid "KiCad printed circuit board files"
 msgstr "KiCad அச்சிடப்பட்ட சர்க்யூட் போர்டு கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:365
+#: common/wildcards_and_files_ext.cpp:366
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h:340
 msgid "KiCad footprint files"
 msgstr "KiCad கால்தடக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:371
+#: common/wildcards_and_files_ext.cpp:372
 msgid "KiCad footprint library paths"
 msgstr "KiCad கால்தட நூலகப் பாதைகள்"
 
-#: common/wildcards_and_files_ext.cpp:378
+#: common/wildcards_and_files_ext.cpp:379
 msgid "KiCad design block path"
 msgstr "KiCad வடிவமைப்புத் தொகுதிப் பாதை"
 
-#: common/wildcards_and_files_ext.cpp:385
+#: common/wildcards_and_files_ext.cpp:386
 msgid "KiCad design block library paths"
 msgstr "KiCad வடிவமைப்புத் தொகுதி நூலகப் பாதைகள்"
 
-#: common/wildcards_and_files_ext.cpp:392
+#: common/wildcards_and_files_ext.cpp:393
 msgid "Drawing sheet files"
 msgstr "வரைதல் தாள் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:400
+#: common/wildcards_and_files_ext.cpp:401
 msgid "KiCad symbol footprint link files"
 msgstr "KiCad சின்ன-கால்தட இணைப்புக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:408 gerbview/files.cpp:68
+#: common/wildcards_and_files_ext.cpp:409 gerbview/files.cpp:68
 msgid "Drill files"
 msgstr "துரப்பணக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:415
+#: common/wildcards_and_files_ext.cpp:416
 msgid "SVG files"
 msgstr "SVG கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:421
+#: common/wildcards_and_files_ext.cpp:422
 msgid "HTML files"
 msgstr "HTML கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:427
+#: common/wildcards_and_files_ext.cpp:428
 msgid "CSV Files"
 msgstr "CSV கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:433
+#: common/wildcards_and_files_ext.cpp:434
 msgid "CSV/TSV Files"
 msgstr "CSV/TSV கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:439
+#: common/wildcards_and_files_ext.cpp:440
 msgid "Portable document format files"
 msgstr "கையடக்க ஆவண வடிவக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:445
+#: common/wildcards_and_files_ext.cpp:446
 msgid "PostScript files"
 msgstr "PostScript கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:451
+#: common/wildcards_and_files_ext.cpp:452
 msgid "Json files"
 msgstr "Json கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:457
+#: common/wildcards_and_files_ext.cpp:458
 msgid "Report files"
 msgstr "அறிக்கைக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:463
+#: common/wildcards_and_files_ext.cpp:464
 msgid "Component placement files"
 msgstr "கூறு இடவமைவுக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:469
+#: common/wildcards_and_files_ext.cpp:470
 msgid "VRML and X3D files"
 msgstr "VRML மற்றும் X3D கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:475
+#: common/wildcards_and_files_ext.cpp:476
 msgid "IDFv3 footprint files"
 msgstr "IDFv3 கால்தடக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:481
+#: common/wildcards_and_files_ext.cpp:482
 msgid "Text files"
 msgstr "உரை கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:487
+#: common/wildcards_and_files_ext.cpp:488
 msgid "Legacy footprint export files"
 msgstr "மரபு கால்தட ஏற்றுமதிக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:493
+#: common/wildcards_and_files_ext.cpp:494
 msgid "Electrical rule check file"
 msgstr "மின் விதி சரிபார்ப்புக் கோப்பு"
 
-#: common/wildcards_and_files_ext.cpp:499
+#: common/wildcards_and_files_ext.cpp:500
 msgid "SPICE library file"
 msgstr "SPICE நூலகக் கோப்பு"
 
-#: common/wildcards_and_files_ext.cpp:505
+#: common/wildcards_and_files_ext.cpp:506
 msgid "SPICE netlist file"
 msgstr "SPICE வலைப்பட்டியல் கோப்பு"
 
-#: common/wildcards_and_files_ext.cpp:511
+#: common/wildcards_and_files_ext.cpp:512
 msgid "CadStar netlist file"
 msgstr "CadStar வலைப்பட்டியல் கோப்பு"
 
-#: common/wildcards_and_files_ext.cpp:517
+#: common/wildcards_and_files_ext.cpp:518
 msgid "Symbol footprint association files"
 msgstr "சின்ன-கால்தடத் தொடர்புக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:523
+#: common/wildcards_and_files_ext.cpp:524
 msgid "Zip file"
 msgstr "Zip கோப்பு"
 
-#: common/wildcards_and_files_ext.cpp:529
+#: common/wildcards_and_files_ext.cpp:530
 msgid "GenCAD 1.4 board files"
 msgstr "GenCAD 1.4 போர்டு கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:535
+#: common/wildcards_and_files_ext.cpp:536
 msgid "DXF Files"
 msgstr "DXF கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:541
+#: common/wildcards_and_files_ext.cpp:542
 #: resources/linux/mime/kicad-gerbers.xml.in:22
 msgid "Gerber job file"
 msgstr "கெர்பர் வேலை கோப்பு"
 
-#: common/wildcards_and_files_ext.cpp:547
+#: common/wildcards_and_files_ext.cpp:548
 msgid "Specctra DSN file"
 msgstr "Specctra DSN கோப்பு"
 
-#: common/wildcards_and_files_ext.cpp:554
+#: common/wildcards_and_files_ext.cpp:555
 msgid "Specctra Session file"
 msgstr "Specctra அமர்வுக் கோப்பு"
 
-#: common/wildcards_and_files_ext.cpp:561
+#: common/wildcards_and_files_ext.cpp:562
 msgid "IPC-D-356 Test Files"
 msgstr "IPC-D-356 சோதனைக் கோப்புகள்"
 
-#: common/wildcards_and_files_ext.cpp:568
+#: common/wildcards_and_files_ext.cpp:569
 msgid "Workbook file"
 msgstr "பணிப்புத்தக கோப்பு"
 
-#: common/wildcards_and_files_ext.cpp:575
+#: common/wildcards_and_files_ext.cpp:576
 msgid "PNG file"
 msgstr "PNG கோப்பு"
 
-#: common/wildcards_and_files_ext.cpp:581
+#: common/wildcards_and_files_ext.cpp:582
 msgid "Jpeg file"
 msgstr "JPEG கோப்பு"
 
-#: common/wildcards_and_files_ext.cpp:593
+#: common/wildcards_and_files_ext.cpp:594
 msgid "Hotkey file"
 msgstr "ஆட்ச்கி கோப்பு"
 
-#: common/wildcards_and_files_ext.cpp:599
+#: common/wildcards_and_files_ext.cpp:600
 msgid "KiCad jobset files"
 msgstr "KiCad வேலைத்தொகுப்புக் கோப்புகள்"
 
@@ -12432,7 +12436,7 @@ msgstr "திட்ட கோப்பு: '%s'"
 #: cvpcb/dialogs/dialog_config_equfiles.cpp:95
 #: eeschema/dialogs/dialog_bom.cpp:403
 #: gerbview/tools/gerbview_inspection_tool.cpp:183
-#: kicad/project_tree_pane.cpp:1127
+#: kicad/project_tree_pane.cpp:1130
 msgid "No text editor selected in KiCad.  Please choose one."
 msgstr "KiCad இல் உரைத் திருத்தி எதுவும் தேர்ந்தெடுக்கப்படவில்லை.  ஒன்றைத் தேர்ந்தெடுக்கவும்."
 
@@ -14351,8 +14355,8 @@ msgstr "Ibis பாகுபடுத்திப் பதிவு"
 msgid "Ibis parser"
 msgstr "Ibis பாகுபடுத்தி"
 
-#: eeschema/dialogs/dialog_image_properties.cpp:81
-#: eeschema/dialogs/dialog_image_properties_base.h:48
+#: eeschema/dialogs/dialog_image_properties.cpp:94
+#: eeschema/dialogs/dialog_image_properties_base.h:54
 #: eeschema/sch_bitmap.cpp:317 pcbnew/pcb_reference_image.cpp:463
 msgid "Image Properties"
 msgstr "பட பண்புகள்"
@@ -14504,7 +14508,7 @@ msgid "Label can not be empty."
 msgstr "சிட்டை காலியாக இருக்க முடியாது."
 
 #: eeschema/dialogs/dialog_label_properties.cpp:572
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:651
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:656
 #: eeschema/dialogs/dialog_sheet_properties.cpp:412
 #: eeschema/dialogs/dialog_symbol_properties.cpp:774 include/project.h:45
 msgid "untitled"
@@ -14584,7 +14588,7 @@ msgstr "புலங்கள்"
 #: eeschema/dialogs/dialog_label_properties_base.cpp:112
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:62
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:59
-#: eeschema/fields_grid_table.cpp:528
+#: eeschema/fields_grid_table.cpp:545
 msgid "Show Name"
 msgstr "பெயரைக் காட்டு"
 
@@ -14592,7 +14596,7 @@ msgstr "பெயரைக் காட்டு"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:63
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:63
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:60
-#: eeschema/fields_grid_table.cpp:529
+#: eeschema/fields_grid_table.cpp:546
 msgid "H Align"
 msgstr "H சீரமைவு"
 
@@ -14600,7 +14604,7 @@ msgstr "H சீரமைவு"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:64
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:64
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:61
-#: eeschema/fields_grid_table.cpp:530
+#: eeschema/fields_grid_table.cpp:547
 msgid "V Align"
 msgstr "V சீரமைவு"
 
@@ -14608,7 +14612,7 @@ msgstr "V சீரமைவு"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:67
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:67
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:64
-#: eeschema/fields_grid_table.cpp:533 eeschema/sch_field.cpp:963
+#: eeschema/fields_grid_table.cpp:550 eeschema/sch_field.cpp:963
 #: eeschema/sch_field.cpp:1766 eeschema/sch_label.cpp:1419
 #: eeschema/sch_tablecell.cpp:370 eeschema/sch_text.cpp:642
 #: eeschema/sch_text.cpp:776 eeschema/sch_textbox.cpp:471
@@ -14623,7 +14627,7 @@ msgstr "உரை அளவு"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:69
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:69
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:66
-#: eeschema/fields_grid_table.cpp:535
+#: eeschema/fields_grid_table.cpp:552
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp:83
 msgid "X Position"
 msgstr "X நிலை"
@@ -14634,7 +14638,7 @@ msgstr "X நிலை"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:70
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:70
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:67
-#: eeschema/fields_grid_table.cpp:536
+#: eeschema/fields_grid_table.cpp:553
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp:84
 msgid "Y Position"
 msgstr "Y நிலை"
@@ -14793,7 +14797,7 @@ msgid "Unknown columns in data: %s. These columns will be ignored."
 msgstr "தரவில் அறியப்படாத நெடுவரிசைகள்: %s. இந்த நெடுவரிசைகள் புறக்கணிக்கப்படும்."
 
 #: eeschema/dialogs/dialog_lib_edit_pin_table.cpp:1216
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:154
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:159
 #: eeschema/dialogs/dialog_shape_properties.cpp:89
 msgid "Read Only"
 msgstr "படிக்க மட்டும்"
@@ -14956,19 +14960,19 @@ msgstr "தேர்ந்தெடுக்கப்பட்ட ஒன்ற�
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:157
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:138
-#: eeschema/fields_grid_table.cpp:1203
+#: eeschema/fields_grid_table.cpp:1247
 msgid "Select Footprint..."
 msgstr "கால்தடத்தைத் தேர்ந்தெடு..."
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:157
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:138
-#: eeschema/fields_grid_table.cpp:1203
+#: eeschema/fields_grid_table.cpp:1247
 msgid "Browse for footprint"
 msgstr "கால்தடத்தை உலாவு"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:143
-#: eeschema/fields_grid_table.cpp:1210
+#: eeschema/fields_grid_table.cpp:1254
 msgid "Show datasheet in browser"
 msgstr "உலாவியில் தரவுத்தாள் காட்டு"
 
@@ -15214,7 +15218,7 @@ msgstr "முள் பெயர் உள்ளே"
 msgid "New Symbol"
 msgstr "புதிய சின்னம்"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:478
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:483
 #: eeschema/dialogs/dialog_sheet_properties.cpp:220
 #: eeschema/dialogs/dialog_symbol_properties.cpp:684
 #: pcbnew/dialogs/dialog_footprint_properties.cpp:414
@@ -15222,60 +15226,60 @@ msgstr "புதிய சின்னம்"
 msgid "Fields must have a name."
 msgstr "புலங்களுக்கு ஒரு பெயர் இருக்க வேண்டும்."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:495
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:500
 msgid "Derived symbol must have a parent selected"
 msgstr "பெறப்பட்ட சின்னத்திற்குப் பெற்றோர் தேர்ந்தெடுக்கப்பட்டிருக்க வேண்டும்"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:514
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:519
 #, c-format
 msgid "The unit name '%s' is already in use."
 msgstr "உட்கூறுப் பெயர் '%s' ஏற்கனவே பயன்பாட்டில் உள்ளது."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:529
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:534
 msgid "Delete extra units from symbol?"
 msgstr "சின்னத்திலிருந்து கூடுதல் உட்கூறுகளை நீக்கவா?"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:557
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:562
 msgid "Custom body styles must have at least 2 entries"
 msgstr "தனிப்பயன் உடல் பாணிகளில் குறைந்தது 2 உள்ளீடுகள் இருக்க வேண்டும்"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:563
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:568
 msgid "Delete extra body styles from symbol?"
 msgstr "சின்னத்திலிருந்து கூடுதல் உடல் பாணிகளை நீக்கவா?"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:587
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:592
 #: eeschema/symbol_editor/symbol_editor.cpp:374
 #: eeschema/symbol_editor/symbol_editor.cpp:923
 #: eeschema/tools/symbol_editor_control.cpp:577
 msgid "Symbol must have a name."
 msgstr "சின்னத்திற்கு ஒரு பெயர் இருக்க வேண்டும்."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:601
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:606
 #, c-format
 msgid "Symbol name '%s' already in use in library '%s'."
 msgstr "'%s' என்ற சின்னப் பெயர் '%s' நூலகத்தில் ஏற்கனவே பயன்பாட்டில் உள்ளது."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:618
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:623
 #: eeschema/dialogs/dialog_symbol_properties.cpp:860
 msgid "Edit Symbol Properties"
 msgstr "சின்னப் பண்புகளைத் திருத்து"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:781
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:786
 #, c-format
 msgid "Pin '%s' in jumper pin group %d does not exist in this symbol."
 msgstr "முள் '%s' (தாவி முள் குழு %d) இந்தச் சின்னத்தில் இல்லை."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:819
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:824
 #, c-format
 msgid "This field is inherited from '%s'."
 msgstr "இந்தப் புலம் '%s' இலிருந்து பெறப்பட்டது."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:849
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:854
 #, c-format
 msgid "The name '%s' is already in use."
 msgstr "'%s' என்ற பெயர் ஏற்கனவே பயன்பாட்டில் உள்ளது."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:929
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:934
 #: eeschema/dialogs/dialog_sheet_properties.cpp:582
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:852
 #: eeschema/dialogs/dialog_symbol_properties.cpp:955
@@ -15285,11 +15289,11 @@ msgstr "'%s' என்ற பெயர் ஏற்கனவே பயன்ப�
 msgid "The first %d fields are mandatory."
 msgstr "முதல் %d புலங்கள் கட்டாயமாகும்."
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1122
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1127
 msgid "Add Footprint Filter"
 msgstr "கால்தட வடிகட்டியைச் சேர்க்கவும்"
 
-#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1149
+#: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1154
 msgid "Edit Footprint Filter"
 msgstr "கால்தட வடிகட்டியைத் திருத்தவும்"
 
@@ -17894,7 +17898,7 @@ msgid "Private to symbol editor"
 msgstr "சின்னத் திருத்திக்குத் தனிப்பட்டது"
 
 #: eeschema/dialogs/dialog_update_from_pcb.cpp:36
-#: pcbnew/dialogs/dialog_import_netlist.cpp:69
+#: pcbnew/dialogs/dialog_import_netlist.cpp:68
 #: pcbnew/dialogs/dialog_update_pcb.cpp:46
 msgid "Changes to Be Applied"
 msgstr "பயன்படுத்த வேண்டிய மாற்றங்கள்"
@@ -19011,7 +19015,7 @@ msgstr "புதிய ரூட் தாள் கோப்பால் ம�
 msgid "Failed to save drawing sheet '%s': %s"
 msgstr "வரைதல் தாள் '%s' ஐச் சேமிக்க முடியவில்லை: %s"
 
-#: eeschema/eeschema_helpers.cpp:194 eeschema/files-io.cpp:361
+#: eeschema/eeschema_helpers.cpp:194 eeschema/files-io.cpp:365
 #: eeschema/picksymbol.cpp:127
 msgid "Root"
 msgstr "மூலம்"
@@ -19152,8 +19156,8 @@ msgstr "ERC அறிக்கையை %s க்கு சேமித்தத
 msgid "Schematic file was not updated\n"
 msgstr "சுற்றுவரைபடக் கோப்பு புதுப்பிக்கப்படவில்லை\n"
 
-#: eeschema/eeschema_jobs_handler.cpp:1423 eeschema/files-io.cpp:1017
-#: eeschema/files-io.cpp:1066
+#: eeschema/eeschema_jobs_handler.cpp:1423 eeschema/files-io.cpp:1021
+#: eeschema/files-io.cpp:1070
 #, c-format
 msgid ""
 "Error saving schematic file '%s'.\n"
@@ -19640,28 +19644,28 @@ msgstr "பாட்டை நுழைவு தேவை"
 msgid "Label"
 msgstr "சிட்டை"
 
-#: eeschema/fields_grid_table.cpp:329 eeschema/files-io.cpp:1203
+#: eeschema/fields_grid_table.cpp:346 eeschema/files-io.cpp:1207
 #: eeschema/tools/sch_editor_control.cpp:430
 msgid "Schematic Files"
 msgstr "சுற்றுவரைபடக் கோப்புகள்"
 
-#: eeschema/fields_grid_table.cpp:360 eeschema/fields_grid_table.cpp:826
-#: eeschema/fields_grid_table.cpp:990
+#: eeschema/fields_grid_table.cpp:377 eeschema/fields_grid_table.cpp:843
+#: eeschema/fields_grid_table.cpp:1007
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:157
 msgid "Horizontal"
 msgstr "கிடைமட்டமாக"
 
-#: eeschema/fields_grid_table.cpp:361 eeschema/fields_grid_table.cpp:828
-#: eeschema/fields_grid_table.cpp:992
+#: eeschema/fields_grid_table.cpp:378 eeschema/fields_grid_table.cpp:845
+#: eeschema/fields_grid_table.cpp:1009
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:157
 msgid "Vertical"
 msgstr "செங்குத்து"
 
-#: eeschema/fields_grid_table.cpp:539 eeschema/sch_field.cpp:1756
+#: eeschema/fields_grid_table.cpp:556 eeschema/sch_field.cpp:1756
 msgid "Allow Autoplacement"
 msgstr "தானியங்கி இடவமைவை அனுமதி"
 
-#: eeschema/fields_grid_table.cpp:540 eeschema/sch_field.cpp:1792
+#: eeschema/fields_grid_table.cpp:557 eeschema/sch_field.cpp:1792
 #: eeschema/sch_item.cpp:837 eeschema/sch_item.cpp:938
 msgid "Private"
 msgstr "தனிப்பட்ட"
@@ -19684,11 +19688,11 @@ msgstr "சுற்றுவரைபடத்தை உருவாக்க�
 msgid "Load Schematic"
 msgstr "சுற்றுவரைபடத்தை ஏற்று"
 
-#: eeschema/files-io.cpp:249
+#: eeschema/files-io.cpp:253
 msgid "Schematic file changes are unsaved"
 msgstr "சுற்றுவரைபடக் கோப்பு மாற்றங்கள் சேமிக்கப்படவில்லை"
 
-#: eeschema/files-io.cpp:267
+#: eeschema/files-io.cpp:271
 #, c-format
 msgid ""
 "'%s' is not a KiCad schematic file.\n"
@@ -19697,7 +19701,7 @@ msgstr ""
 "'%s' ஒரு KiCad சுற்றுவரைபடக் கோப்பு அல்ல.\n"
 "KiCad அல்லாத சுற்றுவரைபடக் கோப்புகளுக்கு கோப்பு -> இறக்குமதி என்பதைப் பயன்படுத்தவும்."
 
-#: eeschema/files-io.cpp:382
+#: eeschema/files-io.cpp:386
 msgid ""
 "The entire schematic could not be loaded.  Errors occurred attempting to "
 "load hierarchical sheets."
@@ -19705,24 +19709,24 @@ msgstr ""
 "முழுச் சுற்றுவரைபடத்தையும் ஏற்ற முடியவில்லை.  படிநிலைத் தாள்களை ஏற்ற முயற்சிக்கும்போது "
 "பிழைகள் ஏற்பட்டன."
 
-#: eeschema/files-io.cpp:390 eeschema/files-io.cpp:399
-#: eeschema/files-io.cpp:1636 eeschema/sheet.cpp:474
+#: eeschema/files-io.cpp:394 eeschema/files-io.cpp:403
+#: eeschema/files-io.cpp:1640 eeschema/sheet.cpp:474
 #, c-format
 msgid "Error loading schematic '%s'."
 msgstr "'%s' சுற்றுவரைபடத்தை ஏற்றுவதில் பிழை."
 
-#: eeschema/files-io.cpp:408
+#: eeschema/files-io.cpp:412
 #, c-format
 msgid "Memory exhausted loading schematic '%s'."
 msgstr "'%s' சுற்றுவரைபடத்தை ஏற்றும்போது நினைவகம் தீர்ந்துவிட்டது."
 
-#: eeschema/files-io.cpp:433 eeschema/files-io.cpp:1639
-#: eeschema/files-io.cpp:1651 eeschema/sheet.cpp:477
+#: eeschema/files-io.cpp:437 eeschema/files-io.cpp:1643
+#: eeschema/files-io.cpp:1655 eeschema/sheet.cpp:477
 #, c-format
 msgid "Failed to load '%s'."
 msgstr "'%s' ஐ ஏற்றுவதில் தோல்வி."
 
-#: eeschema/files-io.cpp:458
+#: eeschema/files-io.cpp:462
 msgid ""
 "An error was found when loading the schematic that has been automatically "
 "fixed.  Please save the schematic to repair the broken file or it may not be "
@@ -19732,15 +19736,15 @@ msgstr ""
 "கோப்பைச் சரிசெய்ய சுற்றுவரைபடத்தைச் சேமிக்கவும், இல்லையெனில் KiCad இன் பிற பதிப்புகளுடன் "
 "இதைப் பயன்படுத்த முடியாமல் போகலாம்."
 
-#: eeschema/files-io.cpp:522
+#: eeschema/files-io.cpp:526
 msgid "Illegal entry found in project file symbol library list."
 msgstr "திட்டக் கோப்பின் சின்ன நூலகப் பட்டியலில் தவறான உள்ளீடு காணப்பட்டது."
 
-#: eeschema/files-io.cpp:523
+#: eeschema/files-io.cpp:527
 msgid "Project Load Warning"
 msgstr "திட்ட ஏற்றுதல் எச்சரிக்கை"
 
-#: eeschema/files-io.cpp:526
+#: eeschema/files-io.cpp:530
 msgid ""
 "Symbol libraries defined in the project file symbol library list are no "
 "longer supported and will be removed.\n"
@@ -19752,20 +19756,20 @@ msgstr ""
 "\n"
 "இது சில நிபந்தனைகளின் கீழ் உடைந்த சின்ன நூலக இணைப்புகளை ஏற்படுத்தக்கூடும்."
 
-#: eeschema/files-io.cpp:530
+#: eeschema/files-io.cpp:534
 msgid "Do not show this dialog again."
 msgstr "இந்த உரையாடலை மீண்டும் காட்ட வேண்டாம்."
 
-#: eeschema/files-io.cpp:562
+#: eeschema/files-io.cpp:566
 msgid "Legacy project cache library"
 msgstr "மரபு திட்ட கேச் நூலகம்"
 
-#: eeschema/files-io.cpp:640
+#: eeschema/files-io.cpp:644
 #, c-format
 msgid "The project symbol library cache file '%s' was not found."
 msgstr "திட்டச் சின்ன நூலக கேச் கோப்பு '%s' காணப்படவில்லை."
 
-#: eeschema/files-io.cpp:642
+#: eeschema/files-io.cpp:646
 msgid ""
 "This can result in a broken schematic under certain conditions.  If the "
 "schematic does not have any missing symbols upon opening, save it "
@@ -19779,15 +19783,15 @@ msgstr ""
 "சுற்றுவரைபடத்தைக் கைமுறையாக மீட்டெடுக்க வேண்டும், அல்லது சின்ன கேச் நூலகக் கோப்பை "
 "மீட்டெடுத்துச் சுற்றுவரைபடத்தை மீண்டும் ஏற்ற வேண்டும்."
 
-#: eeschema/files-io.cpp:652
+#: eeschema/files-io.cpp:656
 msgid "Load Without Cache File"
 msgstr "கேச் கோப்பு இல்லாமல் ஏற்றவும்"
 
-#: eeschema/files-io.cpp:653
+#: eeschema/files-io.cpp:657
 msgid "Abort"
 msgstr "கைவிடு"
 
-#: eeschema/files-io.cpp:668 eeschema/files-io.cpp:694
+#: eeschema/files-io.cpp:672 eeschema/files-io.cpp:698
 #: pagelayout_editor/files.cpp:271 pcbnew/files.cpp:859
 msgid ""
 "This file was created by an older version of KiCad. It will be converted to "
@@ -19796,11 +19800,11 @@ msgstr ""
 "இந்தக் கோப்பு KiCad இன் பழைய பதிப்பால் உருவாக்கப்பட்டது. சேமிக்கும்போது இது புதிய "
 "வடிவத்திற்கு மாற்றப்படும்."
 
-#: eeschema/files-io.cpp:765 eeschema/files-io.cpp:1614
+#: eeschema/files-io.cpp:769 eeschema/files-io.cpp:1618
 msgid "Updating connections..."
 msgstr "இணைப்புகளைப் புதுப்பிக்கிறது..."
 
-#: eeschema/files-io.cpp:772
+#: eeschema/files-io.cpp:776
 msgid ""
 "This schematic contains symbols that have leading and/or trailing white "
 "space field names."
@@ -19808,11 +19812,11 @@ msgstr ""
 "இந்தச் சுற்றுவரைபடத்தில் தொடக்கத்திலும்/அல்லது முடிவிலும் வெற்றிடம் உள்ள புலப் பெயர்களைக் "
 "கொண்ட சின்னங்கள் உள்ளன."
 
-#: eeschema/files-io.cpp:848
+#: eeschema/files-io.cpp:852
 msgid "Schematic is read only."
 msgstr "சுற்றுவரைபடம் படிக்க மட்டுமே."
 
-#: eeschema/files-io.cpp:878
+#: eeschema/files-io.cpp:882
 msgid ""
 "This operation replaces the contents of the current schematic, which will be "
 "permanently lost.\n"
@@ -19824,35 +19828,35 @@ msgstr ""
 "\n"
 "தொடர விரும்புகிறீர்களா?"
 
-#: eeschema/files-io.cpp:917 eeschema/import_gfx/dialog_import_gfx_sch.cpp:153
+#: eeschema/files-io.cpp:921 eeschema/import_gfx/dialog_import_gfx_sch.cpp:153
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:76
 #: pcbnew/files.cpp:169 pcbnew/footprint_libraries_utils.cpp:128
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:151
 msgid "All supported formats"
 msgstr "ஆதரிக்கப்படும் அனைத்து வடிவங்களும்"
 
-#: eeschema/files-io.cpp:920 eeschema/files-io.cpp:1555
+#: eeschema/files-io.cpp:924 eeschema/files-io.cpp:1559
 msgid "Import Schematic"
 msgstr "சுற்றுவரைபடத்தை இறக்குமதி செய்"
 
-#: eeschema/files-io.cpp:957
+#: eeschema/files-io.cpp:961
 #, c-format
 msgid "Insufficient permissions to read file '%s'."
 msgstr "'%s' கோப்பைப் படிக்க போதுமான அனுமதிகள் இல்லை."
 
-#: eeschema/files-io.cpp:979
+#: eeschema/files-io.cpp:983
 #, c-format
 msgid "No loader can read the specified file: '%s'."
 msgstr "குறிப்பிட்ட கோப்பை எந்த ஏற்றியாலும் படிக்க முடியாது: '%s'."
 
-#: eeschema/files-io.cpp:1079 pagelayout_editor/files.cpp:179
+#: eeschema/files-io.cpp:1083 pagelayout_editor/files.cpp:179
 #: pagelayout_editor/files.cpp:194 pagelayout_editor/files.cpp:229
 #: pcbnew/files.cpp:1065
 #, c-format
 msgid "File '%s' saved."
 msgstr "கோப்பு '%s' சேமிக்கப்பட்டது."
 
-#: eeschema/files-io.cpp:1132 eeschema/files-io.cpp:1225
+#: eeschema/files-io.cpp:1136 eeschema/files-io.cpp:1229
 #: kicad/import_project.cpp:111 kicad/tools/kicad_manager_control.cpp:125
 #: kicad/tools/kicad_manager_control.cpp:318
 #, c-format
@@ -19865,16 +19869,16 @@ msgstr ""
 "\n"
 "உங்களிடம் எழுத்து அனுமதிகள் இருப்பதை உறுதிசெய்து மீண்டும் முயற்சிக்கவும்."
 
-#: eeschema/files-io.cpp:1322
+#: eeschema/files-io.cpp:1326
 #, c-format
 msgid "Failed to save %s."
 msgstr "%s சேமிப்பதில் தோல்வி."
 
-#: eeschema/files-io.cpp:1324
+#: eeschema/files-io.cpp:1328
 msgid "Locked File Warning"
 msgstr "பூட்டப்பட்ட கோப்பு எச்சரிக்கை"
 
-#: eeschema/files-io.cpp:1326
+#: eeschema/files-io.cpp:1330
 msgid ""
 "You do not have write permissions to:\n"
 "\n"
@@ -19882,15 +19886,15 @@ msgstr ""
 "இதற்கு உங்களுக்கு எழுத்து அனுமதிகள் இல்லை:\n"
 "\n"
 
-#: eeschema/files-io.cpp:1342
+#: eeschema/files-io.cpp:1346
 msgid "Saving will overwrite existing files."
 msgstr "சேமிப்பது ஏற்கனவே உள்ள கோப்புகளை மேலெழுதும்."
 
-#: eeschema/files-io.cpp:1343
+#: eeschema/files-io.cpp:1347
 msgid "Save Warning"
 msgstr "சேமிப்பு எச்சரிக்கை"
 
-#: eeschema/files-io.cpp:1346
+#: eeschema/files-io.cpp:1350
 msgid ""
 "The following files will be overwritten:\n"
 "\n"
@@ -19898,20 +19902,20 @@ msgstr ""
 "பின்வரும் கோப்புகள் மேலெழுதப்படும்:\n"
 "\n"
 
-#: eeschema/files-io.cpp:1347
+#: eeschema/files-io.cpp:1351
 msgid "Overwrite Files"
 msgstr "கோப்புகளை மேலெழுது"
 
-#: eeschema/files-io.cpp:1348
+#: eeschema/files-io.cpp:1352
 msgid "Abort Project Save"
 msgstr "திட்டச் சேமிப்பைக் கைவிடு"
 
-#: eeschema/files-io.cpp:1647
+#: eeschema/files-io.cpp:1651
 #, c-format
 msgid "Unhandled exception occurred loading schematic '%s'."
 msgstr "'%s' சுற்றுவரைபடத்தை ஏற்றும்போது கையாளப்படாத விதிவிலக்கு ஏற்பட்டது."
 
-#: eeschema/files-io.cpp:1724
+#: eeschema/files-io.cpp:1728
 msgid "The current schematic has been modified.  Save changes?"
 msgstr "தற்போதைய சுற்றுவரைபடம் மாற்றியமைக்கப்பட்டுள்ளது.  மாற்றங்களைச் சேமிக்கவா?"
 
@@ -20842,7 +20846,7 @@ msgstr "பாட்டை நுழைவு வகை"
 #: eeschema/sch_bus_entry.cpp:526 eeschema/sch_junction.cpp:317
 #: eeschema/sch_label.cpp:1443 eeschema/sch_line.cpp:979
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2148 pcbnew/pad.cpp:1800
-#: pcbnew/pcb_track.cpp:2475 pcbnew/tools/pcb_control.cpp:2759
+#: pcbnew/pcb_track.cpp:2475 pcbnew/tools/pcb_control.cpp:2763
 #: pcbnew/zone.cpp:1017
 msgid "Resolved Netclass"
 msgstr "தீர்க்கப்பட்ட வலை வகுப்பு"
@@ -20972,7 +20976,7 @@ msgid "Could not open CvPcb"
 msgstr "CvPcb ஐத் திறக்க முடியவில்லை"
 
 #: eeschema/sch_edit_frame.cpp:1853 eeschema/sim/simulator_frame.cpp:351
-#: kicad/kicad_manager_frame.cpp:1293 pcbnew/footprint_edit_frame.cpp:1119
+#: kicad/kicad_manager_frame.cpp:1304 pcbnew/footprint_edit_frame.cpp:1119
 #: pcbnew/pcb_edit_frame.cpp:2137
 msgid "[Read Only]"
 msgstr "[படிக்க மட்டும்]"
@@ -22251,10 +22255,10 @@ msgstr "சீரமைப்பு"
 #: pcbnew/drc/rule_editor/drc_re_object_selector_panel.cpp:27
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2144
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2689
-#: pcbnew/generators/pcb_tuning_pattern.h:523 pcbnew/pad.cpp:1798
+#: pcbnew/generators/pcb_tuning_pattern.h:525 pcbnew/pad.cpp:1798
 #: pcbnew/pad.cpp:3337 pcbnew/pcb_shape.cpp:735 pcbnew/pcb_shape.cpp:1074
 #: pcbnew/pcb_tablecell.cpp:341 pcbnew/pcb_track.cpp:2473
-#: pcbnew/tools/pcb_control.cpp:2756
+#: pcbnew/tools/pcb_control.cpp:2760
 #: pcbnew/widgets/pcb_properties_panel.cpp:692
 #: pcbnew/widgets/pcb_properties_panel.cpp:695
 #: pcbnew/widgets/search_handlers.cpp:227 pcbnew/zone.cpp:1015
@@ -26117,7 +26121,7 @@ msgstr ""
 msgid "Create Corner"
 msgstr "மூலையை உருவாக்கு"
 
-#: eeschema/tools/sch_actions.cpp:93 eeschema/tools/sch_point_editor.cpp:1538
+#: eeschema/tools/sch_actions.cpp:93 eeschema/tools/sch_point_editor.cpp:1521
 #: pcbnew/tools/pcb_actions.cpp:2345
 msgid "Remove Corner"
 msgstr "மூலையை அகற்று"
@@ -26460,7 +26464,7 @@ msgid "Place Power Symbols"
 msgstr "மின்வழங்கல் சின்னங்களை வை"
 
 #: eeschema/tools/sch_actions.cpp:492 pcbnew/tools/pcb_actions.cpp:472
-#: pcbnew/tools/pcb_control.cpp:2338
+#: pcbnew/tools/pcb_control.cpp:2342
 msgid "Place Design Block"
 msgstr "வடிவமைப்புத் தொகுதியை வை"
 
@@ -28109,7 +28113,7 @@ msgstr "தரவுத்தாள் வரையறுக்கப்பட�
 
 #: eeschema/tools/sch_inspection_tool.cpp:543
 #: pagelayout_editor/tools/pl_editor_control.cpp:161
-#: pcbnew/tools/pcb_control.cpp:2464
+#: pcbnew/tools/pcb_control.cpp:2468
 msgid "UUID"
 msgstr "UUID"
 
@@ -28155,12 +28159,12 @@ msgstr "வெட்டுதலை ரத்துசெய்ய <ESC> ஐ அ
 msgid "Page '%s' not found."
 msgstr "பக்கம் '%s' காணப்படவில்லை."
 
-#: eeschema/tools/sch_point_editor.cpp:1244
+#: eeschema/tools/sch_point_editor.cpp:1227
 #: pcbnew/tools/pcb_point_editor.cpp:2754
 msgid "Move Point"
 msgstr "புள்ளியை நகர்த்து"
 
-#: eeschema/tools/sch_point_editor.cpp:1497
+#: eeschema/tools/sch_point_editor.cpp:1480
 msgid "Add Corner"
 msgstr "மூலையைச் சேர்"
 
@@ -28991,7 +28995,7 @@ msgstr "அடுக்கைத் தேர்ந்தெடுக்கவ�
 #: pcbnew/pcb_target.cpp:156 pcbnew/pcb_text.cpp:346 pcbnew/pcb_textbox.cpp:499
 #: pcbnew/pcb_track.cpp:2347 pcbnew/pcb_track.cpp:2453
 #: pcbnew/pcb_track.cpp:3207 pcbnew/tools/board_inspection_tool.cpp:443
-#: pcbnew/tools/pcb_control.cpp:2686
+#: pcbnew/tools/pcb_control.cpp:2690
 #: pcbnew/widgets/pcb_properties_panel.cpp:662
 #: pcbnew/widgets/pcb_properties_panel.cpp:663
 #: pcbnew/widgets/pcb_properties_panel.cpp:666
@@ -31956,16 +31960,16 @@ msgstr "திருத்திகள்"
 msgid "Project Files"
 msgstr "திட்ட கோப்புகள்"
 
-#: kicad/kicad_manager_frame.cpp:244 kicad/kicad_manager_frame.cpp:837
+#: kicad/kicad_manager_frame.cpp:244 kicad/kicad_manager_frame.cpp:848
 #: kicad/tools/kicad_manager_actions.cpp:245
 msgid "Local History"
 msgstr "உள்ளக வரலாறு"
 
-#: kicad/kicad_manager_frame.cpp:404 kicad/project_tree_pane.cpp:1530
+#: kicad/kicad_manager_frame.cpp:404 kicad/project_tree_pane.cpp:1533
 msgid "Local path: monitoring folder changes"
 msgstr "உள்ளக பாதை: கோப்புறை மாற்றங்களை கண்காணித்தல்"
 
-#: kicad/kicad_manager_frame.cpp:405 kicad/project_tree_pane.cpp:1524
+#: kicad/kicad_manager_frame.cpp:405 kicad/project_tree_pane.cpp:1527
 msgid "Network path: not monitoring folder changes"
 msgstr "பிணையம் பாதை: கோப்புறை மாற்றங்களை கண்காணிக்கவில்லை"
 
@@ -31978,16 +31982,16 @@ msgstr "PCM புதுப்பிப்புகள் கிடைக்க�
 msgid "%d package update(s) available"
 msgstr "%d தொகுப்பு புதுப்பிப்பு(கள்) உள்ளது"
 
-#: kicad/kicad_manager_frame.cpp:908
+#: kicad/kicad_manager_frame.cpp:919
 msgid "Error opening jobs file"
 msgstr "வேலைகள் கோப்பைத் திறப்பதில் பிழை"
 
-#: kicad/kicad_manager_frame.cpp:950 kicad/kicad_manager_frame.cpp:1269
+#: kicad/kicad_manager_frame.cpp:961 kicad/kicad_manager_frame.cpp:1280
 #, c-format
 msgid "Project '%s' is already open by '%s' at '%s'."
 msgstr "திட்டம் '%s' ஏற்கனவே '%s' ஆல் '%s' இல் திறக்கப்பட்டுள்ளது."
 
-#: kicad/kicad_manager_frame.cpp:992
+#: kicad/kicad_manager_frame.cpp:1003
 msgid ""
 "KiCad found unsaved changes from your last session that are newer than the "
 "saved project files."
@@ -31995,11 +31999,11 @@ msgstr ""
 "சேமிக்கப்பட்ட திட்டக் கோப்புகளை விட புதியதான, கடந்த அமர்வில் சேமிக்கப்படாத மாற்றங்களை "
 "KiCad கண்டறிந்தது."
 
-#: kicad/kicad_manager_frame.cpp:994
+#: kicad/kicad_manager_frame.cpp:1005
 msgid "Recover Unsaved Changes"
 msgstr "சேமிக்கப்படாத மாற்றங்களை மீட்டெடுக்கவும்"
 
-#: kicad/kicad_manager_frame.cpp:996
+#: kicad/kicad_manager_frame.cpp:1007
 msgid ""
 "This can happen if your previous session ended unexpectedly.\n"
 "\n"
@@ -32011,24 +32015,24 @@ msgstr ""
 "மாற்றங்களை மீட்டெடுக்க 'மீட்டெடு' என்பதையும், தற்போது சேமிக்கப்பட்ட கோப்புகளை வைத்திருக்க "
 "'கைவிடு' என்பதையும் தேர்வுசெய்யவும்."
 
-#: kicad/kicad_manager_frame.cpp:1172
+#: kicad/kicad_manager_frame.cpp:1183
 msgid "Edit File in Text Editor"
 msgstr "உரைத் திருத்தியில் கோப்பைத் திருத்து"
 
-#: kicad/kicad_manager_frame.cpp:1297
+#: kicad/kicad_manager_frame.cpp:1308
 msgid "[no project loaded]"
 msgstr "[எந்த திட்டமும் ஏற்றப்படவில்லை]"
 
-#: kicad/kicad_manager_frame.cpp:1349
+#: kicad/kicad_manager_frame.cpp:1360
 #, c-format
 msgid "Project: %s"
 msgstr "திட்டம்: %s"
 
-#: kicad/kicad_manager_frame.cpp:1383
+#: kicad/kicad_manager_frame.cpp:1394
 msgid "Restoring session"
 msgstr "அமர்வை மீட்டெடுக்கிறது"
 
-#: kicad/kicad_manager_frame.cpp:1394
+#: kicad/kicad_manager_frame.cpp:1405
 #, c-format
 msgid "Restoring '%s'"
 msgstr "'%s' ஐ மீட்டெடுக்கிறது"
@@ -32696,215 +32700,215 @@ msgstr "'%s' ஐ மறுசுழற்சித் தொட்டிக்�
 msgid "Can not move '%s' to trash."
 msgstr "'%s' குப்பைக்கு நகர்த்த முடியாது."
 
-#: kicad/project_tree_pane.cpp:366
+#: kicad/project_tree_pane.cpp:367
 msgid "Directory name:"
 msgstr "அடைவு பெயர்:"
 
-#: kicad/project_tree_pane.cpp:366
+#: kicad/project_tree_pane.cpp:367
 msgid "Create New Directory"
 msgstr "புதிய கோப்பகத்தை உருவாக்கு"
 
-#: kicad/project_tree_pane.cpp:931
+#: kicad/project_tree_pane.cpp:934
 msgid "Switch to this Project"
 msgstr "இந்த திட்டத்திற்கு மாறவும்"
 
-#: kicad/project_tree_pane.cpp:932
+#: kicad/project_tree_pane.cpp:935
 msgid "Close all editors, and switch to the selected project"
 msgstr "அனைத்துத் திருத்திகளையும் மூடி, தேர்ந்தெடுக்கப்பட்ட திட்டத்திற்கு மாறவும்"
 
-#: kicad/project_tree_pane.cpp:939
+#: kicad/project_tree_pane.cpp:942
 msgid "New Directory..."
 msgstr "புதிய அடைவு..."
 
-#: kicad/project_tree_pane.cpp:940
+#: kicad/project_tree_pane.cpp:943
 msgid "Create a New Directory"
 msgstr "புதிய கோப்பகத்தை உருவாக்கவும்"
 
-#: kicad/project_tree_pane.cpp:948 kicad/project_tree_pane.cpp:958
+#: kicad/project_tree_pane.cpp:951 kicad/project_tree_pane.cpp:961
 msgid "Reveal in Finder"
 msgstr "Finder இல் காட்டு"
 
-#: kicad/project_tree_pane.cpp:949
+#: kicad/project_tree_pane.cpp:952
 msgid "Reveals the directory in a Finder window"
 msgstr "Finder சாளரத்தில் கோப்பகத்தைக் காட்டுகிறது"
 
-#: kicad/project_tree_pane.cpp:951
+#: kicad/project_tree_pane.cpp:954
 msgid "Open Directory in File Explorer"
 msgstr "File Explorer இல் கோப்பகத்தைத் திற"
 
-#: kicad/project_tree_pane.cpp:952 pcbnew/tools/pcb_actions.cpp:1204
+#: kicad/project_tree_pane.cpp:955 pcbnew/tools/pcb_actions.cpp:1204
 msgid "Opens the directory in the default system file manager"
 msgstr "இயல்புநிலை கணினி கோப்பு மேலாளரில் கோப்பகத்தைத் திறக்கிறது"
 
-#: kicad/project_tree_pane.cpp:959
+#: kicad/project_tree_pane.cpp:962
 msgid "Reveals the directories in a Finder window"
 msgstr "Finder சாளரத்தில் கோப்பகங்களைக் காட்டுகிறது"
 
-#: kicad/project_tree_pane.cpp:961
+#: kicad/project_tree_pane.cpp:964
 msgid "Open Directories in File Explorer"
 msgstr "File Explorer இல் கோப்பகங்களைத் திற"
 
-#: kicad/project_tree_pane.cpp:962
+#: kicad/project_tree_pane.cpp:965
 msgid "Opens the directories in the default system file manager"
 msgstr "இயல்புநிலை கணினி கோப்பு மேலாளரில் கோப்பகங்களைத் திறக்கிறது"
 
-#: kicad/project_tree_pane.cpp:973
+#: kicad/project_tree_pane.cpp:976
 msgid "Open the file in a Text Editor"
 msgstr "உரைத் திருத்தியில் கோப்பைத் திறக்கவும்"
 
-#: kicad/project_tree_pane.cpp:975
+#: kicad/project_tree_pane.cpp:978
 msgid "Open files in a Text Editor"
 msgstr "உரை திருத்தியில் கோப்புகளைத் திறக்கவும்"
 
-#: kicad/project_tree_pane.cpp:977
+#: kicad/project_tree_pane.cpp:980
 msgid "Edit in a Text Editor"
 msgstr "உரைத் திருத்தியில் திருத்து"
 
-#: kicad/project_tree_pane.cpp:983
+#: kicad/project_tree_pane.cpp:986
 msgid "Run Jobs"
 msgstr "வேலைகளை இயக்கவும்"
 
-#: kicad/project_tree_pane.cpp:991
+#: kicad/project_tree_pane.cpp:994
 msgid "Rename File..."
 msgstr "கோப்பை மறுபெயரிடு..."
 
-#: kicad/project_tree_pane.cpp:992
+#: kicad/project_tree_pane.cpp:995
 msgid "Rename file"
 msgstr "கோப்பை மறுபெயரிடுங்கள்"
 
-#: kicad/project_tree_pane.cpp:996
+#: kicad/project_tree_pane.cpp:999
 msgid "Rename Files..."
 msgstr "கோப்புகளை மறுபெயரிடு..."
 
-#: kicad/project_tree_pane.cpp:997
+#: kicad/project_tree_pane.cpp:1000
 msgid "Rename files"
 msgstr "கோப்புகளை மறுபெயரிடுங்கள்"
 
-#: kicad/project_tree_pane.cpp:1007
+#: kicad/project_tree_pane.cpp:1010
 msgid "Delete the file and its content"
 msgstr "கோப்பு மற்றும் அதன் உள்ளடக்கத்தை நீக்கவும்"
 
-#: kicad/project_tree_pane.cpp:1009
+#: kicad/project_tree_pane.cpp:1012
 msgid "Delete the files and their contents"
 msgstr "கோப்புகளையும் அவற்றின் உள்ளடக்கங்களையும் நீக்கவும்"
 
-#: kicad/project_tree_pane.cpp:1024
+#: kicad/project_tree_pane.cpp:1027
 msgid "Move to Trash"
 msgstr "குப்பைக்கு நகர்த்தவும்"
 
-#: kicad/project_tree_pane.cpp:1036
+#: kicad/project_tree_pane.cpp:1039
 msgid "Add Project to Version Control..."
 msgstr "பதிப்புக் கட்டுப்பாட்டில் திட்டத்தைச் சேர்..."
 
-#: kicad/project_tree_pane.cpp:1037
+#: kicad/project_tree_pane.cpp:1040
 msgid "Initialize a new repository"
 msgstr "புதிய களஞ்சியத்தைத் தொடங்கவும்"
 
-#: kicad/project_tree_pane.cpp:1040
+#: kicad/project_tree_pane.cpp:1043
 msgid "Configure Default Remote..."
 msgstr "இயல்புநிலைத் தொலைக் களஞ்சியத்தை உள்ளமை..."
 
-#: kicad/project_tree_pane.cpp:1041
+#: kicad/project_tree_pane.cpp:1044
 msgid "Set or change the default remote URL and credentials"
 msgstr ""
 "இயல்புநிலைத் தொலைக் களஞ்சிய URL மற்றும் நற்சான்றுகளை அமைக்கிறது அல்லது மாற்றுகிறது"
 
-#: kicad/project_tree_pane.cpp:1044
+#: kicad/project_tree_pane.cpp:1047
 msgid "Commit Project..."
 msgstr "கமிட் திட்டம் ..."
 
-#: kicad/project_tree_pane.cpp:1045 kicad/project_tree_pane.cpp:1072
+#: kicad/project_tree_pane.cpp:1048 kicad/project_tree_pane.cpp:1075
 msgid "Commit changes to the local repository"
 msgstr "உள்ளக களஞ்சியத்தில் மாற்றங்களைச் செய்யுங்கள்"
 
-#: kicad/project_tree_pane.cpp:1048
+#: kicad/project_tree_pane.cpp:1051
 msgid "Amend Last Commit..."
 msgstr "கடைசி உறுதிப்பதிவைச் சீர்திருத்து..."
 
-#: kicad/project_tree_pane.cpp:1049
+#: kicad/project_tree_pane.cpp:1052
 msgid "Rewrite the most recent commit on the current branch"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:1052
+#: kicad/project_tree_pane.cpp:1055
 msgid "Push"
 msgstr "தள்ளு"
 
-#: kicad/project_tree_pane.cpp:1053
+#: kicad/project_tree_pane.cpp:1056
 msgid "Pull"
 msgstr "இழு"
 
-#: kicad/project_tree_pane.cpp:1057
+#: kicad/project_tree_pane.cpp:1060
 #, fuzzy, c-format
 msgid "Push %s to %s"
 msgstr "%s இல் %s %s"
 
-#: kicad/project_tree_pane.cpp:1058
+#: kicad/project_tree_pane.cpp:1061
 #, fuzzy, c-format
 msgid "Pull from %s"
 msgstr "%s இலிருந்து"
 
-#: kicad/project_tree_pane.cpp:1062
+#: kicad/project_tree_pane.cpp:1065
 msgid "Push committed local changes to remote repository"
 msgstr "தொலைநிலை களஞ்சியத்தில் உள்ளக மாற்றங்களைத் தள்ளுங்கள்"
 
-#: kicad/project_tree_pane.cpp:1066
+#: kicad/project_tree_pane.cpp:1069
 msgid "Pull changes from remote repository into local"
 msgstr "தொலை களஞ்சியத்திலிருந்து உள்ளக இடத்திற்கு மாற்றங்களை இழுக்கவும்"
 
-#: kicad/project_tree_pane.cpp:1071
+#: kicad/project_tree_pane.cpp:1074
 msgid "Commit File..."
 msgstr "கோப்பு ..."
 
-#: kicad/project_tree_pane.cpp:1086
+#: kicad/project_tree_pane.cpp:1089
 msgid "Switch to branch "
 msgstr "கிளைக்கு மாறவும் "
 
-#: kicad/project_tree_pane.cpp:1091
+#: kicad/project_tree_pane.cpp:1094
 msgid "Other..."
 msgstr "மற்றவை..."
 
-#: kicad/project_tree_pane.cpp:1092
+#: kicad/project_tree_pane.cpp:1095
 msgid "Switch to a different branch"
 msgstr "வேறு கிளைக்கு மாறவும்"
 
-#: kicad/project_tree_pane.cpp:1095
+#: kicad/project_tree_pane.cpp:1098
 msgid "Switch to Branch"
 msgstr "கிளைக்கு மாறவும்"
 
-#: kicad/project_tree_pane.cpp:1101
+#: kicad/project_tree_pane.cpp:1104
 msgid "Enable Git Integration"
 msgstr "Git ஒருங்கிணைப்பை இயக்கு"
 
-#: kicad/project_tree_pane.cpp:1102
+#: kicad/project_tree_pane.cpp:1105
 msgid "Re-enable Git integration for this project"
 msgstr "இந்த திட்டத்திற்கு Git ஒருங்கிணைப்பை மீண்டும் இயக்கு"
 
-#: kicad/project_tree_pane.cpp:1106
+#: kicad/project_tree_pane.cpp:1109
 msgid "Disable Git Integration"
 msgstr "Git ஒருங்கிணைப்பை முடக்கு"
 
-#: kicad/project_tree_pane.cpp:1107
+#: kicad/project_tree_pane.cpp:1110
 msgid "Disable Git integration for this project"
 msgstr "இந்த திட்டத்திற்கு Git ஒருங்கிணைப்பை முடக்கு"
 
-#: kicad/project_tree_pane.cpp:1164
+#: kicad/project_tree_pane.cpp:1167
 #, c-format
 msgid "Change filename: '%s'"
 msgstr "கோப்பு பெயரை மாற்றவும்: '%s'"
 
-#: kicad/project_tree_pane.cpp:1166
+#: kicad/project_tree_pane.cpp:1169
 msgid "Change filename"
 msgstr "கோப்பு பெயரை மாற்றவும்"
 
-#: kicad/project_tree_pane.cpp:1728
+#: kicad/project_tree_pane.cpp:1731
 msgid "Please wait"
 msgstr "தயவுசெய்து காத்திருங்கள்"
 
-#: kicad/project_tree_pane.cpp:1729
+#: kicad/project_tree_pane.cpp:1732
 msgid "Closing project..."
 msgstr "திட்டத்தை மூடுகிறது..."
 
-#: kicad/project_tree_pane.cpp:1746
+#: kicad/project_tree_pane.cpp:1749
 msgid ""
 "A Git operation is still running.\n"
 "Keep waiting, or abandon?"
@@ -32912,77 +32916,77 @@ msgstr ""
 "ஒரு Git செயல்பாடு இன்னும் இயங்குகிறது.\n"
 "தொடர்ந்து காத்திருக்கவா, அல்லது கைவிடவா?"
 
-#: kicad/project_tree_pane.cpp:1748
+#: kicad/project_tree_pane.cpp:1751
 msgid "Git Operation Delayed"
 msgstr "Git செயல்பாடு தாமதமானது"
 
-#: kicad/project_tree_pane.cpp:1750
+#: kicad/project_tree_pane.cpp:1753
 msgid "Keep Waiting"
 msgstr "தொடர்ந்து காத்திரு"
 
-#: kicad/project_tree_pane.cpp:1750
+#: kicad/project_tree_pane.cpp:1753
 msgid "Abandon"
 msgstr "கைவிடு"
 
-#: kicad/project_tree_pane.cpp:1933
+#: kicad/project_tree_pane.cpp:1936
 msgid "The selected directory is already a Git project."
 msgstr "தேர்ந்தெடுக்கப்பட்ட அடைவு ஏற்கனவே ஒரு Git திட்டமாகும்."
 
-#: kicad/project_tree_pane.cpp:1940
+#: kicad/project_tree_pane.cpp:1943
 msgid "Failed to initialize Git project."
 msgstr "அறிவிலி திட்டத்தைத் தொடங்கத் தவறிவிட்டது."
 
-#: kicad/project_tree_pane.cpp:1959
+#: kicad/project_tree_pane.cpp:1962
 msgid "Set default remote"
 msgstr "இயல்புநிலைத் தொலைக் களஞ்சியத்தை அமை"
 
-#: kicad/project_tree_pane.cpp:1975
+#: kicad/project_tree_pane.cpp:1978
 msgid "Failed to set default remote."
 msgstr "இயல்புநிலை ரிமோட்டை அமைக்கத் தவறிவிட்டது."
 
-#: kicad/project_tree_pane.cpp:1990 kicad/project_tree_pane.cpp:2092
-#: kicad/project_tree_pane.cpp:2191
+#: kicad/project_tree_pane.cpp:1993 kicad/project_tree_pane.cpp:2095
+#: kicad/project_tree_pane.cpp:2194
 msgid "Fetch Remote"
 msgstr "தொலைக் களஞ்சியத்திலிருந்து பெறு"
 
-#: kicad/project_tree_pane.cpp:2035
+#: kicad/project_tree_pane.cpp:2038
 msgid "Configure Default Remote"
 msgstr "இயல்புநிலைத் தொலைக் களஞ்சியத்தை உள்ளமை"
 
-#: kicad/project_tree_pane.cpp:2051
+#: kicad/project_tree_pane.cpp:2054
 #, fuzzy
 msgid "Failed to configure remote."
 msgstr "ரிமோட்டை உருவாக்குவதில் தோல்வி: %s"
 
-#: kicad/project_tree_pane.cpp:2104
+#: kicad/project_tree_pane.cpp:2107
 msgid "Already up to date."
 msgstr "ஏற்கனவே புதுப்பித்த நிலையில் உள்ளது."
 
-#: kicad/project_tree_pane.cpp:2105
+#: kicad/project_tree_pane.cpp:2108
 #, fuzzy, c-format
 msgid "Already up to date with %s."
 msgstr "தீர்க்கப்பட்ட பேசும் அகலம்: %s."
 
-#: kicad/project_tree_pane.cpp:2111
+#: kicad/project_tree_pane.cpp:2114
 msgid "Pulled changes (fast-forward)."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2112
+#: kicad/project_tree_pane.cpp:2115
 #, c-format
 msgid "Pulled %s into %s (fast-forward)."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2117
+#: kicad/project_tree_pane.cpp:2120
 #, fuzzy
 msgid "Pulled changes."
 msgstr "மாற்றங்களை உருவாக்குங்கள்"
 
-#: kicad/project_tree_pane.cpp:2118
+#: kicad/project_tree_pane.cpp:2121
 #, fuzzy, c-format
 msgid "Pulled %s into %s."
 msgstr "%s மீது திண்டு %s"
 
-#: kicad/project_tree_pane.cpp:2128
+#: kicad/project_tree_pane.cpp:2131
 msgid ""
 "Your local changes and the remote changes conflict, so the pull was "
 "cancelled and nothing was changed.\n"
@@ -32991,63 +32995,63 @@ msgid ""
 "your commits on top of the remote."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2132
+#: kicad/project_tree_pane.cpp:2135
 #, fuzzy
 msgid "Pull Conflict"
 msgstr "மோதல்கள்"
 
-#: kicad/project_tree_pane.cpp:2135
+#: kicad/project_tree_pane.cpp:2138
 msgid "&Use Remote (discard my changes)"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2135
+#: kicad/project_tree_pane.cpp:2138
 msgid "&Rebase"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2142
+#: kicad/project_tree_pane.cpp:2145
 #, fuzzy
 msgid "Reset to the remote version."
 msgstr "குறிப்பு நிலையிலிருந்து தற்போதைய கோணத்திற்கு மீட்டமைக்கவும்."
 
-#: kicad/project_tree_pane.cpp:2144
+#: kicad/project_tree_pane.cpp:2147
 #, fuzzy
 msgid "Failed to reset to remote"
 msgstr "இயல்புநிலை ரிமோட்டை அமைக்கத் தவறிவிட்டது."
 
-#: kicad/project_tree_pane.cpp:2151
+#: kicad/project_tree_pane.cpp:2154
 #, fuzzy
 msgid "Rebased your changes onto the remote."
 msgstr "மாற்ற மாற்றங்களை தொலை களஞ்சியத்தில் தள்ளத் தவறிவிட்டது."
 
-#: kicad/project_tree_pane.cpp:2153
+#: kicad/project_tree_pane.cpp:2156
 #, fuzzy
 msgid "Could not rebase"
 msgstr "கோப்பைப் படிக்க முடியவில்லை "
 
-#: kicad/project_tree_pane.cpp:2157
+#: kicad/project_tree_pane.cpp:2160
 #, fuzzy
 msgid "Pull cancelled."
 msgstr "ரத்து செய்யப்பட்டது"
 
-#: kicad/project_tree_pane.cpp:2166
+#: kicad/project_tree_pane.cpp:2169
 #, fuzzy
 msgid "Pull failed."
 msgstr "அனைத்து கோப்புகள்"
 
-#: kicad/project_tree_pane.cpp:2167
+#: kicad/project_tree_pane.cpp:2170
 msgid "Failed to pull project"
 msgstr "திட்டத்தை இழுப்பதில் தோல்வி"
 
-#: kicad/project_tree_pane.cpp:2201
+#: kicad/project_tree_pane.cpp:2204
 msgid "Pushed to remote."
 msgstr "தொலைக் களஞ்சியத்திற்குத் தள்ளப்பட்டது."
 
-#: kicad/project_tree_pane.cpp:2202
+#: kicad/project_tree_pane.cpp:2205
 #, fuzzy, c-format
 msgid "Pushed %s to %s."
 msgstr "%s மீது திண்டு %s"
 
-#: kicad/project_tree_pane.cpp:2215
+#: kicad/project_tree_pane.cpp:2218
 #, c-format
 msgid ""
 "Push rejected: your local branch and %s have diverged.\n"
@@ -33058,27 +33062,27 @@ msgid ""
 "Anyone who already pulled the previous version will need to reset their copy."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2221
+#: kicad/project_tree_pane.cpp:2224
 msgid "Force Push?"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2223
+#: kicad/project_tree_pane.cpp:2226
 msgid "&Force Push"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2232
+#: kicad/project_tree_pane.cpp:2235
 msgid "Push failed."
 msgstr "தள்ளல் தோல்வியடைந்தது."
 
-#: kicad/project_tree_pane.cpp:2233
+#: kicad/project_tree_pane.cpp:2236
 msgid "Failed to push project"
 msgstr "திட்டத்தை தள்ளுவதில் தோல்வி"
 
-#: kicad/project_tree_pane.cpp:2597 kicad/project_tree_pane.cpp:2806
+#: kicad/project_tree_pane.cpp:2600 kicad/project_tree_pane.cpp:2809
 msgid "The selected directory is not a Git project."
 msgstr "தேர்ந்தெடுக்கப்பட்ட அடைவு ஒரு அறிவிலி திட்டம் அல்ல."
 
-#: kicad/project_tree_pane.cpp:2634
+#: kicad/project_tree_pane.cpp:2637
 #, fuzzy, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
@@ -33088,33 +33092,33 @@ msgstr ""
 "பின்வரும் விதிகள் சேமிக்கப்படாத மாற்றங்களைக் கொண்டுள்ளன:\n"
 "\n"
 
-#: kicad/project_tree_pane.cpp:2637 kicad/project_tree_pane.cpp:2923
+#: kicad/project_tree_pane.cpp:2640 kicad/project_tree_pane.cpp:2926
 msgid "Unsaved Changes"
 msgstr "சேமிக்கப்படாத மாற்றங்கள்"
 
-#: kicad/project_tree_pane.cpp:2640
+#: kicad/project_tree_pane.cpp:2643
 #, fuzzy
 msgid "&Save and Commit"
 msgstr "ஒரு நகலைச் சேமிக்கவும் ..."
 
-#: kicad/project_tree_pane.cpp:2640
+#: kicad/project_tree_pane.cpp:2643
 msgid "Commit &Anyway"
 msgstr "&எப்படியும் உறுதிசெய்"
 
-#: kicad/project_tree_pane.cpp:2657 kicad/project_tree_pane.cpp:2943
+#: kicad/project_tree_pane.cpp:2660 kicad/project_tree_pane.cpp:2946
 #, c-format
 msgid "Could not save %s."
 msgstr "%s ஐச் சேமிக்க முடியவில்லை."
 
-#: kicad/project_tree_pane.cpp:2774
+#: kicad/project_tree_pane.cpp:2777
 msgid "Discarding commit due to empty commit message."
 msgstr "வெற்று கமிட் செய்தி காரணமாக உறுதிப்பாட்டை நிராகரித்தல்."
 
-#: kicad/project_tree_pane.cpp:2780
+#: kicad/project_tree_pane.cpp:2783
 msgid "Discarding commit due to empty file selection."
 msgstr "வெற்று கோப்பு தேர்வு காரணமாக உறுதிப்பாட்டை நிராகரித்தல்."
 
-#: kicad/project_tree_pane.cpp:2875
+#: kicad/project_tree_pane.cpp:2878
 #, c-format
 msgid ""
 "The last commit has already been pushed to %s.\n"
@@ -33123,16 +33127,16 @@ msgid ""
 "to reset their copy."
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2879
+#: kicad/project_tree_pane.cpp:2882
 msgid "Amend Published Commit?"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:2881 kicad/project_tree_pane.cpp:2926
+#: kicad/project_tree_pane.cpp:2884 kicad/project_tree_pane.cpp:2929
 #, fuzzy
 msgid "Amend &Anyway"
 msgstr "எப்படியும் சேர்க்கவும்"
 
-#: kicad/project_tree_pane.cpp:2920
+#: kicad/project_tree_pane.cpp:2923
 #, fuzzy, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
@@ -33142,31 +33146,31 @@ msgstr ""
 "பின்வரும் விதிகள் சேமிக்கப்படாத மாற்றங்களைக் கொண்டுள்ளன:\n"
 "\n"
 
-#: kicad/project_tree_pane.cpp:2926
+#: kicad/project_tree_pane.cpp:2929
 msgid "&Save and Amend"
 msgstr ""
 
-#: kicad/project_tree_pane.cpp:3066
+#: kicad/project_tree_pane.cpp:3069
 #, fuzzy
 msgid "Amend Last Commit"
 msgstr "கடைசி கமிட்"
 
-#: kicad/project_tree_pane.cpp:3075
+#: kicad/project_tree_pane.cpp:3078
 #, fuzzy
 msgid "Discarding amend due to empty commit message."
 msgstr "வெற்று கமிட் செய்தி காரணமாக உறுதிப்பாட்டை நிராகரித்தல்."
 
-#: kicad/project_tree_pane.cpp:3156
+#: kicad/project_tree_pane.cpp:3159
 #, fuzzy
 msgid "Fetched from remote."
 msgstr "தொலைதூரத்தைப் பெறுங்கள்"
 
-#: kicad/project_tree_pane.cpp:3157
+#: kicad/project_tree_pane.cpp:3160
 #, fuzzy, c-format
 msgid "Fetched from %s."
 msgstr "%s இலிருந்து"
 
-#: kicad/project_tree_pane.cpp:3164
+#: kicad/project_tree_pane.cpp:3167
 #, fuzzy
 msgid "Fetch failed."
 msgstr "வேலை தோல்வியடைந்தது"
@@ -37874,7 +37878,7 @@ msgstr ""
 "தொடர்புடைய திட்டக் கோப்பு %s ஐ ஏற்ற முடியவில்லை"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:466 pcbnew/files.cpp:563
-#: pcbnew/tools/pcb_control.cpp:2197
+#: pcbnew/tools/pcb_control.cpp:2201
 #: pcbnew/widgets/pcb_design_block_preview_widget.cpp:185
 msgid "Load PCB"
 msgstr "PCB ஐ ஏற்று"
@@ -37981,7 +37985,7 @@ msgstr "கால்தடத்தைப் புதுப்பி"
 
 #: pcbnew/dialogs/dialog_cleanup_graphics.cpp:57
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias.cpp:94
-#: pcbnew/dialogs/dialog_import_netlist.cpp:74
+#: pcbnew/dialogs/dialog_import_netlist.cpp:73
 #: pcbnew/dialogs/dialog_update_pcb.cpp:54
 msgid "Update PCB"
 msgstr "PCB ஐப் புதுப்பி"
@@ -40881,7 +40885,7 @@ msgstr "கிடைக்கும் கால்தடங்கள்:"
 msgid "Get and Move Footprint"
 msgstr "கால்தடத்தை எடுத்து நகர்த்து"
 
-#: pcbnew/dialogs/dialog_global_deletion.cpp:288
+#: pcbnew/dialogs/dialog_global_deletion.cpp:277
 msgid "Global Delete"
 msgstr "உலகளாவிய நீக்குதல்"
 
@@ -41429,39 +41433,39 @@ msgstr "வலை வகுப்பு / தனிப்பயன் வித�
 msgid "Set Track and Via Properties"
 msgstr "தடம் மற்றும் வழிமப் பண்புகளை அமை"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:72
+#: pcbnew/dialogs/dialog_import_netlist.cpp:71
 msgid "Load and Test Netlist"
 msgstr "வலைப்பட்டியலை ஏற்றிச் சோதி"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:113
+#: pcbnew/dialogs/dialog_import_netlist.cpp:103
 #: pcbnew/dialogs/dialog_import_netlist_base.h:72
 msgid "Import Netlist"
 msgstr "வலைப்பட்டியலை இறக்குமதி செய்"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:139
+#: pcbnew/dialogs/dialog_import_netlist.cpp:129
 msgid "Please choose a valid netlist file."
 msgstr "செல்லுபடியாகும் வலைப்பட்டியல் கோப்பைத் தேர்ந்தெடுக்கவும்."
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:145
-#: pcbnew/dialogs/dialog_import_netlist.cpp:182
+#: pcbnew/dialogs/dialog_import_netlist.cpp:135
+#: pcbnew/dialogs/dialog_import_netlist.cpp:172
 msgid "The netlist file does not exist."
 msgstr "வலைப்பட்டியல் கோப்பு இல்லை."
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:149
-#: pcbnew/dialogs/dialog_update_pcb.cpp:172
+#: pcbnew/dialogs/dialog_import_netlist.cpp:139
+#: pcbnew/dialogs/dialog_update_pcb.cpp:163
 msgid "Changes Applied to PCB"
 msgstr "PCB இல் மாற்றங்கள் பயன்படுத்தப்பட்டன"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:217
+#: pcbnew/dialogs/dialog_import_netlist.cpp:207
 #, c-format
 msgid "Reading netlist file '%s'.\n"
 msgstr "வலைப்பட்டியல் கோப்பு '%s' ஐப் படிக்கிறது.\n"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:221
+#: pcbnew/dialogs/dialog_import_netlist.cpp:211
 msgid "Using reference designators to match symbols and footprints.\n"
 msgstr "சின்னங்களையும் கால்தடங்களையும் பொருத்தக் குறிப்புப் பெயர்களைப் பயன்படுத்துகிறது.\n"
 
-#: pcbnew/dialogs/dialog_import_netlist.cpp:223
+#: pcbnew/dialogs/dialog_import_netlist.cpp:213
 msgid "Using tstamps (unique IDs) to match symbols and footprints.\n"
 msgstr ""
 "சின்னங்களையும் கால்தடங்களையும் பொருத்த tstamps (தனித்துவ ID கள்) ஐப் பயன்படுத்துகிறது.\n"
@@ -43970,7 +43974,7 @@ msgstr "இலக்குத் தாமத வேறுபாடு: "
 #: pcbnew/router/router_tool.cpp:2996 pcbnew/router/router_tool.cpp:3001
 #: pcbnew/router/router_tool.cpp:3006 pcbnew/router/router_tool.cpp:3017
 #: pcbnew/router/router_tool.cpp:3025 pcbnew/router/router_tool.cpp:3030
-#: pcbnew/tools/pcb_control.cpp:2499 pcbnew/tools/pcb_control.cpp:2508
+#: pcbnew/tools/pcb_control.cpp:2503 pcbnew/tools/pcb_control.cpp:2512
 #: pcbnew/zone.cpp:1084
 #, c-format
 msgid "(from %s)"
@@ -49538,7 +49542,7 @@ msgstr "'%s' துரப்பண அறிக்கைக் கோப்ப�
 msgid "Created Gerber job file '%s'."
 msgstr "கெர்பர் வேலைக் கோப்பு '%s' உருவாக்கப்பட்டது."
 
-#: pcbnew/exporters/gerber_jobfile_writer.cpp:570
+#: pcbnew/exporters/gerber_jobfile_writer.cpp:573
 msgid "Board stackup settings not up to date."
 msgstr "போர்டு அடுக்கமைப்பு அமைப்புகள் புதுப்பித்த நிலையில் இல்லை."
 
@@ -50076,7 +50080,7 @@ msgid "exclude from pos files"
 msgstr "POS கோப்புகளிலிருந்து விலக்கு"
 
 #: pcbnew/footprint.cpp:2257
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1551
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1564
 msgid "exclude from BOM"
 msgstr "BOM இலிருந்து விலக்கு"
 
@@ -50167,7 +50171,7 @@ msgstr "சாலிடர் பசை ஓர இடைவெளி விக�
 msgid "Zone Connection Style"
 msgstr "மண்டல இணைப்பு நடை"
 
-#: pcbnew/footprint.h:476 pcbnew/footprint.h:495
+#: pcbnew/footprint.h:475 pcbnew/footprint.h:494
 #, c-format
 msgid "footprint %s"
 msgstr "கால்தடம் %s"
@@ -50501,7 +50505,7 @@ msgid "tuned"
 msgstr "சரிசெய்யப்பட்டது"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2005
-#: pcbnew/generators/pcb_tuning_pattern.h:118
+#: pcbnew/generators/pcb_tuning_pattern.h:120
 msgid "Edit Tuning Pattern"
 msgstr "சரிசெய்தல் வடிவத்தைத் திருத்து"
 
@@ -50588,8 +50592,8 @@ msgid "Length Constraints: %s"
 msgstr "நீளக் கட்டுப்பாடுகள்: %s"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2286
-#: pcbnew/generators/pcb_tuning_pattern.h:103
-#: pcbnew/generators/pcb_tuning_pattern.h:108
+#: pcbnew/generators/pcb_tuning_pattern.h:105
+#: pcbnew/generators/pcb_tuning_pattern.h:110
 msgid "Tuning Pattern"
 msgstr "சரிசெய்தல் வடிவம்"
 
@@ -50682,11 +50686,11 @@ msgstr "தனிப்பயன் விதிகளை மேலெழுத�
 msgid "Rounded"
 msgstr "வட்டமான"
 
-#: pcbnew/generators/pcb_tuning_pattern.h:113
+#: pcbnew/generators/pcb_tuning_pattern.h:115
 msgid "Tuning Patterns"
 msgstr "சரிசெய்தல் வடிவங்கள்"
 
-#: pcbnew/generators/pcb_tuning_pattern.h:524
+#: pcbnew/generators/pcb_tuning_pattern.h:526
 msgid "Tuning"
 msgstr "நீளச் சரிசெய்தல்"
 
@@ -50992,504 +50996,504 @@ msgstr "தொகுப்பில்"
 msgid "Net Delay"
 msgstr "வலைத் தாமதம்"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:155
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:169
 #, c-format
 msgid "Cannot add %s (no footprint assigned)."
 msgstr "%s ஐச் சேர்க்க முடியாது (கால்தடம் எதுவும் ஒதுக்கப்படவில்லை)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:166
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:180
 #, c-format
 msgid "Cannot add %s (footprint '%s' not found)."
 msgstr "%s ஐச் சேர்க்க முடியாது (கால்தடம் '%s' காணப்படவில்லை)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:179
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:193
 #, c-format
 msgid "Add %s (footprint '%s')."
 msgstr "%s ஐச் சேர்க்கவும் (கால்தடம் '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:209
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:217
 #, c-format
 msgid "Added %s (footprint '%s')."
 msgstr "%s சேர்க்கப்பட்டது (கால்தடம் '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:259
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:267
 #, c-format
 msgid "Change %s component class to '%s'."
 msgstr "%s கூறு வகுப்பை '%s' ஆக மாற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:265
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:273
 #, c-format
 msgid "Remove %s component class (currently '%s')."
 msgstr "%s கூறு வகுப்பை அகற்றவும் (தற்போது '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:271
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:279
 #, c-format
 msgid "Change %s component class from '%s' to '%s'."
 msgstr "%s இன் கூறு வகுப்பை '%s' இலிருந்து '%s' ஆக மாற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:285
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:293
 #, c-format
 msgid "Changed %s component class to '%s'."
 msgstr "%s கூறு வகுப்பு '%s' ஆக மாற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:291
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:299
 #, c-format
 msgid "Removed %s component class (was '%s')."
 msgstr "%s கூறு வகுப்பு அகற்றப்பட்டது (முன்பு '%s')."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:297
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:305
 #, c-format
 msgid "Changed %s component class from '%s' to '%s'."
 msgstr "%s இன் கூறு வகுப்பு '%s' இலிருந்து '%s' ஆக மாற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:320
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:328
 #, c-format
 msgid "Cannot update %s (no footprint assigned)."
 msgstr "%s ஐப் புதுப்பிக்க முடியாது (கால்தடம் எதுவும் ஒதுக்கப்படவில்லை)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:331
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:339
 #, c-format
 msgid "Cannot update %s (footprint '%s' not found)."
 msgstr "%s ஐப் புதுப்பிக்க முடியாது (கால்தடம் '%s' காணப்படவில்லை)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:343
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:351
 #, c-format
 msgid "Cannot change %s footprint from '%s' to '%s' (footprint is locked)."
 msgstr ""
 "%s கால்தடத்தை '%s' இலிருந்து '%s' ஆக மாற்ற முடியாது (கால்தடம் பூட்டப்பட்டுள்ளது)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:354
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:362
 #, c-format
 msgid "Change %s footprint from '%s' to '%s'."
 msgstr "%s கால்தடத்தை '%s' இலிருந்து '%s' ஆக மாற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:368
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:376
 #, c-format
 msgid "Could not change %s footprint from '%s' to '%s' (footprint is locked)."
 msgstr ""
 "%s கால்தடத்தை '%s' இலிருந்து '%s' ஆக மாற்ற முடியவில்லை (கால்தடம் பூட்டப்பட்டுள்ளது)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:384
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:392
 #, c-format
 msgid "Changed %s footprint from '%s' to '%s'."
 msgstr "%s கால்தடம் '%s' இலிருந்து '%s' ஆக மாற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:431
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:439
 #, c-format
 msgid "Change %s reference designator to %s."
 msgstr "%s குறிப்புப் பெயரை %s ஆக மாற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:437
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:445
 #, c-format
 msgid "Changed %s reference designator to %s."
 msgstr "%s குறிப்புப் பெயர் %s ஆக மாற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:461
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:469
 #, c-format
 msgid "Change %s value from %s to %s."
 msgstr "%s மதிப்பை %s இலிருந்து %s ஆக மாற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:468
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:476
 #, c-format
 msgid "Changed %s value from %s to %s."
 msgstr "%s மதிப்பு %s இலிருந்து %s ஆக மாற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:490
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:498
 #, c-format
 msgid "Update %s symbol association from %s to %s."
 msgstr "%s சின்னத் தொடர்பை %s இலிருந்து %s ஆகப் புதுப்பிக்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:497
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:505
 #, c-format
 msgid "Updated %s symbol association from %s to %s."
 msgstr "%s சின்னத் தொடர்பு %s இலிருந்து %s ஆகப் புதுப்பிக்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:567
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:575
 #, c-format
 msgid "Update %s fields."
 msgstr "%s புலங்களை புதுப்பிக்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:581
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:589
 #, c-format
 msgid "Remove %s footprint fields not in symbol."
 msgstr "சின்னத்தில் இல்லாத %s கால்தடப் புலங்களை அகற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:593
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:601
 #, c-format
 msgid "Updated %s fields."
 msgstr "%s புலங்கள் புதுப்பிக்கப்பட்டன."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:643
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:651
 #, c-format
 msgid "Removed %s footprint fields not in symbol."
 msgstr "சின்னத்தில் இல்லாத %s கால்தடப் புலங்கள் அகற்றப்பட்டன."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:680
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:688
 #, c-format
 msgid "Update %s sheetname to '%s'."
 msgstr "%s தாள் பெயரை '%s' ஆகப் புதுப்பிக்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:687
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:695
 #, c-format
 msgid "Updated %s sheetname to '%s'."
 msgstr "%s தாள் பெயர் '%s' ஆகப் புதுப்பிக்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:699
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:707
 #, c-format
 msgid "Update %s sheetfile to '%s'."
 msgstr "%s தாள் கோப்பை '%s' ஆகப் புதுப்பிக்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:706
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:714
 #, c-format
 msgid "Updated %s sheetfile to '%s'."
 msgstr "%s தாள் கோப்பு '%s' ஆகப் புதுப்பிக்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:718
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:726
 #, c-format
 msgid "Update %s footprint filters to '%s'."
 msgstr "%s கால்தட வடிகட்டிகளை '%s' ஆகப் புதுப்பிக்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:725
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:733
 #, c-format
 msgid "Updated %s footprint filters to '%s'."
 msgstr "%s கால்தட வடிகட்டிகள் '%s' ஆகப் புதுப்பிக்கப்பட்டன."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:743
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:751
 #, c-format
 msgid "Add %s 'exclude from BOM' fabrication attribute."
 msgstr "%s 'BOM இலிருந்து விலக்கு' தயாரிப்புப் பண்புக்கூற்றைச் சேர்க்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:745
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:753
 #, c-format
 msgid "Remove %s 'exclude from BOM' fabrication attribute."
 msgstr "%s 'BOM இலிருந்து விலக்கு' தயாரிப்புப் பண்புக்கூற்றை அகற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:754
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:762
 #, c-format
 msgid "Added %s 'exclude from BOM' fabrication attribute."
 msgstr "%s 'BOM இலிருந்து விலக்கு' தயாரிப்புப் பண்புக்கூறு சேர்க்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:759
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:767
 #, c-format
 msgid "Removed %s 'exclude from BOM' fabrication attribute."
 msgstr "%s 'BOM இலிருந்து விலக்கு' தயாரிப்புப் பண்புக்கூறு அகற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:779
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1467
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:787
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1477
 #, c-format
 msgid "Add %s 'Do not place' fabrication attribute."
 msgstr "%s 'வைக்க வேண்டாம்' தயாரிப்புப் பண்புக்கூற்றைச் சேர்க்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:781
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:789
 #, c-format
 msgid "Remove %s 'Do not place' fabrication attribute."
 msgstr "%s 'வைக்க வேண்டாம்' தயாரிப்புப் பண்புக்கூற்றை அகற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:790
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1468
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:798
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1478
 #, c-format
 msgid "Added %s 'Do not place' fabrication attribute."
 msgstr "%s 'வைக்க வேண்டாம்' தயாரிப்புப் பண்புக்கூறு சேர்க்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:795
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:803
 #, c-format
 msgid "Removed %s 'Do not place' fabrication attribute."
 msgstr "%s 'வைக்க வேண்டாம்' தயாரிப்புப் பண்புக்கூறு அகற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:817
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:825
 #, c-format
 msgid "Add %s 'exclude from position files' fabrication attribute."
 msgstr "%s 'நிலைக் கோப்புகளிலிருந்து விலக்கு' தயாரிப்புப் பண்புக்கூற்றைச் சேர்க்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:822
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:830
 #, c-format
 msgid "Remove %s 'exclude from position files' fabrication attribute."
 msgstr "%s 'நிலைக் கோப்புகளிலிருந்து விலக்கு' தயாரிப்புப் பண்புக்கூற்றை அகற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:833
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:841
 #, c-format
 msgid "Added %s 'exclude from position files' fabrication attribute."
 msgstr "%s 'நிலைக் கோப்புகளிலிருந்து விலக்கு' தயாரிப்புப் பண்புக்கூறு சேர்க்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:839
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:847
 #, c-format
 msgid "Removed %s 'exclude from position files' fabrication attribute."
 msgstr "%s 'நிலைக் கோப்புகளிலிருந்து விலக்கு' தயாரிப்புப் பண்புக்கூறு அகற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:862
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:870
 #, c-format
 msgid "Added %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "%s 'நகல் திண்டு எண்கள் தாவிகள்' பண்புக்கூறு சேர்க்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:867
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:875
 #, c-format
 msgid "Removed %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "%s 'நகல் திண்டு எண்கள் தாவிகள்' பண்புக்கூறு அகற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:875
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:883
 #, c-format
 msgid "Add %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "%s 'நகல் திண்டு எண்கள் தாவிகள்' பண்புக்கூற்றைச் சேர்க்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:880
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:888
 #, c-format
 msgid "Remove %s 'duplicate pad numbers are jumpers' attribute."
 msgstr "%s 'நகல் திண்டு எண்கள் தாவிகள்' பண்புக்கூற்றை அகற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:894
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:902
 #, c-format
 msgid "Updated %s jumper pad groups"
 msgstr "%s தாவித் திண்டுக் குழுக்கள் புதுப்பிக்கப்பட்டன"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:898
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:906
 #, c-format
 msgid "Update %s jumper pad groups"
 msgstr "%s தாவித் திண்டுக் குழுக்களைப் புதுப்பிக்கவும்"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:977
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:985
 #, c-format
 msgid "Remove %s from group '%s'."
 msgstr "%s ஐ '%s' குழுவிலிருந்து அகற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:983
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:991
 #, c-format
 msgid "Removed %s from group '%s'."
 msgstr "%s, '%s' குழுவிலிருந்து அகற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1006
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1014
 #, c-format
 msgid "Add %s to group '%s'."
 msgstr "%s ஐ '%s' குழுவில் சேர்க்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1012
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1020
 #, c-format
 msgid "Added %s to group '%s'."
 msgstr "%s, '%s' குழுவில் சேர்க்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1121
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1129
 #, c-format
 msgid "Disconnect %s pin %s."
 msgstr "%s முள் %s ஐ துண்டிக்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1127
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1135
 #, c-format
 msgid "Disconnected %s pin %s."
 msgstr "%s முள் %s துண்டிக்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1137
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1145
 #, c-format
 msgid "No net found for component %s pad %s (no pin %s in symbol)."
 msgstr "கூறு %s திண்டு %s க்கு வலை எதுவும் கிடைக்கவில்லை (சின்னத்தில் முள் %s இல்லை)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1204
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1212
 #, c-format
 msgid "Add net %s."
 msgstr "வலை %s ஐச் சேர்க்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1215
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1223
 #, c-format
 msgid "Reconnect %s pin %s from %s to %s."
 msgstr "%s முள் %s ஐ %s இலிருந்து %s க்கு மீண்டும் இணைக்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1223
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1231
 #, c-format
 msgid "Reconnected %s pin %s from %s to %s."
 msgstr "%s முள் %s, %s இலிருந்து %s க்கு மீண்டும் இணைக்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1234
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1242
 #, c-format
 msgid "Connect %s pin %s to %s."
 msgstr "%s முள் %s ஐ %s உடன் இணை."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1241
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1249
 #, c-format
 msgid "Connected %s pin %s to %s."
 msgstr "%s முள் %s, %s உடன் இணைக்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1307
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1315
 #, c-format
 msgid "Update %s unit metadata."
 msgstr "%s உட்கூறு மேனிலைத் தரவைப் புதுப்பிக்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1323
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1331
 #, c-format
 msgid "Updated %s unit metadata."
 msgstr "%s உட்கூறு மேனிலைத் தரவு புதுப்பிக்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1376
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2240
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1383
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2253
 #, c-format
 msgid "Invalid footprint ID '%s' for variant '%s' on %s."
 msgstr "கால்தட அடையாளம் '%s' தவறானது (மாறுபாடு '%s', %s இல்)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1414
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1421
 #, c-format
 msgid "Add %s '%s' attribute to variant %s (footprint %s)."
 msgstr "%s '%s' பண்புக்கூற்றை மாறுபாடு %s இல் (கால்தடம் %s) சேர்க்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1415
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1422
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s (footprint %s)."
 msgstr "%s '%s' பண்புக்கூற்றை மாறுபாடு %s இலிருந்து அகற்றவும் (கால்தடம் %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1423
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1430
 #, c-format
 msgid "Add %s '%s' attribute to variant %s."
 msgstr "%s '%s' பண்புக்கூற்றை மாறுபாடு %s இல் சேர்க்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1424
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1431
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s."
 msgstr "%s '%s' பண்புக்கூற்றை மாறுபாடு %s இலிருந்து அகற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1434
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1441
 #, c-format
 msgid "Added %s '%s' attribute to variant %s (footprint %s)."
 msgstr "%s '%s' பண்புக்கூறு மாறுபாடு %s இல் சேர்க்கப்பட்டது (கால்தடம் %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1435
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1442
 #, c-format
 msgid "Removed %s '%s' attribute from variant %s (footprint %s)."
 msgstr "%s '%s' பண்புக்கூறு மாறுபாடு %s இலிருந்து அகற்றப்பட்டது (கால்தடம் %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1443
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1450
 #, c-format
 msgid "Added %s '%s' attribute to variant %s."
 msgstr "%s '%s' பண்புக்கூறு %s மாறுபாட்டில் சேர்க்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1444
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1451
 #, c-format
 msgid "Removed %s '%s' attribute from variant %s."
 msgstr "%s '%s' பண்புக்கூறு %s மாறுபாட்டிலிருந்து அகற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1510
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1532
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1523
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1545
 msgid "Do not place"
 msgstr "வைக்க வேண்டாம்"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1570
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1583
 msgid "exclude from position files"
 msgstr "நிலை கோப்புகளிலிருந்து விலக்கு"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1596
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1609
 #, c-format
 msgid "Change %s field '%s' to '%s' on variant %s (footprint %s)."
 msgstr "%s புலம் '%s' ஐ '%s' ஆக மாறுபாடு %s இல் மாற்றவும் (கால்தடம் %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1605
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1618
 #, c-format
 msgid "Change %s field '%s' to '%s' on variant %s."
 msgstr "மாறுபாடு %4$s இல் %1$s இன் '%2$s' புலத்தை '%3$s' ஆக மாற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1616
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1629
 #, c-format
 msgid "Changed %s field '%s' to '%s' on variant %s (footprint %s)."
 msgstr "%s புலம் '%s', '%s' ஆக மாறுபாடு %s இல் மாற்றப்பட்டது (கால்தடம் %s)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1625
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1638
 #, c-format
 msgid "Changed %s field '%s' to '%s' on variant %s."
 msgstr "%s புலம் '%s', '%s' ஆக மாறுபாடு %s இல் மாற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1646
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1659
 #, c-format
 msgid "Remove variant %s:%s no longer associated with footprint %s."
 msgstr "மாறுபாடு %s:%s ஐ அகற்றவும்; இது இனி கால்தடம் %s உடன் தொடர்புடையதில்லை."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1653
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1666
 #, c-format
 msgid "Removed variant %s:%s no longer associated with footprint %s."
 msgstr "மாறுபாடு %s:%s அகற்றப்பட்டது; இது இனி கால்தடம் %s உடன் தொடர்புடையதில்லை."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1723
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1736
 #, c-format
 msgid "Reconnect via from %s to %s."
 msgstr "வழிமத்தை %s இலிருந்து %s க்கு மீண்டும் இணைக்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1743
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1756
 #, c-format
 msgid "Reconnected via from %s to %s."
 msgstr "வழிமம் %s இலிருந்து %s க்கு மீண்டும் இணைக்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1753
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1766
 #, c-format
 msgid "Via connected to unknown net (%s)."
 msgstr "வழிமம் அறியப்படாத வலையுடன் (%s) இணைக்கப்பட்டுள்ளது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1818
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1831
 #, c-format
 msgid "Reconnect copper zone '%s' from %s to %s."
 msgstr "செப்பு மண்டலம் '%s' ஐ %s இலிருந்து %s க்கு மீண்டும் இணைக்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1825
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1838
 #, c-format
 msgid "Reconnect copper zone from %s to %s."
 msgstr "செப்பு மண்டலத்தை %s முதல் %s வரை மீண்டும் இணைக்கவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1848
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1861
 #, c-format
 msgid "Reconnected copper zone '%s' from %s to %s."
 msgstr "செப்பு மண்டலம் '%s', %s இலிருந்து %s க்கு மீண்டும் இணைக்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1855
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1868
 #, c-format
 msgid "Reconnected copper zone from %s to %s."
 msgstr "செப்பு மண்டலம் %s இலிருந்து %s க்கு மீண்டும் இணைக்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1868
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1881
 #, c-format
 msgid "Copper zone '%s' has no pads connected."
 msgstr "செப்பு மண்டலம் '%s' உடன் எந்தத் திண்டும் இணைக்கப்படவில்லை."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1885
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1898
 #, c-format
 msgid "Copper zone on %s at (%s, %s) has no pads connected to net \"%s\"."
 msgstr ""
 "%s இல் (%s, %s) இடத்தில் உள்ள செப்பு மண்டலத்துடன் \"%s\" வலைக்கு இணைக்கப்பட்ட திண்டுகள் "
 "இல்லை."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1926
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2000
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1939
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2013
 #, c-format
 msgid "Add group '%s' to group '%s'."
 msgstr "குழு '%s' ஐக் குழு '%s' இல் சேர்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1946
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1959
 #, c-format
 msgid "Change group name from '%s' to '%s'."
 msgstr "குழுவின் பெயரை '%s' இலிருந்து '%s' ஆக மாற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1952
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1965
 #, c-format
 msgid "Changed group name from '%s' to '%s'."
 msgstr "குழுவின் பெயர் '%s' இலிருந்து '%s' ஆக மாற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1966
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1979
 #, c-format
 msgid "Change group library link from '%s' to '%s'."
 msgstr "குழு நூலக இணைப்பை '%s' இலிருந்து '%s' ஆக மாற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:1972
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:1985
 #, c-format
 msgid "Changed group library link from '%s' to '%s'."
 msgstr "குழு நூலக இணைப்பு '%s' இலிருந்து '%s' ஆக மாற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2005
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2018
 #, c-format
 msgid "Added group '%s' to group '%s'."
 msgstr "குழு '%s' குழு '%s' இல் சேர்க்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2039
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2052
 #, fuzzy, c-format
 msgid "Remove group '%s' from group '%s'."
 msgstr "%s ஐ '%s' குழுவிலிருந்து அகற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2044
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2057
 #, fuzzy, c-format
 msgid "Removed group '%s' from group '%s'."
 msgstr "%s, '%s' குழுவிலிருந்து அகற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2083
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2096
 #, c-format
 msgid ""
 "Symbol %s has pins with no number.  These pins can not be matched to pads in "
@@ -51498,17 +51502,17 @@ msgstr ""
 "சின்னம் %s இல் எண் இல்லாத முட்கள் உள்ளன.  இந்த முட்களை %s இல் உள்ள திண்டுகளுடன் பொருத்த "
 "முடியாது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2093
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2106
 #, c-format
 msgid "%s pad %s not found in %s."
 msgstr "%s திண்டு %s, %s இல் காணப்படவில்லை."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2156
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2169
 #, c-format
 msgid "Processing symbol '%s:%s'."
 msgstr "'%s:%s' சின்னத்தைச் செயலாக்குகிறது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2166
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2179
 #, c-format
 msgid ""
 "Warning: %s footprint '%s' is missing a library name. Use the full "
@@ -51517,65 +51521,65 @@ msgstr ""
 "எச்சரிக்கை: %s கால்தடம் '%s' க்கு நூலகப் பெயர் இல்லை. மீண்டும் மீண்டும் வரும் புதுப்பிப்பு "
 "அறிவிப்புகளைத் தவிர்க்க முழு 'நூலகம்:கால்தடம்' வடிவத்தைப் பயன்படுத்தவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2437
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2450
 #, c-format
 msgid "Cannot remove unused footprint %s (footprint is locked)."
 msgstr "பயன்படுத்தப்படாத கால்தடம் %s ஐ அகற்ற முடியாது (கால்தடம் பூட்டப்பட்டுள்ளது)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2442
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2455
 #, c-format
 msgid "Could not remove unused footprint %s (footprint is locked)."
 msgstr "பயன்படுத்தப்படாத கால்தடம் %s ஐ அகற்ற முடியவில்லை (கால்தடம் பூட்டப்பட்டுள்ளது)."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2455
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2468
 #, c-format
 msgid "Remove unused footprint %s."
 msgstr "பயன்படுத்தப்படாத கால்தடம் %s ஐ அகற்றவும்."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2461
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2474
 #, c-format
 msgid "Removed unused footprint %s."
 msgstr "பயன்படுத்தப்படாத கால்தடம் %s அகற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2493
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2506
 #, c-format
 msgid "Removed unused net %s."
 msgstr "பயன்படுத்தப்படாத வலை %s அகற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2506
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2519
 msgid "Updating design variants..."
 msgstr "வடிவமைப்பு மாறுபாடுகளைப் புதுப்பிக்கிறது..."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2534
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2547
 #, c-format
 msgid "Added variant '%s'."
 msgstr "'%s' மாறுபாடு சேர்க்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2549
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2562
 #, c-format
 msgid "Updated description for variant '%s'."
 msgstr "'%s' மாறுபாட்டிற்கான விளக்கம் புதுப்பிக்கப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2578
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2591
 #, c-format
 msgid "Removed variant '%s'."
 msgstr "'%s' மாறுபாடு அகற்றப்பட்டது."
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2590
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2605
 msgid "Update Netlist"
 msgstr "வலைப்பட்டியலைப் புதுப்பி"
 
-#: pcbnew/netlist_reader/board_netlist_updater.cpp:2614
+#: pcbnew/netlist_reader/board_netlist_updater.cpp:2629
 #, c-format
 msgid "Total warnings: %d, errors: %d."
 msgstr "மொத்த எச்சரிக்கைகள்: %d, பிழைகள்: %d."
 
-#: pcbnew/netlist_reader/netlist.cpp:68
+#: pcbnew/netlist_reader/netlist.cpp:67
 #, c-format
 msgid "Cannot open netlist file '%s'."
 msgstr "'%s' வலைப்பட்டியல் கோப்பைத் திறக்க முடியாது."
 
-#: pcbnew/netlist_reader/netlist.cpp:79
+#: pcbnew/netlist_reader/netlist.cpp:78
 #, c-format
 msgid ""
 "Error loading netlist.\n"
@@ -51584,22 +51588,22 @@ msgstr ""
 "வலைப்பட்டியலை ஏற்றுவதில் பிழை.\n"
 "%s"
 
-#: pcbnew/netlist_reader/netlist.cpp:189
+#: pcbnew/netlist_reader/netlist.cpp:202
 #, c-format
 msgid "No footprint defined for symbol %s."
 msgstr "சின்னம் %s க்கு எந்தக் கால்தடமும் வரையறுக்கப்படவில்லை."
 
-#: pcbnew/netlist_reader/netlist.cpp:231
+#: pcbnew/netlist_reader/netlist.cpp:244
 #, c-format
 msgid "Footprint of %s changed: board footprint '%s', netlist footprint '%s'."
 msgstr "%s இன் கால்தடம் மாறிவிட்டது: போர்டு கால்தடம் '%s', வலைப்பட்டியல் கால்தடம் '%s'."
 
-#: pcbnew/netlist_reader/netlist.cpp:254
+#: pcbnew/netlist_reader/netlist.cpp:267
 #, c-format
 msgid "%s footprint ID '%s' is not valid."
 msgstr "%s கால்தட அடையாளம் '%s' செல்லுபடியாகாது."
 
-#: pcbnew/netlist_reader/netlist.cpp:271
+#: pcbnew/netlist_reader/netlist.cpp:284
 #, c-format
 msgid ""
 "%s footprint '%s' not found in any libraries in the footprint library table."
@@ -51916,7 +51920,7 @@ msgstr "பின்துரப்பணப் பண்புகள்"
 msgid "Pad Type"
 msgstr "திண்டு வகை"
 
-#: pcbnew/pad.cpp:3350 pcbnew/tools/pcb_control.cpp:2691
+#: pcbnew/pad.cpp:3350 pcbnew/tools/pcb_control.cpp:2695
 msgid "Pad Shape"
 msgstr "திண்டு வடிவம்"
 
@@ -52786,16 +52790,16 @@ msgstr "%d நீளச் சரிசெய்தல் வடிவம்(க
 msgid "Loading text..."
 msgstr "உரையை ஏற்றுகிறது..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6106
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6102
 #, c-format
 msgid "Unknown textbox justification %d, aText %s"
 msgstr "அறியப்படாத உரைப்பெட்டி சீரமைவு %d, aText %s"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6277
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6268
 msgid "Loading rectangles..."
 msgstr "செவ்வகங்களை ஏற்றுகிறது..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6542
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6533
 msgid "Ignored a keep-out area with no restrictions."
 msgstr "வரம்புகள் இல்லாத ஒரு தவிர்ப்புப் பகுதி புறக்கணிக்கப்பட்டது."
 
@@ -55420,7 +55424,7 @@ msgstr "இறக்குமதியின் போது பிழை: %s\n"
 msgid "Multiple Layers"
 msgstr "பல அடுக்குகள்"
 
-#: pcbnew/plot_board_layers.cpp:1351
+#: pcbnew/plot_board_layers.cpp:1352
 msgid "HPGL plotting is no longer supported as of KiCad 10.0"
 msgstr "KiCad 10.0 முதல் HPGL வரைபடமாக்கல் இனி ஆதரிக்கப்படாது"
 
@@ -55925,7 +55929,7 @@ msgstr "தட அகலம்: %s"
 msgid "Diff Pair Gap: %s"
 msgstr "வேறுபாட்டு இணை இடைவெளி: %s"
 
-#: pcbnew/router/router_tool.cpp:3015 pcbnew/tools/pcb_control.cpp:2507
+#: pcbnew/router/router_tool.cpp:3015 pcbnew/tools/pcb_control.cpp:2511
 #, c-format
 msgid "DP Max Uncoupled-length: %s"
 msgstr "DP அதிகபட்ச இணைக்கப்படாத நீளம்: %s"
@@ -56143,84 +56147,84 @@ msgstr ""
 "சுற்றுவரைபடங்களிலிருந்து PCB களை உருவாக்க அல்லது புதுப்பிக்க, நீங்கள் KiCad திட்ட "
 "மேலாளரைத் தொடங்கி ஒரு திட்டத்தை உருவாக்க வேண்டும்."
 
-#: pcbnew/tools/board_editor_control.cpp:902
+#: pcbnew/tools/board_editor_control.cpp:908
 #, c-format
 msgid "Schematic file '%s' not found."
 msgstr "சுற்றுவரைபடக் கோப்பு '%s' காணப்படவில்லை."
 
-#: pcbnew/tools/board_editor_control.cpp:936
+#: pcbnew/tools/board_editor_control.cpp:942
 msgid "Eeschema failed to load."
 msgstr "Eeschema ஏற்றத் தவறிவிட்டது."
 
-#: pcbnew/tools/board_editor_control.cpp:1050
+#: pcbnew/tools/board_editor_control.cpp:1056
 msgid "Increase Track Width"
 msgstr "தட அகலத்தை அதிகரி"
 
-#: pcbnew/tools/board_editor_control.cpp:1132
+#: pcbnew/tools/board_editor_control.cpp:1138
 msgid "Decrease Track Width"
 msgstr "தட அகலத்தைக் குறை"
 
-#: pcbnew/tools/board_editor_control.cpp:1217 pcbnew/tools/pcb_actions.cpp:1394
+#: pcbnew/tools/board_editor_control.cpp:1223 pcbnew/tools/pcb_actions.cpp:1394
 msgid "Increase Via Size"
 msgstr "வழிம அளவை அதிகரி"
 
-#: pcbnew/tools/board_editor_control.cpp:1487
+#: pcbnew/tools/board_editor_control.cpp:1493
 msgid "Place Footprint"
 msgstr "கால்தடம் வை"
 
-#: pcbnew/tools/board_editor_control.cpp:1631 pcbnew/tools/pcb_actions.cpp:1543
+#: pcbnew/tools/board_editor_control.cpp:1637 pcbnew/tools/pcb_actions.cpp:1543
 msgid "Lock"
 msgstr "பூட்டு"
 
-#: pcbnew/tools/board_editor_control.cpp:1631 pcbnew/tools/pcb_actions.cpp:1550
+#: pcbnew/tools/board_editor_control.cpp:1637 pcbnew/tools/pcb_actions.cpp:1550
 msgid "Unlock"
 msgstr "பூட்டவிழ்"
 
-#: pcbnew/tools/board_editor_control.cpp:1665
+#: pcbnew/tools/board_editor_control.cpp:1671
 msgid "Zones have insufficient overlap for merging."
 msgstr "ஒன்றிணைப்பதற்கு மண்டலங்களுக்கு இடையே போதுமான மேற்பொருந்துதல் இல்லை."
 
-#: pcbnew/tools/board_editor_control.cpp:1720
+#: pcbnew/tools/board_editor_control.cpp:1726
 msgid "Some zone netcodes did not match and were not merged."
 msgstr "சில மண்டல வலைக் குறியீடுகள் பொருந்தாததால் ஒன்றிணைக்கப்படவில்லை."
 
-#: pcbnew/tools/board_editor_control.cpp:1726
+#: pcbnew/tools/board_editor_control.cpp:1732
 msgid "Some zones were rule areas and were not merged."
 msgstr "சில மண்டலங்கள் விதிப் பகுதிகளாக இருந்ததால் ஒன்றிணைக்கப்படவில்லை."
 
-#: pcbnew/tools/board_editor_control.cpp:1732
+#: pcbnew/tools/board_editor_control.cpp:1738
 msgid "Some zone layer sets did not match and were not merged."
 msgstr "சில மண்டல அடுக்குத் தொகுப்புகள் பொருந்தாததால் ஒன்றிணைக்கப்படவில்லை."
 
-#: pcbnew/tools/board_editor_control.cpp:1749
+#: pcbnew/tools/board_editor_control.cpp:1755
 msgid "Some zones did not intersect and were not merged."
 msgstr "சில மண்டலங்கள் வெட்டவில்லை, அவை ஒன்றிணைக்கப்படவில்லை."
 
-#: pcbnew/tools/board_editor_control.cpp:1762 pcbnew/tools/pcb_actions.cpp:1429
+#: pcbnew/tools/board_editor_control.cpp:1768 pcbnew/tools/pcb_actions.cpp:1429
 msgid "Merge Zones"
 msgstr "மண்டலங்களை ஒன்றிணைக்கவும்"
 
-#: pcbnew/tools/board_editor_control.cpp:1819
+#: pcbnew/tools/board_editor_control.cpp:1825
 msgid "Duplicate Zone"
 msgstr "மண்டலத்தை நகலெடு"
 
-#: pcbnew/tools/board_editor_control.cpp:1897
+#: pcbnew/tools/board_editor_control.cpp:1903
 msgid "Move Zone to Top Priority"
 msgstr "மண்டலத்தை உச்ச முன்னுரிமைக்கு நகர்த்து"
 
-#: pcbnew/tools/board_editor_control.cpp:1951
+#: pcbnew/tools/board_editor_control.cpp:1957
 msgid "Raise Zone Priority"
 msgstr "மண்டல முன்னுரிமையை உயர்த்து"
 
-#: pcbnew/tools/board_editor_control.cpp:2005
+#: pcbnew/tools/board_editor_control.cpp:2011
 msgid "Lower Zone Priority"
 msgstr "மண்டல முன்னுரிமையைக் குறை"
 
-#: pcbnew/tools/board_editor_control.cpp:2086
+#: pcbnew/tools/board_editor_control.cpp:2092
 msgid "Move Zone to Bottom Priority"
 msgstr "மண்டலத்தைக் கடைசி முன்னுரிமைக்கு நகர்த்து"
 
-#: pcbnew/tools/board_editor_control.cpp:2162
+#: pcbnew/tools/board_editor_control.cpp:2168
 msgid "Selection contains no items with labeled nets."
 msgstr "தேர்வில் பெயரிடப்பட்ட வலைகள் கொண்ட உருப்படிகள் எதுவும் இல்லை."
 
@@ -57051,7 +57055,7 @@ msgstr ""
 msgid "%s pad %s"
 msgstr "%s திண்டு %s"
 
-#: pcbnew/tools/edit_tool_move_fct.cpp:950
+#: pcbnew/tools/edit_tool_move_fct.cpp:946
 msgid "Select reference point for move..."
 msgstr "நகர்த்துவதற்கான குறிப்புப் புள்ளியைத் தேர்ந்தெடுக்கவும்..."
 
@@ -57202,7 +57206,7 @@ msgid "(none)"
 msgstr "(எதுவுமில்லை)"
 
 #: pcbnew/tools/multichannel_tool.cpp:139
-#: pcbnew/tools/multichannel_tool.cpp:2272
+#: pcbnew/tools/multichannel_tool.cpp:2281
 msgid "Topology mismatch"
 msgstr "இடவியல் பொருந்தாதது"
 
@@ -57249,11 +57253,11 @@ msgstr "தளவமைப்பு மீண்டும் செய்யவ�
 msgid "Copied to %d Rule Areas."
 msgstr "%d விதிப் பகுதிகளுக்கு நகலெடுக்கப்பட்டது."
 
-#: pcbnew/tools/multichannel_tool.cpp:2134
+#: pcbnew/tools/multichannel_tool.cpp:2143
 msgid "Target Rule Area shares components with the reference area"
 msgstr "இலக்கு விதிப் பகுதி, குறிப்புப் பகுதியுடன் கூறுகளைப் பகிர்ந்துகொள்கிறது"
 
-#: pcbnew/tools/multichannel_tool.cpp:2137
+#: pcbnew/tools/multichannel_tool.cpp:2146
 msgid ""
 "This target Rule Area selects the same components as the reference area. "
 "Repeat layout cannot copy a Rule Area onto itself. Give each placement Rule "
@@ -57264,7 +57268,7 @@ msgstr ""
 "முடியாது. ஒவ்வொரு இடவமைவு விதிப் பகுதிக்கும் தனித்துவமான தாள், கூறு வகுப்பு அல்லது "
 "குழுவை வழங்கவும்."
 
-#: pcbnew/tools/multichannel_tool.cpp:2140
+#: pcbnew/tools/multichannel_tool.cpp:2149
 #, c-format
 msgid ""
 "Shared components:\n"
@@ -57273,12 +57277,12 @@ msgstr ""
 "பகிரப்பட்ட கூறுகள்:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2278
+#: pcbnew/tools/multichannel_tool.cpp:2287
 #, c-format
 msgid "Reference area total components: %d"
 msgstr "குறிப்பு வலயம் மொத்த உறுப்புகள்: %d"
 
-#: pcbnew/tools/multichannel_tool.cpp:2279
+#: pcbnew/tools/multichannel_tool.cpp:2288
 #, c-format
 msgid ""
 "Reference area components:\n"
@@ -57287,12 +57291,12 @@ msgstr ""
 "குறிப்புப் பகுதிக் கூறுகள்:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2282
+#: pcbnew/tools/multichannel_tool.cpp:2291
 #, c-format
 msgid "Target area total components: %d"
 msgstr "இலக்கு பகுதி மொத்த கூறுகள்: %d"
 
-#: pcbnew/tools/multichannel_tool.cpp:2283
+#: pcbnew/tools/multichannel_tool.cpp:2292
 #, c-format
 msgid ""
 "Target area components:\n"
@@ -57301,7 +57305,7 @@ msgstr ""
 "இலக்குப் பகுதிக் கூறுகள்:\n"
 "%s"
 
-#: pcbnew/tools/multichannel_tool.cpp:2335
+#: pcbnew/tools/multichannel_tool.cpp:2344
 msgid ""
 "Cannot auto-generate any placement areas because the schematic has only one "
 "or no hierarchical sheets, groups, or component classes."
@@ -57310,7 +57314,7 @@ msgstr ""
 "உள்ளதால் அல்லது எதுவும் இல்லாததால், எந்த இடவமைவுப் பகுதிகளையும் தானாக உருவாக்க "
 "முடியாது."
 
-#: pcbnew/tools/multichannel_tool.cpp:2567
+#: pcbnew/tools/multichannel_tool.cpp:2576
 msgid "Auto-generate placement rule areas"
 msgstr "தானாக உருவாக்கும் வேலைவாய்ப்பு விதி பகுதிகள்"
 
@@ -59496,101 +59500,101 @@ msgstr "(பெயரிடப்படாத குழு)"
 msgid "Design block %s does not have a board file."
 msgstr "வடிவமைப்புத் தொகுதி %s இல் போர்டு கோப்பு இல்லை."
 
-#: pcbnew/tools/pcb_control.cpp:2204
+#: pcbnew/tools/pcb_control.cpp:2208
 msgid "Error loading board."
 msgstr "போர்டை ஏற்றுவதில் பிழை."
 
-#: pcbnew/tools/pcb_control.cpp:2261
+#: pcbnew/tools/pcb_control.cpp:2265
 #, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
 msgstr ""
 "போர்டு %d இலிருந்து %d செப்பு அடுக்குகளுக்கு மாற்றப்பட்டது, அடுக்கமைப்பு "
 "புதுப்பிக்கப்பட்டது."
 
-#: pcbnew/tools/pcb_control.cpp:2338
+#: pcbnew/tools/pcb_control.cpp:2342
 msgid "Append Board"
 msgstr "போர்டைப் பின்சேர்"
 
-#: pcbnew/tools/pcb_control.cpp:2409
+#: pcbnew/tools/pcb_control.cpp:2413
 msgid "Active Layer"
 msgstr "செயலில் உள்ள அடுக்கு"
 
-#: pcbnew/tools/pcb_control.cpp:2410 pcbnew/widgets/appearance_controls.cpp:386
+#: pcbnew/tools/pcb_control.cpp:2414 pcbnew/widgets/appearance_controls.cpp:386
 #: pcbnew/widgets/appearance_controls_base.cpp:165
 #: pcbnew/zone_manager/dialog_zone_manager.cpp:89
 msgid "All Layers"
 msgstr "அனைத்து அடுக்குகளும்"
 
-#: pcbnew/tools/pcb_control.cpp:2421
+#: pcbnew/tools/pcb_control.cpp:2425
 msgid "Object Snapping"
 msgstr "பொருள் ஈர்ப்பு"
 
-#: pcbnew/tools/pcb_control.cpp:2498
+#: pcbnew/tools/pcb_control.cpp:2502
 #, c-format
 msgid "DP Gap Constraints: %s"
 msgstr "DP இடைவெளிக் கட்டுப்பாடுகள்: %s"
 
-#: pcbnew/tools/pcb_control.cpp:2542
+#: pcbnew/tools/pcb_control.cpp:2546
 msgid "Resolved Clearance"
 msgstr "தீர்க்கப்பட்ட காப்பு இடைவெளி"
 
-#: pcbnew/tools/pcb_control.cpp:2553
+#: pcbnew/tools/pcb_control.cpp:2557
 msgid "Actual Clearance"
 msgstr "உண்மையான காப்பு இடைவெளி"
 
-#: pcbnew/tools/pcb_control.cpp:2596
+#: pcbnew/tools/pcb_control.cpp:2600
 msgid "Resolved Hole Clearance"
 msgstr "தீர்க்கப்பட்ட துளைக் காப்பு இடைவெளி"
 
-#: pcbnew/tools/pcb_control.cpp:2601
+#: pcbnew/tools/pcb_control.cpp:2605
 msgid "Actual Hole Clearance"
 msgstr "உண்மையான துளைக் காப்பு இடைவெளி"
 
-#: pcbnew/tools/pcb_control.cpp:2636
+#: pcbnew/tools/pcb_control.cpp:2640
 msgid "Resolved Edge Clearance"
 msgstr "தீர்க்கப்பட்ட விளிம்புக் காப்பு இடைவெளி"
 
-#: pcbnew/tools/pcb_control.cpp:2641
+#: pcbnew/tools/pcb_control.cpp:2645
 msgid "Resolved Margin Clearance"
 msgstr "தீர்க்கப்பட்ட Margin அடுக்குக் காப்பு இடைவெளி"
 
-#: pcbnew/tools/pcb_control.cpp:2698
+#: pcbnew/tools/pcb_control.cpp:2702
 msgid "Pad Size"
 msgstr "திண்டு அளவு"
 
-#: pcbnew/tools/pcb_control.cpp:2730
+#: pcbnew/tools/pcb_control.cpp:2734
 msgid "Selected Items"
 msgstr "தேர்ந்தெடுக்கப்பட்ட உருப்படிகள்"
 
-#: pcbnew/tools/pcb_control.cpp:2816
+#: pcbnew/tools/pcb_control.cpp:2820
 msgid "Selected 2D Length"
 msgstr "தேர்ந்தெடுக்கப்பட்ட 2D நீளம்"
 
-#: pcbnew/tools/pcb_control.cpp:2905
+#: pcbnew/tools/pcb_control.cpp:2909
 msgid "Selected 2D Copper Area"
 msgstr "தேர்ந்தெடுக்கப்பட்ட 2D செம்புப் பரப்பளவு"
 
-#: pcbnew/tools/pcb_control.cpp:2907
+#: pcbnew/tools/pcb_control.cpp:2911
 msgid "Selected 2D Area"
 msgstr "தேர்ந்தெடுக்கப்பட்ட 2D பரப்பளவு"
 
-#: pcbnew/tools/pcb_control.cpp:2909
+#: pcbnew/tools/pcb_control.cpp:2913
 msgid "Selected 2D Total Area"
 msgstr "தேர்ந்தெடுக்கப்பட்ட 2D மொத்தப் பரப்பளவு"
 
-#: pcbnew/tools/pcb_control.cpp:2967
+#: pcbnew/tools/pcb_control.cpp:2971
 msgid "Place Board Characteristics"
 msgstr "போர்டு பண்புகளை வைக்கவும்"
 
-#: pcbnew/tools/pcb_control.cpp:2987
+#: pcbnew/tools/pcb_control.cpp:2991
 msgid "Place Board Stackup Table"
 msgstr "போர்டு அடுக்கமைப்பு அட்டவணையை வை"
 
-#: pcbnew/tools/pcb_control.cpp:3118
+#: pcbnew/tools/pcb_control.cpp:3122
 msgid "Embed 3D Models"
 msgstr "3D மாடல்களை உட்பொதிக்கவும்"
 
-#: pcbnew/tools/pcb_control.cpp:3119
+#: pcbnew/tools/pcb_control.cpp:3123
 #, c-format
 msgid "%d 3D model(s) successfully embedded."
 msgstr "%d 3D மாதிரி(கள்) வெற்றிகரமாக உட்பொதிக்கப்பட்டது."
