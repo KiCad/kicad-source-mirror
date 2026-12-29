@@ -544,6 +544,23 @@ class TestDropApproximations(unittest.TestCase):
                 self.assertIn(expected, text)
                 self.assertEqual(table.read_bytes(), original)
 
+    def test_library_table_uris_follow_only_copied_libraries(self):
+        library = self.source / "Local.kicad_sym"
+        library.write_text(HATCH_SYMBOL, encoding="utf-8")
+        rows = (("KiCad", "${KIPRJMOD}/Local.kicad_sym"),
+                ("KiCad", (self.root / "External.kicad_sym").as_posix()),
+                ("Legacy", (self.source / "Old.lib").as_posix()),
+                ("KiCad", library.as_posix()))
+        libs = "".join(f'(lib (name "L{i}") (type "{kind}") (uri "{uri}") (options "") (descr ""))'
+                       for i, (kind, uri) in enumerate(rows))
+        (self.source / "sym-lib-table").write_text(f"(sym_lib_table (version 7) {libs})\n", encoding="utf-8")
+        output = self.root / "table-uris"
+        self.require_success(self.cli("project", "downgrade", self.source / "body_styles.kicad_pro",
+                                      "--target", "10.0", "--force", "--output", output))
+        exported = re.findall(r'\(uri "([^"]*)"\)', (output / "sym-lib-table").read_text(encoding="utf-8"))
+        self.assertEqual(exported[:-1], [uri for _, uri in rows[:-1]])
+        self.assertEqual(Path(exported[-1]), output / library.name)
+
     def test_unrepresentable_library_table_quoting_blocks_before_writes(self):
         (self.source / "Local.kicad_sym").write_text(HATCH_SYMBOL, encoding="utf-8")
         table = self.source / "sym-lib-table"
