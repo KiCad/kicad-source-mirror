@@ -320,6 +320,22 @@ BOOST_AUTO_TEST_CASE( ImportMC2_PLUS_REV1 )
 BOOST_AUTO_TEST_CASE( ImportEms4_Rev2 )
 {
     RunStructuralChecks( PADS_BOARDS[4] );
+
+    // Its four filled silkscreen circles are COPCIR pieces
+    std::unique_ptr<BOARD> board = LoadAndVerify( PADS_BOARDS[4] );
+    BOOST_REQUIRE( board );
+
+    int circles = 0;
+
+    for( BOARD_ITEM* item : board->Drawings() )
+    {
+        PCB_SHAPE* shape = dynamic_cast<PCB_SHAPE*>( item );
+
+        if( shape && shape->GetShape() == SHAPE_T::CIRCLE && shape->IsSolidFill() )
+            circles++;
+    }
+
+    BOOST_CHECK_EQUAL( circles, 4 );
 }
 
 

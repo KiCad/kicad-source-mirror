@@ -1683,7 +1683,10 @@ void PCB_IO_PADS::loadCopperShapes()
     {
         const PADS_IO::COPPER_SHAPE& copper = copperShapes[idx];
 
-        if( copper.outline.size() < 2 )
+        // A circle is a lone full-turn arc entry
+        bool isCircle = copper.outline.size() == 1 && copper.outline[0].is_arc;
+
+        if( copper.outline.size() < 2 && !isCircle )
             continue;
 
         if( copper.is_cutout )
@@ -1724,6 +1727,21 @@ void PCB_IO_PADS::loadCopperShapes()
                 continue;
             }
 
+            if( isCircle )
+            {
+                const PADS_IO::ARC& arc = copper.outline[0].arc;
+                VECTOR2I            center( scaleCoord( arc.cx, true ), scaleCoord( arc.cy, false ) );
+
+                PCB_SHAPE* circle = new PCB_SHAPE( m_loadBoard, SHAPE_T::CIRCLE );
+                circle->SetStart( center );
+                circle->SetEnd( center + VECTOR2I( scaleSize( arc.radius ), 0 ) );
+                circle->SetFilled( true );
+                circle->SetStroke( STROKE_PARAMS( width, LINE_STYLE::SOLID ) );
+                circle->SetLayer( layer );
+                m_loadBoard->Add( circle );
+                continue;
+            }
+
             // EasyEDA PADS exports place footprint silkscreen outlines in the *LINES*
             // section as COPPER type on the silkscreen layer. Import these as board
             // graphics on their actual layer rather than forcing them onto copper.
@@ -1761,16 +1779,16 @@ void PCB_IO_PADS::loadCopperShapes()
 
         if( copper.filled )
         {
-            if( copper.outline.size() < 3 )
+            SHAPE_LINE_CHAIN outline;
+            m_converter->AppendArcPoints( outline, copper.outline );
+            outline.SetClosed( true );
+
+            if( outline.PointCount() < 3 )
                 continue;
 
             ZONE* zone = new ZONE( m_loadBoard );
             zone->SetLayer( layer );
             zone->SetIsRuleArea( false );
-
-            SHAPE_LINE_CHAIN outline;
-            m_converter->AppendArcPoints( outline, copper.outline );
-            outline.SetClosed( true );
             zone->Outline()->AddOutline( outline );
             m_converter->ApplyCopperSettings( zone, copper );
 
