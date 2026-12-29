@@ -35,6 +35,7 @@
 #include <tools/sch_selection_tool.h>
 #include <tools/sch_line_wire_bus_tool.h>
 #include <tools/sch_move_tool.h>
+#include <tools/sch_tool_utils.h>
 
 #include <sch_actions.h>
 #include <sch_commit.h>
@@ -1376,16 +1377,18 @@ void SCH_MOVE_TOOL::setupItemsForDrag( SCH_SELECTION& aSelection, SCH_COMMIT* aC
 
 void SCH_MOVE_TOOL::setupItemsForMove( SCH_SELECTION& aSelection, std::vector<DANGLING_END_ITEM>& aInternalPoints )
 {
+    const std::vector<SCH_ITEM*> items = FlattenGroups( aSelection.Items() );
+
     // Mark the edges of the block with dangling flags for a move
-    for( EDA_ITEM* item : aSelection )
-        static_cast<SCH_ITEM*>( item )->GetEndPoints( aInternalPoints );
+    for( SCH_ITEM* item : items )
+        item->GetEndPoints( aInternalPoints );
 
     std::vector<DANGLING_END_ITEM> endPointsByType = aInternalPoints;
     std::vector<DANGLING_END_ITEM> endPointsByPos = endPointsByType;
     DANGLING_END_ITEM_HELPER::sort_dangling_end_items( endPointsByType, endPointsByPos );
 
-    for( EDA_ITEM* item : aSelection )
-        static_cast<SCH_ITEM*>( item )->UpdateDanglingState( endPointsByType, endPointsByPos );
+    for( SCH_ITEM* item : items )
+        item->UpdateDanglingState( endPointsByType, endPointsByPos );
 }
 
 
@@ -2259,12 +2262,10 @@ void SCH_MOVE_TOOL::finalizeMoveOperation( SCH_SELECTION& aSelection, SCH_COMMIT
 
     // One last update after exiting loop (for slower stuff, such as updating SCREEN's RTree)
     for( EDA_ITEM* item : aSelection )
-    {
         updateItem( item, true );
 
-        if( SCH_ITEM* sch_item = dynamic_cast<SCH_ITEM*>( item ) )
-            sch_item->SetConnectivityDirty( true );
-    }
+    for( SCH_ITEM* item : FlattenGroups( aSelection.Items() ) )
+        item->SetConnectivityDirty( true );
 
     if( aSelection.GetSize() == 1 && aSelection.Front()->IsNew() )
         m_frame->SaveCopyForRepeatItem( static_cast<SCH_ITEM*>( aSelection.Front() ) );
