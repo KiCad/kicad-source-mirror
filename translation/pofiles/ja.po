@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-28 23:51+0000\n"
+"PO-Revision-Date: 2026-12-29 00:18+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -22669,7 +22669,7 @@ msgstr "除外する対象"
 #: eeschema/sch_sheet.cpp:1337
 #, c-format
 msgid "Hierarchical Sheet '%s'"
-msgstr "階層シート '%s'"
+msgstr "階層用紙 '%s'"
 
 #: eeschema/sch_sheet.cpp:2144 eeschema/sch_table.cpp:559
 #: pcbnew/pcb_table.cpp:965 pcbnew/pcb_tablecell.cpp:346
@@ -22693,7 +22693,7 @@ msgstr "(削除されたアイテム)"
 #: eeschema/sch_sheet_pin.cpp:333
 #, c-format
 msgid "Hierarchical Sheet Pin '%s'"
-msgstr "階層シートピン '%s'"
+msgstr "階層用紙ピン '%s'"
 
 #: eeschema/sch_symbol.cpp:1496 eeschema/sch_symbol.cpp:4050
 #: pcbnew/footprint.cpp:5003 pcbnew/widgets/pcb_properties_panel.cpp:606
@@ -23278,8 +23278,8 @@ msgstr ""
 "        <td></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td> &nbsp;<br><samp>~{上線}</samp><br> &nbsp;<br><samp>~{CLK}</"
-"samp></td>\n"
+"        <td> &nbsp;<br><samp>~{上線}</samp><br> &nbsp;<br><samp>~{CLK}</samp>"
+"</td>\n"
 "        <td></td>\n"
 "        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp</u></samp><br> <samp>上線</"
 "samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>CLK</samp></td>\n"
@@ -23303,8 +23303,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${リファレンス:フィルド}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><i>シンボル リファレンスのフィールド値</i></"
-"samp></td>\n"
+"        <td>&nbsp;<br><samp><i>シンボル リファレンスのフィールド値</i></samp>"
+"</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${R3:VALUE}</samp></td>\n"
@@ -23366,21 +23366,21 @@ msgstr ""
 "        <td>&nbsp;<br><samp>1</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(condition, true_val, false_val)}</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>@{if(condition, true_val, false_val)}</samp></td>"
+"\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>条件付きテキスト表示</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(\"${LAYER}\" == \"F.Cu\", \"トップ \"ボトム"
-"\")}</samp></td>\n"
+"        <td>&nbsp;<br><samp>@{if(\"${LAYER}\" == \"F.Cu\", \"トップ "
+"\"ボトム\")}</samp></td>\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>トップ</samp> (フロントレイヤならば) さもなくば "
 "<samp>ボトム</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></td>"
+"\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>数値比較も可能</samp></td>\n"
 "    </tr>\n"
@@ -23404,8 +23404,8 @@ msgstr ""
 "の場合)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>${リファレンス:SHORT_REFERENCE(pin)}</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>${リファレンス:SHORT_REFERENCE(pin)}</samp></td>"
+"\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>ピンの所属するユニット文字の無いリファレンス名</"
 "samp></td>\n"
@@ -23449,8 +23449,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${リファレンス:PIN_BASE_NAME(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>ベース ピン名 (代替ピン名は無視する)</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>ベース ピン名 (代替ピン名は無視する)</samp></td>"
+"\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${U1:PIN_BASE_NAME(5)}</samp></td>\n"
@@ -23460,8 +23460,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${リファレンス:PIN_ALT_LIST(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>すべての代替ピン機能 (ベース ピン名を除く)</"
-"samp></td>\n"
+"        <td>&nbsp;<br><samp>すべての代替ピン機能 (ベース ピン名を除く)</samp>"
+"</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${U1:PIN_ALT_LIST(5)}</samp></td>\n"
@@ -23566,8 +23566,9 @@ msgstr ""
 "    </tr>\n"
 "    <tr>\n"
 "        <th>バス定義</th>\n"
-"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-"</th>\n"
+"        <th>"
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</"
+"th>\n"
 "        <th>結果ネット</th>\n"
 "    </tr>\n"
 "    <tr>\n"
@@ -23631,8 +23632,8 @@ msgstr ""
 "<i>マークアップはバス定義よりも優先されることに注意してください。</i>\n"
 "<p></p>\n"
 "<p><b>ピンの機能:</b>正しいユニットの配置を自動的に検出します。 複数ユニット"
-"のシンボルの場合、ピンのユニットが現在のシートのユニットと異なっていても"
-"<samp>NET_NAME(pin)</samp>などの関数は機能します。</p>\n"
+"のシンボルの場合、ピンのユニットが現在の用紙のユニットと異なっていても<samp>"
+"NET_NAME(pin)</samp>などの関数は機能します。</p>\n"
 "<p><b>テーブルセル参照:</b> <samp>CELL()</samp> 関数は表セル内でのみ機能しま"
 "す。同じテーブル内の他のセルを参照するには、<samp>${CELL(\"A0\")}</samp> ある"
 "いは <samp>${CELL(row, col)}</samp> を使用します。行番号と列番号は 0 から始ま"
@@ -23644,10 +23645,10 @@ msgstr ""
 "<ul>\n"
 "<li><samp>&lt;UNRESOLVED: token&gt;</samp> - 変数または関数を解決できません</"
 "li>\n"
-"<li><samp>&lt;Unit X not placed&gt;</samp> - ピンがどのシートにも配置されてい"
-"ないユニットにあります</li>\n"
-"<li><samp>&lt;Unresolved: Cell X not found&gt;</samp> - セルアドレスがテーブ"
-"ルの範囲外です</li>\n"
+"<li><samp>&lt;Unit X not placed&gt;</samp> - ピンがど用紙にも配置されていない"
+"ユニットにあります</li>\n"
+"<li><samp>&lt;Unresolved: Cell X not found&gt;</samp> - セルアドレスが"
+"テーブルの範囲外です</li>\n"
 "</ul>\n"
 "\n"
 
@@ -23725,9 +23726,9 @@ msgid ""
 "against parent sheet schematic file path:\n"
 "'%s'."
 msgstr ""
-"新しい回路図シート ファイルのパスを正規化できません:\n"
+"新しい回路図用紙 ファイルのパスを正規化できません:\n"
 "'%s'\n"
-"親の回路図シート ファイルのパスに対して:\n"
+"親の回路図用紙 ファイルのパスに対して:\n"
 "'%s'."
 
 #: eeschema/sheet.cpp:239 kicad/tools/kicad_manager_control.cpp:677
@@ -23774,8 +23775,8 @@ msgid ""
 "The entire schematic could not be loaded.  Errors occurred attempting to "
 "load hierarchical sheet schematics."
 msgstr ""
-"回路図全体を読み込めませんでした。  階層シート回路図の読み込み中にエラーが発"
-"生しました。"
+"回路図全体を読み込めませんでした。  階層用紙回路図の読み込み中にエラーが発生"
+"しました。"
 
 #: eeschema/sheet.cpp:462
 msgid "Schematic Load Error"
@@ -23916,7 +23917,7 @@ msgstr "二度とこのメッセージを表示しない。"
 
 #: eeschema/sheet.cpp:1022
 msgid "Create New Sheet"
-msgstr "新規シートを作成"
+msgstr "新規用紙を作成"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:67
 msgid "Dimension of matrices should be >= 1."
@@ -24918,8 +24919,8 @@ msgid ""
 "Schematic sheet simulation command directive has changed.  Do you wish to "
 "update the Simulation Command?"
 msgstr ""
-"回路図シートのシミュレーション コマンド指令が変更されました。  シミュレーショ"
-"ン コマンドを更新しますか?"
+"回路図用紙のシミュレーション コマンド指令が変更されました。  "
+"シミュレーション コマンドを更新しますか?"
 
 #: eeschema/sim/simulator_frame.cpp:545 eeschema/sim/simulator_frame.cpp:944
 msgid "Another simulation is already running."
@@ -25897,7 +25898,7 @@ msgstr ""
 
 #: eeschema/sync_sheet_pin/dialog_sync_sheet_pins_base.h:45
 msgid "Synchronize sheet pins and hierarchical labels"
-msgstr "シートピンと階層ラベルを同期"
+msgstr "用紙ピンと階層ラベルを同期"
 
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:24
 msgid "Symbol name"
@@ -25909,7 +25910,7 @@ msgstr "階層ラベルを追加"
 
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:37
 msgid "Delete Sheet Pins"
-msgstr "シートピンを削除"
+msgstr "用紙ピンを削除"
 
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:59
 msgid "Sheet name"
@@ -25917,7 +25918,7 @@ msgstr "用紙の名前"
 
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:69
 msgid "Add Sheet Pins"
-msgstr "シートピンを追加"
+msgstr "用紙ピンを追加"
 
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:72
 msgid "Delete Hierarchical Labels"
@@ -25926,15 +25927,15 @@ msgstr "階層ラベルを削除"
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:99
 msgid ""
 "Associate selected sheet pin and hierarchical label using the label name"
-msgstr "ラベル名でシートピンと階層ラベルを関連付け"
+msgstr "ラベル名で用紙ピンと階層ラベルを関連付け"
 
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:104
 msgid "Associate selected sheet pin and hierarchical label using the pin name"
-msgstr "ピン名でシートピンと階層ラベルを関連付け"
+msgstr "ピン名で用紙ピンと階層ラベルを関連付け"
 
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:109
 msgid "Break sheet pin and hierarchical label association(s)"
-msgstr "ブレークシートピンと階層ラベルの関連付け"
+msgstr "用紙と階層ラベルの関連付けを切断"
 
 #: eeschema/toolbars_sch_editor.cpp:55 pcbnew/toolbars_pcb_editor.cpp:136
 msgid "Current variant"
@@ -26143,7 +26144,7 @@ msgid ""
 "multiple sheet instances (%s)."
 msgstr ""
 "プリント基板 と一致するように %s ピン %s と %s を交換しますが、シンボルは複数"
-"のシート (%s) で共有されています。"
+"の用紙 (%s) で共有されています。"
 
 #: eeschema/tools/backannotate.cpp:1306
 #, c-format
@@ -26248,11 +26249,11 @@ msgstr "遠隔シンボル パネルの表示/非表示"
 
 #: eeschema/tools/sch_actions.cpp:137
 msgid "Save Current Sheet as Design Block..."
-msgstr "現在のシートをデザイン ブロックとして保存..."
+msgstr "現在の用紙をデザイン ブロックとして保存..."
 
 #: eeschema/tools/sch_actions.cpp:138
 msgid "Create a new design block from the current sheet"
-msgstr "現在のシートから新しいデザインブロックを作成する"
+msgstr "現在の用紙から新しいデザインブロックを作成する"
 
 #: eeschema/tools/sch_actions.cpp:144 pcbnew/tools/pcb_actions.cpp:520
 msgid "Save Selection as Design Block..."
@@ -26264,11 +26265,11 @@ msgstr "現在の選択箇所から新しいデザインブロックを作成す
 
 #: eeschema/tools/sch_actions.cpp:151
 msgid "Update Design Block from Current Sheet"
-msgstr "現在のシートからデザインブロックを更新する"
+msgstr "現在の用紙からデザインブロックを更新する"
 
 #: eeschema/tools/sch_actions.cpp:152
 msgid "Set design block schematic to current sheet"
-msgstr "デザインブロック回路図を現在のシートに設定"
+msgstr "デザインブロック回路図を現在の用紙に設定"
 
 #: eeschema/tools/sch_actions.cpp:158 pcbnew/tools/pcb_actions.cpp:534
 msgid "Update Design Block from Selection"
@@ -26560,7 +26561,7 @@ msgstr "デザインブロックを配置"
 
 #: eeschema/tools/sch_actions.cpp:493
 msgid "Add selected design block to current sheet"
-msgstr "選択したデザインブロックを現在のシートに追加"
+msgstr "選択したデザインブロックを現在の用紙に追加"
 
 #: eeschema/tools/sch_actions.cpp:501 pcbnew/tools/pcb_actions.cpp:481
 msgid "Place Linked Design Block"
@@ -26608,59 +26609,59 @@ msgstr "階層用紙を描画"
 
 #: eeschema/tools/sch_actions.cpp:590
 msgid "Draw Sheet from File"
-msgstr "ファイルからシートを描画"
+msgstr "ファイルから用紙を描画"
 
 #: eeschema/tools/sch_actions.cpp:591
 msgid "Copy sheet into project and draw on current sheet"
-msgstr "シートをプロジェクトにコピーし、現在のシートに描画します"
+msgstr "用紙をプロジェクトにコピーし、現在の用紙に描画します"
 
 #: eeschema/tools/sch_actions.cpp:599
 msgid "Draw Sheet from Design Block"
-msgstr "デザイン ブロックからシートを描画"
+msgstr "デザイン ブロックから用紙を描画"
 
 #: eeschema/tools/sch_actions.cpp:600
 msgid "Copy design block into project as a sheet on current sheet"
-msgstr "デザインブロックをプロジェクトにコピーし、シートを現在のシートにします"
+msgstr "デザインブロックをプロジェクトにコピーし、用紙を現在の用紙にします"
 
 #: eeschema/tools/sch_actions.cpp:608
 msgid "Place Pins from Sheet"
-msgstr "シートからピンを配置"
+msgstr "用紙からピンを配置"
 
 #: eeschema/tools/sch_actions.cpp:609
 msgid "Add sheet pins from existing hierarchical labels found on that sheet"
-msgstr "シートにある既存の階層ラベルからシートピンを追加"
+msgstr "用紙にある既存の階層ラベルから用紙ピンを追加"
 
 #: eeschema/tools/sch_actions.cpp:617
 msgid "Autoplace All Sheet Pins"
-msgstr "すべてのシートピンを自動配置"
+msgstr "すべての用紙ピンを自動配置"
 
 #: eeschema/tools/sch_actions.cpp:618
 msgid "Imports and auto places all sheet pins"
-msgstr "すべてのシートピンをインポートして自動配置"
+msgstr "すべての用紙ピンをインポートして自動配置"
 
 #: eeschema/tools/sch_actions.cpp:623
 msgid "Sync Selected Sheet Pins..."
-msgstr "選択したシートピンを同期..."
+msgstr "選択した用紙ピンを同期..."
 
 #: eeschema/tools/sch_actions.cpp:624
 msgid "Synchronize selected sheet pins and hierarchical labels"
-msgstr "選択したシートピンと階層ラベルを同期"
+msgstr "選択した用紙ピンと階層ラベルを同期"
 
 #: eeschema/tools/sch_actions.cpp:631
 msgid "Sync All Sheet Pins..."
-msgstr "すべてのシートピンを同期..."
+msgstr "すべての用紙ピンを同期..."
 
 #: eeschema/tools/sch_actions.cpp:632
 msgid "Synchronize all sheet pins and hierarchical labels"
-msgstr "すべてのシートピンと階層ラベルを同期"
+msgstr "すべての用紙ピンと階層ラベルを同期"
 
 #: eeschema/tools/sch_actions.cpp:639
 msgid "Import Sheet..."
-msgstr "シートをインポート..."
+msgstr "用紙をインポート..."
 
 #: eeschema/tools/sch_actions.cpp:640
 msgid "Import sheet into project"
-msgstr "シートをプロジェクトにインポート"
+msgstr "用紙をプロジェクトにインポート"
 
 #: eeschema/tools/sch_actions.cpp:650
 msgid "Place Global Labels"
@@ -26796,7 +26797,7 @@ msgstr "フィールドを自動配置"
 #: eeschema/tools/sch_actions.cpp:866
 msgid ""
 "Runs the automatic placement algorithm on the symbol's (or sheet's) fields"
-msgstr "シンボルやシートのフィールドに自動配置アルゴリズムを実行"
+msgstr "シンボルや用紙のフィールドに自動配置アルゴリズムを実行"
 
 #: eeschema/tools/sch_actions.cpp:872
 msgid "Change Symbols..."
@@ -26900,11 +26901,11 @@ msgstr "既存のアイテムをテキスト ボックスに変更"
 
 #: eeschema/tools/sch_actions.cpp:976 eeschema/tools/sch_edit_tool.cpp:3441
 msgid "Cleanup Sheet Pins"
-msgstr "シートピンをクリーンアップ"
+msgstr "用紙ピンをクリーンアップ"
 
 #: eeschema/tools/sch_actions.cpp:977
 msgid "Delete unreferenced sheet pins"
-msgstr "参照されていないシートピンを削除"
+msgstr "参照されていない用紙ピンを削除"
 
 #: eeschema/tools/sch_actions.cpp:982 pcbnew/tools/pcb_actions.cpp:1050
 msgid "Edit Text & Graphics Properties..."
@@ -27076,11 +27077,11 @@ msgstr "アノテーション スタイルと電気的規則を含んでいる�
 
 #: eeschema/tools/sch_actions.cpp:1167
 msgid "Edit Sheet Page Number..."
-msgstr "シートのページ番号を編集..."
+msgstr "用紙のページ番号を編集..."
 
 #: eeschema/tools/sch_actions.cpp:1168
 msgid "Edit the page number of the current or selected sheet"
-msgstr "現在のシート、もしくは選択したシートのページ番号を編集"
+msgstr "現在の用紙、もしくは選択した用紙のページ番号を編集"
 
 #: eeschema/tools/sch_actions.cpp:1173
 msgid "Rescue Symbols..."
@@ -27126,7 +27127,7 @@ msgstr "クリップボードに線画をエクスポート"
 
 #: eeschema/tools/sch_actions.cpp:1202
 msgid "Export drawing of current sheet to clipboard"
-msgstr "クリップボードに現在のシートにある線画をエクスポート"
+msgstr "クリップボードに現在の用紙にある線画をエクスポート"
 
 #: eeschema/tools/sch_actions.cpp:1210 pcbnew/tools/pcb_actions.cpp:380
 msgid "Import Graphics..."
@@ -27143,7 +27144,7 @@ msgstr "KiCad以外の回路図をインポートする..."
 #: eeschema/tools/sch_actions.cpp:1219
 msgid ""
 "Replace current schematic sheet with one imported from another application"
-msgstr "現在の回路図シートを別のアプリケーションからインポートされたもので置換"
+msgstr "現在の回路図用紙を別のアプリケーションからインポートされたもので置換"
 
 #: eeschema/tools/sch_actions.cpp:1225
 msgid "Switch to PCB Editor"
@@ -27319,27 +27320,27 @@ msgstr "次のシンボルのユニットを開く"
 
 #: eeschema/tools/sch_actions.cpp:1407
 msgid "Change Sheet"
-msgstr "シートを変更"
+msgstr "用紙を変更"
 
 #: eeschema/tools/sch_actions.cpp:1408
 msgid "Change to provided sheet's contents in the schematic editor"
-msgstr "回路図 エディターで提供されたシートの内容に変更します"
+msgstr "回路図 エディターで提供された用紙の内容に変更します"
 
 #: eeschema/tools/sch_actions.cpp:1414
 msgid "Enter Sheet"
-msgstr "シートに入る"
+msgstr "用紙に入る"
 
 #: eeschema/tools/sch_actions.cpp:1415
 msgid "Display the selected sheet's contents in the schematic editor"
-msgstr "選択したシートの内容を回路図 エディターで表示"
+msgstr "選択した用紙の内容を回路図 エディターで表示"
 
 #: eeschema/tools/sch_actions.cpp:1423
 msgid "Leave Sheet"
-msgstr "シートから抜ける"
+msgstr "用紙から抜ける"
 
 #: eeschema/tools/sch_actions.cpp:1424
 msgid "Display the parent sheet in the schematic editor"
-msgstr "回路図 エディターに親シートを表示"
+msgstr "回路図 エディターに親用紙を表示"
 
 #: eeschema/tools/sch_actions.cpp:1431
 msgid "Navigate Up"
@@ -27355,7 +27356,7 @@ msgstr "戻る"
 
 #: eeschema/tools/sch_actions.cpp:1440
 msgid "Move backward in sheet navigation history"
-msgstr "シート ナビゲーションの履歴を戻る"
+msgstr "用紙 ナビゲーションの履歴を戻る"
 
 #: eeschema/tools/sch_actions.cpp:1447
 msgid "Navigate Forward"
@@ -27363,23 +27364,23 @@ msgstr "進む"
 
 #: eeschema/tools/sch_actions.cpp:1448
 msgid "Move forward in sheet navigation history"
-msgstr "シート ナビゲーションの履歴を進む"
+msgstr "用紙 ナビゲーションの履歴を進む"
 
 #: eeschema/tools/sch_actions.cpp:1455
 msgid "Previous Sheet"
-msgstr "前のシート"
+msgstr "前の用紙"
 
 #: eeschema/tools/sch_actions.cpp:1456
 msgid "Move to previous sheet by number"
-msgstr "シート番号の順で前のシートに戻る"
+msgstr "用紙番号の順で前の用紙に戻る"
 
 #: eeschema/tools/sch_actions.cpp:1463
 msgid "Next Sheet"
-msgstr "次のシート"
+msgstr "次の用紙"
 
 #: eeschema/tools/sch_actions.cpp:1464
 msgid "Move to next sheet by number"
-msgstr "シート番号の順で次のシートに移動"
+msgstr "用紙番号の順で次の用紙に移動"
 
 #: eeschema/tools/sch_actions.cpp:1471
 msgid "Hierarchy Navigator"
@@ -27387,7 +27388,7 @@ msgstr "階層ナビゲーター"
 
 #: eeschema/tools/sch_actions.cpp:1472
 msgid "Show/hide the schematic sheet hierarchy navigator"
-msgstr "回路図の階層ナビゲーターの表示を切り替え"
+msgstr "回路図用紙の階層ナビゲーターの表示を切り替え"
 
 #: eeschema/tools/sch_actions.cpp:1485
 #: eeschema/tools/sch_line_wire_bus_tool.cpp:839
@@ -27503,11 +27504,11 @@ msgstr "選択したアイテムをカーソルのあるアイテムの垂直中
 
 #: eeschema/tools/sch_actions.cpp:1623
 msgid "Save Current Sheet Copy As..."
-msgstr "名前をつけて現在のシートを保存..."
+msgstr "名前をつけて現在の用紙を保存..."
 
 #: eeschema/tools/sch_actions.cpp:1624
 msgid "Save a copy of the current sheet to another location or name"
-msgstr "現在のシートを別の場所または名前で保存"
+msgstr "現在の用紙を別の場所または名前で保存"
 
 #: eeschema/tools/sch_actions.cpp:1646
 msgid "New Analysis Tab..."
@@ -27709,7 +27710,7 @@ msgstr "デザインブロックを追加"
 
 #: eeschema/tools/sch_drawing_tools.cpp:1024
 msgid "Import Schematic Sheet Content"
-msgstr "回路図シートの内容をインポート"
+msgstr "回路図用紙の内容をインポート"
 
 #: eeschema/tools/sch_drawing_tools.cpp:1059
 msgid "Choose Schematic"
@@ -27781,7 +27782,7 @@ msgstr "ラベルを追加"
 
 #: eeschema/tools/sch_drawing_tools.cpp:2335
 msgid "Click over a sheet."
-msgstr "クリックしてシートを移動。"
+msgstr "クリックして用紙を移動。"
 
 #: eeschema/tools/sch_drawing_tools.cpp:2358
 #: eeschema/tools/sch_drawing_tools.cpp:2454
@@ -27791,7 +27792,7 @@ msgstr "新しい階層ラベルが見つかりません。"
 
 #: eeschema/tools/sch_drawing_tools.cpp:2371
 msgid "Add Sheet Pin"
-msgstr "シートピンを追加"
+msgstr "用紙ピンを追加"
 
 #: eeschema/tools/sch_drawing_tools.cpp:2706
 #: eeschema/tools/symbol_editor_drawing_tools.cpp:502
@@ -27815,7 +27816,7 @@ msgstr "表を描画"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3388
 msgid "Press <ESC> to cancel sheet creation."
-msgstr "<ESC>を押すと、シートの作成をキャンセルします。"
+msgstr "<ESC>を押すと、用紙の作成をキャンセルします。"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3696
 msgid "Modify sheet pin"
@@ -27827,7 +27828,7 @@ msgstr "回路図アイテムを変更"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3878
 msgid "Auto-place Sheet Pins"
-msgstr "シートピンを自動配置"
+msgstr "用紙ピンを自動配置"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3925
 msgid "No sub schematic found in the current project"
@@ -27903,8 +27904,8 @@ msgid ""
 "Pin swaps are disabled for symbols shared across other projects. Duplicate "
 "the sheet to edit pins independently."
 msgstr ""
-"他のプロジェクトで共有されているシンボルでは、ピンの交換は無効になっていま"
-"す。シートを複製して、ピンを個別に編集してください。"
+"他のプロジェクトで共有されているシンボルでは、ピンの交換は無効になっています"
+"。用紙を複製して、ピンを個別に編集してください。"
 
 #: eeschema/tools/sch_edit_tool.cpp:1839
 #, c-format
@@ -27913,7 +27914,7 @@ msgid ""
 "Duplicate the sheet to edit pins independently."
 msgstr ""
 "他のプロジェクト (%s) 間で共有されているシンボルでは、ピンの交換は無効です。"
-"ピンを個別に編集するには、シートを複製してください。"
+"ピンを個別に編集するには、用紙を複製してください。"
 
 #: eeschema/tools/sch_edit_tool.cpp:1849
 #, c-format
@@ -27922,7 +27923,7 @@ msgid ""
 "Duplicate the sheet to edit pins independently."
 msgstr ""
 "他のシート (%s) 間で共有されているシンボルでは、ピンの交換は無効です。ピンを"
-"個別に編集するには、シートを複製してください。"
+"個別に編集するには、用紙を複製してください。"
 
 #: eeschema/tools/sch_edit_tool.cpp:1856
 msgid ""
@@ -27930,7 +27931,7 @@ msgid ""
 "independently."
 msgstr ""
 "共有されているシンボルでは、ピンの交換は無効です。ピンを個別に編集するには、"
-"シートを複製してください。"
+"用紙を複製してください。"
 
 #: eeschema/tools/sch_edit_tool.cpp:2000
 msgid ""
@@ -27983,17 +27984,17 @@ msgstr "<空>"
 
 #: eeschema/tools/sch_edit_tool.cpp:3432
 msgid "Do you wish to delete the unreferenced pins from this sheet?"
-msgstr "このシートから参照されていないピンを削除してよろしいですか?"
+msgstr "この用紙から参照されていないピンを削除してよろしいですか?"
 
 #: eeschema/tools/sch_edit_tool.cpp:3493
 #, c-format
 msgid "Enter page number for sheet path%s"
-msgstr "シート パス %s のページ番号を入力します"
+msgstr "用紙 パス %s のページ番号を入力します"
 
 #: eeschema/tools/sch_edit_tool.cpp:3496
 #: eeschema/widgets/hierarchy_pane.cpp:654
 msgid "Edit Sheet Page Number"
-msgstr "シートのページ番号を編集"
+msgstr "用紙のページ番号を編集"
 
 #: eeschema/tools/sch_edit_tool.cpp:3634 pcbnew/tools/edit_tool.cpp:1128
 msgid "Toggle Attribute"
@@ -28095,7 +28096,7 @@ msgstr "回路図の最後まで進みます。"
 
 #: eeschema/tools/sch_find_replace_tool.cpp:389
 msgid "Reached end of sheet."
-msgstr "シートの最後まで進みます。"
+msgstr "用紙の最後まで進みます。"
 
 #: eeschema/tools/sch_find_replace_tool.cpp:398
 msgid "No matches found."
@@ -28434,26 +28435,26 @@ msgstr "名前を変更"
 
 #: eeschema/widgets/hierarchy_pane.cpp:535
 msgid "Change name of this sheet"
-msgstr "このシートの名前を変更する"
+msgstr "この用紙の名前を変更する"
 
 #: eeschema/widgets/hierarchy_pane.cpp:540
 #: eeschema/widgets/hierarchy_pane.cpp:624
 #: eeschema/widgets/hierarchy_pane.cpp:629
 msgid "Delete Top-Level Sheet"
-msgstr "トップ レベル シートを削除"
+msgstr "トップ レベル 用紙を削除"
 
 #: eeschema/widgets/hierarchy_pane.cpp:541
 msgid "Remove this top-level sheet from the project"
-msgstr "このトップ レベル シートをプロジェクトから削除"
+msgstr "このトップ レベル 用紙をプロジェクトから削除"
 
 #: eeschema/widgets/hierarchy_pane.cpp:549
 #: eeschema/widgets/hierarchy_pane.cpp:564
 msgid "New Top-Level Sheet"
-msgstr "新しいトップ レベル シート"
+msgstr "新しいトップ レベル 用紙"
 
 #: eeschema/widgets/hierarchy_pane.cpp:549
 msgid "Create a new top-level sheet"
-msgstr "新しいトップ レベル シートを作成"
+msgstr "新しいトップ レベル 用紙を作成"
 
 #: eeschema/widgets/hierarchy_pane.cpp:563
 msgid "Enter name for new top-level sheet:"
@@ -28471,18 +28472,18 @@ msgid ""
 "\n"
 "This cannot be undone."
 msgstr ""
-"トップ レベル シート '%s' を削除しますか?\n"
+"トップ レベル 用紙 '%s' を削除しますか?\n"
 "\n"
 "この操作は元に戻せません。"
 
 #: eeschema/widgets/hierarchy_pane.cpp:629
 msgid "Cannot delete the last top-level sheet."
-msgstr "最後のトップ レベル シートは削除できません。"
+msgstr "最後のトップ レベル 用紙は削除できません。"
 
 #: eeschema/widgets/hierarchy_pane.cpp:650
 #, c-format
 msgid "Enter page number for sheet path %s"
-msgstr "シート パス %s のページ番号を入力します"
+msgstr "用紙 パス %s のページ番号を入力します"
 
 #: eeschema/widgets/hierarchy_pane.cpp:755
 msgid "Renaming sheet"
@@ -28710,7 +28711,7 @@ msgstr "不正なフットプリントが指定されました"
 
 #: eeschema/widgets/sch_design_block_pane.cpp:42
 msgid "Place as sheet"
-msgstr "シートとして配置"
+msgstr "用紙として配置"
 
 #: eeschema/widgets/sch_design_block_pane.cpp:43
 #: pcbnew/widgets/pcb_design_block_pane.cpp:44
@@ -28734,7 +28735,7 @@ msgstr "デザインブロックをグループとして配置します。"
 
 #: eeschema/widgets/sch_design_block_pane.cpp:119
 msgid "Place the design block as a new sheet."
-msgstr "デザインブロックを新しいシートとして配置します。"
+msgstr "デザインブロックを新しい用紙として配置します。"
 
 #: eeschema/widgets/sch_design_block_pane.cpp:125
 msgid ""
@@ -31714,8 +31715,8 @@ msgid ""
 "Edit drawing sheet borders and title blocks for use in schematics and PCB "
 "designs"
 msgstr ""
-"回路図とプリント基板デザインで使われる図面用紙の枠線とタイトル ブロックを編集"
-"します"
+"回路図とプリント基板の設計で使われる図面用紙の枠線とタイトル ブロックを編集し"
+"ます"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:172
 msgid "Manage downloadable packages from KiCad and 3rd party repositories"
@@ -39295,7 +39296,7 @@ msgid ""
 "Can be used only when printing the current sheet"
 msgstr ""
 "既定のファイル名でないものを使いたい場合、ファイル名を入力してください。\n"
-"これは現在のシートを印刷するときにのみ使用されます"
+"これは現在の用紙を印刷するときにのみ使用されます"
 
 #: pcbnew/dialogs/dialog_export_2581_base.cpp:70
 #: pcbnew/dialogs/dialog_export_2581_base.cpp:75
@@ -40047,7 +40048,7 @@ msgstr "シンボル:"
 
 #: pcbnew/dialogs/dialog_footprint_associations.cpp:92
 msgid "Sheet: "
-msgstr "シート: "
+msgstr "用紙: "
 
 #: pcbnew/dialogs/dialog_footprint_associations_base.cpp:21
 msgid "Library Association"
@@ -41835,7 +41836,7 @@ msgstr "アイテムを移動"
 
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas.cpp:62
 msgid "Sheet Path"
-msgstr "シートのパス"
+msgstr "用紙のパス"
 
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas.cpp:91
 #: pcbnew/footprint.cpp:2266 pcbnew/footprint.cpp:4991 pcbnew/zone.cpp:2022
@@ -44222,7 +44223,7 @@ msgstr "選択対象からリファレンスをインポート"
 
 #: pcbnew/dialogs/panel_assign_component_classes_base.cpp:19
 msgid "Assign component class per sheet"
-msgstr "コンポーネントクラスをシートごとに割り当てる"
+msgstr "コンポーネントクラスを用紙ごとに割り当てる"
 
 #: pcbnew/dialogs/panel_assign_component_classes_base.cpp:28
 msgid "Custom Assignments:"
@@ -44518,7 +44519,7 @@ msgstr "ラッツネストの線幅:"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:433
 msgid "Draw an outline to show the sheet size."
-msgstr "シートのサイズを示す枠線を描画します。"
+msgstr "用紙のサイズを示す枠線を描画します。"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:437
 msgid "Show courtyard collisions when moving/dragging"
@@ -44756,7 +44757,7 @@ msgstr "配置できない"
 
 #: pcbnew/dialogs/panel_rule_area_properties_placement_base.cpp:24
 msgid "Place items from sheet:"
-msgstr "シートからアイテムを配置:"
+msgstr "用紙からアイテムを配置:"
 
 #: pcbnew/dialogs/panel_rule_area_properties_placement_base.cpp:33
 msgid "Place items matching component class:"
@@ -51203,7 +51204,7 @@ msgstr "%s のシンボルにないフットプリント フィールドを削�
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:680
 #, c-format
 msgid "Update %s sheetname to '%s'."
-msgstr "%s のシート名を '%s' へ更新します。"
+msgstr "%s の用紙名を '%s' へ更新します。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:687
 #, c-format
