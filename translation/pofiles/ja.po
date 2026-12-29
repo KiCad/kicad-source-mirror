@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-29 00:18+0000\n"
+"PO-Revision-Date: 2026-12-29 02:56+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -16516,11 +16516,11 @@ msgstr "リリースした、リビジョン %s"
 
 #: common/mdw/client/mdw_baseline_design.cpp:422
 msgid "Never released"
-msgstr ""
+msgstr "リリースしない"
 
 #: common/mdw/client/mdw_baseline_design.cpp:425
 msgid "Differs from every release"
-msgstr ""
+msgstr "全てのリリースと異なる"
 
 #: common/mdw/client/mdw_baseline_design.cpp:426
 #, c-format
@@ -41185,8 +41185,8 @@ msgid ""
 "Pin swaps are disabled for symbols used by multiple sheet instances (%s). "
 "Duplicate the sheet to edit pins independently."
 msgstr ""
-"他のシート (%s) 間で共有されているシンボルでは、ピンの交換は無効です。ピンを"
-"個別に編集するには、用紙を複製してください。"
+"他の用紙 (%s) 間で共有されているシンボルでは、ピンの交換は無効です。ピンを個"
+"別に編集するには、用紙を複製してください。"
 
 #: eeschema/tools/sch_edit_tool.cpp:1959
 msgid ""
@@ -64366,8 +64366,8 @@ msgstr ""
 "```\n"
 "    A.memberOfSheet('<sheet_path>')\n"
 "```\n"
-"> `A` が指定された回路図シートの メンバー である場合は True になります。\n"
-"シート パスにはワイルドカードを含めることができます。\n"
+"> `A` が指定された回路図用紙の メンバー である場合は True になります。\n"
+"用紙 パスにはワイルドカードを含めることができます。\n"
 "\n"
 "\n"
 "```\n"
@@ -70334,22 +70334,22 @@ msgstr "%s のシンボルにないフットプリント フィールドを削�
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:736
 #, c-format
 msgid "Update %s sheetname to '%s'."
-msgstr "%s のシート名を '%s' へ更新します。"
+msgstr "%s の用紙名を '%s' へ更新します。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:742
 #, c-format
 msgid "Updated %s sheetname to '%s'."
-msgstr "%s のシート名を '%s' へ更新しました。"
+msgstr "%s の用紙名を '%s' へ更新しました。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:757
 #, c-format
 msgid "Update %s sheetfile to '%s'."
-msgstr "%s のシートファイルを '%s' へ更新します。"
+msgstr "%s の用紙ファイルを '%s' へ更新します。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:763
 #, c-format
 msgid "Updated %s sheetfile to '%s'."
-msgstr "%s のシートファイルを '%s' へ更新しました。"
+msgstr "%s の用紙ファイルを '%s' へ更新しました。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:778
 #, c-format
@@ -73645,7 +73645,7 @@ msgstr "ファイル '%s' には認識できないバージョンがあります
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:773
 #, c-format
 msgid "Unknown sheet type '%s' on line: %d."
-msgstr "不明なシート タイプ '%s' : %d 行目."
+msgstr "不明な用紙タイプ '%s' : %d 行目."
 
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:1349
 #, c-format
@@ -78278,9 +78278,9 @@ msgid ""
 "Area a distinct sheet, component class or group."
 msgstr ""
 "この対象 ルール 領域はリファレンス 領域と同じコンポーネントを選択します。繰り"
-"返しレイアウトではルール 領域を自身にコピーすることはできません。各配置ルー"
-"ル 領域毎に別々のシート、コンポーネントクラス、またはグループを指定してくださ"
-"い。"
+"返しレイアウトではルール 領域を自身にコピーすることはできません。各配置"
+"ルール 領域毎に別々の用紙、コンポーネントクラス、またはグループを指定してくだ"
+"さい。"
 
 #: pcbnew/tools/multichannel_tool.cpp:4033
 #, c-format
@@ -80342,15 +80342,15 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:2965
 msgid "Selects all footprints and tracks in the schematic sheet"
-msgstr "回路図にあるすべてのフットプリントと配線を選択"
+msgstr "回路図用紙にあるすべてのフットプリントと配線を選択"
 
 #: pcbnew/tools/pcb_actions.cpp:2971
 msgid "Items in Same Hierarchical Sheet"
-msgstr "同じ階層シートにあるアイテム"
+msgstr "同じ階層用紙にあるアイテム"
 
 #: pcbnew/tools/pcb_actions.cpp:2972
 msgid "Selects all footprints and tracks in the same schematic sheet"
-msgstr "同じ回路図に含まれるすべてのフットプリントと配線を選択"
+msgstr "同じ回路図用紙に含まれるすべてのフットプリントと配線を選択"
 
 #: pcbnew/tools/pcb_actions.cpp:2978
 msgid "Select on Schematic"
