@@ -3638,6 +3638,7 @@ void BINARY_PARSER::parseCopperPours()
     //   +12  i32 section-23 net record index, -1 when the pour has no net
     //   +24  i32 raw XLOC -- each pour owns its own anchor, not a shared board anchor
     //   +28  i32 raw YLOC
+    //   +69  u8  flood priority, the lowest floods first
     //   +70  char name[16]
     //
     // Piece record (16 bytes), addressed by the owner's piece index:
@@ -3663,6 +3664,7 @@ void BINARY_PARSER::parseCopperPours()
         uint32_t    pieceCount = 0;
         int32_t     rawX = 0;
         int32_t     rawY = 0;
+        int         priority = 0;
         std::string name;
         std::string netName;
     };
@@ -3695,6 +3697,7 @@ void BINARY_PARSER::parseCopperPours()
         owner.rawX = m_cursor.I32At( offset + 24 );
         owner.rawY = m_cursor.I32At( offset + 28 );
         owner.pieceCount = m_cursor.U32At( offset + 64 );
+        owner.priority = m_cursor.U8At( offset + 69 );
         owner.name = std::move( name );
 
         if( auto netIt = m_sec23IndexToNet.find( m_cursor.U32At( offset + 12 ) ); netIt != m_sec23IndexToNet.end() )
@@ -3729,6 +3732,7 @@ void BINARY_PARSER::parseCopperPours()
             POUR pour;
             pour.owner_pour = owner.name;
             pour.net_name = owner.netName;
+            pour.priority = owner.priority;
             pour.width = static_cast<double>( width );
             pour.layer = static_cast<int>( layer );
 

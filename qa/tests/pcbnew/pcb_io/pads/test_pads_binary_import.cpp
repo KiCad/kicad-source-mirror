@@ -1310,6 +1310,22 @@ BOOST_AUTO_TEST_CASE( ZoneCountExact_Ems4_Rev2 )
 }
 
 
+BOOST_AUTO_TEST_CASE( PourPriorityMatchesAscii_Dexter_MotorCtrl )
+{
+    PADS_IO::BINARY_PARSER parser;
+    parser.Parse( KI_TEST::GetPcbnewTestDataDir() + "plugins/pads/Dexter_MotorCtrl/Dexter_MotorCtrl.pcb" );
+
+    // The ASCII twin gives these two pour outlines priorities 2 and 1
+    std::map<std::string, int> priorities;
+
+    for( const PADS_IO::POUR& pour : parser.GetPours() )
+        priorities[pour.owner_pour] = pour.priority;
+
+    BOOST_CHECK_EQUAL( priorities["POR86969585"], 1 );
+    BOOST_CHECK_EQUAL( priorities["POR79113528"], 2 );
+}
+
+
 BOOST_AUTO_TEST_CASE( CopperShapeLevelsUseSerializedSuccessorField )
 {
     struct EXPECTED_LEVEL
