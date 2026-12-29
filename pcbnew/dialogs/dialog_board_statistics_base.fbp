@@ -200,11 +200,11 @@
                       <property name="permission">none</property>
                       <property name="rows">0</property>
                       <property name="vgap">0</property>
-                      <object class="sizeritem" expanded="false">
+                      <object class="sizeritem" expanded="true">
                         <property name="border">5</property>
                         <property name="flag">wxEXPAND|wxBOTTOM|wxRIGHT</property>
                         <property name="proportion">1</property>
-                        <object class="wxBoxSizer" expanded="false">
+                        <object class="wxBoxSizer" expanded="true">
                           <property name="minimum_size"></property>
                           <property name="name">bSizerComponents</property>
                           <property name="orient">wxVERTICAL</property>
@@ -372,11 +372,11 @@
                           </object>
                         </object>
                       </object>
-                      <object class="sizeritem" expanded="false">
+                      <object class="sizeritem" expanded="true">
                         <property name="border">5</property>
                         <property name="flag">wxEXPAND|wxBOTTOM|wxLEFT</property>
                         <property name="proportion">1</property>
-                        <object class="wxBoxSizer" expanded="false">
+                        <object class="wxBoxSizer" expanded="true">
                           <property name="minimum_size"></property>
                           <property name="name">bSizerPads</property>
                           <property name="orient">wxVERTICAL</property>
@@ -548,7 +548,7 @@
                         <property name="border">5</property>
                         <property name="flag">wxEXPAND|wxRIGHT</property>
                         <property name="proportion">1</property>
-                        <object class="wxBoxSizer" expanded="false">
+                        <object class="wxBoxSizer" expanded="true">
                           <property name="minimum_size"></property>
                           <property name="name">bSizerBrdSize</property>
                           <property name="orient">wxVERTICAL</property>
@@ -703,7 +703,7 @@
                               <property name="row_label_values"></property>
                               <property name="row_label_vert_alignment">wxALIGN_CENTER</property>
                               <property name="row_sizes"></property>
-                              <property name="rows">12</property>
+                              <property name="rows">13</property>
                               <property name="show">1</property>
                               <property name="size"></property>
                               <property name="subclass">; ; forward_declare</property>
