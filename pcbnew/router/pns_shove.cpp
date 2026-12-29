@@ -173,11 +173,30 @@ int SHOVE::getClearance( const ITEM* aA, const ITEM* aB ) const
 
     int clearance = m_currentNode->GetClearance( aA, aB, false );
 
+    auto annulus = []( const ITEM* aItem ) -> int
+    {
+        const VIA* via = dyn_cast<const VIA*>( aItem );
+
+        if( !via || !via->HasHole() || via->UnconnectedLayerMode() != UNCONNECTED_LAYER_MODE::KEEP_ALL
+            || via->StackMode() != VIA::STACK_MODE::NORMAL )
+        {
+            return 0;
+        }
+
+        return via->Diameter( VIA::ALL_LAYERS ) / 2 - via->Hole()->Radius();
+    };
+
     if( aA->HasHole() )
-        clearance = std::max( clearance, m_currentNode->GetClearance( aA->Hole(), aB, false ) );
+        clearance = std::max( clearance, m_currentNode->GetClearance( aA->Hole(), aB, false ) - annulus( aA ) );
 
     if( aB->HasHole() )
-        clearance = std::max( clearance, m_currentNode->GetClearance( aA, aB->Hole(), false ) );
+        clearance = std::max( clearance, m_currentNode->GetClearance( aA, aB->Hole(), false ) - annulus( aB ) );
+
+    if( aA->HasHole() && aB->HasHole() )
+    {
+        clearance = std::max( clearance, m_currentNode->GetClearance( aA->Hole(), aB->Hole(), false ) - annulus( aA )
+                                                 - annulus( aB ) );
+    }
 
     return clearance;
 }
@@ -1696,6 +1715,9 @@ SHOVE::SHOVE_STATUS SHOVE::shoveIteration( int aIter )
         PNS_DBG( Dbg(), Message, wxT( "no-nearest-item ") );
         return SH_OK;
     }
+
+    if( VIA* via = dyn_cast<VIA*>( nearest->m_item->ParentPadVia() ) )
+        nearest->m_item = via;
 
     bool viaFixup = fixupViaCollisions( &currentLine, *nearest );
 
