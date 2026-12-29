@@ -119,10 +119,9 @@ message SchematicTextBox
   kiapi.common.types.GraphicAttributes graphic_attributes = 3;
   kiapi.common.types.LockedState locked = 4;
   bool exclude_from_sim = 5;
-  kiapi.common.types.Distance margin_left = 6;
-  kiapi.common.types.Distance margin_top = 7;
-  kiapi.common.types.Distance margin_right = 8;
-  kiapi.common.types.Distance margin_bottom = 9;
+
+  // fields removed during V11 development
+  reserved 6, 7, 8, 9;
 
   repeated kiapi.common.types.CustomProperty custom_properties = 10;
 }

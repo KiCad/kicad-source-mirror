@@ -86,16 +86,16 @@ void SCH_TEXTBOX::Serialize( kiapi::schematic::types::SchematicTextBox& aOutput,
     aOutput.mutable_id()->set_value( m_Uuid.AsStdString() );
     aOutput.set_locked( IsLocked() ? types::LockedState::LS_LOCKED : types::LockedState::LS_UNLOCKED );
     aOutput.set_exclude_from_sim( GetExcludedFromSim() );
-    PackDistance( *aOutput.mutable_margin_left(), GetMarginLeft(), aScale );
-    PackDistance( *aOutput.mutable_margin_top(), GetMarginTop(), aScale );
-    PackDistance( *aOutput.mutable_margin_right(), GetMarginRight(), aScale );
-    PackDistance( *aOutput.mutable_margin_bottom(), GetMarginBottom(), aScale );
 
     types::TextBox& text = *aOutput.mutable_textbox();
     PackVector2( *text.mutable_top_left(), GetPosition(), aScale );
     PackVector2( *text.mutable_bottom_right(), GetEnd(), aScale );
     text.set_text( GetText().ToUTF8() );
     text.set_border_enabled( GetStroke().GetWidth() >= 0 );
+    PackDistance( *text.mutable_margin_left(), GetMarginLeft(), aScale );
+    PackDistance( *text.mutable_margin_top(), GetMarginTop(), aScale );
+    PackDistance( *text.mutable_margin_right(), GetMarginRight(), aScale );
+    PackDistance( *text.mutable_margin_bottom(), GetMarginBottom(), aScale );
 
     types::TextAttributes* attrs = text.mutable_attributes();
 
@@ -157,17 +157,17 @@ bool SCH_TEXTBOX::Deserialize( const kiapi::schematic::types::SchematicTextBox& 
     SetText( wxString::FromUTF8( aInput.textbox().text() ) );
     UnpackCustomProperties( aInput.custom_properties(), *this );
 
-    if( aInput.has_margin_left() )
-        SetMarginLeft( UnpackDistance( aInput.margin_left(), aScale ) );
+    if( aInput.textbox().has_margin_left() )
+        SetMarginLeft( UnpackDistance( aInput.textbox().margin_left(), aScale ) );
 
-    if( aInput.has_margin_top() )
-        SetMarginTop( UnpackDistance( aInput.margin_top(), aScale ) );
+    if( aInput.textbox().has_margin_top() )
+        SetMarginTop( UnpackDistance( aInput.textbox().margin_top(), aScale ) );
 
-    if( aInput.has_margin_right() )
-        SetMarginRight( UnpackDistance( aInput.margin_right(), aScale ) );
+    if( aInput.textbox().has_margin_right() )
+        SetMarginRight( UnpackDistance( aInput.textbox().margin_right(), aScale ) );
 
-    if( aInput.has_margin_bottom() )
-        SetMarginBottom( UnpackDistance( aInput.margin_bottom(), aScale ) );
+    if( aInput.textbox().has_margin_bottom() )
+        SetMarginBottom( UnpackDistance( aInput.textbox().margin_bottom(), aScale ) );
 
     if( aInput.textbox().has_attributes() )
     {
