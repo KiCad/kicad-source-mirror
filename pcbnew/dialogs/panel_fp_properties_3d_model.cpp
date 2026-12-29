@@ -1058,7 +1058,10 @@ void PANEL_FP_PROPERTIES_3D_MODEL::updateExtrusionControls()
     if( m_componentHeightCtrl->IsShown() != enabled )
     {
         // This will show all children, including m_componentHeightCtrl
-        m_sizerExtrusion->Show( m_enableExtrusionCheckbox->GetValue() );
+        m_sizerExtrusion->Show( enabled );
+
+        // Give a bit of extra room so the models grid doesn't get entirely collapsed
+        m_splitter1->SetSashPosition( m_splitter1->GetSashPosition() + ( enabled ? 56 : -56 ) );
 
         m_upperPanel->Layout();
         Layout();
