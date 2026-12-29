@@ -297,7 +297,8 @@ bool JSON_SETTINGS::LoadFromFile( const wxString& aDirectory )
         if( !parsed )
             success = false;
 
-        if( parseError )
+        // SETTINGS_LOC::NONE types have no legacy importer, so migrating only destroys the file
+        if( parseError && m_location != SETTINGS_LOC::NONE )
         {
             wxLogTrace( traceSettings, wxT( "Attempting migration in case file is in legacy format" ) );
             migrateFromLegacy( path );

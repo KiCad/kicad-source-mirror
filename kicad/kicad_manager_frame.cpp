@@ -1098,7 +1098,11 @@ void KICAD_MANAGER_FRAME::OpenJobsFile( const wxFileName& aFileName, bool aCreat
     {
         std::unique_ptr<JOBSET> jobsFile = std::make_unique<JOBSET>( aFileName.GetFullPath().ToStdString() );
 
-        jobsFile->LoadFromFile();
+        if( !jobsFile->LoadFromFile() && aFileName.FileExists() )
+        {
+            DisplayErrorMessage( this, _( "Error opening jobs file" ) );
+            return;
+        }
 
         if( aCreate && !aFileName.FileExists() )
         {

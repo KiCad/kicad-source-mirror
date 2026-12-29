@@ -83,7 +83,11 @@ int CLI::JOBSET_RUN_COMMAND::doPerform( KIWAY& aKiway )
 
     JOBSET jobFile( jobsFilePath.ToStdString() );
 
-    jobFile.LoadFromFile();
+    if( !jobFile.LoadFromFile() )
+    {
+        wxFprintf( stderr, _( "Failed to load jobset file '%s'\n" ), jobsFilePath.c_str() );
+        return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
+    }
 
     JOBS_RUNNER jobsRunner( &aKiway, &jobFile, project, CLI_REPORTER::GetInstance(), nullptr );
 
