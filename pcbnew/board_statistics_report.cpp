@@ -53,6 +53,7 @@ BOARD_STATISTICS_DATA::BOARD_STATISTICS_DATA() :
         minClearanceTrackToTrack( std::numeric_limits<int>::max() ),
         minTrackWidth( std::numeric_limits<int>::max() ),
         minDrillSize( std::numeric_limits<int>::max() ),
+        copperLayerCount( 0 ),
         boardThickness( 0 ),
         footprintEntries(),
         padEntries(),
@@ -76,6 +77,7 @@ void BOARD_STATISTICS_DATA::ResetCounts()
     minClearanceTrackToTrack = std::numeric_limits<int>::max();
     minTrackWidth = std::numeric_limits<int>::max();
     minDrillSize = std::numeric_limits<int>::max();
+    copperLayerCount = 0;
     boardThickness = 0;
 
     for( BOARD_STATISTICS_FP_ENTRY& fp : footprintEntries )
@@ -460,6 +462,7 @@ void ComputeBoardStatistics( BOARD* aBoard, const BOARD_STATISTICS_OPTIONS& aOpt
     aData.frontCopperArea = frontCopper.Area();
     aData.backCopperArea = backCopper.Area();
 
+    aData.copperLayerCount = aBoard->GetCopperLayerCount();
     aData.boardThickness = aBoard->GetStackupOrDefault().BuildBoardThicknessFromStackup();
 }
 
@@ -621,6 +624,8 @@ wxString FormatBoardStatisticsReport( const BOARD_STATISTICS_DATA& aData, BOARD*
 
     report << wxS( "- " ) << _( "Min drill diameter" ) << wxS( ": " )
            << FormatBoardStatisticsMinimum( aData.minDrillSize, aUnitsProvider ) << wxS( "\n" );
+
+    report << wxS( "- " ) << _( "Copper layers" ) << wxS( ": " ) << aData.copperLayerCount << wxS( "\n" );
 
     report << wxS( "- " ) << _( "Board stackup thickness" ) << wxS( ": " )
            << aUnitsProvider.MessageTextFromValue( aData.boardThickness, true, EDA_DATA_TYPE::DISTANCE )
@@ -811,6 +816,7 @@ wxString FormatBoardStatisticsJson( const BOARD_STATISTICS_DATA& aData, BOARD* a
     board["min_track_clearance"] = formatMinimum( aData.minClearanceTrackToTrack );
     board["min_track_width"] = formatMinimum( aData.minTrackWidth );
     board["min_drill_diameter"] = formatMinimum( aData.minDrillSize );
+    board["copper_layer_count"] = aData.copperLayerCount;
     board["board_thickness"] = aUnitsProvider.MessageTextFromValue( aData.boardThickness );
     board["front_footprint_area"] = aUnitsProvider.MessageTextFromValue( aData.frontFootprintCourtyardArea, true,
                                                                          EDA_DATA_TYPE::AREA );

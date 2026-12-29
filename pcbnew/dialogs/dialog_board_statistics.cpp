@@ -59,11 +59,12 @@
 #define ROW_MIN_CLEARANCE 4
 #define ROW_MIN_TRACK_WIDTH 5
 #define ROW_MIN_DRILL_DIAMETER 6
-#define ROW_BOARD_THICKNESS 7
-#define ROW_FOOTPRINT_COURTYARD_FRONT_AREA 8
-#define ROW_FRONT_COMPONENT_DENSITY 9
-#define ROW_FOOTPRINT_COURTYARD_BACK_AREA 10
-#define ROW_BACK_COMPONENT_DENSITY 11
+#define ROW_COPPER_LAYERS 7
+#define ROW_BOARD_THICKNESS 8
+#define ROW_FOOTPRINT_COURTYARD_FRONT_AREA 9
+#define ROW_FRONT_COMPONENT_DENSITY 10
+#define ROW_FOOTPRINT_COURTYARD_BACK_AREA 11
+#define ROW_BACK_COMPONENT_DENSITY 12
 
 
 /**
@@ -132,6 +133,7 @@ DIALOG_BOARD_STATISTICS::DIALOG_BOARD_STATISTICS( PCB_EDIT_FRAME* aParentFrame )
     m_gridBoard->SetCellValue( ROW_MIN_CLEARANCE,     COL_LABEL, _( "Min track clearance:" ) );
     m_gridBoard->SetCellValue( ROW_MIN_TRACK_WIDTH,   COL_LABEL, _( "Min track width:" ) );
     m_gridBoard->SetCellValue( ROW_MIN_DRILL_DIAMETER, COL_LABEL, _( "Min drill diameter:" ) );
+    m_gridBoard->SetCellValue( ROW_COPPER_LAYERS, COL_LABEL, _( "Copper layers:" ) );
     m_gridBoard->SetCellValue( ROW_BOARD_THICKNESS, COL_LABEL, _( "Board stackup thickness:" ) );
     m_gridBoard->SetCellValue( ROW_FOOTPRINT_COURTYARD_FRONT_AREA, COL_LABEL, _( "Front footprint area:" ) );
     m_gridBoard->SetCellValue( ROW_FRONT_COMPONENT_DENSITY, COL_LABEL, _( "Front footprint density:" ) );
@@ -342,6 +344,8 @@ void DIALOG_BOARD_STATISTICS::updateWidgets()
 
     m_gridBoard->SetCellValue( ROW_MIN_TRACK_WIDTH, COL_AMOUNT,
                                FormatBoardStatisticsMinimum( m_statsData.minTrackWidth, *m_frame ) );
+
+    m_gridBoard->SetCellValue( ROW_COPPER_LAYERS, COL_AMOUNT, formatCount( m_statsData.copperLayerCount ) );
 
     m_gridBoard->SetCellValue(
             ROW_BOARD_THICKNESS, COL_AMOUNT,

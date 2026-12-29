@@ -89,6 +89,7 @@ struct BOARD_STATISTICS_DATA
     int    minClearanceTrackToTrack;
     int    minTrackWidth;
     int    minDrillSize;
+    int    copperLayerCount;
     int    boardThickness;
 
     std::vector<BOARD_STATISTICS_FP_ENTRY>               footprintEntries;
