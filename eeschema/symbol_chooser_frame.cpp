@@ -77,20 +77,22 @@ SYMBOL_CHOOSER_FRAME::SYMBOL_CHOOSER_FRAME( KIWAY* aKiway, wxWindow* aParent, bo
     wxBoxSizer* frameSizer = new wxBoxSizer( wxVERTICAL );
 
     std::vector<PICKED_SYMBOL> dummyAlreadyPlaced;
-    m_chooserPanel = new PANEL_SYMBOL_CHOOSER( this, this, nullptr /* no filter */,
-                                               s_SymbolHistoryList,
-                                               dummyAlreadyPlaced, false, false, aCancelled,
-                                               // Accept handler
-                                               [this]()
-                                               {
-                                                   wxCommandEvent dummy;
-                                                   OnOK( dummy );
-                                               },
-                                               // Escape handler
-                                               [this]()
-                                               {
-                                                   DismissModal( false );
-                                               } );
+    bool                       footprintPreviews = eeconfig()->m_Appearance.footprint_preview;
+
+    m_chooserPanel = new PANEL_SYMBOL_CHOOSER(
+            this, this, nullptr /* no filter */, s_SymbolHistoryList, dummyAlreadyPlaced, false, footprintPreviews,
+            aCancelled,
+            // Accept handler
+            [this]()
+            {
+                wxCommandEvent dummy;
+                OnOK( dummy );
+            },
+            // Escape handler
+            [this]()
+            {
+                DismissModal( false );
+            } );
 
 
     frameSizer->Add( m_chooserPanel, 1, wxEXPAND );

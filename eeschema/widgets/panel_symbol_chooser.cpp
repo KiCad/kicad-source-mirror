@@ -520,8 +520,11 @@ wxPanel* PANEL_SYMBOL_CHOOSER::constructRightPanel( wxWindow* aParent )
     {
         sizer->Add( m_symbol_preview, 11, wxEXPAND | wxALL, 5 );
 
-        m_fp_sel_ctrl = new FOOTPRINT_SELECT_WIDGET( m_frame, panel );
-        sizer->Add( m_fp_sel_ctrl, 0, wxEXPAND | wxLEFT | wxRIGHT, 5 );
+        if( m_allow_field_edits )
+        {
+            m_fp_sel_ctrl = new FOOTPRINT_SELECT_WIDGET( m_frame, panel );
+            sizer->Add( m_fp_sel_ctrl, 0, wxEXPAND | wxLEFT | wxRIGHT, 5 );
+        }
 
         m_fp_preview = new FOOTPRINT_PREVIEW_WIDGET( panel, m_frame->Kiway() );
         m_fp_preview->SetUserUnits( m_frame->GetUserUnits() );
