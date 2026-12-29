@@ -756,7 +756,6 @@ void SNAP_MANAGER::SetSnapGuideColors( const KIGFX::COLOR4D& aBase, const KIGFX:
 {
     m_snapGuideColor = aBase;
     m_snapGuideHighlightColor = aHighlight;
-    UpdateSnapGuides();
 }
 
 
