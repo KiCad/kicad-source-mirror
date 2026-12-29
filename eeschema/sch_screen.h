@@ -832,6 +832,10 @@ public:
     SCH_SCREENS( SCH_SHEET* aSheet );
     SCH_SCREENS( SCH_SHEET& aSheet ) : SCH_SCREENS( &aSheet ) {}
     ~SCH_SCREENS();
+
+    /// Add the screens of \a aSheet and its sub-sheets after the ones already listed.
+    void AddScreens( SCH_SHEET* aSheet );
+
     size_t GetCount() const { return m_screens.size(); }
     SCH_SCREEN* GetFirst();
     SCH_SCREEN* GetNext();
@@ -982,7 +986,6 @@ public:
 
 private:
     void addScreenToList( SCH_SCREEN* aScreen, SCH_SHEET* aSheet );
-    void buildScreenList( SCH_SHEET* aSheet);
 
     std::vector< SCH_SCREEN* > m_screens;
     std::vector< SCH_SHEET* >  m_sheets;

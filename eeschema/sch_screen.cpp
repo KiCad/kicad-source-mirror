@@ -2264,7 +2264,7 @@ void SCH_SCREEN::Show( int nestLevel, std::ostream& os ) const
 SCH_SCREENS::SCH_SCREENS( SCH_SHEET* aSheet )
 {
     m_index = 0;
-    buildScreenList( aSheet );
+    AddScreens( aSheet );
 }
 
 
@@ -2327,7 +2327,7 @@ void SCH_SCREENS::addScreenToList( SCH_SCREEN* aScreen, SCH_SHEET* aSheet )
 }
 
 
-void SCH_SCREENS::buildScreenList( SCH_SHEET* aSheet )
+void SCH_SCREENS::AddScreens( SCH_SHEET* aSheet )
 {
     if( aSheet && aSheet->Type() == SCH_SHEET_T )
     {
@@ -2339,7 +2339,7 @@ void SCH_SCREENS::buildScreenList( SCH_SHEET* aSheet )
         addScreenToList( screen, aSheet );
 
         for( SCH_ITEM* item : screen->Items().OfType( SCH_SHEET_T ) )
-            buildScreenList( static_cast<SCH_SHEET*>( item ) );
+            AddScreens( static_cast<SCH_SHEET*>( item ) );
     }
 }
 
@@ -2409,7 +2409,17 @@ int SCH_SCREENS::ReplaceDuplicateTimeStamps()
     for( SCH_SCREEN* screen : m_screens )
     {
         for( SCH_ITEM* item : screen->Items() )
+        {
             items.push_back( item );
+
+            item->RunOnChildren(
+                    [&]( SCH_ITEM* aChild )
+                    {
+                        if( aChild->Type() == SCH_PIN_T || aChild->Type() == SCH_SHEET_PIN_T )
+                            items.push_back( aChild );
+                    },
+                    RECURSE_MODE::NO_RECURSE );
+        }
     }
 
     if( items.size() < 2 )

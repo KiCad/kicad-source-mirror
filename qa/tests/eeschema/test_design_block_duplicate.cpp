@@ -35,6 +35,12 @@
 #include <sch_group.h>
 #include <sch_line.h>
 #include <sch_junction.h>
+#include <sch_pin.h>
+#include <sch_sheet_path.h>
+#include <sch_symbol.h>
+#include <lib_symbol.h>
+#include <sch_edit_frame.h>
+#include <tool/tool_manager.h>
 #include <schematic.h>
 #include <kiid.h>
 #include <qa_utils/wx_utils/unit_test_utils.h>
@@ -435,6 +441,180 @@ BOOST_AUTO_TEST_CASE( TestDesignBlockDuplicateUuidHandling )
     BOOST_CHECK_EQUAL( membersWithValidPointers, 4 ); // 2 groups * 2 members each
 
     BOOST_TEST_MESSAGE( "Test passed: Duplicate UUIDs correctly handled and groups preserved" );
+}
+
+
+/**
+ * Test that loading a design block twice renews only the UUIDs of the second copy.
+ */
+BOOST_AUTO_TEST_CASE( TestDesignBlockLoadedTwice )
+{
+    m_schematic->CreateDefaultScreens();
+
+    SCH_SHEET*  root = m_schematic->GetTopLevelSheet( 0 );
+    LIB_SYMBOL* libSymbol = new LIB_SYMBOL( wxS( "TestPart" ) );
+    SCH_PIN*    libPin = new SCH_PIN( libSymbol );
+    libPin->SetNumber( wxS( "1" ) );
+    libPin->SetType( ELECTRICAL_PINTYPE::PT_PASSIVE );
+    libSymbol->AddDrawItem( libPin );
+
+    SCH_SYMBOL source;
+    source.SetLibSymbol( libSymbol );
+
+    SCH_SYMBOL nestedSource;
+    nestedSource.SetLibSymbol( new LIB_SYMBOL( *libSymbol ) );
+
+    const KIID nestedUuid;
+
+    struct COPY
+    {
+        SCH_SYMBOL* symbol;
+        SCH_PIN*    pin;
+        SCH_SHEET*  nested;
+        SCH_SYMBOL* nestedSymbol;
+    };
+
+    auto addSymbol = []( const SCH_SYMBOL& aSource, SCH_SCREEN* aScreen, const VECTOR2I& aPos )
+    {
+        SCH_SYMBOL* symbol = static_cast<SCH_SYMBOL*>( aSource.Clone() );
+        symbol->SetParent( aScreen );
+        symbol->SetPosition( aPos );
+        aScreen->Append( symbol );
+        return symbol;
+    };
+
+    auto addBlock = [&]( SCH_SHEET* aSheet, const VECTOR2I& aPos )
+    {
+        COPY copy;
+        copy.symbol = addSymbol( source, aSheet->GetScreen(), aPos );
+        copy.pin = copy.symbol->GetGraphicalPins( ALL_UNITS, ALL_BODY_STYLES ).at( 0 );
+
+        SCH_LINE* wire = new SCH_LINE( copy.pin->GetPosition(), LAYER_WIRE );
+        wire->SetEndPoint( wire->GetStartPoint() + VECTOR2I( 1000000, 0 ) );
+        aSheet->GetScreen()->Append( wire );
+
+        copy.nested = new SCH_SHEET( aSheet );
+        const_cast<KIID&>( copy.nested->m_Uuid ) = nestedUuid;
+        copy.nested->SetFileName( wxS( "nested.kicad_sch" ) );
+        copy.nested->SetScreen( new SCH_SCREEN( m_schematic.get() ) );
+        copy.nestedSymbol = addSymbol( nestedSource, copy.nested->GetScreen(), VECTOR2I( 0, 0 ) );
+        aSheet->GetScreen()->Append( copy.nested );
+        return copy;
+    };
+
+    SCH_SHEET loadedSheet( m_schematic.get() );
+    loadedSheet.SetFileName( wxS( "block.kicad_sch" ) );
+    loadedSheet.SetScreen( new SCH_SCREEN( m_schematic.get() ) );
+
+    COPY placed = addBlock( root, VECTOR2I( 0, 0 ) );
+    COPY loaded = addBlock( &loadedSheet, VECTOR2I( 5000000, 0 ) );
+
+    const KIID symbolUuid = placed.symbol->m_Uuid;
+    const KIID pinUuid = placed.pin->m_Uuid;
+
+    BOOST_REQUIRE( loaded.symbol->m_Uuid == symbolUuid );
+    BOOST_REQUIRE( loaded.pin->m_Uuid == pinUuid );
+
+    // R7 is the reference for this sheet. R1 belongs to another one.
+    KIID_PATH otherPath( wxS( "/" ) + KIID().AsString() + wxS( "/" ) + KIID().AsString() );
+    KIID_PATH sourcePath( wxS( "/" ) + KIID().AsString() + wxS( "/" ) + nestedUuid.AsString() );
+    loaded.nestedSymbol->AddHierarchicalReference( otherPath, wxS( "R1" ), 1 );
+    loaded.nestedSymbol->AddHierarchicalReference( sourcePath, wxS( "R7" ), 1 );
+
+    SCH_SHEET_PATH parentPath;
+    parentPath.push_back( root );
+
+    // These are the steps of loadSheetFromFile().
+    SCH_SHEET_LIST loadedSheets( &loadedSheet );
+    SCH_SCREENS    screens( root );
+    screens.AddScreens( &loadedSheet );
+    screens.ReplaceDuplicateTimeStamps();
+    loadedSheets.AddNewSymbolInstances( parentPath, wxS( "test" ) );
+
+    BOOST_CHECK( placed.symbol->m_Uuid == symbolUuid );
+    BOOST_CHECK( placed.pin->m_Uuid == pinUuid );
+    BOOST_CHECK( placed.nested->m_Uuid == nestedUuid );
+
+    BOOST_CHECK( loaded.symbol->m_Uuid != symbolUuid );
+    BOOST_CHECK( loaded.pin->m_Uuid != pinUuid );
+    BOOST_CHECK( loaded.nested->m_Uuid != nestedUuid );
+
+    SCH_SHEET_PATH nestedPath( parentPath );
+    nestedPath.push_back( &loadedSheet );
+    nestedPath.push_back( loaded.nested );
+
+    SCH_SYMBOL_INSTANCE instance;
+    BOOST_REQUIRE( loaded.nestedSymbol->GetInstance( instance, nestedPath.Path() ) );
+    BOOST_CHECK_EQUAL( instance.m_Reference, wxS( "R7" ) );
+
+    root->GetScreen()->Append( loadedSheet.GetScreen() );
+    m_schematic->RebuildConnectivity();
+
+    BOOST_CHECK( !placed.pin->IsDangling() );
+    BOOST_CHECK( !loaded.pin->IsDangling() );
+}
+
+
+/**
+ * Test that giving a shared sheet its own file keeps the symbol UUIDs that the board links to.
+ */
+BOOST_AUTO_TEST_CASE( TestSplitSharedSheetKeepsUuids )
+{
+    m_schematic->CreateDefaultScreens();
+
+    SCH_SHEET* root = m_schematic->GetTopLevelSheet( 0 );
+    wxString   sharedFile = GetTempFileName( "test_shared" ) + ".kicad_sch";
+    wxString   splitFile = GetTempFileName( "test_split" ) + ".kicad_sch";
+    m_tempFiles.push_back( sharedFile );
+    m_tempFiles.push_back( splitFile );
+
+    root->GetScreen()->SetFileName( GetTempFileName( "test_root" ) + ".kicad_sch" );
+
+    SCH_SCREEN* shared = new SCH_SCREEN( m_schematic.get() );
+    shared->SetFileName( sharedFile );
+
+    LIB_SYMBOL* libSymbol = new LIB_SYMBOL( wxS( "TestPart" ) );
+    libSymbol->SetLibId( LIB_ID( wxS( "test" ), wxS( "TestPart" ) ) );
+
+    SCH_SYMBOL* symbol = new SCH_SYMBOL();
+    symbol->SetLibId( libSymbol->GetLibId() );
+    symbol->SetLibSymbol( libSymbol );
+    shared->Append( symbol );
+
+    std::vector<SCH_SHEET*> sheets;
+
+    for( int ii = 0; ii < 2; ++ii )
+    {
+        SCH_SHEET* sheet = new SCH_SHEET( root, VECTOR2I( ii * 5000000, 0 ) );
+        sheet->SetFileName( sharedFile );
+        sheet->SetScreen( shared );
+        root->GetScreen()->Append( sheet );
+        sheets.push_back( sheet );
+    }
+
+    m_schematic->RefreshHierarchy();
+
+    SCH_SHEET_PATH rootPath;
+    rootPath.push_back( root );
+
+    TOOL_MANAGER toolManager;
+    toolManager.SetEnvironment( m_schematic.get(), nullptr, nullptr, nullptr, nullptr );
+
+    wxString error;
+    BOOST_REQUIRE_MESSAGE( ChangeSheetFile( *m_schematic, rootPath, sheets[1], splitFile, nullptr, nullptr,
+                                            nullptr, nullptr, &toolManager, &error ),
+                           error );
+    BOOST_REQUIRE( sheets[1]->GetScreen() != shared );
+
+    int count = 0;
+
+    for( SCH_ITEM* item : sheets[1]->GetScreen()->Items().OfType( SCH_SYMBOL_T ) )
+    {
+        BOOST_CHECK( item->m_Uuid == symbol->m_Uuid );
+        count++;
+    }
+
+    BOOST_CHECK_EQUAL( count, 1 );
 }
 
 

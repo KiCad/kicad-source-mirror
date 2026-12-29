@@ -1129,6 +1129,13 @@ static bool loadSheetFromFile( SCHEMATIC& aSchematic, SCH_SHEET* aSheet,
 
     newScreen->MigrateSimModels();
 
+    if( aSheet->GetScreen() )
+    {
+        // Project screens come first so that only the loaded items get new UUIDs.
+        prjScreens.AddScreens( tmpSheet.get() );
+        prjScreens.ReplaceDuplicateTimeStamps();
+    }
+
     // Attempt to create new symbol instances using the instance data loaded above.
     loadedSheets.AddNewSymbolInstances( aParentPath, projectNameForInstances( aSchematic ), true );
 
