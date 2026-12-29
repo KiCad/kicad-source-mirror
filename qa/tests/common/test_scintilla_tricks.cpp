@@ -74,4 +74,35 @@ BOOST_AUTO_TEST_CASE( WrappedParagraphFollowsTheCaret )
 }
 
 
+BOOST_AUTO_TEST_CASE( AutocompleteClosesTextVariables )
+{
+    wxFrame*          frame = new wxFrame( nullptr, wxID_ANY, wxS( "Scintilla" ) );
+    wxStyledTextCtrl* text = new wxStyledTextCtrl( new wxPanel( frame ), wxID_ANY );
+    SCINTILLA_TRICKS* tricks = new SCINTILLA_TRICKS( text, wxS( "{}" ), false );
+
+    frame->Show( true );
+
+    auto complete = [&]( const wxString& aBefore, const wxString& aAfter )
+    {
+        wxArrayString tokens;
+        tokens.Add( wxS( "ERC_ERROR <message_text>" ) );
+
+        text->SetText( aBefore + wxS( "ERC" ) + aAfter );
+        text->GotoPos( aBefore.length() + 3 );
+        tricks->DoAutocomplete( wxS( "ERC" ), tokens );
+        text->AutoCompComplete();
+
+        BOOST_CHECK_EQUAL( text->GetSelectedText(), "<message_text>" );
+        return text->GetText();
+    };
+
+    BOOST_CHECK_EQUAL( complete( "${", "" ), "${ERC_ERROR <message_text>}" );
+    BOOST_CHECK_EQUAL( complete( "${R1:", "" ), "${R1:ERC_ERROR <message_text>}" );
+    BOOST_CHECK_EQUAL( complete( "${", "}" ), "${ERC_ERROR <message_text>}" );
+    BOOST_CHECK_EQUAL( complete( "", "" ), "ERC_ERROR <message_text>" );
+
+    frame->Destroy();
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

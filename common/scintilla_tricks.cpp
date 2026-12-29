@@ -76,6 +76,7 @@ SCINTILLA_TRICKS::SCINTILLA_TRICKS( wxStyledTextCtrl* aScintilla, const wxString
     // Handle autocomplete
     m_te->Bind( wxEVT_STC_CHARADDED, &SCINTILLA_TRICKS::onChar, this );
     m_te->Bind( wxEVT_STC_AUTOCOMP_CHAR_DELETED, &SCINTILLA_TRICKS::onChar, this );
+    m_te->Bind( wxEVT_STC_AUTOCOMP_COMPLETED, &SCINTILLA_TRICKS::onAutocompleteCompleted, this );
 
     // Dispatch command-keys in Scintilla control.
     m_te->Bind( wxEVT_CHAR_HOOK, &SCINTILLA_TRICKS::onCharHook, this );
@@ -279,22 +280,7 @@ void SCINTILLA_TRICKS::onCharHook( wxKeyEvent& aEvent )
         }
         else if( aEvent.GetKeyCode() == WXK_RETURN || aEvent.GetKeyCode() == WXK_NUMPAD_ENTER )
         {
-            int start = m_te->AutoCompPosStart();
-
             m_te->AutoCompComplete();
-
-            int finish = m_te->GetCurrentPos();
-
-            if( finish > start )
-            {
-                // Select the last substitution token (if any) in the autocompleted text
-
-                int selStart = m_te->FindText( finish, start, "<" );
-                int selEnd = m_te->FindText( finish, start, ">" );
-
-                if( selStart > start && selEnd <= finish && selEnd > selStart )
-                    m_te->SetSelection( selStart, selEnd + 1 );
-            }
         }
         else
         {
@@ -634,6 +620,34 @@ void SCINTILLA_TRICKS::onScintillaUpdateUI( wxStyledTextEvent& aEvent )
             m_te->SetHighlightGuide( 0 );
         }
     }
+}
+
+
+void SCINTILLA_TRICKS::onAutocompleteCompleted( wxStyledTextEvent& aEvent )
+{
+    if( aEvent.GetListCompletionMethod() == wxSTC_AC_FILLUP )
+        return;
+
+    int start = aEvent.GetPosition();
+    int finish = m_te->GetCurrentPos();
+    int varStart = start;
+
+    if( m_te->GetCharAt( start - 1 ) == ':' )
+        varStart = m_te->WordStartPosition( start - 1, true );
+
+    if( varStart >= 2 && m_te->GetTextRange( varStart - 2, varStart ) == wxS( "${" )
+        && m_te->BraceMatch( varStart - 1 ) == wxSTC_INVALID_POSITION )
+    {
+        m_te->InsertText( finish, wxS( "}" ) );
+        m_te->GotoPos( finish + 1 );
+    }
+
+    // Select the last substitution token (if any) in the autocompleted text
+    int selStart = m_te->FindText( finish, start, "<" );
+    int selEnd = m_te->FindText( finish, start, ">" );
+
+    if( selStart > start && selEnd <= finish && selEnd > selStart )
+        m_te->SetSelection( selStart, selEnd + 1 );
 }
 
 
