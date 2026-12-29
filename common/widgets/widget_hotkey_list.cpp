@@ -271,10 +271,11 @@ public:
         if( normedInfo.Contains( m_normalised_filter_str ) )
             return true;
 
-        const wxString keyName = KeyNameFromKeyCode( aHotkey.m_EditKeycode );
-
-        if( keyName.Upper().Contains( m_normalised_filter_str ) )
-            return true;
+        for( int keycode : { aHotkey.m_EditKeycode, aHotkey.m_EditKeycodeAlt } )
+        {
+            if( KeyNameFromKeyCode( keycode ).Upper().Contains( m_normalised_filter_str ) )
+                return true;
+        }
 
         return false;
     }
