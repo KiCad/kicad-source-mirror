@@ -296,6 +296,8 @@ public:
     void Load( SCHEMATIC* aSchematic, SCH_SHEET* aRootSheet, const wxFileName& aLibraryFileName,
                REPORTER* aReporter );
 
+    REPORTER* GetReporter() const { return m_reporter; }
+
     /**
      * Return "amp.kicad_sch" for "foo/amp" when both keys are one .asc, else "foo_amp.kicad_sch".
      */

@@ -37,6 +37,7 @@
 #include <sch_sheet.h>
 #include <sch_sheet_pin.h>
 #include <sch_bus_entry.h>
+#include <reporter.h>
 #include <string_utils.h>
 #include <trigo.h>
 #include <wx/buffer.h>
@@ -359,6 +360,24 @@ void SCH_IO_LTSPICE_PARSER::CreateSymLine( LIB_SYMBOL* aSymbol, const LTSPICE_SC
 }
 
 
+static bool screenContains( SCH_SCREEN* aScreen, const SCH_SCREEN* aTarget, std::set<SCH_SCREEN*>& aVisited )
+{
+    if( aScreen == aTarget )
+        return true;
+
+    if( !aScreen || !aVisited.insert( aScreen ).second )
+        return false;
+
+    for( SCH_ITEM* item : aScreen->Items().OfType( SCH_SHEET_T ) )
+    {
+        if( screenContains( static_cast<SCH_SHEET*>( item )->GetScreen(), aTarget, aVisited ) )
+            return true;
+    }
+
+    return false;
+}
+
+
 void SCH_IO_LTSPICE_PARSER::CreateKicadSymbolsAndSubsheets( LTSPICE_SCHEMATIC::LT_ASC& aAscfile, SCH_SCREEN* aScreen,
                                                             const std::vector<wxString>&     aUniqueAscNames,
                                                             std::map<wxString, SCH_SCREEN*>& aMapOfScreens )
@@ -369,7 +388,8 @@ void SCH_IO_LTSPICE_PARSER::CreateKicadSymbolsAndSubsheets( LTSPICE_SCHEMATIC::L
     {
         wxString libName = m_lt_schematic->GetSymbolName( lt_symbol.Name );
 
-        if( lt_symbol.AsyKey.IsEmpty() || !alg::contains( aUniqueAscNames, lt_symbol.AsyKey ) )
+        if( lt_symbol.AsyKey.IsEmpty() || lt_symbol.SymbolType != LTSPICE_SCHEMATIC::SYMBOLTYPE::BLOCK
+            || !alg::contains( aUniqueAscNames, lt_symbol.AsyKey ) )
         {
             LIB_SYMBOL* lib_symbol;
 
@@ -454,10 +474,26 @@ void SCH_IO_LTSPICE_PARSER::CreateKicadSymbolsAndSubsheets( LTSPICE_SCHEMATIC::L
                 aScreen->Append( text );
             }
 
+            SCH_SCREEN*           subScreen = get_def( aMapOfScreens, lt_symbol.AsyKey );
+            std::set<SCH_SCREEN*> visited;
+
+            if( subScreen && screenContains( subScreen, aScreen, visited ) )
+            {
+                if( REPORTER* reporter = m_lt_schematic->GetReporter() )
+                {
+                    reporter->Report( wxString::Format( _( "Block '%s' in '%s' was not imported as a sheet because "
+                                                           "it contains the schematic it is placed in." ),
+                                                        lt_symbol.Name, aAscfile.FileName ),
+                                      RPT_SEVERITY_ERROR );
+                }
+
+                continue;
+            }
+
             SCH_SHEET* sch_sheet = AddAscSymAsSubsheet( aAscfile, lt_symbol, aScreen );
 
-            if( aMapOfScreens.contains( lt_symbol.AsyKey ) )
-                sch_sheet->SetScreen( aMapOfScreens.at( lt_symbol.AsyKey ) );
+            if( subScreen )
+                sch_sheet->SetScreen( subScreen );
         }
     }
 }
