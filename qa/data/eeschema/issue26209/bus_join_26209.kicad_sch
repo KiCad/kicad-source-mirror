@@ -1,0 +1,415 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "ed41e087-a8ba-55f8-b2fb-825a9fbf6385")
+	(paper "A4")
+	(lib_symbols)
+	(bus_entry
+		(at 88.9 76.2)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e76ad7b-70a7-5625-b7bd-6662f78c2843")
+	)
+	(bus_entry
+		(at 129.54 76.2)
+		(size -2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9dd5d038-fa95-5c4a-92eb-f8b0b7623c5c")
+	)
+	(bus_entry
+		(at 88.9 78.74)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b32952a1-ca17-59c8-a067-a63e4853e458")
+	)
+	(bus_entry
+		(at 129.54 78.74)
+		(size -2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca7b387a-37bf-55d7-a28f-05754cbe289b")
+	)
+	(bus_entry
+		(at 88.9 71.12)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd714b25-8a24-5a5f-bc53-43859fb07df9")
+	)
+	(bus_entry
+		(at 129.54 71.12)
+		(size -2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6e08388-042f-5644-a22e-48706d2dfd7f")
+	)
+	(bus_entry
+		(at 129.54 73.66)
+		(size -2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb0eb3c2-b837-5362-a12f-eb9c6d6fdd6c")
+	)
+	(bus_entry
+		(at 88.9 73.66)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0571536-7261-5814-9828-3ec5d1c2a420")
+	)
+	(bus
+		(pts
+			(xy 129.54 63.5) (xy 129.54 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10f95405-e62c-5fe8-bfc2-ff14a2ae0484")
+	)
+	(bus
+		(pts
+			(xy 88.9 71.12) (xy 88.9 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16aa4839-95d7-5a94-b02c-33a5cbefbbda")
+	)
+	(bus
+		(pts
+			(xy 129.54 71.12) (xy 129.54 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17be6ff3-0080-547d-b959-6c41b802d8ae")
+	)
+	(wire
+		(pts
+			(xy 91.44 81.28) (xy 127 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c8e61d8-81ed-5718-99c5-1a5e4ac0b423")
+	)
+	(bus
+		(pts
+			(xy 88.9 63.5) (xy 88.9 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4131c697-d5df-546b-a851-ae4e8253df9a")
+	)
+	(bus
+		(pts
+			(xy 129.54 63.5) (xy 142.24 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5542368f-a92b-551e-8090-40fb06e47b8f")
+	)
+	(bus
+		(pts
+			(xy 76.2 63.5) (xy 88.9 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68959d9f-8402-524b-b819-dfd44dcb3452")
+	)
+	(wire
+		(pts
+			(xy 91.44 76.2) (xy 127 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70c68e3f-8874-5aa1-a19e-4817cddefe41")
+	)
+	(bus
+		(pts
+			(xy 88.9 76.2) (xy 88.9 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a04fb371-f48f-5ac6-80f8-66cbe604540a")
+	)
+	(bus
+		(pts
+			(xy 88.9 73.66) (xy 88.9 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddcd068f-c003-5ace-bce0-05770fcfaed9")
+	)
+	(bus
+		(pts
+			(xy 129.54 76.2) (xy 129.54 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e0a8ed0f-aa4e-5f4c-8d81-9c1fa8a38b29")
+	)
+	(wire
+		(pts
+			(xy 91.44 73.66) (xy 127 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e477166b-29a8-5aae-8a56-3eb79f572cfc")
+	)
+	(wire
+		(pts
+			(xy 91.44 78.74) (xy 127 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f14fd408-12dc-5b62-be7c-9423a701dd73")
+	)
+	(bus
+		(pts
+			(xy 129.54 73.66) (xy 129.54 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd0a802d-adda-5d45-9954-fff231f8426d")
+	)
+	(label "B3"
+		(at 124.46 73.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "18ac40db-3863-5b32-b1a9-603a352a3fe5")
+	)
+	(label "A0"
+		(at 93.98 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2bc20d78-54de-5c38-9aef-fbf49183a3bd")
+	)
+	(label "B1"
+		(at 124.46 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5e78356e-2822-580e-9859-4d5d33d98c4f")
+	)
+	(label "A2"
+		(at 93.98 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7f2d5935-21b1-5a2f-ab4e-5c29eca2d7a2")
+	)
+	(label "A1"
+		(at 93.98 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "87c4087a-ce50-569b-b8a1-fdf30cc368e0")
+	)
+	(label "A3"
+		(at 93.98 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8aee58e3-3137-5b29-a8eb-5907dbe9403d")
+	)
+	(label "B2"
+		(at 124.46 76.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b2065618-44e6-56ef-b23f-e03b33cdf341")
+	)
+	(label "B0"
+		(at 124.46 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fae58ff8-d91c-5c1a-beb5-f7969c81501a")
+	)
+	(sheet
+		(at 142.24 58.42)
+		(size 25.4 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3c79b736-0e62-54a7-8682-b56b4b372e66")
+		(property "Sheetname" "Right"
+			(at 142.24 57.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "right.kicad_sch"
+			(at 142.24 71.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "B[0..3]" bidirectional
+			(at 142.24 63.5 180)
+			(uuid "97625383-4cab-57e2-8c83-15b2ed4490df")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "bus_join_26209"
+				(path "/ed41e087-a8ba-55f8-b2fb-825a9fbf6385"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 50.8 58.42)
+		(size 25.4 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "69f9d8ba-372c-5a80-8164-f194d674598d")
+		(property "Sheetname" "Left"
+			(at 50.8 57.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "left.kicad_sch"
+			(at 50.8 71.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "A[0..3]" bidirectional
+			(at 76.2 63.5 0)
+			(uuid "82ea4b8f-e1db-57bc-8f09-ef1e4597aa65")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "bus_join_26209"
+				(path "/ed41e087-a8ba-55f8-b2fb-825a9fbf6385"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

@@ -4967,10 +4967,12 @@ bool CONNECTION_GRAPH::ercCheckLabels( const CONNECTION_SUBGRAPH* aSubgraph )
     // an unconnected-label error, and they're how we reach bus members on other
     // sheets that share this net.
     std::unordered_set<const CONNECTION_SUBGRAPH*> busMemberSiblings;
+    std::set<wxString>                             busMemberNames;
 
     for( auto& [memberConn, busParents] : aSubgraph->m_bus_parents )
     {
         wxString memberName = memberConn->Name();
+        busMemberNames.insert( memberConn->FullLocalName() );
 
         for( CONNECTION_SUBGRAPH* busParent : busParents )
         {
@@ -5086,8 +5088,8 @@ bool CONNECTION_GRAPH::ercCheckLabels( const CONNECTION_SUBGRAPH* aSubgraph )
             // parents or net-name neighbors) is routing aggregated nets and should
             // not be flagged even without local component pins.
             if( allPins == 0
-                || ( type == SCH_LABEL_T && localPins == 0 && allPins > 1
-                     && !has_nc && !hasLocalHierarchy ) )
+                || ( type == SCH_LABEL_T && localPins == 0 && allPins > 1 && !has_nc && !hasLocalHierarchy
+                     && busMemberNames.size() < 2 ) )
             {
                 reportError( text, ERCE_LABEL_NOT_CONNECTED );
                 ok = false;

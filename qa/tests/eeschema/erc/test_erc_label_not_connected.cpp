@@ -59,7 +59,8 @@ BOOST_FIXTURE_TEST_CASE( ERCLabelNotConnected, ERC_REGRESSION_TEST_FIXTURE )
                                                     { "issue10430", 8 },
                                                     { "erc_directive_label_not_connected", 1 },
                                                     { "issue23346/issue23346", 1 },
-                                                    { "issue24449/BusHierLabels", 0 } };
+                                                    { "issue24449/BusHierLabels", 0 },
+                                                    { "issue26209/bus_join_26209", 0 } };
 
     for( bool useEngine : { false, true } )
     {
