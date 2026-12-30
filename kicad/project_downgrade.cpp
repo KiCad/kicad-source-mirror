@@ -184,15 +184,25 @@ static bool legacyLibraryTables( const wxString& aSrcDir, const wxString& aDestD
 
                 if( std::string( key ) == "uri" && !aDestDir.IsEmpty() )
                 {
-                    wxFileName rel( wxString::FromUTF8( value ) );
+                    wxFileName fn( wxString::FromUTF8( value ) );
 
                     // Libraries in other formats are not copied
-                    bool copied = row.type == "KiCad" || IsDowngradeDesignFile( rel.GetFullPath() );
+                    bool copied = row.type == "KiCad" || IsDowngradeDesignFile( fn.GetFullPath() );
 
-                    if( copied && rel.IsAbsolute() && rel.MakeRelativeTo( aSrcDir )
-                        && !rel.GetFullPath().StartsWith( wxS( ".." ) ) )
+                    if( copied )
                     {
-                        value = ( aDestDir + wxFileName::GetPathSeparator() + rel.GetFullPath() ).utf8_string();
+                        bool     wasRelative = fn.IsRelative();
+                        wxString remainder;
+
+                        fn.MakeAbsolute( aSrcDir );
+
+                        if( fn.GetFullPath().StartsWith( aSrcDir + wxFileName::GetPathSeparator(), &remainder ) )
+                            fn = wxFileName( aDestDir + wxFileName::GetPathSeparator() + remainder );
+
+                        if( wasRelative )
+                            fn.MakeRelativeTo( aDestDir );
+
+                        value = fn.GetFullPath().utf8_string();
                     }
                 }
 
