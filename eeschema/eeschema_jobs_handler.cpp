@@ -2689,6 +2689,24 @@ int EESCHEMA_JOBS_HANDLER::JobImport( JOB* aJob )
 
         SCH_SCREENS screens( schematic->Root() );
 
+        if( outputFn.GetPathWithSep().StartsWith( inputFn.GetPathWithSep() ) )
+        {
+            for( size_t i = 0; i < screens.GetCount(); i++ )
+            {
+                SCH_SCREEN* screen = screens.GetScreen( i );
+                wxFileName  fn( screen->GetFileName() );
+
+                if( screen == schematic->RootScreen() || !fn.GetPathWithSep().StartsWith( outputFn.GetPathWithSep() ) )
+                {
+                    continue;
+                }
+
+                fn.MakeRelativeTo( outputFn.GetPath() );
+                fn.MakeAbsolute( inputFn.GetPath() );
+                screen->SetFileName( fn.GetFullPath() );
+            }
+        }
+
         std::unordered_map<SCH_SCREEN*, wxString> filenameMap;
         filenameMap[schematic->RootScreen()] = outputFn.GetFullPath();
 
@@ -2719,6 +2737,7 @@ int EESCHEMA_JOBS_HANDLER::JobImport( JOB* aJob )
             fn.SetExt( FILEEXT::KiCadSchematicFileExtension );
 
             kicadPi->SaveSchematicFile( fn.GetFullPath(), screens.GetSheet( i ), schematic.get(), &sheetFiles[screen] );
+            screen->SetFileName( fn.GetFullPath() );
             sheetCount++;
 
             auto symbols = screen->Items().OfType( SCH_SYMBOL_T );

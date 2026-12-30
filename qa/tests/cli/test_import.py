@@ -29,6 +29,7 @@ import pytest
 import json
 import os
 import re
+import shutil
 from conftest import KiTestFixture
 
 
@@ -375,3 +376,19 @@ class TestImportPcadProject:
         assert stem.with_suffix( ".kicad_pro" ).exists()
         assert stem.with_suffix( ".kicad_sch" ).exists()
         assert stem.with_suffix( ".kicad_pcb" ).exists()
+
+
+def test_import_into_source_subfolder( tmp_path: Path ):
+    """Every top-level sheet is written where the project lists it"""
+    source = Path( __file__ ).parents[2] / "data/eeschema/plugins/orcad/issue25502/RR_MR3610_TRANSMITTER.DSN"
+    stem = tmp_path / "sub" / "design"
+    stem.parent.mkdir()
+    shutil.copy( source, tmp_path )
+
+    _, _, return_code = utils.run_and_capture( [ utils.kicad_cli(), "import", str( tmp_path / source.name ),
+                                                 "-o", str( stem ) ] )
+    assert return_code == 0
+
+    sheets = json.loads( stem.with_suffix( ".kicad_pro" ).read_text() )["schematic"]["top_level_sheets"]
+    assert len( sheets ) > 1
+    assert all( ( stem.parent / sheet["filename"] ).exists() for sheet in sheets )
