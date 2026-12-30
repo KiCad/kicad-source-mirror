@@ -53,7 +53,8 @@ BOOST_FIXTURE_TEST_CASE( ERCLabelNotConnected, ERC_REGRESSION_TEST_FIXTURE )
         { "issue11926",                         2 },
         { "issue10430",                         8 },
         { "erc_directive_label_not_connected",  1 },
-        { "issue23346/issue23346",              1 }
+        { "issue23346/issue23346",              1 },
+        { "issue26209/bus_join_26209",          0 }
     };
 
     for( const std::pair<wxString, int>& test : tests )

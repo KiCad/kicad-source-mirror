@@ -4613,10 +4613,14 @@ bool CONNECTION_GRAPH::ercCheckLabels( const CONNECTION_SUBGRAPH* aSubgraph )
     if( label_map.empty() )
         return true;
 
+    std::set<wxString> busMemberNames;
+
     // No-connects on net neighbors will be noticed before, but to notice them on bus parents we
     // need to walk the graph
     for( auto& [ connection, subgraphs ] : aSubgraph->m_bus_parents )
     {
+        busMemberNames.insert( connection->FullLocalName() );
+
         for( CONNECTION_SUBGRAPH* busParent : subgraphs )
         {
             if( busParent->m_no_connect )
@@ -4731,8 +4735,8 @@ bool CONNECTION_GRAPH::ercCheckLabels( const CONNECTION_SUBGRAPH* aSubgraph )
             // parents or net-name neighbors) is routing signals and should
             // not be flagged even without local component pins.
             if( allPins == 0
-                || ( type == SCH_LABEL_T && localPins == 0 && allPins > 1
-                     && !has_nc && !hasLocalHierarchy ) )
+                || ( type == SCH_LABEL_T && localPins == 0 && allPins > 1 && !has_nc && !hasLocalHierarchy
+                     && busMemberNames.size() < 2 ) )
             {
                 reportError( text, ERCE_LABEL_NOT_CONNECTED );
                 ok = false;
