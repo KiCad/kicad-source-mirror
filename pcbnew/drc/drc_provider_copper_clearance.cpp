@@ -685,12 +685,17 @@ void DRC_PROVIDER_COPPER_CLEARANCE::testTrackClearances()
     auto testTrack =
             [&]( const int trackIdx )
             {
-                PCB_TRACK*         track = m_board->Tracks()[trackIdx];
-                std::vector<ZONE*> zones;
+                PCB_TRACK*            track = m_board->Tracks()[trackIdx];
+                std::vector<ZONE*>    zones;
+                std::map<BOARD_ITEM*, LSET> violationsGenerated;   // one error per track:board_item distinct layer
 
                 for( PCB_LAYER_ID layer : LSET( track->GetLayerSet() & boardCopperLayers ) )
                 {
+                    PCB_LAYER_ID           effectiveLayer = layer;
                     std::shared_ptr<SHAPE> trackShape = track->GetEffectiveShape( layer );
+
+                    if( track->Type() == PCB_VIA_T )
+                        effectiveLayer = static_cast<PCB_VIA*>( track )->Padstack().EffectiveLayerFor( layer );
 
                     m_board->m_CopperItemRTreeCache->QueryCollidingPreparedCopper( track, trackShape, layer,
                             // Filter:
@@ -704,12 +709,9 @@ void DRC_PROVIDER_COPPER_CLEARANCE::testTrackClearances()
                                         return false;
                                 }
 
-                                // For a track:track test, initiate only from the item with the lower UUID.
-                                // Furthermore, if it's a multi-layer via:via test, and the via layers are
-                                // consistent, initiate only from the lowest shared layer.
-                                //
-                                // These rules de-duplicate tests without requiring shared mutable state between
-                                // DRC worker threads.
+                                // For a track:track test, initiate only from the item with the lower UUID.  This
+                                // keeps us from running both A:B and B:A, without requiring shared mutable state
+                                // between DRC worker threads.
                                 //
                                 // Note that we have to use the UUID (rather than a quicker raw pointer test) so
                                 // that compares with previously-generated exclusions will work.
@@ -720,63 +722,12 @@ void DRC_PROVIDER_COPPER_CLEARANCE::testTrackClearances()
                                 {
                                     if( track->m_Uuid > other->m_Uuid )
                                         return false;
-
-                                    if( track->Type() == PCB_VIA_T && otherType == PCB_VIA_T )
-                                    {
-                                        PCB_VIA*  via = static_cast<PCB_VIA*>( track );
-                                        PCB_VIA*  otherVia = static_cast<PCB_VIA*>( other );
-                                        LSET      sharedLayers = via->GetLayerSet() & otherVia->GetLayerSet();
-                                        PADSTACK& viastack = via->Padstack();
-                                        PADSTACK& otherStack = otherVia->Padstack();
-
-                                        if( viastack.Mode() == PADSTACK::MODE::NORMAL
-                                            && otherStack.Mode() == PADSTACK::MODE::NORMAL
-                                            && viastack.UnconnectedLayerMode() == UNCONNECTED_LAYER_MODE::KEEP_ALL
-                                            && otherStack.UnconnectedLayerMode() == UNCONNECTED_LAYER_MODE::KEEP_ALL )
-                                        {
-                                            if( layer != *sharedLayers.begin() )
-                                                return false;
-                                        }
-                                        else if( IsInnerCopperLayer( layer )
-                                            && viastack.Mode() != PADSTACK::MODE::CUSTOM
-                                            && otherStack.Mode() != PADSTACK::MODE::CUSTOM
-                                            && viastack.UnconnectedLayerMode() != UNCONNECTED_LAYER_MODE::REMOVE_ALL
-                                            && otherStack.UnconnectedLayerMode() != UNCONNECTED_LAYER_MODE::REMOVE_ALL )
-                                        {
-                                            LSET sharedInnerLayers = sharedLayers & LSET::InternalCuMask();
-
-                                            if( layer != *sharedInnerLayers.begin() )
-                                                return false;
-                                        }
-                                    }
                                 }
-                                else if( track->Type() == PCB_VIA_T && otherType == PCB_PAD_T )
+
+                                if( violationsGenerated.contains( other )
+                                        && violationsGenerated[other].test( effectiveLayer ) )
                                 {
-                                    PCB_VIA*  via = static_cast<PCB_VIA*>( track );
-                                    PAD*      pad = static_cast<PAD*>( other );
-                                    LSET      sharedLayers = via->GetLayerSet() & pad->GetLayerSet();
-                                    PADSTACK& viastack = via->Padstack();
-                                    PADSTACK& padstack = pad->Padstack();
-
-                                    if( viastack.Mode() == PADSTACK::MODE::NORMAL
-                                        && padstack.Mode() == PADSTACK::MODE::NORMAL
-                                        && viastack.UnconnectedLayerMode() == UNCONNECTED_LAYER_MODE::KEEP_ALL
-                                        && padstack.UnconnectedLayerMode() == UNCONNECTED_LAYER_MODE::KEEP_ALL )
-                                    {
-                                        if( layer != *sharedLayers.begin() )
-                                            return false;
-                                    }
-                                    else if( IsInnerCopperLayer( layer )
-                                        && viastack.Mode() != PADSTACK::MODE::CUSTOM
-                                        && padstack.Mode() != PADSTACK::MODE::CUSTOM
-                                        && viastack.UnconnectedLayerMode() != UNCONNECTED_LAYER_MODE::REMOVE_ALL
-                                        && padstack.UnconnectedLayerMode() != UNCONNECTED_LAYER_MODE::REMOVE_ALL )
-                                    {
-                                        LSET sharedInnerLayers = sharedLayers & LSET::InternalCuMask();
-
-                                        if( layer != *sharedInnerLayers.begin() )
-                                            return false;
-                                    }
+                                    return false;
                                 }
 
                                 return true;
@@ -799,6 +750,8 @@ void DRC_PROVIDER_COPPER_CLEARANCE::testTrackClearances()
                                 if( !testItemOnLayerAgainstItem( track, trackShape.get(), layer, other,
                                                                  aPreparedOther.get() ) )
                                 {
+                                    violationsGenerated[other].set( effectiveLayer );
+
                                     if( !m_drcEngine->GetReportAllTrackErrors() )
                                         return false;
                                 }
@@ -1075,14 +1028,16 @@ void DRC_PROVIDER_COPPER_CLEARANCE::testPadClearances( )
     const auto pad_check =
             [&]( size_t ii )
             {
-                PAD*               pad = pads[ ii ];
-                std::vector<ZONE*> zones;
+                PAD*                        pad = pads[ ii ];
+                std::vector<ZONE*>          zones;
+                std::map<BOARD_ITEM*, LSET> violationsGenerated;    // one error per pad:board_item distinct layer
 
                 for( PCB_LAYER_ID layer : LSET( pad->GetLayerSet() & boardCopperLayers ) )
                 {
                     if( m_drcEngine->IsCancelled() )
                         return;
 
+                    PCB_LAYER_ID           effectiveLayer = pad->Padstack().EffectiveLayerFor( layer );
                     std::shared_ptr<SHAPE> padShape = pad->GetEffectiveShape( layer );
 
                     m_board->m_CopperItemRTreeCache->QueryCollidingPreparedCopper(
@@ -1090,43 +1045,19 @@ void DRC_PROVIDER_COPPER_CLEARANCE::testPadClearances( )
                             // Filter:
                             [&]( BOARD_ITEM* other ) -> bool
                             {
-                                // For a pad:pad test, initiate only from the item with the lower UUID, and
-                                // for consistent pads, only on the lowest shared layer.
-                                //
-                                // These rules de-duplicate tests without requiring shared mutable state between
-                                // DRC worker threads.
+                                // For a pad:pad test, initiate only from the item with the lower UUID.  This
+                                // keeps us from running both A:B and B:A, without requiring shared mutable state
+                                // between DRC worker threads.
                                 //
                                 // Note that we have to use the UUID (rather than a quicker raw pointer test) so
                                 // that compares with previously-generated exclusions will work.
-                                if( other->Type() == PCB_PAD_T )
+                                if( other->Type() == PCB_PAD_T && pad->m_Uuid > other->m_Uuid )
+                                    return false;
+
+                                if( violationsGenerated.contains( other )
+                                        && violationsGenerated[other].test( effectiveLayer ) )
                                 {
-                                    if( pad->m_Uuid > other->m_Uuid )
-                                        return false;
-
-                                    PAD*      otherPad = static_cast<PAD*>( other );
-                                    LSET      sharedLayers = pad->GetLayerSet() & otherPad->GetLayerSet();
-                                    PADSTACK& padstack = pad->Padstack();
-                                    PADSTACK& otherStack = otherPad->Padstack();
-
-                                    if( padstack.Mode() == PADSTACK::MODE::NORMAL
-                                            && otherStack.Mode() == PADSTACK::MODE::NORMAL
-                                            && padstack.UnconnectedLayerMode() == UNCONNECTED_LAYER_MODE::KEEP_ALL
-                                            && otherStack.UnconnectedLayerMode() == UNCONNECTED_LAYER_MODE::KEEP_ALL )
-                                    {
-                                        if( layer != *sharedLayers.begin() )
-                                            return false;
-                                    }
-                                    else if( IsInnerCopperLayer( layer )
-                                            && padstack.Mode() != PADSTACK::MODE::CUSTOM
-                                            && otherStack.Mode() != PADSTACK::MODE::CUSTOM
-                                            && padstack.UnconnectedLayerMode() != UNCONNECTED_LAYER_MODE::REMOVE_ALL
-                                            && otherStack.UnconnectedLayerMode() != UNCONNECTED_LAYER_MODE::REMOVE_ALL )
-                                    {
-                                        LSET sharedInnerLayers = sharedLayers & LSET::InternalCuMask();
-
-                                        if( layer != *sharedInnerLayers.begin() )
-                                            return false;
-                                    }
+                                    return false;
                                 }
 
                                 return true;
@@ -1134,7 +1065,9 @@ void DRC_PROVIDER_COPPER_CLEARANCE::testPadClearances( )
                             // Visitor
                             [&]( BOARD_ITEM* other, const std::shared_ptr<SHAPE>& aPreparedOther ) -> bool
                             {
-                                testPadOnLayerAgainstItem( pad, padShape, layer, other, aPreparedOther.get() );
+                                if( !testPadOnLayerAgainstItem( pad, padShape, layer, other, aPreparedOther.get() ) )
+                                    violationsGenerated[other].set( effectiveLayer );
+
                                 return !m_drcEngine->IsCancelled();
                             },
                             m_board->m_DRCMaxClearance, true );

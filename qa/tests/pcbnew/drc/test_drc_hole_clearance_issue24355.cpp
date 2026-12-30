@@ -142,6 +142,7 @@ BOOST_FIXTURE_TEST_CASE( HoleClearanceIssue24355, DRC_HOLE_CLEARANCE_FIXTURE )
 
     // Set pad to Custom and make sure we now get 2 violations.
     first->SetPadstackMode( PADSTACK::MODE::CUSTOM );
+    first->SetShape( B_Cu, first->GetShape( F_Cu ) );
 
     holeClearanceCount = 0;
     bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
