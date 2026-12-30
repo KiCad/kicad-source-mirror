@@ -847,7 +847,10 @@ bool KIPLATFORM::UI::WarpPointer( wxWindow* aWindow, int aX, int aY )
 
         GdkDisplay* disp = gtk_widget_get_display( widget );
         GdkSeat*    seat = gdk_display_get_default_seat( disp );
-        GdkDevice*  ptrdev = gdk_seat_get_pointer( seat );
+        GdkDevice*  ptrdev = seat ? gdk_seat_get_pointer( seat ) : nullptr;
+
+        if( !ptrdev )
+            return false;
 
 #if defined( GDK_WINDOWING_WAYLAND ) && defined( KICAD_WAYLAND )
         if( GDK_IS_WAYLAND_DISPLAY( disp ) )
@@ -1244,8 +1247,11 @@ static void restore_confinement()
 
     GdkDisplay* disp = gtk_widget_get_display( s_wl_confined_widget );
     GdkSeat*    seat = gdk_display_get_default_seat( disp );
-    GdkDevice*  ptrdev = gdk_seat_get_pointer( seat );
+    GdkDevice*  ptrdev = seat ? gdk_seat_get_pointer( seat ) : nullptr;
     GdkWindow*  window = gtk_widget_get_window( s_wl_confined_widget );
+
+    if( !ptrdev )
+        return;
 
     wl_display* wldisp = gdk_wayland_display_get_wl_display( disp );
     wl_surface* wlsurf = gdk_wayland_window_get_wl_surface( window );
@@ -1378,8 +1384,11 @@ bool KIPLATFORM::UI::InfiniteDragPrepareWindow( wxWindow* aWindow )
         KIPLATFORM::UI::InfiniteDragReleaseWindow();
 
         GdkSeat*   seat = gdk_display_get_default_seat( disp );
-        GdkDevice* ptrdev = gdk_seat_get_pointer( seat );
+        GdkDevice* ptrdev = seat ? gdk_seat_get_pointer( seat ) : nullptr;
         GdkWindow* win = aWindow->GTKGetDrawingWindow();
+
+        if( !ptrdev )
+            return false;
 
         wl_display* wldisp = gdk_wayland_display_get_wl_display( disp );
 
