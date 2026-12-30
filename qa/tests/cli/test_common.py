@@ -147,3 +147,23 @@ def test_jobset_run_malformed_file_preserved(tmp_path):
     assert "Failed to load jobset file" in stderr
     assert exitcode == 3
     assert jobset_path.read_text() == bad_text
+
+
+def test_jobset_run_reports_missing_project_and_output(tmp_path):
+    source_dir = Path(__file__).resolve().parent.parent.parent / "data" / "pcbnew" / "issue24474"
+    work_dir = tmp_path / "jobset"
+    shutil.copytree(source_dir, work_dir)
+    command = [utils.kicad_cli(), "jobset", "run", "--file", "common.kicad_jobset"]
+
+    _, stderr, exitcode = utils.run_and_capture(command + ["missing.kicad_pro"], cwd=work_dir)
+    assert exitcode == 3
+    assert "missing.kicad_pro" in stderr
+    assert not (work_dir / "missing.kicad_prl").exists()
+
+    _, stderr, exitcode = utils.run_and_capture(command + ["--output", "nope", "issue24474"], cwd=work_dir)
+    assert exitcode == 6
+    assert "'nope'" in stderr
+
+    # An output option without its value must not run every output
+    _, _, exitcode = utils.run_and_capture(command + ["issue24474", "--output"], cwd=work_dir)
+    assert exitcode == 1

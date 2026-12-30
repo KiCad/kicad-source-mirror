@@ -445,24 +445,18 @@ static void recurseArgParserBuild( argparse::ArgumentParser& aArgParser, COMMAND
 }
 
 
-static COMMAND_ENTRY* recurseArgParserSubCommandUsed( argparse::ArgumentParser& aArgParser, COMMAND_ENTRY& aEntry )
+static CLI::COMMAND* usedCommand( argparse::ArgumentParser& aArgParser, std::vector<COMMAND_ENTRY>& aEntries )
 {
-    COMMAND_ENTRY* cliCmd = nullptr;
-
-    if( aArgParser.is_subcommand_used( aEntry.handler->GetName() ) )
+    for( COMMAND_ENTRY& entry : aEntries )
     {
-        for( COMMAND_ENTRY& subentry : aEntry.subCommands )
+        if( aArgParser.is_subcommand_used( entry.handler->GetName() ) )
         {
-            cliCmd = recurseArgParserSubCommandUsed( aEntry.handler->GetArgParser(), subentry );
-            if( cliCmd )
-                break;
+            CLI::COMMAND* subCmd = usedCommand( entry.handler->GetArgParser(), entry.subCommands );
+            return subCmd ? subCmd : entry.handler;
         }
-
-        if( !cliCmd )
-            cliCmd = &aEntry;
     }
 
-    return cliCmd;
+    return nullptr;
 }
 
 
@@ -604,88 +598,39 @@ int PGM_KICAD::OnPgmRun()
     // std::runtime_error doesn't seem to be enough for the scan<>()
     catch( const std::exception& err )
     {
-        bool requestedHelp = false;
+        // find the correct argparser object to output the command usage info
+        CLI::COMMAND* cliCmd = usedCommand( argParser, commandStack );
 
-        for( int i = 0; i < m_argcUtf8; ++i )
-        {
-            if( std::string arg( m_argvUtf8[i] ); arg == ARG_HELP_SHORT || arg == ARG_HELP )
-            {
-                requestedHelp = true;
-                break;
-            }
-        }
+        // A trailing -h asks for help even from a command that takes a value for it
+        bool requestedHelp = argParser.is_used( ARG_HELP )
+                             || ( cliCmd && cliCmd->GetArgParser().is_used( ARG_HELP ) )
+                             || std::string( m_argvUtf8[m_argcUtf8 - 1] ) == ARG_HELP_SHORT;
 
         if( !requestedHelp )
             wxPrintf( "%s\n", err.what() );
 
-        // find the correct argparser object to output the command usage info
-        COMMAND_ENTRY* cliCmd = nullptr;
-        for( COMMAND_ENTRY& entry : commandStack )
-        {
-            if( argParser.is_subcommand_used( entry.handler->GetName() ) )
-            {
-                cliCmd = recurseArgParserSubCommandUsed( argParser, entry );
-            }
-        }
-
         // arg parser uses a stream overload for printing the help
         // we want to intercept so we can wxString the utf8 contents
         // because on windows our terminal codepage might not be utf8
-        if( cliCmd )
-            cliCmd->handler->PrintHelp();
-        else
-        {
-            printHelp( argParser );
-        }
+        printHelp( cliCmd ? cliCmd->GetArgParser() : argParser );
 
         return requestedHelp ? 0 : CLI::EXIT_CODES::ERR_ARGS;
     }
 
     if( argParser[ARG_HELP] == true )
     {
-        std::stringstream ss;
-        ss << argParser;
-        wxPrintf( From_UTF8( ss.str().c_str() ) );
-
+        printHelp( argParser );
         return 0;
     }
 
-    CLI::COMMAND* cliCmd = nullptr;
-
     // the version arg gets redirected to the version subcommand
-    if( argParser[ARG_VERSION] == true )
-    {
-        cliCmd = &versionCmd;
-    }
-
-    if( !cliCmd )
-    {
-        for( COMMAND_ENTRY& entry : commandStack )
-        {
-            if( argParser.is_subcommand_used( entry.handler->GetName() ) )
-            {
-                COMMAND_ENTRY* cmdSubEntry = recurseArgParserSubCommandUsed( argParser, entry );
-                if( cmdSubEntry != nullptr )
-                {
-                    cliCmd = cmdSubEntry->handler;
-                    break;
-                }
-            }
-        }
-    }
+    CLI::COMMAND* cliCmd = argParser[ARG_VERSION] == true ? &versionCmd : usedCommand( argParser, commandStack );
 
     if( cliCmd )
     {
         int exitCode = cliCmd->Perform( Kiway );
 
-        if( exitCode != CLI::EXIT_CODES::AVOID_CLOSING )
-        {
-            return exitCode;
-        }
-        else
-        {
-            return 0;
-        }
+        return exitCode == CLI::EXIT_CODES::AVOID_CLOSING ? 0 : exitCode;
     }
     else
     {

@@ -47,8 +47,9 @@ public:
     * Define a new COMMAND instance
     *
     * @param aName The name of the command that is to be used in the cli interface
+    * @param aShortHelpArg Set false when the command uses -h for another argument
     */
-    COMMAND( const std::string& aName );
+    COMMAND( const std::string& aName, bool aShortHelpArg = true );
 
     /**
     * Entry point to processing commands from args and doing work

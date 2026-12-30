@@ -22,12 +22,13 @@
 #include <cli/exit_codes.h>
 #include <wx/crt.h>
 #include <macros.h>
+#include <reporter.h>
 #include <string_utils.h>
 
 #include <sstream>
 
 
-CLI::COMMAND::COMMAND( const std::string& aName ) :
+CLI::COMMAND::COMMAND( const std::string& aName, bool aShortHelpArg ) :
         m_name( aName ),
         m_argParser( aName, "", argparse::default_arguments::none ),
         m_hasInputArg( false ),
@@ -38,10 +39,10 @@ CLI::COMMAND::COMMAND( const std::string& aName ) :
         m_variantsRequireOutputToken( true )
 
 {
-    m_argParser.add_argument( ARG_HELP_SHORT, ARG_HELP )
-                .help( UTF8STDSTR( ARG_HELP_DESC ) )
-                .flag()
-                .nargs( 0 );
+    argparse::Argument& helpArg = aShortHelpArg ? m_argParser.add_argument( ARG_HELP_SHORT, ARG_HELP )
+                                                : m_argParser.add_argument( ARG_HELP );
+
+    helpArg.help( UTF8STDSTR( ARG_HELP_DESC ) ).flag().nargs( 0 );
 }
 
 
@@ -83,18 +84,19 @@ int CLI::COMMAND::Perform( KIWAY& aKiway )
 
         for( const std::string& def : defines )
         {
-            wxString      str = From_UTF8( def.c_str() );
-            wxArrayString bits;
-            wxStringSplit( str, bits, wxS( '=' ) );
+            wxString str = From_UTF8( def.c_str() );
+            wxString value;
+            wxString name = str.BeforeFirst( '=', &value );
 
-            if( bits.Count() == 2 )
+            if( name.IsEmpty() || name == str )
             {
-                m_argDefineVars[bits[0]] = bits[1];
-            }
-            else
-            {
+                CLI_REPORTER::GetInstance().Report(
+                        wxString::Format( _( "Invalid variable definition '%s', expected KEY=VALUE" ), str ),
+                        RPT_SEVERITY_ERROR );
                 return EXIT_CODES::ERR_ARGS;
             }
+
+            m_argDefineVars[name] = value;
         }
     }
 
@@ -217,7 +219,6 @@ void CLI::COMMAND::addDefineArg()
     m_hasDefineArg = true;
 
     m_argParser.add_argument( ARG_DEFINE_VAR_LONG, ARG_DEFINE_VAR_SHORT )
-            .default_value( std::vector<std::string>() )
             .append()
             .help( UTF8STDSTR( _( "Overrides or adds project variables, can be used multiple times to "
                                   "declare multiple variables.\n"

@@ -23,7 +23,6 @@
 #include <kiface_base.h>
 #include <layer_ids.h>
 #include <string_utils.h>
-#include <wx/crt.h>
 #include <jobs/jobset.h>
 #include <jobs/job_registry.h>
 #include <pgm_base.h>
@@ -34,10 +33,10 @@
 #include <wx/tokenzr.h>
 #include <jobs_runner.h>
 #include <reporter.h>
+#include <wildcards_and_files_ext.h>
 
 #define ARG_STOP_ON_ERROR "--stop-on-error"
 #define ARG_JOB_FILE "--file"
-#define ARG_OUTPUT "--output"
 
 CLI::JOBSET_RUN_COMMAND::JOBSET_RUN_COMMAND() : COMMAND( "run" )
 {
@@ -57,7 +56,6 @@ CLI::JOBSET_RUN_COMMAND::JOBSET_RUN_COMMAND() : COMMAND( "run" )
 
     m_argParser.add_argument( ARG_OUTPUT )
             .help( UTF8STDSTR( _( "Jobset file output to generate, leave blank for all outputs defined in the jobset" ) ) )
-            .default_value( std::string( "" ) )
             .metavar( "OUTPUT" );
 }
 
@@ -66,16 +64,22 @@ int CLI::JOBSET_RUN_COMMAND::doPerform( KIWAY& aKiway )
 {
     bool bail = m_argParser.get<bool>( ARG_STOP_ON_ERROR );
     wxString jobsFilePath = From_UTF8( m_argParser.get<std::string>( ARG_JOB_FILE ).c_str() );
-    wxString  projectFile = m_argInput.ToStdString();
+    wxString outputKey = From_UTF8( m_argParser.present( ARG_OUTPUT ).value_or( "" ) );
 
-    wxString outputKey = From_UTF8( m_argParser.get<std::string>( ARG_OUTPUT ).c_str() );
+    REPORTER&      reporter = CLI_REPORTER::GetInstance();
+    const wxString projectFile = wxFileName( m_argInput ).GetAbsolutePath();
 
-    wxFileName projectFn( projectFile );
-    projectFn.MakeAbsolute();
-    projectFile = projectFn.GetFullPath();
+    // The settings manager resolves any project file name to the current or legacy project file
+    wxFileName currentFn( projectFile );
+    wxFileName legacyFn( projectFile );
+    currentFn.SetExt( FILEEXT::ProjectFileExtension );
+    legacyFn.SetExt( FILEEXT::LegacyProjectFileExtension );
 
-    if( !Pgm().GetSettingsManager().LoadProject( projectFile ) )
+    // Loading a missing project would leave a stray local settings file behind
+    if( ( !currentFn.FileExists() && !legacyFn.FileExists() )
+        || !Pgm().GetSettingsManager().LoadProject( projectFile ) )
     {
+        reporter.Report( wxString::Format( _( "Failed to load project file '%s'" ), projectFile ), RPT_SEVERITY_ERROR );
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
     }
 
@@ -85,17 +89,20 @@ int CLI::JOBSET_RUN_COMMAND::doPerform( KIWAY& aKiway )
 
     if( !jobFile.LoadFromFile() )
     {
-        wxFprintf( stderr, _( "Failed to load jobset file '%s'\n" ), jobsFilePath.c_str() );
+        reporter.Report( wxString::Format( _( "Failed to load jobset file '%s'" ), jobsFilePath ), RPT_SEVERITY_ERROR );
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
     }
 
-    JOBS_RUNNER jobsRunner( &aKiway, &jobFile, project, CLI_REPORTER::GetInstance(), nullptr );
+    JOBS_RUNNER jobsRunner( &aKiway, &jobFile, project, reporter, nullptr );
 
     int return_code = CLI::EXIT_CODES::SUCCESS;
 
     if( !outputKey.IsEmpty() )
     {
         JOBSET_DESTINATION* destination = jobFile.FindDestination( outputKey );
+
+        if( destination == nullptr )
+            reporter.Report( wxString::Format( _( "Jobset output '%s' not found" ), outputKey ), RPT_SEVERITY_ERROR );
 
         if( destination == nullptr || !jobsRunner.RunJobsForDestination( destination, bail ) )
             return_code = CLI::EXIT_CODES::ERR_JOBS_RUN_FAILED;

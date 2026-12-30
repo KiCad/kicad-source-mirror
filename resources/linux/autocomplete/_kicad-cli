@@ -181,7 +181,7 @@ _kicad_cli_fp_export_svg() {
     _arguments -C \
         '--black-and-white[Black and white only]' \
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '(--footprint --fp)'{--footprint,--fp}'[Specific footprint to export within the library \[nargs=0..1\] \[default: ""\]]' \
         '(--hdnp --hide-DNP-footprints-on-fab-layers)'{--hdnp,--hide-DNP-footprints-on-fab-layers}'[Don'\''t plot text & graphics of DNP footprints on fab layers]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
@@ -369,7 +369,7 @@ _kicad_cli_jobset_run() {
     _arguments -C \
         '(--file -f)'{--file,-f}'[Jobset file to be run \[nargs=0..1\] \[default: ""\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
-        '--output[Jobset file output to generate, leave blank for all outputs defined in the jobset \[nargs=0..1\] \[default: ""\]]' \
+        '--output[Jobset file output to generate, leave blank for all outputs defined in the jobset]' \
         '--stop-on-error[Stops processing jobs as they are executed sequentially on the first failure of a job]' \
         && return 0
 }
@@ -471,7 +471,7 @@ _kicad_cli_pcb_drc() {
 
     _arguments -C \
         '--all-track-errors[Report all errors for each track]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--exit-code-violations[Return a nonzero exit code if DRC violations exist]' \
         '--format[Output file format, options: json, report \[nargs=0..1\] \[default: "report"\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
@@ -636,7 +636,7 @@ _kicad_cli_pcb_export_3dpdf() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -700,7 +700,7 @@ _kicad_cli_pcb_export_brep() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -759,7 +759,7 @@ _kicad_cli_pcb_export_dxf() {
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
         '--check-zones[Check and refill zones if required]' \
         '(--cl --common-layers)'{--cl,--common-layers}'[Layers to include on each plot, comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '--drill-shape-opt[Set pad/via drill shape option (0 = no shape, 1 = small shape, 2 = actual shape) \[nargs=0..1\] \[default: 2\]]' \
         '(--erd --exclude-refdes)'{--erd,--exclude-refdes}'[Exclude the reference designator text]' \
@@ -788,7 +788,7 @@ _kicad_cli_pcb_export_gencad() {
     typeset -A opt_args
 
     _arguments -C \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '(--flip-bottom-pads -f)'{--flip-bottom-pads,-f}'[Flip bottom footprint padstacks]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
@@ -808,7 +808,7 @@ _kicad_cli_pcb_export_gerbers() {
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
         '--check-zones[Check and refill zones if required]' \
         '(--cl --common-layers)'{--cl,--common-layers}'[Layers to include on each plot, comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--disable-aperture-macros[Disable aperture macros]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--erd --exclude-refdes)'{--erd,--exclude-refdes}'[Exclude the reference designator text]' \
@@ -839,7 +839,7 @@ _kicad_cli_pcb_export_glb() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -881,7 +881,7 @@ _kicad_cli_pcb_export_hyperlynx() {
     typeset -A opt_args
 
     _arguments -C \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         && return 0
@@ -892,7 +892,7 @@ _kicad_cli_pcb_export_idf() {
     typeset -A opt_args
 
     _arguments -C \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--explicit-height[Only use explicitly-set footprint heights to create IDFv3 shapes]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '--no-dnp[Exclude components with '\''Do not populate'\'' attribute]' \
@@ -920,7 +920,7 @@ _kicad_cli_pcb_export_ipc2581() {
         '--check-zones[Check and refill zones if required]' \
         '--compress[Compress the output]' \
         '(--data-set --mode)'{--data-set,--mode}'[Data set to export: userdef bom stackup fabrication assembly test stencil \[nargs=0..1\] \[default: "userdef"\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '--net-names[Export net names as authored or as anonymous names that preserve connectivity \[nargs=0..1\] \[default: "include"\]]' \
@@ -953,7 +953,7 @@ _kicad_cli_pcb_export_odb() {
         '--check-zones[Check and refill zones if required]' \
         '--compression[Compression mode \[nargs=0..1\] \[default: "zip"\]]' \
         '--data-set[Data set to export: userdef stackup fabrication assembly test \[nargs=0..1\] \[default: "userdef"\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '--net-names[Export net names as authored or as anonymous names that preserve connectivity \[nargs=0..1\] \[default: "include"\]]' \
@@ -978,7 +978,7 @@ _kicad_cli_pcb_export_pdf() {
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
         '--check-zones[Check and refill zones if required]' \
         '(--cl --common-layers)'{--cl,--common-layers}'[Layers to include on each plot, comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '--drill-shape-opt[Set pad/via drill shape option (0 = no shape, 1 = small shape, 2 = actual shape) \[nargs=0..1\] \[default: 2\]]' \
         '(--erd --exclude-refdes)'{--erd,--exclude-refdes}'[Exclude the reference designator text]' \
@@ -1012,7 +1012,7 @@ _kicad_cli_pcb_export_ply() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -1048,7 +1048,7 @@ _kicad_cli_pcb_export_png() {
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
         '--check-zones[Check and refill zones if required]' \
         '(--cl --common-layers)'{--cl,--common-layers}'[Layers to include on each plot, comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--dpi[Resolution in dots per inch (default 300) \[nargs=0..1\] \[default: 300\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '--drill-shape-opt[Set pad/via drill shape option (0 = no shape, 1 = small shape, 2 = actual shape) \[nargs=0..1\] \[default: 2\]]' \
@@ -1101,7 +1101,7 @@ _kicad_cli_pcb_export_ps() {
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
         '--check-zones[Check and refill zones if required]' \
         '(--cl --common-layers)'{--cl,--common-layers}'[Layers to include on each plot, comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '--drill-shape-opt[Set pad/via drill shape option (0 = no shape, 1 = small shape, 2 = actual shape) \[nargs=0..1\] \[default: 2\]]' \
         '(--erd --exclude-refdes)'{--erd,--exclude-refdes}'[Exclude the reference designator text]' \
@@ -1134,7 +1134,7 @@ _kicad_cli_pcb_export_specctra() {
     typeset -A opt_args
 
     _arguments -C \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         && return 0
@@ -1182,7 +1182,7 @@ _kicad_cli_pcb_export_step() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -1218,7 +1218,7 @@ _kicad_cli_pcb_export_stl() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -1253,7 +1253,7 @@ _kicad_cli_pcb_export_stpz() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -1290,7 +1290,7 @@ _kicad_cli_pcb_export_svg() {
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
         '--check-zones[Check and refill zones if required]' \
         '(--cl --common-layers)'{--cl,--common-layers}'[Layers to include on each plot, comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '--drill-shape-opt[Set pad/via drill shape option (0 = no shape, 1 = small shape, 2 = actual shape) \[nargs=0..1\] \[default: 2\]]' \
         '--exclude-drawing-sheet[No drawing sheet]' \
@@ -1322,7 +1322,7 @@ _kicad_cli_pcb_export_u3d() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -1354,7 +1354,7 @@ _kicad_cli_pcb_export_vrml() {
     typeset -A opt_args
 
     _arguments -C \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '--models-dir[Name of folder to create and store 3d models in, if not specified or empty, the models will be embedded in main exported VRML file \[nargs=0..1\] \[default: ""\]]' \
@@ -1376,7 +1376,7 @@ _kicad_cli_pcb_export_xao() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -1423,9 +1423,9 @@ _kicad_cli_pcb_render() {
 
     _arguments -C \
         '--background[Image background. Options: default, transparent, opaque. Default: transparent for PNG, opaque for JPEG \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--floor[Enables floor, shadows and post-processing, even if disabled in quality setting]' \
-        '(--height -h)'{--height,-h}'[Image height \[nargs=0..1\] \[default: 900\]]' \
+        '(--height -h)'{--height,-h}'[Image height \[default: 900\]]' \
         '--help[Shows help message and exits]' \
         '--light-bottom[Bottom light intensity, format '\''R,G,B'\'' or a single number, range: 0-1 \[nargs=0..1\] \[default: ""\]]' \
         '--light-camera[Camera light intensity, format '\''R,G,B'\'' or a single number, range: 0-1 \[nargs=0..1\] \[default: ""\]]' \
@@ -1442,7 +1442,7 @@ _kicad_cli_pcb_render() {
         '--side[Render from side. Options: top, bottom, left, right, front, back \[nargs=0..1\] \[default: "top"\]]' \
         '--use-board-stackup-colors[Use colors defined in the board stackup instead of those in the preset]' \
         '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
-        '(--width -w)'{--width,-w}'[Image width \[nargs=0..1\] \[default: 1600\]]' \
+        '(--width -w)'{--width,-w}'[Image width \[default: 1600\]]' \
         '--zoom[Camera zoom \[nargs=0..1\] \[default: 1\]]' \
         && return 0
 }
@@ -1584,7 +1584,7 @@ _kicad_cli_sch_erc() {
     typeset -A opt_args
 
     _arguments -C \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--exit-code-violations[Return a nonzero exit code if ERC violations exist]' \
         '--format[Output file format, options: json, report \[nargs=0..1\] \[default: "report"\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
@@ -1693,7 +1693,7 @@ _kicad_cli_sch_export_dxf() {
     _arguments -C \
         '(--black-and-white -b)'{--black-and-white,-b}'[Black and white only]' \
         '--default-font[Default font name \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--draw-hop-over[Draw hop over at wire crossings]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--exclude-drawing-sheet -e)'{--exclude-drawing-sheet,-e}'[No drawing sheet]' \
@@ -1712,7 +1712,7 @@ _kicad_cli_sch_export_hpgl() {
     _arguments -C \
         '(--black-and-white -b)'{--black-and-white,-b}'[Black and white only]' \
         '--default-font[Default font name \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--draw-hop-over[Draw hop over at wire crossings]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--exclude-drawing-sheet -e)'{--exclude-drawing-sheet,-e}'[No drawing sheet]' \
@@ -1745,7 +1745,7 @@ _kicad_cli_sch_export_pdf() {
     _arguments -C \
         '(--black-and-white -b)'{--black-and-white,-b}'[Black and white only]' \
         '--default-font[Default font name \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--draw-hop-over[Draw hop over at wire crossings]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--exclude-drawing-sheet -e)'{--exclude-drawing-sheet,-e}'[No drawing sheet]' \
@@ -1768,7 +1768,7 @@ _kicad_cli_sch_export_png() {
     _arguments -C \
         '(--black-and-white -b)'{--black-and-white,-b}'[Black and white only]' \
         '--default-font[Default font name \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--dpi[Resolution in dots per inch (default 300) \[nargs=0..1\] \[default: 300\]]' \
         '--draw-hop-over[Draw hop over at wire crossings]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
@@ -1790,7 +1790,7 @@ _kicad_cli_sch_export_ps() {
     _arguments -C \
         '(--black-and-white -b)'{--black-and-white,-b}'[Black and white only]' \
         '--default-font[Default font name \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--draw-hop-over[Draw hop over at wire crossings]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--exclude-drawing-sheet -e)'{--exclude-drawing-sheet,-e}'[No drawing sheet]' \
@@ -1820,7 +1820,7 @@ _kicad_cli_sch_export_svg() {
     _arguments -C \
         '(--black-and-white -b)'{--black-and-white,-b}'[Black and white only]' \
         '--default-font[Default font name \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[may be repeated\]]' \
         '--draw-hop-over[Draw hop over at wire crossings]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--exclude-drawing-sheet -e)'{--exclude-drawing-sheet,-e}'[No drawing sheet]' \

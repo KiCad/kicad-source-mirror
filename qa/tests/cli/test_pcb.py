@@ -417,3 +417,16 @@ def test_pcb_export_dxf_contours_hide_dnp(kitest: KiTestFixture, tmp_path: Path)
 
     # DNP footprints carry text on F.Fab, so hiding them shrinks the file
     assert export("shown") > export("hidden", "--hide-DNP-footprints-on-fab-layers")
+
+
+def test_pcb_define_var(kitest: KiTestFixture, tmp_path: Path):
+    board = kitest.get_data_file_path("cli/basic_test/basic_test.kicad_pcb")
+    command = [utils.kicad_cli(), "pcb", "export", "pdf", "-l", "F.Cu", "-o", str(tmp_path / "out.pdf")]
+
+    _, stderr, exitcode = utils.run_and_capture(command + ["-D", "URL", str(board)])
+    assert exitcode == 1
+    assert "'URL'" in stderr
+
+    # Only the first equals sign separates the name from the value
+    _, _, exitcode = utils.run_and_capture(command + ["-D", "URL=https://example.com/?a=b", str(board)])
+    assert exitcode == 0

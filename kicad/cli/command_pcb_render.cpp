@@ -211,7 +211,7 @@ static bool getColorOrIntensity( const std::string& aInput, VECTOR3D& aOutput )
 }
 
 
-CLI::PCB_RENDER_COMMAND::PCB_RENDER_COMMAND() : COMMAND( "render" )
+CLI::PCB_RENDER_COMMAND::PCB_RENDER_COMMAND() : COMMAND( "render", false )
 {
     addCommonArgs( true, true, IO_TYPE::FILE, IO_TYPE::FILE );
     addDefineArg();
@@ -221,16 +221,14 @@ CLI::PCB_RENDER_COMMAND::PCB_RENDER_COMMAND() : COMMAND( "render" )
             UTF8STDSTR( _( "Renders the PCB in 3D view to PNG or JPEG image" ) ) );
 
     m_argParser.add_argument( ARG_WIDTH, ARG_WIDTH_SHORT )
-            .default_value( 1600 )
             .scan<'i', int>()
             .metavar( "WIDTH" )
-            .help( UTF8STDSTR( _( "Image width" ) ) );
+            .help( UTF8STDSTR( _( "Image width" ) ) + " [default: 1600]" );
 
     m_argParser.add_argument( ARG_HEIGHT, ARG_HEIGHT_SHORT )
-            .default_value( 900 )
             .scan<'i', int>()
             .metavar( "HEIGHT" )
-            .help( UTF8STDSTR( _( "Image height" ) ) );
+            .help( UTF8STDSTR( _( "Image height" ) ) + " [default: 900]" );
 
     m_argParser.add_argument( ARG_SIDE )
             .default_value( std::string( "top" ) )
@@ -347,8 +345,8 @@ int CLI::PCB_RENDER_COMMAND::doPerform( KIWAY& aKiway )
 
     renderJob->m_useBoardStackupColors = m_argParser.get<bool>( ARG_USE_BOARD_STACKUP_COLORS );
 
-    renderJob->m_width = m_argParser.get<int>( ARG_WIDTH );
-    renderJob->m_height = m_argParser.get<int>( ARG_HEIGHT );
+    renderJob->m_width = m_argParser.present<int>( ARG_WIDTH ).value_or( 1600 );
+    renderJob->m_height = m_argParser.present<int>( ARG_HEIGHT ).value_or( 900 );
     renderJob->m_zoom = m_argParser.get<double>( ARG_ZOOM );
     renderJob->m_perspective = m_argParser.get<bool>( ARG_PERSPECTIVE );
     renderJob->m_floor = m_argParser.get<bool>( ARG_FLOOR );
