@@ -3388,6 +3388,9 @@ bool SCH_SYMBOL::ResolveTextVar( const SCH_SHEET_PATH* aPath, wxString* token, c
         bool isReferenceFunction = token->StartsWith( wxT( "REFERENCE(" ) );
         bool isShortReferenceFunction = token->StartsWith( wxT( "SHORT_REFERENCE(" ) );
         bool isUnitFunction = token->StartsWith( wxT( "UNIT(" ) );
+        bool isConnectivityFunction = token->StartsWith( wxT( "NET_NAME(" ) )
+                                        || token->StartsWith( wxT( "SHORT_NET_NAME(" ) )
+                                        || token->StartsWith( wxT( "NET_CLASS(" ) );
 
         // First, try to find the pin in the current unit (for backward compatibility)
         std::vector<const SCH_PIN*> pinsToSearch;
@@ -3409,8 +3412,18 @@ bool SCH_SYMBOL::ResolveTextVar( const SCH_SHEET_PATH* aPath, wxString* token, c
         }
         else
         {
-            for( const SCH_PIN* pin : GetPins( aPath ) )
-                pinsToSearch.push_back( pin );
+            // Connectivity functions always need the instance pins because the libPins (either from m_part
+            // or from altSymbol) aren't in the connectivity graph.
+            if( !isConnectivityFunction && altSymbol )
+            {
+                for( SCH_PIN* pin : altSymbol->GetGraphicalPins( GetUnitSelection( aPath ), ALL_BODY_STYLES ) )
+                    pinsToSearch.push_back( pin );
+            }
+            else
+            {
+                for( const SCH_PIN* pin : GetPins( aPath ) )
+                    pinsToSearch.push_back( pin );
+            }
 
             if( altSymbol )
             {
