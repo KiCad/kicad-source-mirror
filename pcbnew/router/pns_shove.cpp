@@ -1125,6 +1125,26 @@ SHOVE::SHOVE_STATUS SHOVE::pushOrShoveVia( VIA* aVia, const VECTOR2I& aForce, in
             lp.second.ClearLinks();
             lp.second.DragCorner( p0_pushed, lp.second.CLine().Find( p0 ) );
             lp.second.Line().Simplify2();
+
+            // Try the other posture before shoving items away from a track of the dragged via
+            if( aDontUnwindStack && !lp.first.CLine().IsArcSegment( lp.first.SegmentCount() - 1 )
+                && m_currentNode->CheckColliding( &lp.second ) )
+            {
+                LINE              alternate( lp.second );
+                SHAPE_LINE_CHAIN& path = alternate.Line();
+                bool              startDiagonal = !DIRECTION_45( lp.first.CSegment( -1 ) ).IsDiagonal();
+
+                path = lp.first.CLine().Slice( 0, -2 );
+                path.Append( DIRECTION_45().BuildInitialTrace( path.CLastPoint(), p0_pushed, startDiagonal ) );
+                path.SetWidth( lp.first.Width() );
+                path.Simplify2();
+
+                if( !alternate.CountCorners( DIRECTION_45::ANG_ACUTE | DIRECTION_45::ANG_RIGHT )
+                    && !m_currentNode->CheckColliding( &alternate ) )
+                {
+                    lp.second = std::move( alternate );
+                }
+            }
             draggedLines.push_back( std::move( lp ) );
         }
     }
