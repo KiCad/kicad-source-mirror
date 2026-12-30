@@ -23,8 +23,11 @@
 #include <downgrade_scan.h>
 #include <downgrade_target.h>
 
+#include <memory>
+
 class BOARD;
 class FOOTPRINT;
+class SETTINGS_MANAGER;
 
 /// Report what a board would lose if exported to an older KiCad. Does not modify the board.
 /// aDropInsteadOfApproximate reports LOWER features as DROP and selects their omission transforms.
@@ -38,6 +41,10 @@ void DowngradeBoardInPlace( BOARD* aBoard, const DOWNGRADE_TARGET& aTarget, bool
 /// Footprint-scoped downgrade for standalone .kicad_mod files the board pass never sees.
 void DowngradeFootprintInPlace( FOOTPRINT* aFootprint, const DOWNGRADE_TARGET& aTarget,
                                 bool aDropInsteadOfApproximate = false );
+
+/// Load a private copy of a board with its project attached, so project text variables resolve.
+/// aProjects owns the project and must outlive the board.
+std::unique_ptr<BOARD> LoadBoardForDowngrade( const wxString& aFile, SETTINGS_MANAGER& aProjects );
 
 /// Load a board, downgrade the copy, and write it stamped for the target. Fails closed and removes
 /// the output if the result would not open there. aUnsupportedToken receives the offending token.

@@ -3353,6 +3353,23 @@ DOWNGRADE_FILE_RESULT DowngradeFootprintFileToTemp( const wxString& aSrcFile, co
 }
 
 
+std::unique_ptr<BOARD> LoadBoardForDowngrade( const wxString& aFile, SETTINGS_MANAGER& aProjects )
+{
+    wxFileName projectFile( aFile );
+    projectFile.SetExt( FILEEXT::ProjectFileExtension );
+    projectFile.MakeAbsolute();
+    aProjects.LoadProject( projectFile.GetFullPath(), false );
+
+    PCB_IO_KICAD_SEXPR     pi;
+    std::unique_ptr<BOARD> board( pi.LoadBoard( aFile, nullptr ) );
+
+    if( board )
+        board->SetProject( aProjects.GetProject( projectFile.GetFullPath() ), true );
+
+    return board;
+}
+
+
 bool ExportBoardToOlderVersion( const wxString& aSrcFile, const wxString& aDestFile, const DOWNGRADE_TARGET& aTarget,
                                 COMPATIBILITY_REPORT& aReport, wxString* aUnsupportedToken, const wxString& aVariant,
                                 bool aDropInsteadOfApproximate )
@@ -3360,20 +3377,11 @@ bool ExportBoardToOlderVersion( const wxString& aSrcFile, const wxString& aDestF
     if( aUnsupportedToken )
         aUnsupportedToken->clear();
 
-    SETTINGS_MANAGER projectSettings;
-    wxFileName       projectFile( aSrcFile );
-    projectFile.SetExt( FILEEXT::ProjectFileExtension );
-    projectFile.MakeAbsolute();
-    projectSettings.LoadProject( projectFile.GetFullPath(), false );
-
-    PCB_IO_KICAD_SEXPR     pi;
-    std::unique_ptr<BOARD> board( pi.LoadBoard( aSrcFile, nullptr ) );
+    SETTINGS_MANAGER       projects;
+    std::unique_ptr<BOARD> board = LoadBoardForDowngrade( aSrcFile, projects );
 
     if( !board )
         return false;
-
-    // Resolve project variables before replacing dynamic items with fixed geometry.
-    board->SetProject( projectSettings.GetProject( projectFile.GetFullPath() ), true );
 
     if( !aVariant.IsEmpty() )
         FlattenBoardVariant( board.get(), aVariant );

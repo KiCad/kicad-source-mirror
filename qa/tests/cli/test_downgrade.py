@@ -251,6 +251,22 @@ class TestDropApproximations(unittest.TestCase):
         self.assertEqual(svgs[0], svgs[1])
         self.assertEqual(polygons[0], polygons[1])
 
+    def test_board_text_expression_uses_project_variables(self):
+        source = self.root / "expression"
+        shutil.copytree(REGRESSIONS / "project_barcode", source)
+        project = source / "project_barcode.kicad_pro"
+        data = json.loads(project.read_text())
+        data["text_variables"]["WIDTH"] = "21"
+        project.write_text(json.dumps(data), encoding="utf-8")
+        board = source / "project_barcode.kicad_pcb"
+        title = "BARCODE: project variables must survive approximation"
+        text = board.read_text()
+        self.assertIn(title, text)
+        board.write_text(text.replace(title, "W=@{${WIDTH}*2}"), encoding="utf-8")
+        output = self.root / "expression.kicad_pcb"
+        self.require_success(self.cli("pcb", "downgrade", board, "--target", "9.0", "--force", "--output", output))
+        self.assertIn('(gr_text "W=42"', output.read_text())
+
     def test_nondefault_tuning_settings_require_consent_and_appear_in_preview_report(self):
         source = self.root / "tuning"
         shutil.copytree(REGRESSIONS / "tuning_model_settings", source)

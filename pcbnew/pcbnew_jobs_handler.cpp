@@ -3656,8 +3656,8 @@ int PCBNEW_JOBS_HANDLER::JobDowngrade( JOB* aJob )
         if( !job->m_filename.IsEmpty() )
         {
             // Load a private copy, never the live editor board.
-            PCB_IO_KICAD_SEXPR     loader;
-            std::unique_ptr<BOARD> brd( loader.LoadBoard( job->m_filename, nullptr ) );
+            SETTINGS_MANAGER       projects;
+            std::unique_ptr<BOARD> brd = LoadBoardForDowngrade( job->m_filename, projects );
 
             if( !brd )
                 return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
