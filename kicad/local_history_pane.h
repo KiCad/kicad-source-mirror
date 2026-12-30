@@ -55,6 +55,7 @@ public:
 private:
     void OnMotion( wxMouseEvent& aEvent );
     void OnRightClick( wxListEvent& aEvent );
+    void OnHeaderRightClick( wxListEvent& aEvent );
     void OnRefreshEvent( wxCommandEvent& aEvent );
     void OnRefreshTimer( wxTimerEvent& aEvent );
 

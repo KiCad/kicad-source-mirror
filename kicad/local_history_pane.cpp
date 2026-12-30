@@ -22,6 +22,8 @@
 
 #include <git2.h>
 #include <project.h>
+#include <settings/kicad_settings.h>
+#include <settings/settings_manager.h>
 #include <wx/filename.h>
 #include <wx/intl.h>
 #include <wx/menu.h>
@@ -48,6 +50,7 @@ LOCAL_HISTORY_PANE::LOCAL_HISTORY_PANE( KICAD_MANAGER_FRAME* aParent ) :
 
     m_list->Bind( wxEVT_MOTION, &LOCAL_HISTORY_PANE::OnMotion, this );
     m_list->Bind( wxEVT_LIST_ITEM_RIGHT_CLICK, &LOCAL_HISTORY_PANE::OnRightClick, this );
+    m_list->Bind( wxEVT_LIST_COL_RIGHT_CLICK, &LOCAL_HISTORY_PANE::OnHeaderRightClick, this );
     Bind( wxEVT_TIMER, &LOCAL_HISTORY_PANE::OnRefreshTimer, this, m_refreshTimer.GetId() );
     Bind( EVT_LOCAL_HISTORY_REFRESH, &LOCAL_HISTORY_PANE::OnRefreshEvent, this );
 
@@ -96,6 +99,9 @@ void LOCAL_HISTORY_PANE::RefreshHistory( const wxString& aProjectPath )
         return;
     }
 
+    KICAD_SETTINGS* cfg = GetAppSettings<KICAD_SETTINGS>( "kicad" );
+    bool            showAutosaves = !cfg || cfg->m_ShowHistoryAutosaves;
+
     wxDateTime now = wxDateTime::Now();
 
     git_oid oid;
@@ -108,6 +114,13 @@ void LOCAL_HISTORY_PANE::RefreshHistory( const wxString& aProjectPath )
         LOCAL_COMMIT_INFO info;
         info.hash = wxString::FromUTF8( git_oid_tostr_s( &oid ) );
         info.summary = wxString::FromUTF8( git_commit_summary( commit ) );
+
+        if( !showAutosaves && info.summary.StartsWith( wxS( "Autosave" ) ) )
+        {
+            git_commit_free( commit );
+            continue;
+        }
+
         info.message = wxString::FromUTF8( git_commit_message( commit ) );
         info.date = wxDateTime( static_cast<time_t>( git_commit_time( commit ) ) );
 
@@ -207,6 +220,25 @@ void LOCAL_HISTORY_PANE::OnRightClick( wxListEvent& aEvent )
                },
                restore->GetId() );
     PopupMenu( &menu );
+}
+
+
+void LOCAL_HISTORY_PANE::OnHeaderRightClick( wxListEvent& aEvent )
+{
+    KICAD_SETTINGS* cfg = GetAppSettings<KICAD_SETTINGS>( "kicad" );
+
+    if( !cfg )
+        return;
+
+    wxMenu      menu;
+    wxMenuItem* showAutosaves = menu.AppendCheckItem( wxID_ANY, _( "Show Autosaves" ) );
+    showAutosaves->Check( cfg->m_ShowHistoryAutosaves );
+
+    if( GetPopupMenuSelectionFromUser( menu ) == showAutosaves->GetId() )
+    {
+        cfg->m_ShowHistoryAutosaves = !cfg->m_ShowHistoryAutosaves;
+        RefreshHistory( m_frame->Prj().GetProjectPath() );
+    }
 }
 
 
