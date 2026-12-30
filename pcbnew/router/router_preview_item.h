@@ -33,6 +33,7 @@
 
 #include <geometry/shape_line_chain.h>
 #include <geometry/shape_circle.h>
+#include <geometry/shape_poly_set.h>
 
 #include <gal/color4d.h>
 
@@ -100,6 +101,8 @@ public:
 
     void SetClearance( int aClearance ) { m_clearance = aClearance; }
 
+    void SetCollision( const PNS::ITEM* aCollidingWith, int aClearance, int aLayer );
+
     bool IsCollisionFlagged() const { return ( m_flags & PNS_COLLISION ) != 0; }
 
     double GetOriginDepth() const { return m_originDepth; }
@@ -131,6 +134,8 @@ public:
 
     void drawClearanceHalo( const SHAPE* aShape, KIGFX::GAL* aGal ) const;
 
+    void drawCollision( KIGFX::GAL* aGal ) const;
+
 private:
     const KIGFX::COLOR4D getLayerColor( int aLayer, const PNS::ITEM* aItem = nullptr ) const;
 
@@ -157,6 +162,9 @@ private:
     double         m_depth;
 
     KIGFX::COLOR4D m_color;
+    KIGFX::COLOR4D m_collisionColor;
+    SHAPE_POLY_SET m_trackArea;
+    SHAPE_POLY_SET m_collisionArea;
     VECTOR2I       m_pos;
 };
 

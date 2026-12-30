@@ -760,7 +760,7 @@ void ROUTER::markViolations( NODE* aNode, ITEM_SET& aCurrent, NODE::ITEM_VECTOR&
                     removeOriginal = false;
                 }
 
-                m_iface->DisplayItem( tmp.get(), clearance );
+                m_iface->DisplayCollision( tmp.get(), clearance, currentItem );
 
                 if( removeOriginal )
                     aRemoved.push_back( itemToMark );
@@ -777,10 +777,7 @@ void ROUTER::markViolations( NODE* aNode, ITEM_SET& aCurrent, NODE::ITEM_VECTOR&
             LINE* l = static_cast<LINE*>( item );
 
             if( l->EndsWithVia() )
-            {
-                VIA v( l->Via() );
-                aNode->QueryColliding( &v, obstacles );
-            }
+                aNode->QueryColliding( &l->Via(), obstacles );
         }
 
         ITEM_SET draggedItems;
@@ -795,7 +792,7 @@ void ROUTER::markViolations( NODE* aNode, ITEM_SET& aCurrent, NODE::ITEM_VECTOR&
                 continue;
 
             obs.m_item->Mark( obs.m_item->Marker() | MK_VIOLATION );
-            updateItem( item, obs.m_item );
+            updateItem( obs.m_head, obs.m_item );
         }
 
         if( item->Kind() == ITEM::LINE_T )

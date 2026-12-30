@@ -2720,6 +2720,17 @@ void PNS_KICAD_IFACE::DisplayItem( const PNS::ITEM* aItem, int aClearance, bool 
 }
 
 
+void PNS_KICAD_IFACE::DisplayCollision( const PNS::ITEM* aItem, int aClearance, const PNS::ITEM* aCollidingWith )
+{
+    const size_t first = m_previewItems.size();
+
+    DisplayItem( aItem, aClearance );
+
+    if( m_previewItems.size() > first && aItem->OfKind( PNS::ITEM::SEGMENT_T | PNS::ITEM::ARC_T ) )
+        m_previewItems[first]->SetCollision( aCollidingWith, aClearance, aItem->Layer() );
+}
+
+
 void PNS_KICAD_IFACE::DisplayPathLine( const SHAPE_LINE_CHAIN& aLine, int aImportance )
 {
     ROUTER_PREVIEW_ITEM* pitem = new ROUTER_PREVIEW_ITEM( aLine, this, m_view );

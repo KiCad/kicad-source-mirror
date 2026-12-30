@@ -180,6 +180,7 @@ public:
     void HideItem( PNS::ITEM* aItem ) override;
     void DisplayItem( const PNS::ITEM* aItem, int aClearance, bool aEdit = false,
                       int aFlags = 0 ) override;
+    void DisplayCollision( const PNS::ITEM* aItem, int aClearance, const PNS::ITEM* aCollidingWith ) override;
     void DisplayPathLine( const SHAPE_LINE_CHAIN& aLine, int aImportance ) override;
     void DisplayRatline( const SHAPE_LINE_CHAIN& aRatline, PNS::NET_HANDLE aNet ) override;
     void Commit() override;

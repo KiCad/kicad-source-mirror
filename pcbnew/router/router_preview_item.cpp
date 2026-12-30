@@ -22,8 +22,10 @@
 #include "router_preview_item.h"
 
 
+#include <base_units.h>
 #include <board_item.h>
 #include <board_connected_item.h>
+#include <convert_basic_shapes_to_polygon.h>
 #include <gal/color4d.h>
 #include <gal/graphics_abstraction_layer.h>
 #include <geometry/shape_rect.h>
@@ -43,6 +45,11 @@
 #include <layer_ids.h>
 
 using namespace KIGFX;
+
+
+static constexpr double COLLISION_FADE_PX = 24.0;
+static constexpr int    COLLISION_FADE_STEPS = 8;
+static constexpr double COLLISION_DIM_FACTOR = 0.45;
 
 
 ROUTER_PREVIEW_ITEM::ROUTER_PREVIEW_ITEM( const PNS::ITEM* aItem, PNS::ROUTER_IFACE* aIface,
@@ -223,6 +230,33 @@ void ROUTER_PREVIEW_ITEM::Update( const PNS::ITEM* aItem )
 }
 
 
+void ROUTER_PREVIEW_ITEM::SetCollision( const PNS::ITEM* aCollidingWith, int aClearance, int aLayer )
+{
+    m_shape->TransformToPolygon( m_trackArea, ARC_HIGH_DEF, ERROR_OUTSIDE );
+
+    if( const PNS::LINE* line = dyn_cast<const PNS::LINE*>( aCollidingWith ) )
+    {
+        for( int ii = 0; ii < line->SegmentCount(); ++ii )
+        {
+            const SEG seg = line->CLine().CSegment( ii );
+
+            TransformOvalToPolygon( m_collisionArea, seg.A, seg.B, line->Width(), ARC_HIGH_DEF, ERROR_OUTSIDE );
+        }
+    }
+    else if( const SHAPE* shape = aCollidingWith->Shape( aLayer ) )
+    {
+        shape->TransformToPolygon( m_collisionArea, ARC_HIGH_DEF, ERROR_OUTSIDE );
+    }
+
+    m_collisionArea.Inflate( aClearance, CORNER_STRATEGY::ROUND_ALL_CORNERS, ARC_HIGH_DEF );
+    m_collisionArea.BooleanIntersection( m_trackArea );
+    m_collisionColor = m_color;
+
+    if( !m_collisionArea.IsEmpty() )
+        m_color = m_color.Darkened( 1.0 - COLLISION_DIM_FACTOR );
+}
+
+
 int ROUTER_PREVIEW_ITEM::chooseLayer() const
 {
     // Halos go behind copper and collision markers go on top
@@ -396,6 +430,35 @@ void ROUTER_PREVIEW_ITEM::drawClearanceHalo( const SHAPE* aShape, KIGFX::GAL* ga
 
     default:
         break;
+    }
+}
+
+
+void ROUTER_PREVIEW_ITEM::drawCollision( KIGFX::GAL* gal ) const
+{
+    const double pixel = 1.0 / gal->GetWorldScale();
+    const int    maxError = std::max( 1, KiROUND( pixel / 4 ) );
+
+    gal->SetIsFill( true );
+    gal->SetIsStroke( false );
+
+    for( int step = COLLISION_FADE_STEPS - 1; step >= 0; --step )
+    {
+        SHAPE_POLY_SET lit = m_collisionArea;
+
+        if( step > 0 )
+        {
+            lit.Inflate( KiROUND( step * COLLISION_FADE_PX / COLLISION_FADE_STEPS * pixel ),
+                         CORNER_STRATEGY::ROUND_ALL_CORNERS, maxError );
+            lit.BooleanIntersection( m_trackArea );
+        }
+
+        if( lit.HasHoles() )
+            lit.Fracture();
+
+        gal->SetLayerDepth( m_originDepth - ( MAX_CU_LAYERS + COLLISION_FADE_STEPS - step ) * LayerDepthFactor );
+        gal->SetFillColor( m_collisionColor.Mix( m_color, 1.0 - double( step ) / COLLISION_FADE_STEPS ) );
+        gal->DrawPolygon( lit );
     }
 }
 
@@ -596,6 +659,9 @@ void ROUTER_PREVIEW_ITEM::ViewDraw( int aLayer, KIGFX::VIEW* aView ) const
 
     for( const SHAPE* shape : shapes )
         drawShape( shape, gal );
+
+    if( !m_collisionArea.IsEmpty() )
+        drawCollision( gal );
 }
 
 

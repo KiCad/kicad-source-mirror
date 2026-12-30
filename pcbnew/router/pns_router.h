@@ -110,6 +110,11 @@ enum DRAG_MODE
     virtual bool IsPNSCopperLayer( int aPNSLayer ) const = 0;
     virtual void DisplayItem( const ITEM* aItem, int aClearance, bool aEdit = false,
                                     int aFlags = 0 ) = 0;
+
+    virtual void DisplayCollision( const ITEM* aItem, int aClearance, const ITEM* aCollidingWith )
+    {
+        DisplayItem( aItem, aClearance );
+    }
     virtual void DisplayPathLine( const SHAPE_LINE_CHAIN& aLine, int aImportance ) = 0;
     virtual void DisplayRatline( const SHAPE_LINE_CHAIN& aRatline, NET_HANDLE aNetCode ) = 0;
     virtual void HideItem( ITEM* aItem ) = 0;
