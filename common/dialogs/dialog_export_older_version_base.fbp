@@ -148,7 +148,7 @@
               <property name="border">5</property>
               <property name="colspan">1</property>
               <property name="column">1</property>
-              <property name="flag">wxALIGN_CENTER_VERTICAL|wxEXPAND|wxRIGHT|wxLEFT</property>
+              <property name="flag">wxALIGN_CENTER_VERTICAL|wxRIGHT|wxLEFT|wxEXPAND</property>
               <property name="row">0</property>
               <property name="rowspan">1</property>
               <object class="wxChoice" expanded="false">
@@ -281,7 +281,7 @@
               <property name="border">5</property>
               <property name="colspan">1</property>
               <property name="column">1</property>
-              <property name="flag">wxALIGN_CENTER_VERTICAL|wxEXPAND|wxRIGHT|wxLEFT</property>
+              <property name="flag">wxALIGN_CENTER_VERTICAL|wxRIGHT|wxLEFT|wxEXPAND</property>
               <property name="row">1</property>
               <property name="rowspan">1</property>
               <object class="wxChoice" expanded="false">
@@ -414,7 +414,7 @@
               <property name="border">5</property>
               <property name="colspan">2</property>
               <property name="column">1</property>
-              <property name="flag">wxALL</property>
+              <property name="flag">wxALL|wxEXPAND</property>
               <property name="row">2</property>
               <property name="rowspan">1</property>
               <object class="wxDirPickerCtrl" expanded="true">
@@ -483,7 +483,7 @@
         <object class="sizeritem" expanded="true">
           <property name="border">5</property>
           <property name="flag">wxEXPAND|wxALL</property>
-          <property name="proportion">0</property>
+          <property name="proportion">1</property>
           <object class="wxBoxSizer" expanded="true">
             <property name="minimum_size"></property>
             <property name="name">bMargins</property>
@@ -491,7 +491,7 @@
             <property name="permission">none</property>
             <object class="sizeritem" expanded="true">
               <property name="border">5</property>
-              <property name="flag">wxEXPAND|wxTOP|wxRIGHT|wxLEFT</property>
+              <property name="flag">wxEXPAND|wxRIGHT|wxLEFT</property>
               <property name="proportion">0</property>
               <object class="wxCheckBox" expanded="true">
                 <property name="BottomDockable">1</property>
