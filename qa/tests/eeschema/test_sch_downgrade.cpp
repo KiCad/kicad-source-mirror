@@ -1302,6 +1302,93 @@ BOOST_AUTO_TEST_CASE( PaddedBusVectorsBlockBeforeNetNamesChange )
 }
 
 
+static SCH_LABEL* addLabel( SCHEMATIC& aSchematic, const wxString& aText )
+{
+    SCH_LABEL* label = new SCH_LABEL();
+    label->SetText( aText );
+    aSchematic.GetTopLevelSheets().front()->GetScreen()->Append( label );
+    return label;
+}
+
+
+static void addBusAlias( SCHEMATIC& aSchematic, const wxString& aName, const std::vector<wxString>& aMembers )
+{
+    auto alias = std::make_shared<BUS_ALIAS>();
+    alias->SetName( aName );
+    alias->SetMembers( aMembers );
+    aSchematic.AddBusAlias( alias );
+}
+
+
+BOOST_AUTO_TEST_CASE( BusGroupMembersGetNamesTheTargetCanMatch )
+{
+    for( const auto& target : { kicad9, kicad10 } )
+    {
+        SCHEMATIC schematic( nullptr );
+        schematic.CreateDefaultScreens();
+        addBusAlias( schematic, wxT( "Bus 1" ), { wxT( "D0" ), wxT( "D1" ) } );
+        addBusAlias( schematic, wxT( "A/B" ), { wxT( "D2" ) } );
+        addBusAlias( schematic, wxT( "Outer" ), { wxT( "Bus 1" ), wxT( "D3" ) } );
+        addBusAlias( schematic, wxT( "Outer 2" ), { wxT( "Bus 1" ), wxT( "D3" ) } );
+
+        SCH_LABEL* alias = addLabel( schematic, wxT( "MY\\ MEM{\"Bus 1\" Bus_1}" ) );
+        SCH_LABEL* respelled = addLabel( schematic, wxT( "MY\\ MEM{Bus\\ 1 Bus_1}" ) );
+        SCH_LABEL* nested = addLabel( schematic, wxT( "MEM{\"Outer 2\"}_A" ) );
+        SCH_LABEL* slash = addLabel( schematic, wxT( "MEM{A{slash}B}" ) );
+        SCH_LABEL* nets = addLabel( schematic, wxT( "MEM{\"NET 0\" ~{CS} \"X,Y\" D[0..1]}" ) );
+        SCH_LABEL* plain = addLabel( schematic, wxT( "MEM{Outer CLK}" ) );
+        SCH_LABEL* net = addLabel( schematic, wxT( "NET 0" ) );
+
+        COMPATIBILITY_REPORT report = ClassifySchematicStructureForDowngrade( schematic, target );
+        BOOST_CHECK( !report.IsBlocked() );
+        BOOST_CHECK( !report.IsLossy() );
+        BOOST_CHECK_EQUAL( report.Count( DOWNGRADE_BUCKET::KEEP ), 4 );
+
+        DowngradeBusNamesInPlace( schematic, target );
+
+        // Two spellings do not connect through a sheet pin, so they must stay different
+        BOOST_CHECK( alias->GetText() != respelled->GetText() );
+        BOOST_CHECK( alias->GetText().StartsWith( wxT( "MY\\ MEM{Bus_1_2 Bus_1" ) ) );
+        BOOST_CHECK( respelled->GetText().StartsWith( wxT( "MY\\ MEM{Bus_1_2 Bus_1" ) ) );
+        BOOST_CHECK_EQUAL( nested->GetText(), wxT( "MEM{Outer_2}_A" ) );
+        BOOST_CHECK_EQUAL( slash->GetText(), wxT( "MEM{A_B}" ) );
+        BOOST_CHECK_EQUAL( nets->GetText(), wxT( "MEM{NET_0 ~{CS} \"X,Y\" D[0..1]}" ) );
+        BOOST_CHECK_EQUAL( plain->GetText(), wxT( "MEM{Outer CLK}" ) );
+        BOOST_CHECK_EQUAL( net->GetText(), wxT( "NET 0" ) );
+
+        std::map<wxString, std::vector<wxString>> aliases;
+
+        for( const auto& entry : schematic.GetAllBusAliases() )
+            aliases[entry->GetName()] = entry->Members();
+
+        const std::map<wxString, std::vector<wxString>> expected = {
+            { wxT( "Bus_1_2" ), { wxT( "D0" ), wxT( "D1" ) } },
+            { wxT( "A_B" ), { wxT( "D2" ) } },
+            { wxT( "Outer" ), { wxT( "Bus 1" ), wxT( "D3" ) } },
+            { wxT( "Outer_2" ), { wxT( "D0" ), wxT( "D1" ), wxT( "D3" ) } },
+            { wxT( "NET_0" ), { wxT( "NET 0" ) } },
+        };
+        BOOST_CHECK( aliases == expected );
+        BOOST_CHECK( ClassifySchematicStructureForDowngrade( schematic, target ).Entries().empty() );
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( BusGroupMembersFromTextVariablesBlock )
+{
+    SETTINGS_MANAGER           settings;
+    std::unique_ptr<SCHEMATIC> schematic;
+    KI_TEST::LoadSchematic( settings, wxT( "NoConnectOnPin" ), schematic );
+    addBusAlias( *schematic, wxT( "Bus 1" ), { wxT( "D0" ) } );
+    addLabel( *schematic, wxT( "${BUS}" ) );
+
+    schematic->Project().GetTextVars()[wxT( "BUS" )] = wxT( "MEM{D0}" );
+    BOOST_CHECK( ClassifySchematicStructureForDowngrade( *schematic, kicad10 ).Entries().empty() );
+    schematic->Project().GetTextVars()[wxT( "BUS" )] = wxT( "MEM{\"Bus 1\"}" );
+    BOOST_CHECK( ClassifySchematicStructureForDowngrade( *schematic, kicad10 ).IsBlocked() );
+}
+
+
 BOOST_AUTO_TEST_CASE( RetainedAlternateVariantDefinitionsReportTheirRemoval )
 {
     SCH_SCREEN          screen;

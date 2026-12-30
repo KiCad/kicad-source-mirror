@@ -881,6 +881,46 @@ BOOST_FIXTURE_TEST_CASE( StandaloneKicad10ExportKeepsProjectBusAliasConnectivity
 }
 
 
+BOOST_AUTO_TEST_CASE( SpacedBusAliasIsRenamedInTheExportOnly )
+{
+    const std::string fixture = KI_TEST::GetEeschemaTestDataDir() + "/bus_alias_spaced/";
+    const wxString    source = fixture + "prefix_bus_alias.kicad_sch";
+
+    // The exporter borrows a project that is already open
+    const wxString    projectPath = fixture + "prefix_bus_alias.kicad_pro";
+    SETTINGS_MANAGER& manager = Pgm().GetSettingsManager();
+    manager.LoadProject( projectPath, false );
+    PROJECT* project = manager.GetProject( projectPath );
+    BOOST_REQUIRE( project );
+    const auto openAliases = project->GetProjectFile().m_BusAliases;
+    BOOST_REQUIRE( openAliases.count( wxT( "Bus 1" ) ) );
+
+    for( const auto& target : { kicad9, kicad10 } )
+    {
+        KI_TEST::SCOPED_TEMP_DIR tmp( "kicad_qa_spaced_bus_alias" );
+        JOB_SCH_DOWNGRADE        job;
+        job.m_filename = source;
+        job.m_outputDir = ( tmp.Path() / "export" ).string();
+        job.m_target = target.m_id;
+        WX_STRING_REPORTER reporter;
+        BOOST_REQUIRE_MESSAGE( runDowngradeJob( job, reporter ) == CLI::EXIT_CODES::SUCCESS,
+                               reporter.GetMessages().ToStdString() );
+
+        for( const char* sheet : { "prefix_bus_alias", "subsheet1", "subsheet2" } )
+        {
+            const std::string text =
+                    KI_TEST::ReadGoldenText( ( tmp.Path() / "export" / sheet ).string() + ".kicad_sch" );
+            BOOST_CHECK( text.find( "{Bus_1}" ) != std::string::npos );
+            BOOST_CHECK( text.find( "Bus 1" ) == std::string::npos );
+        }
+
+        BOOST_CHECK( project->GetProjectFile().m_BusAliases == openAliases );
+    }
+
+    manager.UnloadProject( project, false );
+}
+
+
 BOOST_FIXTURE_TEST_CASE( SelectedVariantPreviewMatchesExportedPositionExclusionLosses, KI_TEST::SCHEMATIC_TEST_FIXTURE )
 {
     const std::string fixture = KI_TEST::GetEeschemaTestDataDir() + "/NoConnectOnPin.kicad_sch";

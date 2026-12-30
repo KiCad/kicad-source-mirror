@@ -38,6 +38,9 @@ COMPATIBILITY_REPORT ClassifyScreenForDowngrade( const SCH_SCREEN* aScreen, cons
 COMPATIBILITY_REPORT ClassifySchematicStructureForDowngrade( const SCHEMATIC&        aSchematic,
                                                              const DOWNGRADE_TARGET& aTarget );
 
+/// Rename, in place, the bus group members the target cannot match. Net names do not change.
+void DowngradeBusNamesInPlace( SCHEMATIC& aSchematic, const DOWNGRADE_TARGET& aTarget );
+
 /// Approximate or remove, in place, what the target cannot represent.
 /// When aDropInsteadOfApproximate is true, omit LOWER features without generating replacements.
 void DowngradeScreenInPlace( SCH_SCREEN* aScreen, const DOWNGRADE_TARGET& aTarget,

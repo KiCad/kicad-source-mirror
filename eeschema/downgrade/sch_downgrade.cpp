@@ -37,6 +37,7 @@
 #include <base_units.h>
 #include <common.h>
 #include <bus_alias.h>
+#include <connectivity/conn_bus.h>
 #include <eda_text.h>
 #include <project/net_settings.h>
 #include <project.h>
@@ -2305,6 +2306,231 @@ static void compensateReferenceImageScales( SCH_SCREEN* aScreen )
 }
 
 
+struct BUS_NAME_PLAN
+{
+    std::map<wxString, wxString>            m_names; ///< Group member to the alias name that replaces it
+    std::map<SCH_LABEL_BASE*, wxString>     m_labels;
+    std::vector<std::shared_ptr<BUS_ALIAS>> m_aliases; ///< The complete alias table to export
+    int                                     m_blocked = 0;
+};
+
+
+static bool parseBusGroup( const wxString& aText, size_t& aBrace, std::vector<wxString>& aMembers )
+{
+    const auto schema = SCH_CONNECTIVITY::BUS_SCHEMA::Parse( aText, {} );
+
+    if( !schema || schema->shape != SCH_CONNECTIVITY::BUS_SCHEMA::SHAPE::GROUP )
+        return false;
+
+    aBrace = schema->prefixEnd;
+    return NET_SETTINGS::ParseBusGroup( UnescapeString( aText ), nullptr, &aMembers );
+}
+
+
+static BUS_NAME_PLAN planBusNames( const SCHEMATIC& aSchematic )
+{
+    BUS_NAME_PLAN                                 plan;
+    std::map<wxString, std::vector<wxString>>     aliases;
+    std::map<SCH_LABEL_BASE*, std::set<wxString>> labels;
+    std::set<wxString>                            taken;
+    std::set<wxString>                            rename;
+
+    for( const std::shared_ptr<BUS_ALIAS>& alias : aSchematic.GetAllBusAliases() )
+    {
+        aliases[alias->GetName()] = alias->Members();
+        taken.insert( alias->GetName() );
+        taken.insert( alias->Members().begin(), alias->Members().end() );
+    }
+
+    auto scan = [&]( const wxString& aText )
+    {
+        size_t                brace = 0;
+        std::vector<wxString> members;
+        bool                  found = false;
+
+        if( !parseBusGroup( aText, brace, members ) )
+            return false;
+
+        for( const wxString& member : members )
+        {
+            const wxString key = SCH_CONNECTIVITY::BusAliasKey( member );
+            taken.insert( key );
+
+            // The target looks up the escaped member, and takes an escaped space as part of a net name
+            const bool unmatched =
+                    aliases.contains( key )
+                            ? member != key
+                            : key.Contains( wxS( " " ) )
+                                      && !NET_SETTINGS::ParseBusVector( UnescapeString( member ), nullptr, nullptr );
+
+            if( unmatched )
+            {
+                rename.insert( key );
+                found = true;
+            }
+        }
+
+        return found;
+    };
+
+    for( const SCH_SHEET_PATH& path : aSchematic.BuildUnorderedSheetList() )
+    {
+        visitScreenItems( path.LastScreen(),
+                          [&]( EDA_ITEM* item )
+                          {
+                              if( item->Type() != SCH_LABEL_T && item->Type() != SCH_GLOBAL_LABEL_T
+                                  && item->Type() != SCH_HIER_LABEL_T && item->Type() != SCH_SHEET_PIN_T )
+                              {
+                                  return;
+                              }
+
+                              SCH_LABEL_BASE* label = static_cast<SCH_LABEL_BASE*>( item );
+                              labels[label].insert( label->HasTextVars() ? label->GetShownText( &path, FOR_NETNAME )
+                                                                         : label->GetText() );
+                          } );
+    }
+
+    std::vector<SCH_LABEL_BASE*> changedLabels;
+
+    for( const auto& [label, texts] : labels )
+    {
+        bool found = false;
+
+        for( const wxString& text : texts )
+            found |= scan( text );
+
+        if( found && label->HasTextVars() )
+            plan.m_blocked++;
+        else if( found )
+            changedLabels.push_back( label );
+    }
+
+    for( const wxString& key : rename )
+    {
+        wxString base;
+
+        for( wxUniChar c : key )
+            base += wxIsalnum( c ) ? c : wxUniChar( '_' );
+
+        wxString name = base;
+
+        for( int suffix = 2; !taken.insert( name ).second; ++suffix )
+            name = wxString::Format( wxS( "%s_%d" ), base, suffix );
+
+        plan.m_names[key] = name;
+    }
+
+    std::map<wxString, wxString> sources;
+
+    auto rewrite = [&]( const wxString& aText ) -> wxString
+    {
+        size_t                brace = 0;
+        std::vector<wxString> members;
+        wxString              group;
+        bool                  changed = false;
+
+        if( !parseBusGroup( aText, brace, members ) )
+            return aText;
+
+        for( wxString member : members )
+        {
+            const auto it = plan.m_names.find( SCH_CONNECTIVITY::BusAliasKey( member ) );
+
+            if( it != plan.m_names.end() )
+            {
+                member = it->second;
+                changed = true;
+            }
+            else if( member.find_first_of( wxS( ",\"" ) ) != wxString::npos )
+            {
+                member.Replace( wxS( "\\ " ), wxS( " " ) );
+                member.Replace( wxS( "\\" ), wxS( "\\\\" ) );
+                member.Replace( wxS( "\"" ), wxS( "\\\"" ) );
+                member = wxS( "\"" ) + member + wxS( "\"" );
+            }
+
+            group += ( group.IsEmpty() ? wxS( "" ) : wxS( " " ) ) + member;
+        }
+
+        if( !changed )
+            return aText;
+
+        // The parser ignores what follows the group, but it is part of the label
+        size_t end = aText.find( '}', brace );
+
+        while( end != wxString::npos
+               && !NET_SETTINGS::ParseBusGroup( UnescapeString( aText.Left( end + 1 ) ), nullptr, nullptr ) )
+        {
+            end = aText.find( '}', end + 1 );
+        }
+
+        wxString text = aText.Left( brace ) + wxS( "{" ) + group;
+
+        // Sheet pins match labels by spelling, so two spellings must stay different
+        while( sources.emplace( text, aText ).first->second != aText )
+            text += wxS( " " );
+
+        return text + aText.Mid( end );
+    };
+
+    for( SCH_LABEL_BASE* label : changedLabels )
+        plan.m_labels[label] = rewrite( label->GetText() );
+
+    // The target does not expand an alias listed directly in another alias
+    std::function<bool( const wxString&, std::set<wxString>&, std::vector<wxString>& )> flatten =
+            [&]( const wxString& aName, std::set<wxString>& aActive, std::vector<wxString>& aMembers )
+    {
+        if( !aActive.insert( aName ).second )
+            return false;
+
+        for( const wxString& member : aliases.at( aName ) )
+        {
+            if( !aliases.contains( member ) )
+                aMembers.push_back( member );
+            else if( !flatten( member, aActive, aMembers ) )
+                return false;
+        }
+
+        aActive.erase( aName );
+        return true;
+    };
+
+    for( const auto& [name, members] : aliases )
+    {
+        const auto it = plan.m_names.find( name );
+        auto       alias = std::make_shared<BUS_ALIAS>();
+        alias->SetName( name );
+        alias->SetMembers( members );
+
+        if( it != plan.m_names.end() )
+        {
+            std::set<wxString>    active;
+            std::vector<wxString> flat;
+
+            alias->SetName( it->second );
+
+            if( flatten( name, active, flat ) )
+                alias->SetMembers( flat );
+        }
+
+        plan.m_aliases.push_back( alias );
+    }
+
+    for( const auto& [key, name] : plan.m_names )
+    {
+        if( aliases.contains( key ) )
+            continue;
+
+        auto alias = std::make_shared<BUS_ALIAS>();
+        alias->SetName( name );
+        alias->AddMember( key );
+        plan.m_aliases.push_back( alias );
+    }
+
+    return plan;
+}
+
+
 COMPATIBILITY_REPORT ClassifySchematicStructureForDowngrade( const SCHEMATIC&        aSchematic,
                                                              const DOWNGRADE_TARGET& aTarget )
 {
@@ -2374,9 +2600,45 @@ COMPATIBILITY_REPORT ClassifySchematicStructureForDowngrade( const SCHEMATIC&   
 
         reportPaddedBuses( count, report );
         reportIncompatibleBuses( incompatible, report );
+
+        const BUS_NAME_PLAN plan = planBusNames( aSchematic );
+
+        if( !plan.m_names.empty() )
+        {
+            report.Add( DOWNGRADE_BUCKET::KEEP, _( "Bus member names" ),
+                        _( "Names with spaces or slashes inside a bus are written as bus aliases with simple names. "
+                           "The nets keep their names." ),
+                        plan.m_names.size() );
+        }
+
+        if( plan.m_blocked )
+        {
+            report.Add( DOWNGRADE_BUCKET::BLOCK, _( "Bus labels that cannot be renamed" ),
+                        _( "The target cannot match names with spaces or slashes inside a bus, and a text variable "
+                           "in the label prevents renaming them. Remove the text variable, or the spaces and "
+                           "slashes." ),
+                        plan.m_blocked );
+        }
     }
 
     return report;
+}
+
+
+void DowngradeBusNamesInPlace( SCHEMATIC& aSchematic, const DOWNGRADE_TARGET& aTarget )
+{
+    if( aTarget.m_schVersion >= SCH_VER_CUSTOM_PROPERTIES )
+        return;
+
+    const BUS_NAME_PLAN plan = planBusNames( aSchematic );
+
+    if( plan.m_names.empty() )
+        return;
+
+    for( const auto& [label, text] : plan.m_labels )
+        label->SetText( text );
+
+    aSchematic.SetBusAliases( plan.m_aliases );
 }
 
 

@@ -1988,6 +1988,9 @@ int EESCHEMA_JOBS_HANDLER::JobDowngrade( JOB* aJob )
         ERC_SETTINGS*       m_savedErc;
         SCHEMATIC_SETTINGS* m_savedSch;
 
+        std::map<wxString, std::vector<wxString>> m_savedAliases;
+        bool                                      m_savedAliasesDefined;
+
         ~SCH_PROJECT_GUARD()
         {
             if( m_created )
@@ -2002,9 +2005,17 @@ int EESCHEMA_JOBS_HANDLER::JobDowngrade( JOB* aJob )
                 delete pf.m_SchematicSettings;
                 pf.m_ErcSettings = m_savedErc;
                 pf.m_SchematicSettings = m_savedSch;
+                pf.m_BusAliases = m_savedAliases;
+                pf.m_BusAliasesDefined = m_savedAliasesDefined;
             }
         }
-    } schProjectGuard{ sch, projectPtr, createdTransientProject, savedErc, savedSch };
+    } schProjectGuard{ sch,
+                       projectPtr,
+                       createdTransientProject,
+                       savedErc,
+                       savedSch,
+                       projectFile.m_BusAliases,
+                       projectFile.m_BusAliasesDefined };
 
     try
     {
@@ -2278,6 +2289,8 @@ int EESCHEMA_JOBS_HANDLER::JobDowngrade( JOB* aJob )
         for( const wxString& name : variants )
             sch->DeleteVariant( name, nullptr /* no undo */ );
     }
+
+    DowngradeBusNamesInPlace( *sch, *target );
 
     // Keep designs, companion metadata, and libraries staged until every file is verified.
     DOWNGRADE_FILE_TRANSACTION transaction;
