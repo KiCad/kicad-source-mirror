@@ -123,6 +123,7 @@
 #include <pgm_base.h>
 #include <3d_rendering/raytracing/render_3d_raytrace_ram.h>
 #include <3d_rendering/track_ball.h>
+#include <3d_viewer/eda_3d_viewer_frame.h>
 #include <project_pcb.h>
 #include <pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h>
 #include <pcb_io/common/plugin_common_layer_mapping.h>
@@ -1282,7 +1283,7 @@ int PCBNEW_JOBS_HANDLER::JobExportRender( JOB* aJob )
 
     // Reject width and height being invalid
     // Final bit of sanity because this can blow things up
-    if( aRenderJob->m_width <= 0 || aRenderJob->m_height <= 0 )
+    if( !RENDER_3D_RAYTRACE_RAM::IsValidWindowSize( wxSize( aRenderJob->m_width, aRenderJob->m_height ) ) )
     {
         m_reporter->Report( _( "Invalid image dimensions" ), RPT_SEVERITY_ERROR );
         return CLI::EXIT_CODES::ERR_ARGS;
@@ -1500,43 +1501,15 @@ int PCBNEW_JOBS_HANDLER::JobExportRender( JOB* aJob )
     }
 
     uint8_t* rgbaBuffer = raytrace.GetBuffer();
-    wxSize   realSize = raytrace.GetRealBufferSize();
     bool     success = !!rgbaBuffer;
 
     if( rgbaBuffer )
     {
-        const unsigned int wxh = realSize.x * realSize.y;
-
-        unsigned char* rgbBuffer = (unsigned char*) malloc( wxh * 3 );
-        unsigned char* alphaBuffer = (unsigned char*) malloc( wxh );
-
-        unsigned char* rgbaPtr = rgbaBuffer;
-        unsigned char* rgbPtr = rgbBuffer;
-        unsigned char* alphaPtr = alphaBuffer;
-
-        for( int y = 0; y < realSize.y; y++ )
-        {
-            for( int x = 0; x < realSize.x; x++ )
-            {
-                rgbPtr[0] = rgbaPtr[0];
-                rgbPtr[1] = rgbaPtr[1];
-                rgbPtr[2] = rgbaPtr[2];
-                alphaPtr[0] = rgbaPtr[3];
-
-                rgbaPtr += 4;
-                rgbPtr += 3;
-                alphaPtr += 1;
-            }
-        }
-
-        wxImage image( realSize );
-        image.SetData( rgbBuffer );
-        image.SetAlpha( alphaBuffer );
-        image = image.Mirror( false );
-
+        wxImage image = EDA_3D_VIEWER_FRAME::ConvertRGBAToImage( rgbaBuffer, windowSize,
+                                                                 raytrace.GetRealBufferSize().x );
         image.SetOption( wxIMAGE_OPTION_QUALITY, 90 );
-        image.SaveFile( outPath, aRenderJob->m_format == JOB_PCB_RENDER::FORMAT::PNG ? wxBITMAP_TYPE_PNG
-                                                                                     : wxBITMAP_TYPE_JPEG );
+        success = image.SaveFile( outPath, aRenderJob->m_format == JOB_PCB_RENDER::FORMAT::PNG ? wxBITMAP_TYPE_PNG
+                                                                                              : wxBITMAP_TYPE_JPEG );
     }
 
     if( success )

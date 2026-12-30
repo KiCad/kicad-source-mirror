@@ -117,6 +117,15 @@ public:
 
     EDA_3D_CANVAS* GetCanvas()  { return m_canvas; }
 
+    /**
+     * Convert the lower left corner of a bottom-up RGBA buffer to wxImage format
+     * @param aRGBABuffer - Source RGBA buffer
+     * @param aSize - Size of the image
+     * @param aStride - Width of the buffer in pixels
+     * @return wxImage with RGB data and alpha channel
+     */
+    static wxImage ConvertRGBAToImage( const uint8_t* aRGBABuffer, const wxSize& aSize, int aStride );
+
     void SaveSettings( APP_SETTINGS_BASE* aCfg ) override;
     void LoadSettings( APP_SETTINGS_BASE* aCfg ) override;
 
@@ -225,14 +234,6 @@ private:
      * @return wxImage containing the screenshot
      */
     wxImage captureRaytracingScreenshot( BOARD_ADAPTER& adapter, TRACK_BALL& camera, const wxSize& aSize );
-
-    /**
-     * Convert RGBA buffer to wxImage format
-     * @param rgbaBuffer - Source RGBA buffer
-     * @param realSize - Size of the buffer
-     * @return wxImage with RGB data and alpha channel
-     */
-    wxImage convertRGBAToImage( uint8_t* rgbaBuffer, const wxSize& realSize );
 
     /**
      * Capture screenshot using OpenGL renderer

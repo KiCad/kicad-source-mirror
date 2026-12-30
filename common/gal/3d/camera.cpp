@@ -46,6 +46,9 @@ const wxChar *CAMERA::m_logTrace = wxT( "KI_TRACE_CAMERA" );
 const float CAMERA::DEFAULT_MIN_ZOOM = 0.020f;
 const float CAMERA::DEFAULT_MAX_ZOOM = 2.0f;
 
+// The raytracer casts rays in blocks of 8, the last of which can extend past the window edge
+static constexpr int RAY_MARGIN = 8;
+
 
 CAMERA::CAMERA( float aInitialDistance ) :
         CAMERA( SFVEC3F( 0.0f, 0.0f, -aInitialDistance ), SFVEC3F( 0.0f ),
@@ -312,11 +315,11 @@ void CAMERA::rebuildProjection()
 
     if( ( m_windowSize.x > 0 ) && ( m_windowSize.y > 0 ) )
     {
-        m_scr_nX.resize( m_windowSize.x + 1 );
-        m_scr_nY.resize( m_windowSize.y + 1 );
+        m_scr_nX.resize( m_windowSize.x + 1 + RAY_MARGIN );
+        m_scr_nY.resize( m_windowSize.y + 1 + RAY_MARGIN );
 
         // Precalc X values for camera -> ray generation
-        for( unsigned int x = 0; x < (unsigned int)m_windowSize.x + 1; ++x )
+        for( unsigned int x = 0; x < m_scr_nX.size(); ++x )
         {
             // Converts 0.0 .. 1.0
             const float xNormalizedDeviceCoordinates = ( ( (float)x + 0.5f ) /
@@ -327,7 +330,7 @@ void CAMERA::rebuildProjection()
         }
 
         // Precalc Y values for camera -> ray generation
-        for( unsigned int y = 0; y < (unsigned int)m_windowSize.y + 1 ; ++y )
+        for( unsigned int y = 0; y < m_scr_nY.size(); ++y )
         {
             // Converts 0.0 .. 1.0
             const float yNormalizedDeviceCoordinates = ( ( (float)y + 0.5f ) /
@@ -387,15 +390,15 @@ void CAMERA::updateFrustum()
     if( ( m_windowSize.x > 0 ) && ( m_windowSize.y > 0 ) )
     {
         // Reserve size for precalc values
-        m_right_nX.resize( m_windowSize.x + 1 );
-        m_up_nY.resize( m_windowSize.y + 1 );
+        m_right_nX.resize( m_windowSize.x + 1 + RAY_MARGIN );
+        m_up_nY.resize( m_windowSize.y + 1 + RAY_MARGIN );
 
         // Precalc X values for camera -> ray generation
-        for( unsigned int x = 0; x < ( (unsigned int) m_windowSize.x + 1 ); ++x )
+        for( unsigned int x = 0; x < m_right_nX.size(); ++x )
             m_right_nX[x] = half_right_nw * m_scr_nX[x];
 
         // Precalc Y values for camera -> ray generation
-        for( unsigned int y = 0; y < ( (unsigned int) m_windowSize.y + 1 ); ++y )
+        for( unsigned int y = 0; y < m_up_nY.size(); ++y )
             m_up_nY[y] = half_up_nh * m_scr_nY[y];
     }
 }
@@ -404,8 +407,8 @@ void CAMERA::updateFrustum()
 void CAMERA::MakeRay( const SFVEC2I& aWindowPos, SFVEC3F& aOutOrigin,
                        SFVEC3F& aOutDirection ) const
 {
-    wxASSERT( aWindowPos.x < m_windowSize.x );
-    wxASSERT( aWindowPos.y < m_windowSize.y );
+    wxASSERT( aWindowPos.x < ( m_windowSize.x + RAY_MARGIN ) );
+    wxASSERT( aWindowPos.y < ( m_windowSize.y + RAY_MARGIN ) );
 
     aOutOrigin = m_frustum.nc + m_up_nY[aWindowPos.y] + m_right_nX[aWindowPos.x];
 
@@ -426,14 +429,14 @@ void CAMERA::MakeRay( const SFVEC2I& aWindowPos, SFVEC3F& aOutOrigin,
 void CAMERA::MakeRay( const SFVEC2F& aWindowPos, SFVEC3F& aOutOrigin,
                        SFVEC3F& aOutDirection ) const
 {
-    wxASSERT( aWindowPos.x < (float)m_windowSize.x );
-    wxASSERT( aWindowPos.y < (float)m_windowSize.y );
+    wxASSERT( aWindowPos.x < (float)( m_windowSize.x + RAY_MARGIN ) );
+    wxASSERT( aWindowPos.y < (float)( m_windowSize.y + RAY_MARGIN ) );
 
     const SFVEC2F floorWinPos_f = glm::floor( aWindowPos );
     const SFVEC2I floorWinPos_i = (SFVEC2I)floorWinPos_f;
     const SFVEC2F relativeWinPos = aWindowPos - floorWinPos_f;
 
-    // Note: size of vectors m_up and m_right are m_windowSize + 1
+    // Note: size of vectors m_up and m_right are m_windowSize + 1 + RAY_MARGIN
     const SFVEC3F up_plus_right = m_up_nY[floorWinPos_i.y] * (1.0f - relativeWinPos.y) +
                                   m_up_nY[floorWinPos_i.y + 1] * relativeWinPos.y +
                                   m_right_nX[floorWinPos_i.x] * (1.0f - relativeWinPos.x) +

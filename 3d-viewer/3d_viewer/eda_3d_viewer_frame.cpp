@@ -855,6 +855,12 @@ bool EDA_3D_VIEWER_FRAME::getExportFileName( EDA_3D_VIEWER_EXPORT_FORMAT& aForma
 
 wxImage EDA_3D_VIEWER_FRAME::captureScreenshot( const wxSize& aSize )
 {
+    if( !RENDER_3D_RAYTRACE_RAM::IsValidWindowSize( aSize ) )
+    {
+        DisplayErrorMessage( this, _( "Invalid image dimensions" ) );
+        return wxImage();
+    }
+
     TRACK_BALL    camera  = m_trackBallCamera;
     camera.SetCurWindowSize( aSize );
 
@@ -900,46 +906,40 @@ wxImage EDA_3D_VIEWER_FRAME::captureRaytracingScreenshot( BOARD_ADAPTER& aAdapte
     while( raytrace.Redraw( false ) );
 
     uint8_t* rgbaBuffer = raytrace.GetBuffer();
-    wxSize   realSize   = raytrace.GetRealBufferSize();
 
     if( !rgbaBuffer )
         return wxImage();
 
-    return convertRGBAToImage( rgbaBuffer, realSize );
+    return ConvertRGBAToImage( rgbaBuffer, aSize, raytrace.GetRealBufferSize().x );
 }
 
 
-wxImage EDA_3D_VIEWER_FRAME::convertRGBAToImage( uint8_t* aRGBABuffer, const wxSize& aRealSize )
+wxImage EDA_3D_VIEWER_FRAME::ConvertRGBAToImage( const uint8_t* aRGBABuffer, const wxSize& aSize, int aStride )
 {
-    const unsigned int wxh = aRealSize.x * aRealSize.y;
+    wxImage image( aSize, false );
 
-    unsigned char* rgbBuffer   = (unsigned char*) malloc( wxh * 3 );
-    unsigned char* alphaBuffer = (unsigned char*) malloc( wxh );
+    if( !image.IsOk() )
+        return image;
 
-    unsigned char* rgbaPtr  = aRGBABuffer;
-    unsigned char* rgbPtr   = rgbBuffer;
-    unsigned char* alphaPtr = alphaBuffer;
+    image.SetAlpha();
 
-    for( int y = 0; y < aRealSize.y; y++ )
+    unsigned char* rgbPtr = image.GetData();
+    unsigned char* alphaPtr = image.GetAlpha();
+
+    for( int y = aSize.y - 1; y >= 0; y-- )
     {
-        for( int x = 0; x < aRealSize.x; x++ )
-        {
-            rgbPtr[0]   = rgbaPtr[0];
-            rgbPtr[1]   = rgbaPtr[1];
-            rgbPtr[2]   = rgbaPtr[2];
-            alphaPtr[0] = rgbaPtr[3];
+        const uint8_t* rgbaPtr = aRGBABuffer + size_t( y ) * aStride * 4;
 
-            rgbaPtr  += 4;
-            rgbPtr   += 3;
-            alphaPtr += 1;
+        for( int x = 0; x < aSize.x; x++ )
+        {
+            *rgbPtr++ = *rgbaPtr++;
+            *rgbPtr++ = *rgbaPtr++;
+            *rgbPtr++ = *rgbaPtr++;
+            *alphaPtr++ = *rgbaPtr++;
         }
     }
 
-    wxImage screenshotImage;
-    screenshotImage.Create( aRealSize );
-    screenshotImage.SetData( rgbBuffer );
-    screenshotImage.SetAlpha( alphaBuffer );
-    return screenshotImage.Mirror( false );
+    return image;
 }
 
 
@@ -974,9 +974,9 @@ wxImage EDA_3D_VIEWER_FRAME::captureOpenGLScreenshot( BOARD_ADAPTER& aAdapter, T
     renderCfg.show_navigator = false;
     renderCfg.highlight_on_rollover = false;
 
-    std::vector<unsigned char> buffer(aSize.x * aSize.y * 4); // RGBA format
+    std::vector<unsigned char> buffer( size_t( aSize.x ) * aSize.y * 4 ); // RGBA format
     canvas->RenderToFrameBuffer( buffer.data(), aSize.x, aSize.y );
-    wxImage result = convertRGBAToImage( buffer.data(), aSize );
+    wxImage result = ConvertRGBAToImage( buffer.data(), aSize, aSize.x );
 
     // Restore highlight setting
     renderCfg.highlight_on_rollover = original_highlight;

@@ -37,6 +37,13 @@ RENDER_3D_RAYTRACE_RAM::~RENDER_3D_RAYTRACE_RAM()
 }
 
 
+bool RENDER_3D_RAYTRACE_RAM::IsValidWindowSize( const wxSize& aSize )
+{
+    return aSize.x > 0 && aSize.y > 0
+           && ( uint64_t( aSize.x ) + RAYPACKET_DIM ) * ( uint64_t( aSize.y ) + RAYPACKET_DIM ) <= UINT32_MAX / 4;
+}
+
+
 uint8_t* RENDER_3D_RAYTRACE_RAM::GetBuffer()
 {
     return m_outputBuffer;
@@ -79,10 +86,8 @@ bool RENDER_3D_RAYTRACE_RAM::Redraw( bool aIsMoving )
         //aIsMoving = true;
         requestRedraw = true;
 
-        // It will assign the first time the windows size, so it will now
-        // revert to preview mode the first time the Redraw is called
         m_oldWindowsSize = m_windowSize;
-        initializeBlockPositions();
+        initializeBlockPositions( true );
     }
 
     std::unique_ptr<BUSY_INDICATOR> busy = CreateBusyIndicator();
@@ -106,7 +111,7 @@ bool RENDER_3D_RAYTRACE_RAM::Redraw( bool aIsMoving )
         aIsMoving = true;
         requestRedraw = true;
 
-        initializeBlockPositions();
+        initializeBlockPositions( true );
     }
 
     const bool was_camera_changed = m_camera.ParametersChanged();

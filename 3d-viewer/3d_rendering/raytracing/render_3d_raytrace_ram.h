@@ -36,6 +36,11 @@ public:
 
     ~RENDER_3D_RAYTRACE_RAM();
 
+    /**
+     * Check that a window size is not empty and that its buffer can be addressed with 32 bits.
+     */
+    static bool IsValidWindowSize( const wxSize& aSize );
+
     uint8_t* GetBuffer();
     wxSize   GetRealBufferSize();
 

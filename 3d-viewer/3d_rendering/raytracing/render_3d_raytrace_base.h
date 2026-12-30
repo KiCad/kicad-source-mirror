@@ -136,7 +136,7 @@ protected:
 
     MODEL_MATERIALS* getModelMaterial( const S3DMODEL* a3DModel );
 
-    void initializeBlockPositions();
+    void initializeBlockPositions( bool aCoverWindow = false );
 
     void render( uint8_t* ptrPBO );
     void renderPreview( uint8_t* ptrPBO );
@@ -216,7 +216,6 @@ protected:
     std::vector< SFVEC2UI > m_blockPositionsFast;
 
     SFVEC2UI m_realBufferSize;
-    SFVEC2UI m_fastPreviewModeSize;
 
     HITINFO_PACKET* m_firstHitinfo;
 
