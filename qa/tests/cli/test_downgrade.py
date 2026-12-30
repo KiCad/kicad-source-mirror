@@ -561,6 +561,28 @@ class TestDropApproximations(unittest.TestCase):
         self.assertEqual(exported[:-1], [uri for _, uri in rows[:-1]])
         self.assertEqual(Path(exported[-1]), output / library.name)
 
+    def test_library_table_uris_outside_the_project_still_resolve(self):
+        name = self.source.name
+        rows = ("${KIPRJMOD}/../Shared.kicad_sym",
+                "${KIPRJMOD}/../../Shared.kicad_sym",
+                "${KICAD11_SYMBOL_DIR}/../Shared.kicad_sym",
+                "${KIPRJMOD}/../" + name + "/Local.kicad_sym")
+        libs = "".join(f'(lib (name "L{i}") (type "KiCad") (uri "{uri}") (options "") (descr ""))'
+                       for i, uri in enumerate(rows))
+        (self.source / "Local.kicad_sym").write_text(HATCH_SYMBOL, encoding="utf-8")
+        (self.source / "sym-lib-table").write_text(f"(sym_lib_table (version 7) {libs})\n", encoding="utf-8")
+        root = self.source.parent
+        expected = {root / "beside": rows[:3],
+                    root / "deeper/export": ((root / "Shared.kicad_sym").as_posix(),
+                                             (root.parent / "Shared.kicad_sym").as_posix(), rows[2])}
+        for output, uris in expected.items():
+            with self.subTest(output=output.name):
+                self.require_success(self.cli("project", "downgrade", self.source / "body_styles.kicad_pro",
+                                              "--target", "10.0", "--force", "--output", output))
+                exported = re.findall(r'\(uri "([^"]*)"\)', (output / "sym-lib-table").read_text(encoding="utf-8"))
+                self.assertEqual([Path(uri) for uri in exported],
+                                 [Path(uri) for uri in (*uris, "${KIPRJMOD}/Local.kicad_sym")])
+
     def test_unrepresentable_library_table_quoting_blocks_before_writes(self):
         (self.source / "Local.kicad_sym").write_text(HATCH_SYMBOL, encoding="utf-8")
         table = self.source / "sym-lib-table"

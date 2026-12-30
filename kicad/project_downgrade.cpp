@@ -118,6 +118,51 @@ static bool quoteLegacyLibraryTableValue( const std::string& aValue, bool aPreTe
 }
 
 
+/// The uri that finds, from the exported copy, the library that aUri finds from the source project.
+static wxString exportedLibraryUri( const wxString& aUri, const wxString& aSrcDir, const wxString& aDestDir )
+{
+    const wxString separator = wxFileName::GetPathSeparator();
+    wxString       remainder;
+
+    if( aUri.StartsWith( wxS( "${KIPRJMOD}/" ), &remainder ) || aUri.StartsWith( wxS( "$(KIPRJMOD)/" ), &remainder ) )
+    {
+        wxFileName source( aSrcDir + separator + remainder );
+        wxFileName exported( aDestDir + separator + remainder );
+        wxString   inside;
+
+        source.MakeAbsolute();
+        exported.MakeAbsolute();
+
+        if( source.GetFullPath().StartsWith( aSrcDir + separator, &inside ) )
+        {
+            if( exported.GetFullPath() == aDestDir + separator + inside )
+                return aUri;
+
+            return wxS( "${KIPRJMOD}/" ) + wxFileName( inside ).GetFullPath( wxPATH_UNIX );
+        }
+
+        return exported == source ? aUri : source.GetFullPath();
+    }
+
+    // wxFileName would treat the variable as a folder name, and let ".." remove it
+    if( aUri.Contains( wxS( "${" ) ) || aUri.Contains( wxS( "$(" ) ) )
+        return aUri;
+
+    wxFileName fn( aUri );
+    bool       wasRelative = fn.IsRelative();
+
+    fn.MakeAbsolute( aSrcDir );
+
+    if( fn.GetFullPath().StartsWith( aSrcDir + separator, &remainder ) )
+        fn = wxFileName( aDestDir + separator + remainder );
+
+    if( wasRelative )
+        fn.MakeRelativeTo( aDestDir );
+
+    return fn.GetFullPath();
+}
+
+
 static bool legacyLibraryTables( const wxString& aSrcDir, const wxString& aDestDir, const DOWNGRADE_TARGET& aTarget,
                                  std::vector<std::pair<wxString, wxString>>& aTables, wxString& aError )
 {
@@ -184,26 +229,11 @@ static bool legacyLibraryTables( const wxString& aSrcDir, const wxString& aDestD
 
                 if( std::string( key ) == "uri" && !aDestDir.IsEmpty() )
                 {
-                    wxFileName fn( wxString::FromUTF8( value ) );
+                    const wxString uri = wxString::FromUTF8( value );
 
                     // Libraries in other formats are not copied
-                    bool copied = row.type == "KiCad" || IsDowngradeDesignFile( fn.GetFullPath() );
-
-                    if( copied )
-                    {
-                        bool     wasRelative = fn.IsRelative();
-                        wxString remainder;
-
-                        fn.MakeAbsolute( aSrcDir );
-
-                        if( fn.GetFullPath().StartsWith( aSrcDir + wxFileName::GetPathSeparator(), &remainder ) )
-                            fn = wxFileName( aDestDir + wxFileName::GetPathSeparator() + remainder );
-
-                        if( wasRelative )
-                            fn.MakeRelativeTo( aDestDir );
-
-                        value = fn.GetFullPath().utf8_string();
-                    }
+                    if( row.type == "KiCad" || IsDowngradeDesignFile( uri ) )
+                        value = exportedLibraryUri( uri, aSrcDir, aDestDir ).utf8_string();
                 }
 
                 std::string quoted;
