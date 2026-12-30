@@ -26,6 +26,7 @@
 #include <wx/intl.h>
 #include <wx/menu.h>
 #include <wx/settings.h>
+#include <wx/wupdlock.h>
 
 wxDEFINE_EVENT( EVT_LOCAL_HISTORY_REFRESH, wxCommandEvent );
 
@@ -63,8 +64,17 @@ void LOCAL_HISTORY_PANE::RefreshHistory( const wxString& aProjectPath )
     if( !IsShownOnScreen() )
         return;
 
+    // Rebuilding resets the list, so remember the place by hash. A list at the top stays there.
+    long     top = m_list->GetTopItem();
+    long     selected = m_list->GetNextItem( -1, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED );
+    wxString topHash = top > 0 ? m_commits[top].hash : wxString();
+    wxString selectedHash = selected >= 0 ? m_commits[selected].hash : wxString();
+
+    wxWindowUpdateLocker updateLock( m_list );
+
     m_list->DeleteAllItems();
     m_commits.clear();
+    top = -1;
 
     wxFileName hist( aProjectPath, wxS( ".history" ) );
 
@@ -134,12 +144,25 @@ void LOCAL_HISTORY_PANE::RefreshHistory( const wxString& aProjectPath )
         else if( info.summary.StartsWith( wxS( "Backup" ) ) )
             m_list->SetItemTextColour( row, wxColour( 80, 120, 200 ) );
 
+        if( info.hash == topHash )
+            top = row;
+
+        if( info.hash == selectedHash )
+            m_list->SetItemState( row, wxLIST_STATE_SELECTED, wxLIST_STATE_SELECTED );
+
         m_commits.emplace_back( std::move( info ) );
         git_commit_free( commit );
     }
 
     git_revwalk_free( walk );
     git_repository_free( repo );
+
+    if( top >= 0 )
+    {
+        // Scrolling up from the end leaves the row at the top of the view
+        m_list->EnsureVisible( m_list->GetItemCount() - 1 );
+        m_list->EnsureVisible( top );
+    }
 }
 
 void LOCAL_HISTORY_PANE::OnMotion( wxMouseEvent& aEvent )
