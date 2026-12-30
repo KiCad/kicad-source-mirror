@@ -171,8 +171,6 @@ void ComputeBoardStatistics( BOARD* aBoard, const BOARD_STATISTICS_OPTIONS& aOpt
     if( !aBoard )
         return;
 
-    static const std::vector<KICAD_T> trackTypes = { PCB_TRACE_T, PCB_ARC_T, PCB_VIA_T };
-
     for( FOOTPRINT* footprint : aBoard->Footprints() )
     {
         if( aOptions.excludeFootprintsWithoutPads && footprint->Pads().empty() )
@@ -200,54 +198,58 @@ void ComputeBoardStatistics( BOARD* aBoard, const BOARD_STATISTICS_OPTIONS& aOpt
 
     // An arc has to build its shape to know its extents, which is far too expensive to
     // repeat for every pair it is compared against.
-    std::vector<BOX2I> bboxes;
+    std::vector<std::pair<BOX2I, size_t>> bboxes;
     bboxes.reserve( tracks.size() );
 
     for( PCB_TRACK* track : tracks )
-        bboxes.push_back( track->GetBoundingBox() );
+        bboxes.emplace_back( track->GetBoundingBox(), bboxes.size() );
+
+    // Sorted by left edge, so the scan for a track's neighbours can stop at the first one out of reach
+    std::ranges::stable_sort( bboxes, {}, []( const auto& aEntry ) { return aEntry.first.GetLeft(); } );
 
     for( size_t ii = 0; ii < tracks.size(); ++ii )
     {
-        PCB_TRACK* track = tracks[ii];
+        const auto& [trackBBox, trackIdx] = bboxes[ii];
+        PCB_TRACK* track = tracks[trackIdx];
 
         if( track->Type() == PCB_TRACE_T || track->Type() == PCB_ARC_T )
             aData.minTrackWidth = std::min( aData.minTrackWidth, track->GetWidth() );
 
-        if( !track->IsType( trackTypes ) )
-            continue;
+        const LSET trackLayers = track->GetLayerSet() & LSET::AllCuMask();
 
-        const LSET  trackLayers = track->GetLayerSet() & LSET::AllCuMask();
-        const BOX2I trackBBox = bboxes[ii];
-
-        // The gap between two tracks is the same whichever one is asked first, so each
-        // pair only needs visiting once.
         for( size_t jj = ii + 1; jj < tracks.size(); ++jj )
         {
-            PCB_TRACK* otherTrack = tracks[jj];
+            const auto& [otherBBox, otherIdx] = bboxes[jj];
+            BOX2I::ecoord_type best = aData.minClearanceTrackToTrack;
+
+            if( best == 0 || BOX2I::ecoord_type( otherBBox.GetLeft() ) - trackBBox.GetRight() >= best )
+                break;
+
+            PCB_TRACK* otherTrack = tracks[otherIdx];
 
             if( track->GetNetCode() == otherTrack->GetNetCode() )
                 continue;
 
-            if( !otherTrack->IsType( trackTypes ) )
-                continue;
-
             // The boxes enclose the copper, so anything further apart than the smallest gap
             // found so far cannot improve on it. Squared, to keep this to integer work.
-            BOX2I::ecoord_type best = aData.minClearanceTrackToTrack;
-
-            if( trackBBox.SquaredDistance( bboxes[jj] ) >= best * best )
+            if( trackBBox.SquaredDistance( otherBBox ) >= best * best )
                 continue;
 
             LSET commonLayers = trackLayers & otherTrack->GetLayerSet();
 
+            // The measured gap depends slightly on operand order, so measure in board order
+            const auto [first, second] = std::minmax( trackIdx, otherIdx );
+
             for( PCB_LAYER_ID layer : commonLayers.CuStack() )
             {
                 int  actual = 0;
-                auto trackShapeA = track->GetEffectiveShape( layer );
-                auto trackShapeB = otherTrack->GetEffectiveShape( layer );
-                bool collide = trackShapeA->Collide( trackShapeB.get(), aData.minClearanceTrackToTrack, &actual );
+                auto trackShapeA = tracks[first]->GetEffectiveShape( layer );
+                auto trackShapeB = tracks[second]->GetEffectiveShape( layer );
 
-                if( collide )
+                // Collide() adds the track widths to the clearance, so leave room for them
+                int clearance = std::min( aData.minClearanceTrackToTrack, std::numeric_limits<int>::max() / 2 );
+
+                if( trackShapeA->Collide( trackShapeB.get(), clearance, &actual ) )
                     aData.minClearanceTrackToTrack = std::min( aData.minClearanceTrackToTrack, actual );
             }
         }
