@@ -77,8 +77,8 @@ public:
         if( !m_disallowThroughVias && !m_disallowMicroVias && !m_disallowBlindVias )
             return {};
 
-        // A hole inside the pad reports no distance at all, which a zero minimum would accept
-        return { wxS( "(constraint physical_hole_clearance (min 0.01mm))" ) };
+        return { wxString::Format( wxS( "(constraint physical_hole_clearance (min %smm))" ),
+                                   formatDouble( m_minClearance ) ) };
     }
 
     wxString GetConditionPredicate() const override
@@ -114,6 +114,9 @@ public:
     bool GetDisallowBlindVias() const { return m_disallowBlindVias; }
     void SetDisallowBlindVias( bool aValue ) { m_disallowBlindVias = aValue; }
 
+    double GetMinClearance() const { return m_minClearance; }
+    void   SetMinClearance( double aValue ) { m_minClearance = aValue; }
+
     void CopyFrom( const ICopyable& aSource ) override
     {
         const auto& source = dynamic_cast<const DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA&>( aSource );
@@ -123,6 +126,7 @@ public:
         m_disallowThroughVias = source.m_disallowThroughVias;
         m_disallowMicroVias = source.m_disallowMicroVias;
         m_disallowBlindVias = source.m_disallowBlindVias;
+        m_minClearance = source.m_minClearance;
     }
 
 private:
@@ -157,6 +161,8 @@ private:
     bool m_disallowThroughVias{ true };
     bool m_disallowMicroVias{ true };
     bool m_disallowBlindVias{ true };
+
+    double m_minClearance{ 0.01 };
 };
 
 #endif // DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA_H_

@@ -2687,7 +2687,7 @@ BOOST_AUTO_TEST_CASE( IntegrationViasUnderSmdRoundTrip )
     // Load a rule with only micro_via disallowed
     wxString originalText = "(version 1)\n"
                             "(rule \"ViasUnderSmdTest\"\n"
-                            "    (constraint physical_hole_clearance (min 0.01mm))\n"
+                            "    (constraint physical_hole_clearance (min 0.2mm))\n"
                             "    (condition \"A.Via_Type == 'Micro' && B.Pad_Type == 'SMD'"
                             " && A.insideArea('BGA*')\"))";
 
@@ -2712,6 +2712,7 @@ BOOST_AUTO_TEST_CASE( IntegrationViasUnderSmdRoundTrip )
 
     // Verify saved text preserves the one via type, rather than taking any via
     BOOST_CHECK( savedText.Contains( "A.Via_Type == 'Micro'" ) );
+    BOOST_CHECK( savedText.Contains( "(min 0.2mm)" ) );
     BOOST_CHECK( !savedText.Contains( "A.Type == 'Via'" ) );
     BOOST_CHECK( !savedText.Contains( "'Through'" ) );
     BOOST_CHECK( !savedText.Contains( "'Blind'" ) );

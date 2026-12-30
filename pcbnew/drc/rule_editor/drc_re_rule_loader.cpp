@@ -719,7 +719,13 @@ DRC_RULE_LOADER::createConstraintData( DRC_RULE_EDITOR_CONSTRAINT_NAME   aPanel,
 
     case VIAS_UNDER_SMD:
     {
+        const DRC_CONSTRAINT* holeClearance = findConstraint( aRule, PHYSICAL_HOLE_CLEARANCE_CONSTRAINT );
+
+        if( !holeClearance || !isMinOnly( holeClearance ) )
+            return makeCustomRuleData( aRule );
+
         auto data = std::make_shared<DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA>();
+        data->SetMinClearance( toMM( holeClearance->GetValue().Min() ) );
         data->SetRuleName( aRule.m_Name );
         data->SetConstraintCode( wxS( "physical_hole_clearance" ) );
 
