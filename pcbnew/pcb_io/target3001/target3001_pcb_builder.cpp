@@ -178,7 +178,10 @@ void TARGET3001_PCB_BUILDER::Build()
 
     // A pour runs up to a contour stroke without clearance; KiCad has one edge clearance per board
     if( m_contourCarvesNothing )
+    {
         m_board->GetDesignSettings().m_CopperEdgeClearance = 0;
+        m_board->m_LegacyCopperEdgeClearanceLoaded = true;
+    }
 
     // BOARD::SetProject keeps importer settings only when they are flagged as loaded
     m_board->m_LegacyDesignSettingsLoaded = true;

@@ -4343,7 +4343,10 @@ void ALTIUM_PCB::ParseRules6Data( const ALTIUM_PCB_COMPOUND_FILE&     aAltiumPcb
         m_board->GetDesignSettings().m_HoleToHoleMin = holeToHoleRule->clearanceGap;
 
     if( boardOutlineRule )
+    {
         m_board->GetDesignSettings().m_CopperEdgeClearance = boardOutlineRule->clearanceGap;
+        m_board->m_LegacyCopperEdgeClearanceLoaded = true;
+    }
 
     const ARULE6* soldermaskRule = GetRuleDefault( ALTIUM_RULE_KIND::SOLDER_MASK_EXPANSION );
     const ARULE6* pastemaskRule = GetRuleDefault( ALTIUM_RULE_KIND::PASTE_MASK_EXPANSION );

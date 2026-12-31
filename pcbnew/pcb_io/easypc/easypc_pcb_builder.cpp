@@ -286,6 +286,7 @@ void PCB_BUILDER::buildRules()
     bds.m_HoleClearance = 0;
     bds.m_HoleToHoleMin = 0;
     bds.m_CopperEdgeClearance = 0;
+    m_board.m_LegacyCopperEdgeClearanceLoaded = true;
     bds.m_SolderMaskMinWidth = 0;
     bds.m_SolderMaskToCopperClearance = 0;
 

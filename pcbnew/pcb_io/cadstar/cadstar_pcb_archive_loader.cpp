@@ -770,6 +770,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadDesignRules()
 
     applyRule( "T_T", &bds.m_MinClearance );
     applyRule( "C_B", &bds.m_CopperEdgeClearance );
+    m_board->m_LegacyCopperEdgeClearanceLoaded = spacingCodes.contains( "C_B" );
     applyRule( "H_H", &bds.m_HoleToHoleMin );
 
     bds.m_TrackMinWidth = getKiCadLength( m_Assignments.m_Technology.m_MinRouteWidth, 0.2 );

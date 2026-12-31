@@ -32,6 +32,7 @@
 #include <pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h>
 
 #include <board.h>
+#include <board_design_settings.h>
 #include <footprint.h>
 #include <pad.h>
 #include <pcb_track.h>
@@ -180,6 +181,21 @@ BOOST_AUTO_TEST_CASE( BottomLayersListedBeforeBottomCopper )
     BOOST_CHECK_EQUAL( countOnLayer( B_SilkS ), 1 );
     BOOST_CHECK_EQUAL( countOnLayer( F_Mask ), 1 );
     BOOST_CHECK_EQUAL( countOnLayer( B_Mask ), 1 );
+}
+
+
+// The editor replaces an unflagged clearance with half the Edge.Cuts line width
+BOOST_AUTO_TEST_CASE( ImportedCopperEdgeClearanceKept )
+{
+    wxString filePath = KI_TEST::GetPcbnewTestDataDir() + "plugins/cadstar/issue26027/test2_layer_side.cpa";
+
+    std::unique_ptr<BOARD> board;
+
+    BOOST_REQUIRE_NO_THROW( board = cstarPlugin.LoadBoard( filePath ) );
+    BOOST_REQUIRE( board );
+
+    BOOST_CHECK( board->m_LegacyCopperEdgeClearanceLoaded );
+    BOOST_CHECK_EQUAL( board->GetDesignSettings().m_CopperEdgeClearance, pcbIUScale.mmToIU( 0.254 ) );
 }
 
 

@@ -2305,7 +2305,11 @@ void PCB_IO_PADS::loadBoardSetup()
     apply( FIELD::SILK_CLEARANCE, designRules.silk_clearance, [&]( int v ) { bds.m_SilkClearance = v; } );
     apply( FIELD::MASK_CLEARANCE, designRules.mask_clearance, [&]( int v ) { bds.m_SolderMaskExpansion = v; } );
     apply( FIELD::COPPER_EDGE_CLEARANCE, designRules.copper_edge_clearance,
-           [&]( int v ) { bds.m_CopperEdgeClearance = v; } );
+           [&]( int v )
+           {
+               bds.m_CopperEdgeClearance = v;
+               m_loadBoard->m_LegacyCopperEdgeClearanceLoaded = true;
+           } );
 
     // Do not set the default zone clearance from the PADS design rules.  In PADS,
     // zone (copper pour) clearance is resolved through the net/netclass clearance
