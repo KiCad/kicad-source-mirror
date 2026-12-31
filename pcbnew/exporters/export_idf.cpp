@@ -104,9 +104,9 @@ static void idf_export_outline( BOARD* aPcb, IDF3_BOARD& aIDFBoard )
             if( graphic->GetStart() == graphic->GetEnd() )
                 break;
 
-            double top = graphic->GetStart().y * scale + offY;
+            double top = -graphic->GetStart().y * scale + offY;
             double left = graphic->GetStart().x * scale + offX;
-            double bottom = graphic->GetEnd().y * scale + offY;
+            double bottom = -graphic->GetEnd().y * scale + offY;
             double right = graphic->GetEnd().x * scale + offX;
 
             IDF_POINT corners[4];
