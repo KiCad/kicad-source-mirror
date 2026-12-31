@@ -26,7 +26,9 @@
 #include <pcbnew_utils/board_test_utils.h>
 #include <settings/settings_manager.h>
 
+#include <router/pns_drag_algo.h>
 #include <router/pns_itemset.h>
+#include <router/pns_joint.h>
 #include <router/pns_kicad_iface.h>
 #include <router/pns_line.h>
 #include <router/pns_node.h>
@@ -178,4 +180,41 @@ BOOST_FIXTURE_TEST_CASE( SyncedViaHoleLayersMatchCopperLayers, VIA_LAYER_SPAN_FI
     }
 
     BOOST_CHECK_GT( viaCount, 0 );
+}
+
+
+// Shoving a via must not detach a track that is one segment ending at the via
+BOOST_FIXTURE_TEST_CASE( DragViaKeepsSingleSegmentAttached, VIA_LAYER_SPAN_FIXTURE )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "issue7325", m_board );
+
+    const BOARD_ITEM& via = KI_TEST::RequireBoardItemWithTypeAndId( *m_board, PCB_VIA_T,
+                                                                    KIID( "7e9e200b-3fe7-4d00-8cee-1e45b5c2445f" ) );
+
+    const BOARD_ITEM& track = KI_TEST::RequireBoardItemWithTypeAndId( *m_board, PCB_TRACE_T,
+                                                                      KIID( "81b51ff3-0b4b-4145-9639-db2fc67151d4" ) );
+
+    PNS::ROUTER           router;
+    PNS_KICAD_IFACE_BASE  iface;
+    PNS::ROUTING_SETTINGS settings( nullptr, "" );
+
+    settings.SetMode( PNS::RM_Shove );
+    iface.SetBoard( m_board.get() );
+    router.SetInterface( &iface );
+    router.SyncWorld();
+    router.LoadSettings( &settings );
+
+    PNS::ITEM* viaItem = router.GetWorld()->FindItemByParent( &via );
+
+    BOOST_REQUIRE( router.StartDragging( via.GetPosition(), viaItem, PNS::DM_VIA ) );
+    BOOST_REQUIRE( router.Move( via.GetPosition() - VECTOR2I( pcbIUScale.mmToIU( 0.6 ), 0 ), nullptr ) );
+
+    const PNS::JOINT* padEnd = router.GetDragger()->CurrentNode()->FindJoint(
+            track.GetPosition(), iface.GetPNSLayerFromBoardLayer( F_Cu ), viaItem->Net() );
+
+    const int padEndTracks = padEnd ? padEnd->LinkCount( PNS::ITEM::SEGMENT_T ) : 0;
+
+    router.StopRouting();
+
+    BOOST_CHECK_EQUAL( padEndTracks, 1 );
 }

@@ -1126,15 +1126,20 @@ SHOVE::SHOVE_STATUS SHOVE::pushOrShoveVia( VIA* aVia, const VECTOR2I& aForce, in
             lp.second.DragCorner( p0_pushed, lp.second.CLine().Find( p0 ) );
             lp.second.Line().Simplify2();
 
+            // The index test above turns a single segment that ends at the via the wrong way round
+            const SHAPE_LINE_CHAIN& original = lp.first.CLine();
+            const bool              viaFirst = original.CPoint( 0 ) == p0;
+            const int               viaSeg = viaFirst ? 0 : original.SegmentCount() - 1;
+
             // Try the other posture before shoving items away from a track of the dragged via
-            if( aDontUnwindStack && !lp.first.CLine().IsArcSegment( lp.first.SegmentCount() - 1 )
+            if( aDontUnwindStack && !original.IsArcSegment( viaSeg )
                 && m_currentNode->CheckColliding( &lp.second ) )
             {
                 LINE              alternate( lp.second );
                 SHAPE_LINE_CHAIN& path = alternate.Line();
-                bool              startDiagonal = !DIRECTION_45( lp.first.CSegment( -1 ) ).IsDiagonal();
+                bool              startDiagonal = !DIRECTION_45( original.CSegment( viaSeg ) ).IsDiagonal();
 
-                path = lp.first.CLine().Slice( 0, -2 );
+                path = viaFirst ? original.Reverse().Slice( 0, -2 ) : original.Slice( 0, -2 );
                 path.Append( DIRECTION_45().BuildInitialTrace( path.CLastPoint(), p0_pushed, startDiagonal ) );
                 path.SetWidth( lp.first.Width() );
                 path.Simplify2();
