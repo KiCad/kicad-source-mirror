@@ -977,6 +977,7 @@ void PCB_SHAPE::Flip( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection )
             mirrorPt( m_libEnd );
             mirrorPt( m_libArcMid );
             std::swap( m_libStart, m_libEnd );
+            std::swap( m_startEnding, m_endEnding );
             swappedLibEnds = true;
         }
         else
@@ -1029,6 +1030,8 @@ void PCB_SHAPE::Flip( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection )
             m_libEllipseStartAngle = -oldEnd;
             m_libEllipseEndAngle = -oldStart;
         }
+
+        std::swap( m_startEnding, m_endEnding );
 
         SetLayer( GetFlippedLayer( GetLayer() ) );
         rebakeFromTransform( xform );

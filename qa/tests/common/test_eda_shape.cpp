@@ -620,6 +620,19 @@ BOOST_AUTO_TEST_CASE( MirroredArcKeepsLineEndingOnSamePoint )
     std::unique_ptr<EDA_SHAPE_MOCK> mirrored = makeArc();
     mirrored->Mirror( SEG( { 0, 0 }, { 0, 1000 } ) );
     checkVectorEqual( endingPoint( *mirrored ), { -1000, 0 } );
+
+    EDA_SHAPE_MOCK ellipseArc( SHAPE_T::ELLIPSE_ARC );
+    ellipseArc.SetEllipseMajorRadius( 1000 );
+    ellipseArc.SetEllipseMinorRadius( 500 );
+    ellipseArc.SetEllipseStartAngle( ANGLE_0 );
+    ellipseArc.SetEllipseEndAngle( ANGLE_90 );
+    ellipseArc.SetStartEndingStyle( LINE_ENDING_STYLE::ARROW );
+
+    ellipseArc.Flip( { 0, 0 }, FLIP_DIRECTION::LEFT_RIGHT );
+    checkVectorEqual( endingPoint( ellipseArc ), { -1000, 0 } );
+
+    ellipseArc.Mirror( SEG( { 0, 0 }, { 0, 1000 } ) );
+    checkVectorEqual( endingPoint( ellipseArc ), { 1000, 0 } );
 }
 
 

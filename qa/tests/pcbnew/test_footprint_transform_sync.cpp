@@ -5513,4 +5513,36 @@ BOOST_AUTO_TEST_CASE( CommittedPolygonEditReachesLibrary )
 }
 
 
+BOOST_AUTO_TEST_CASE( FlippedArcKeepsLineEndingOnSamePoint )
+{
+    for( SHAPE_T shapeType : { SHAPE_T::ARC, SHAPE_T::ELLIPSE_ARC } )
+    {
+        FOOTPRINT  fp( nullptr );
+        PCB_SHAPE* arc = new PCB_SHAPE( &fp, shapeType );
+        fp.Add( arc );
+
+        if( shapeType == SHAPE_T::ARC )
+        {
+            arc->SetArcGeometry( { 1000000, 0 }, { 707107, 707107 }, { 0, 1000000 } );
+        }
+        else
+        {
+            arc->SetEllipseMajorRadius( 1000000 );
+            arc->SetEllipseMinorRadius( 500000 );
+            arc->SetEllipseStartAngle( ANGLE_0 );
+            arc->SetEllipseEndAngle( ANGLE_90 );
+        }
+
+        arc->SetStartEndingStyle( LINE_ENDING_STYLE::ARROW );
+        BOOST_REQUIRE_EQUAL( arc->GetStart(), VECTOR2I( 1000000, 0 ) );
+
+        fp.Flip( { 0, 0 }, FLIP_DIRECTION::TOP_BOTTOM );
+
+        BOOST_CHECK( arc->GetStartEndingStyle() == LINE_ENDING_STYLE::NONE );
+        BOOST_CHECK( arc->GetEndEndingStyle() == LINE_ENDING_STYLE::ARROW );
+        BOOST_CHECK_EQUAL( arc->GetEnd(), VECTOR2I( 1000000, 0 ) );
+    }
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

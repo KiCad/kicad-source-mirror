@@ -1223,6 +1223,7 @@ void EDA_SHAPE::flip( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection )
     case SHAPE_T::ELLIPSE:
     case SHAPE_T::ELLIPSE_ARC:
         m_ellipse.Mirror( aCentre, aFlipDirection );
+        std::swap( m_startEnding, m_endEnding );
         recalcEllipseArcEndpoints();
         break;
 
@@ -1302,6 +1303,7 @@ void EDA_SHAPE::mirror( const SEG& aAxis )
         // The mirrored parameterisation runs the other way round.
         m_ellipse.StartAngle = -m_ellipse.EndAngle;
         m_ellipse.EndAngle = -oldStart;
+        std::swap( m_startEnding, m_endEnding );
 
         recalcEllipseArcEndpoints();
         break;
