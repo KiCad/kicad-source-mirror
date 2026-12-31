@@ -1665,23 +1665,33 @@ struct TRANSIENT_PROJECT_GUARD
 };
 
 
+static wxString symbolLibraryPath( const wxString& aFile )
+{
+    const wxString folder = wxPathOnly( aFile );
+    return folder.EndsWith( wxS( ".kicad_symdir" ) ) ? folder : aFile;
+}
+
+
 // Classify library symbols so their losses appear in the report.
 static void classifySymbolLibraries( const wxString& aDir, const DOWNGRADE_TARGET& aTarget,
                                      COMPATIBILITY_REPORT& aReport, bool aDropInsteadOfApproximate )
 {
-    wxArrayString files;
+    wxArrayString      files;
+    std::set<wxString> libraries;
     wxDir::GetAllFiles( aDir, &files, wxT( "*.kicad_sym" ) );
 
     for( const wxString& file : files )
     {
-        if( IsDowngradeWorkingArtifact( file ) )
+        const wxString library = symbolLibraryPath( file );
+
+        if( IsDowngradeWorkingArtifact( file ) || !libraries.insert( library ).second )
             continue;
 
         try
         {
             SCH_IO_KICAD_SEXPR       pi;
             std::vector<LIB_SYMBOL*> symbols;
-            pi.EnumerateSymbolLib( symbols, file );
+            pi.EnumerateSymbolLib( symbols, library );
 
             for( const LIB_SYMBOL* symbol : symbols )
             {
@@ -1703,23 +1713,45 @@ static wxString downgradeSymbolLibraries( const wxString& aDir, const DOWNGRADE_
                                           DOWNGRADE_FILE_TRANSACTION* aTransaction = nullptr,
                                           wxString*                   aRecoveryError = nullptr )
 {
+    std::unique_ptr<SCH_IO_KICAD_SEXPR_LIB_CACHE> library;
+    std::vector<LIB_SYMBOL*>                      symbols;
+
     auto convert = [&]( const wxString& aFile, const wxString& aTmp ) -> DOWNGRADE_FILE_RESULT
     {
-        SCH_IO_KICAD_SEXPR       pi;
-        std::vector<LIB_SYMBOL*> symbols;
-        pi.EnumerateSymbolLib( symbols, aFile );
+        const wxString path = symbolLibraryPath( aFile );
 
-        // The format wants parents before the symbols that inherit from them, so sort by depth.
-        std::stable_sort( symbols.begin(), symbols.end(),
-                          []( const LIB_SYMBOL* a, const LIB_SYMBOL* b )
-                          {
-                              return a->GetInheritanceDepth() < b->GetInheritanceDepth();
-                          } );
+        if( !library || !library->IsFile( path ) )
+        {
+            library = std::make_unique<SCH_IO_KICAD_SEXPR_LIB_CACHE>( path );
+            library->Load();
+            symbols.clear();
 
-        for( LIB_SYMBOL* symbol : symbols )
-            DowngradeLibSymbolInPlace( symbol, aTarget, aDropInsteadOfApproximate );
+            for( const auto& [name, symbol] : library->GetSymbolMap() )
+                symbols.push_back( symbol );
 
-        SaveSymbolLibraryForTarget( symbols, aTmp, aTarget );
+            // The format wants parents before the symbols that inherit from them, so sort by depth.
+            std::stable_sort( symbols.begin(), symbols.end(),
+                              []( const LIB_SYMBOL* a, const LIB_SYMBOL* b )
+                              {
+                                  return a->GetInheritanceDepth() < b->GetInheritanceDepth();
+                              } );
+
+            for( LIB_SYMBOL* symbol : symbols )
+                DowngradeLibSymbolInPlace( symbol, aTarget, aDropInsteadOfApproximate );
+        }
+
+        std::vector<LIB_SYMBOL*> fileSymbols = symbols;
+
+        if( path != aFile )
+        {
+            std::erase_if( fileSymbols,
+                           [&]( const LIB_SYMBOL* aSymbol )
+                           {
+                               return library->GetSymbolSourceFiles().at( aSymbol->GetName() ) != aFile;
+                           } );
+        }
+
+        SaveSymbolLibraryForTarget( fileSymbols, aTmp, aTarget );
         return DOWNGRADE_FILE_RESULT::CONVERTED;
     };
 

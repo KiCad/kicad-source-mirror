@@ -599,6 +599,18 @@ class TestDropApproximations(unittest.TestCase):
                 self.assertEqual([Path(uri) for uri in exported],
                                  [Path(uri) for uri in (*uris, "${KIPRJMOD}/Local.kicad_sym")])
 
+    def test_derived_symbol_in_folder_library(self):
+        library = self.source / "Local.kicad_symdir"
+        library.mkdir()
+        (library / "Hatch.kicad_sym").write_text(HATCH_SYMBOL)
+        (library / "Derived.kicad_sym").write_text(
+            '(kicad_symbol_lib (version 20260629) (generator "eeschema") (symbol "Derived" (extends "Hatch")))')
+        output = self.root / "folder-library"
+        self.require_success(self.cli("project", "downgrade", self.source / "body_styles.kicad_pro",
+                                      "--target", "10.0", "--output", output))
+        exported = (output / library.name / "Derived.kicad_sym").read_text()
+        self.assertEqual(re.findall(r'\(symbol "(\w+)"', exported), ["Derived"])
+
     def test_unrepresentable_library_table_quoting_blocks_before_writes(self):
         (self.source / "Local.kicad_sym").write_text(HATCH_SYMBOL, encoding="utf-8")
         table = self.source / "sym-lib-table"
