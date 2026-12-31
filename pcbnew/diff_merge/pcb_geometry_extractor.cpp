@@ -28,6 +28,7 @@
 #include <eda_shape.h>
 #include <footprint.h>
 #include <geometry/shape_arc.h>
+#include <geometry/shape_ellipse.h>
 #include <geometry/shape_line_chain.h>
 #include <geometry/shape_poly_set.h>
 #include <layer_ids.h>
@@ -156,6 +157,30 @@ namespace
         {
             const SHAPE_ARC arc( aShape.GetStart(), aShape.GetArcMid(), aShape.GetEnd(), 0 );
             emitPolyline( arc.ConvertToPolyline(), width, aColor, layers, aOut );
+            break;
+        }
+
+        case SHAPE_T::ELLIPSE:
+        {
+            const SHAPE_ELLIPSE ellipse( aShape.GetEllipseCenter(), aShape.GetEllipseMajorRadius(),
+                                         aShape.GetEllipseMinorRadius(), aShape.GetEllipseRotation() );
+
+            DOCUMENT_POLYGON poly;
+            poly.outline = ellipse.ConvertToPolyline( aShape.GetMaxError() ).CPoints();
+            poly.filled = fill;
+            poly.lineWidth = width;
+            poly.color = aColor;
+            poly.layers = layers;
+            aOut.polygons.push_back( std::move( poly ) );
+            break;
+        }
+
+        case SHAPE_T::ELLIPSE_ARC:
+        {
+            const SHAPE_ELLIPSE arc( aShape.GetEllipseCenter(), aShape.GetEllipseMajorRadius(),
+                                     aShape.GetEllipseMinorRadius(), aShape.GetEllipseRotation(),
+                                     aShape.GetEllipseStartAngle(), aShape.GetEllipseEndAngle() );
+            emitPolyline( arc.ConvertToPolyline( aShape.GetMaxError() ), width, aColor, layers, aOut );
             break;
         }
 
