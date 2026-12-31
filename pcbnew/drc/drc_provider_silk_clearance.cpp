@@ -135,13 +135,19 @@ bool DRC_PROVIDER_SILK_CLEARANCE::Run()
                         return true;
 
                     auto [it, inserted] = silkItemIsOnBoard.try_emplace( item, false );
-                    bool isOnBoard;
+                    bool isOnBoard = false;
 
                     if( inserted )
                     {
                         SHAPE_RECT itemBBoxAsRECT( item->GetBoundingBox() );
-                        isOnBoard = boardShape->Collide( &itemBBoxAsRECT )
-                                    && boardShape->Collide( item->GetEffectiveShape( UNDEFINED_LAYER ).get() );
+
+                        if( boardShape->Collide( &itemBBoxAsRECT ) )
+                        {
+                            if( item->Type() == PCB_ZONE_T )
+                                isOnBoard = boardShape->Collide( static_cast<ZONE*>( item )->Outline() );
+                            else
+                                isOnBoard = boardShape->Collide( item->GetEffectiveShape( UNDEFINED_LAYER ).get() );
+                        }
 
                         it->second = isOnBoard;
                     }
