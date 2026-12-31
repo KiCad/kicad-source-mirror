@@ -141,7 +141,8 @@ KICOMMON_API int ExecuteFile( const wxString& aEditorName,
  * other shell features work consistently.
  *
  * On Windows the command is wrapped as cmd.exe /d /s /c "<cmd>" so that absolute paths containing
- * spaces or quotes survive cmd.exe's quote handling intact. On POSIX the command is handed to
+ * spaces or quotes survive cmd.exe's quote handling intact. A UNC working directory, which cmd.exe
+ * cannot start in, is reached through a temporary pushd drive. On POSIX the command is handed to
  * /bin/sh -c as a single argument.
  *
  * @param aCommand the command line exactly as entered by the user.

@@ -360,6 +360,19 @@ int ExecuteCommandThroughShell( const wxString& aCommand, wxProcess* aProcess )
     // exactly the outer quote pair, passing everything between through verbatim. /d disables any
     // AutoRun registry commands so job execution is not machine-dependent.
     wxString shellCmd = wxS( "cmd.exe /d /s /c \"" ) + aCommand + wxS( "\"" );
+    wxString cwd = wxGetCwd();
+
+    // cmd.exe refuses to start in a UNC directory, so start locally, pushd onto the share and run the
+    // command in a child cmd.exe that starts there. The pushd drive is released when cmd.exe exits
+    if( cwd.StartsWith( wxS( "\\\\" ) ) )
+    {
+        // Delayed expansion keeps the command out of the outer parse so it reaches the child verbatim
+        env.cwd = wxGetOSDirectory();
+        env.env[wxS( "KICAD_SHELL_CWD" )] = cwd;
+        env.env[wxS( "KICAD_SHELL_CMD" )] = aCommand;
+        shellCmd = wxS( "cmd.exe /d /e:on /v:on /s /c \"pushd \"!KICAD_SHELL_CWD!\" || exit 1 & "
+                        "cmd.exe /d /s /c \"!KICAD_SHELL_CMD!\"\"" );
+    }
 
     return static_cast<int>( wxExecute( shellCmd, wxEXEC_SYNC, aProcess, &env ) );
 #else
