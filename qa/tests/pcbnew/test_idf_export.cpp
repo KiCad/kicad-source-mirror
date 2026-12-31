@@ -291,4 +291,27 @@ BOOST_AUTO_TEST_CASE( EllipticalEdgesAreExported )
 }
 
 
+BOOST_AUTO_TEST_CASE( FallbackOutlineIsOnTheBoard )
+{
+    BOARD      board;
+    PCB_SHAPE* stray = new PCB_SHAPE( &board, SHAPE_T::SEGMENT );
+    stray->SetLayer( Edge_Cuts );
+    stray->SetWidth( pcbIUScale.mmToIU( 0.1 ) );
+    stray->SetStart( { 5000000, 10000000 } );
+    stray->SetEnd( { 8000000, 12000000 } );
+    board.Add( stray );
+
+    KI_TEST::SCOPED_TEMP_DIR    outDir( wxS( "kicad_idf_fallback_test" ) );
+    const std::filesystem::path emnPath = outDir.Path() / "outline.emn";
+
+    JOB_EXPORT_PCB_IDF job;
+    job.m_originMode = IDF_SETTINGS::COORD_ORIGIN::USER;
+    FILENAME_RESOLVER resolver;
+
+    BOOST_REQUIRE( IDF_EXPORTER( &board, &resolver, &job, nullptr ).Export( FromFsPath( emnPath ) ) );
+
+    CheckLoopContainsPoints( ReadBoardOutlineLoops( emnPath ).at( 0 ), { stray->GetStart(), stray->GetEnd() } );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

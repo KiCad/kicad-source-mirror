@@ -323,9 +323,9 @@ UseBoundingBox:
 
     // convert to mm and compensate for an assumed LINE_WIDTH line thickness
     double  x   = ( bbbox.GetOrigin().x + LINE_WIDTH / 2 ) * scale + offX;
-    double  y   = ( bbbox.GetOrigin().y + LINE_WIDTH / 2 ) * scale + offY;
+    double  y   = -( bbbox.GetOrigin().y + LINE_WIDTH / 2 ) * scale + offY;
     double  dx  = ( bbbox.GetSize().x - LINE_WIDTH ) * scale;
-    double  dy  = ( bbbox.GetSize().y - LINE_WIDTH ) * scale;
+    double  dy  = -( bbbox.GetSize().y - LINE_WIDTH ) * scale;
 
     double px[4], py[4];
     px[0]   = x;
