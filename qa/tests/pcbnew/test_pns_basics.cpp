@@ -1011,6 +1011,31 @@ static std::unique_ptr<PNS::NODE> makeTestWorld( PNS::RULE_RESOLVER* aResolver )
 }
 
 
+namespace PNS
+{
+bool clipToOtherLine( NODE* aNode, const LINE& aRef, LINE& aClipped );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( PNSClipKeepsFullyCollidingLine, PNS_TEST_FIXTURE )
+{
+    std::unique_ptr<PNS::NODE> world = makeTestWorld( &m_ruleResolver );
+
+    PNS::LINE ref;
+    ref.SetLayers( PNS_LAYER_RANGE( F_Cu ) );
+    ref.SetNet( (PNS::NET_HANDLE) 1 );
+    ref.SetWidth( 250000 );
+    ref.Line().Append( VECTOR2I( 0, 0 ) );
+    ref.Line().Append( VECTOR2I( 5000000, 0 ) );
+
+    PNS::LINE clipped( ref );
+    clipped.SetNet( (PNS::NET_HANDLE) 2 );
+
+    BOOST_CHECK( !PNS::clipToOtherLine( world.get(), ref, clipped ) );
+    BOOST_CHECK( clipped.CompareGeometry( ref ) );
+}
+
+
 // Pad and track selected, far end free: both travel whole.
 BOOST_FIXTURE_TEST_CASE( PNSBlockDraggerCarriesSelectedCopper, PNS_TEST_FIXTURE )
 {

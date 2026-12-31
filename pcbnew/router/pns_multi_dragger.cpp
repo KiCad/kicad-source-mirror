@@ -583,6 +583,10 @@ bool clipToOtherLine( NODE* aNode, const LINE& aRef, LINE& aClipped )
         }
     }
 
+    // An empty replacement would delete the track
+    if( tightest.SegmentCount() == 0 )
+        return false;
+
     aClipped.SetShape( tightest );
 
     return didClip;
@@ -838,7 +842,8 @@ bool MULTI_DRAGGER::multidragMarkObstacles( std::vector<MDRAG_LINE>& aCompletedL
             const auto& l1l = aCompletedLines[l1].draggedLine;
             auto l2l        = aCompletedLines[l2].draggedLine;
 
-            if( clipToOtherLine( m_lastNode, l1l, l2l ) )
+            // Clipping suits a loose end, a dragged segment would lose its far connection
+            if( m_dragMode == DM_CORNER && clipToOtherLine( m_lastNode, l1l, l2l ) )
                 aCompletedLines[l2].draggedLine = l2l;
         }
     }
