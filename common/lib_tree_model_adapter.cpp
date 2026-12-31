@@ -437,15 +437,19 @@ void LIB_TREE_MODEL_ADAPTER::UpdateSearchString( const wxString& aSearch, bool a
         wxDataViewItem item = ToItem( firstMatch );
         m_widget->Select( item );
 
-        // Make sure the *parent* item is visible. The selected item is the first (shown) child
-        // of the parent. So it's always right below the parent, and this way the user can also
-        // see what library the selected part belongs to, without having a case where the selection
-        // is off the screen (unless the window is a single row high, which is unlikely).
+        // Make sure the *parent* item is visible when the selected item is right below it. This way
+        // the user can also see what library the selected part belongs to.
         //
         // This also happens to circumvent https://bugs.launchpad.net/kicad/+bug/1804400 which
         // appears to be a GTK+3 bug.
         EnsureVisibleIfEnabled( m_widget, GetParent( item ) );
         EnsureVisibleIfEnabled( m_widget, item );
+
+        wxDataViewItemArray siblings;
+
+        // GTK only keeps the last request, so ask again for a parent that is right above the item
+        if( GetChildren( GetParent( item ), siblings ) && siblings[0] == item )
+            EnsureVisibleIfEnabled( m_widget, GetParent( item ) );
     }
 }
 
