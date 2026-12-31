@@ -151,6 +151,12 @@ bool BOARD_ITEM::IsLocked() const
             return true;
     }
 
+    return IsLocallyLocked();
+}
+
+
+bool BOARD_ITEM::IsLocallyLocked() const
+{
     if( !GetBoard() || GetBoard()->GetBoardUse() == BOARD_USE::FPHOLDER )
         return false;
 

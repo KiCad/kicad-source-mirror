@@ -640,8 +640,8 @@ void PCB_WRITER_V10::format( const PCB_DIMENSION_BASE* aDimension ) const
     else
         wxFAIL_MSG( wxT( "Cannot format unknown dimension type!" ) );
 
-    if( aDimension->IsLocked() )
-        KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", aDimension->IsLocked() );
+    if( aDimension->IsLocallyLocked() )
+        KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", aDimension->IsLocallyLocked() );
 
     formatLayer( aDimension->GetLayer() );
 
@@ -805,7 +805,7 @@ void PCB_WRITER_V10::format( const PCB_SHAPE* aShape ) const
         }
     }
 
-    if( aShape->IsLocked() )
+    if( aShape->IsLocallyLocked() )
         KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", true );
 
     if( aShape->GetLayerSet().count() > 1 )
@@ -846,7 +846,7 @@ void PCB_WRITER_V10::format( const PCB_REFERENCE_IMAGE* aBitmap ) const
     if( refImage.GetImageScale() != 1.0 )
         m_out->Print( "%s", fmt::format( "(scale {:g})", refImage.GetImageScale() ).c_str() );
 
-    if( aBitmap->IsLocked() )
+    if( aBitmap->IsLocallyLocked() )
         KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", true );
 
     wxMemoryOutputStream ostream;
@@ -915,7 +915,7 @@ void PCB_WRITER_V10::format( const FOOTPRINT* aFootprint ) const
                       m_out->Quotew( GetMajorMinorVersion() ).c_str() );
     }
 
-    if( aFootprint->IsLocked() )
+    if( aFootprint->IsLocallyLocked() )
         KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", true );
 
     if( aFootprint->IsPlaced() )
@@ -1865,7 +1865,7 @@ void PCB_WRITER_V10::format( const PCB_BARCODE* aBarcode ) const
 
     m_out->Print( "(barcode" );
 
-    if( aBarcode->IsLocked() )
+    if( aBarcode->IsLocallyLocked() )
         KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", true );
 
     m_out->Print( "(at %s %s)", formatInternalUnits( aBarcode->GetPosition() ).c_str(),
@@ -1951,7 +1951,7 @@ void PCB_WRITER_V10::format( const PCB_TEXT* aText ) const
     {
         m_out->Print( "(%s_text %s %s", prefix.c_str(), type.c_str(), m_out->Quotew( aText->GetText() ).c_str() );
 
-        if( aText->IsLocked() )
+        if( aText->IsLocallyLocked() )
             KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", true );
     }
 
@@ -1992,7 +1992,7 @@ void PCB_WRITER_V10::format( const PCB_TEXTBOX* aTextBox ) const
                                                       : "gr_text_box",
                   m_out->Quotew( aTextBox->GetText() ).c_str() );
 
-    if( aTextBox->IsLocked() )
+    if( aTextBox->IsLocallyLocked() )
         KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", true );
 
     if( aTextBox->GetShape() == SHAPE_T::RECTANGLE )
@@ -2060,7 +2060,7 @@ void PCB_WRITER_V10::format( const PCB_TABLE* aTable ) const
 
     KICAD_FORMAT::LEGACY::FormatUuid( m_out, aTable->m_Uuid );
 
-    if( aTable->IsLocked() )
+    if( aTable->IsLocallyLocked() )
         KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", true );
 
     formatLayer( aTable->GetLayer() );
@@ -2136,7 +2136,7 @@ void PCB_WRITER_V10::format( const PCB_GROUP* aGroup ) const
 
     KICAD_FORMAT::LEGACY::FormatUuid( m_out, aGroup->m_Uuid );
 
-    if( aGroup->IsLocked() )
+    if( aGroup->IsLocallyLocked() )
         KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", true );
 
     if( aGroup->HasDesignBlockLink() )
@@ -2170,7 +2170,7 @@ void PCB_WRITER_V10::format( const PCB_GENERATOR* aGenerator ) const
                   m_out->Quotew( aGenerator->GetName() ).c_str(),
                   m_out->Quotew( LSET::Name( aGenerator->GetLayer() ) ).c_str() );
 
-    if( aGenerator->IsLocked() )
+    if( aGenerator->IsLocallyLocked() )
         KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", true );
 
     for( const auto& [key, value] : KICAD_FORMAT::LEGACY::TuningPropertiesForEra( *aGenerator, false ) )
@@ -2351,7 +2351,7 @@ void PCB_WRITER_V10::format( const PCB_TRACK* aTrack ) const
         case UNCONNECTED_LAYER_MODE::KEEP_ALL: break;
         }
 
-        if( via->IsLocked() )
+        if( via->IsLocallyLocked() )
             KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", true );
 
         if( via->GetIsFree() )
@@ -2459,7 +2459,7 @@ void PCB_WRITER_V10::format( const PCB_TRACK* aTrack ) const
                           formatInternalUnits( aTrack->GetWidth() ).c_str() );
         }
 
-        if( aTrack->IsLocked() )
+        if( aTrack->IsLocallyLocked() )
             KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", true );
 
         if( aTrack->GetLayerSet().count() > 1 )
@@ -2489,7 +2489,7 @@ void PCB_WRITER_V10::format( const ZONE* aZone ) const
     if( aZone->IsOnCopperLayer() && !aZone->GetIsRuleArea() && aZone->GetNetCode() > 0 )
         m_out->Print( "(net %s)", m_out->Quotew( aZone->GetNetname() ).c_str() );
 
-    if( aZone->IsLocked() )
+    if( aZone->IsLocallyLocked() )
         KICAD_FORMAT::LEGACY::FormatBool( m_out, "locked", true );
 
     // If a zone exists on multiple layers, format accordingly

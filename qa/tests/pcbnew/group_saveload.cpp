@@ -258,11 +258,21 @@ BOOST_AUTO_TEST_CASE( HealthyGroups )
 BOOST_AUTO_TEST_CASE( SingleMemberGroupsSaved )
 {
     std::unique_ptr<BOARD> board1 = createBoard( { { TEXT0 } } );
+    board1->Groups().front()->SetLocked( true );
+
     auto path = std::filesystem::temp_directory_path() / "group_saveload_tst.kicad_pcb";
     ::KI_TEST::DumpBoardToFile( *board1, path.string() );
 
     std::unique_ptr<BOARD> board2 = ::KI_TEST::ReadBoardFromFileOrStream( path.string() );
-    BOOST_CHECK_EQUAL( board2->Groups().size(), 1u );
+    BOOST_REQUIRE_EQUAL( board2->Groups().size(), 1u );
+
+    PCB_GROUP* group = board2->Groups().front();
+    BOOST_REQUIRE_EQUAL( group->GetItems().size(), 1u );
+    BOOST_CHECK( group->IsLocked() );
+
+    // The lock belongs to the group only
+    group->SetLocked( false );
+    BOOST_CHECK( !( *group->GetItems().begin() )->IsLocked() );
 }
 
 

@@ -280,7 +280,7 @@ static std::vector<PCB_SHAPE*> barcodeToShapes( PCB_BARCODE* aBarcode, BOARD_ITE
         shape->SetFillMode( FILL_T::FILLED_SHAPE );
         shape->SetWidth( 0 );
         shape->SetLayer( aBarcode->GetLayer() );
-        shape->SetLocked( aBarcode->IsLocked() );
+        shape->SetLocked( aBarcode->IsLocallyLocked() );
         shapes.push_back( shape );
     }
 
@@ -1715,7 +1715,7 @@ static PCB_TABLE* stackupTableToTable( const PCB_STACKUP_TABLE* aTable, BOARD_IT
     PCB_TABLE* table = new PCB_TABLE( aParent, aTable->GetBorderWidth() );
 
     table->SetLayer( aTable->GetLayer() );
-    table->SetLocked( aTable->IsLocked() );
+    table->SetLocked( aTable->IsLocallyLocked() );
     table->SetBorderStroke( aTable->GetBorderStroke() );
     table->SetSeparatorsStroke( aTable->GetSeparatorsStroke() );
     table->SetStrokeExternal( aTable->StrokeExternal() );
@@ -1879,6 +1879,14 @@ static void dropGenerators( BOARD* aBoard, const std::function<bool( const PCB_G
 
         EDA_GROUP* outer = generator->GetParentGroup();
         const auto members = generator->GetItems();
+
+        // The members are only locked through the generator
+        if( generator->IsLocallyLocked() )
+        {
+            for( EDA_ITEM* member : members )
+                member->SetLocked( true );
+        }
+
         generator->RemoveAll();
 
         if( outer )

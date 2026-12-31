@@ -451,6 +451,9 @@ public:
     bool IsLocked() const override;
     void SetLocked( bool aLocked ) override { m_isLocked = aLocked; }
 
+    /// @return the item's own lock, without that of its group
+    bool IsLocallyLocked() const;
+
     bool IsIndexedInBoard() const { return m_owningIndex != nullptr; }
 
     int GetMaxError() const;

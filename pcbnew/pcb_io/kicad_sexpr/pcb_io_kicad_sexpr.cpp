@@ -1134,8 +1134,8 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_DIMENSION_BASE* aDimension ) const
     else
         wxFAIL_MSG( wxT( "Cannot format unknown dimension type!" ) );
 
-    if( aDimension->IsLocked() )
-        KICAD_FORMAT::FormatBool( m_out, "locked", aDimension->IsLocked() );
+    if( aDimension->IsLocallyLocked() )
+        KICAD_FORMAT::FormatBool( m_out, "locked", aDimension->IsLocallyLocked() );
 
     formatLayer( aDimension->GetLayer() );
 
@@ -1354,7 +1354,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_SHAPE* aShape ) const
         }
     }
 
-    if( aShape->IsLocked() )
+    if( aShape->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     if( aShape->GetLayerSet().count() > 1 )
@@ -1404,7 +1404,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_REFERENCE_IMAGE* aBitmap ) const
     if( refImage.GetOpacity() < 1.0 )
         m_out->Print( "%s", fmt::format( "(opacity {:g})", refImage.GetOpacity() ).c_str() );
 
-    if( aBitmap->IsLocked() )
+    if( aBitmap->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     wxMemoryOutputStream ostream;
@@ -1488,7 +1488,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_GRID_ITEM* aGridItem ) const
                   aff.routing ? "yes" : "no",
                   aff.placement ? "yes" : "no" );
 
-    if( aGridItem->IsLocked() )
+    if( aGridItem->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     KICAD_FORMAT::FormatUuid( m_out, aGridItem->m_Uuid );
@@ -1534,7 +1534,7 @@ void PCB_IO_KICAD_SEXPR::format( const FOOTPRINT* aFootprint, bool aInLibFile ) 
                       m_out->Quotew( GetMajorMinorVersion() ).c_str() );
     }
 
-    if( aFootprint->IsLocked() )
+    if( aFootprint->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     if( aFootprint->IsPlaced() )
@@ -2601,7 +2601,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_BARCODE* aBarcode ) const
 
     m_out->Print( "(barcode" );
 
-    if( aBarcode->IsLocked() )
+    if( aBarcode->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     m_out->Print( "(at %s %s)",
@@ -2697,7 +2697,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_TEXT* aText ) const
                         m_out->Quotew( aText->GetText() ).c_str() );
     }
 
-    if( aText->IsLocked() )
+    if( aText->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     m_out->Print( "(at %s %s)",
@@ -2750,7 +2750,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_TEXTBOX* aTextBox ) const
                                                                  : "gr_text_box",
                   m_out->Quotew( aTextBox->GetText() ).c_str() );
 
-    if( aTextBox->IsLocked() )
+    if( aTextBox->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     // Use the lib-frame shape. The board-frame shape can flip to POLY for
@@ -2876,7 +2876,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_DRILL_MAP* aMap ) const
 
     KICAD_FORMAT::FormatUuid( m_out, aMap->m_Uuid );
 
-    if( aMap->IsLocked() )
+    if( aMap->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     formatLayer( aMap->GetLayer() );
@@ -2921,7 +2921,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_GENERATED_TABLE* aTable ) const
 
     KICAD_FORMAT::FormatUuid( m_out, aTable->m_Uuid );
 
-    if( aTable->IsLocked() )
+    if( aTable->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     formatLayer( aTable->GetLayer() );
@@ -3034,7 +3034,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_TABLE* aTable ) const
 
     KICAD_FORMAT::FormatUuid( m_out, aTable->m_Uuid );
 
-    if( aTable->IsLocked() )
+    if( aTable->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     formatLayer( aTable->GetLayer() );
@@ -3076,7 +3076,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_GROUP* aGroup ) const
 
     KICAD_FORMAT::FormatUuid( m_out, aGroup->m_Uuid );
 
-    if( aGroup->IsLocked() )
+    if( aGroup->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     if( aGroup->HasDesignBlockLink() )
@@ -3170,7 +3170,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_GENERATOR* aGenerator ) const
                   m_out->Quotew( aGenerator->GetName() ).c_str(),
                   m_out->Quotew( LSET::Name( aGenerator->GetLayer() ) ).c_str() );
 
-    if( aGenerator->IsLocked() )
+    if( aGenerator->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     for( const auto& [key, value] : aGenerator->GetProperties() )
@@ -3397,7 +3397,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_TRACK* aTrack ) const
             break;
         }
 
-        if( via->IsLocked() )
+        if( via->IsLocallyLocked() )
             KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
         if( via->GetIsFree() )
@@ -3516,7 +3516,7 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_TRACK* aTrack ) const
                           formatInternalUnits( aTrack->GetWidth() ).c_str() );
         }
 
-        if( aTrack->IsLocked() )
+        if( aTrack->IsLocallyLocked() )
             KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
         if( aTrack->GetLayerSet().count() > 1 )
@@ -3783,7 +3783,7 @@ void PCB_IO_KICAD_SEXPR::formatRuleArea( const ZONE* aZone ) const
 
 void PCB_IO_KICAD_SEXPR::formatZoneHeader( const ZONE* aZone ) const
 {
-    if( aZone->IsLocked() )
+    if( aZone->IsLocallyLocked() )
         KICAD_FORMAT::FormatBool( m_out, "locked", true );
 
     // If a zone exists on multiple layers, format accordingly
