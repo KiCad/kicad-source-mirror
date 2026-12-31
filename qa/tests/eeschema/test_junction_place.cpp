@@ -96,4 +96,34 @@ BOOST_AUTO_TEST_CASE( CrossingSegmentsKeepJunction )
     BOOST_CHECK_EQUAL( screen.GetBusesAndWires( VECTOR2I( 20, 0 ), false ).size(), 4 );
 }
 
+// Dropping a wire onto part of a dangling parallel wire deleted the rest of that wire
+BOOST_AUTO_TEST_CASE( BreakKeepsTailThatAlreadyDangled )
+{
+    SCH_SCREEN screen;
+
+    // Drawn right to left, so merging reverses it
+    SCH_LINE* target = new SCH_LINE( VECTOR2I( 100, 0 ), LAYER_WIRE );
+    target->SetEndPoint( VECTOR2I( 0, 0 ) );
+    screen.Append( target );
+    screen.TestDanglingEnds();
+
+    TOOL_MANAGER mgr;
+    SCH_COMMIT   commit( &mgr );
+    SCH_LINE*    tail = target->BreakAt( &commit, VECTOR2I( 60, 0 ) );
+
+    // Cleanup merges the dropped wire into the tail that it covers
+    SCH_LINE dropped( VECTOR2I( 20, 0 ), LAYER_WIRE );
+    dropped.SetEndPoint( VECTOR2I( 60, 0 ) );
+    dropped.SetDanglingState( false, false );
+    screen.Append( dropped.MergeOverlap( &screen, tail, true ) );
+    delete tail;
+
+    // The drag trims a broken segment whose dangling state changed
+    int                              changed = 0;
+    std::function<void( SCH_ITEM* )> countChanged = [&]( SCH_ITEM* ) { changed++; };
+    screen.TestDanglingEnds( nullptr, &countChanged );
+
+    BOOST_CHECK_EQUAL( changed, 0 );
+}
+
 BOOST_AUTO_TEST_SUITE_END()

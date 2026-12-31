@@ -663,6 +663,10 @@ SCH_LINE* SCH_LINE::MergeOverlap( SCH_SCREEN* aScreen, SCH_LINE* aLine, bool aCh
     // This result is not on the screen yet, even though its copy retains the parent
     ret->m_connectivity_dirty = true;
 
+    // The copied flags belong to the ends of aLine, which can be reversed or inside the merged line
+    ret->SetDanglingState( IsPointClickableAnchor( leftmost_start ) || aLine->IsPointClickableAnchor( leftmost_start ),
+                           IsPointClickableAnchor( leftmost_end ) || aLine->IsPointClickableAnchor( leftmost_end ) );
+
     if( IsSelected() || aLine->IsSelected() )
         ret->SetSelected();
 
@@ -677,6 +681,13 @@ SCH_LINE* SCH_LINE::BreakAt( SCH_COMMIT* aCommit, const VECTOR2I& aPoint )
     newSegment->SetStartPoint( aPoint );
     newSegment->SetConnectivityDirty( true );
     SetEndPoint( aPoint );
+
+    // The halves meet at the break, so a dangling end inherited there would read as a state change
+    if( IsConnectable() )
+    {
+        newSegment->m_startIsDangling = false;
+        m_endIsDangling = false;
+    }
 
     return newSegment;
 }
