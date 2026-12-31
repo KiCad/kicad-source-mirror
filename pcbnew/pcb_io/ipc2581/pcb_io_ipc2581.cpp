@@ -679,17 +679,15 @@ void PCB_IO_IPC2581::addLocationNode( wxXmlNode* aNode, const PCB_SHAPE& aShape 
                                                KiROUND( aShape.GetRectangleHeight() / 2.0 ) );
         break;
     // Both KiCad and IPC2581 use the center of the circle
-    case SHAPE_T::CIRCLE:
-    case SHAPE_T::ELLIPSE:
-    case SHAPE_T::ELLIPSE_ARC: pos = aShape.GetPosition(); break;
+    case SHAPE_T::CIRCLE: pos = aShape.GetPosition(); break;
 
     // KiCad uses the exact points on the board, so we want the reference location to be 0,0
     case SHAPE_T::POLY:
     case SHAPE_T::BEZIER:
     case SHAPE_T::SEGMENT:
     case SHAPE_T::ARC:
-        pos = VECTOR2D( 0, 0 );
-        break;
+    case SHAPE_T::ELLIPSE:
+    case SHAPE_T::ELLIPSE_ARC: pos = VECTOR2D( 0, 0 ); break;
 
     case SHAPE_T::UNDEFINED:
         wxFAIL;
