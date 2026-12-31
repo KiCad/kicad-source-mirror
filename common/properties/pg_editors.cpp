@@ -596,7 +596,8 @@ bool PG_FPID_EDITOR::OnEvent( wxPropertyGrid* aGrid, wxPGProperty* aProperty, wx
             frame->Destroy();
         }
 
-        return true;
+        // Returning true would commit the text control, which is stale or blank for a mixed selection
+        return false;
     }
 
     return wxPGTextCtrlEditor::OnEvent( aGrid, aProperty, aCtrl, aEvent );
@@ -706,7 +707,9 @@ bool PG_URL_EDITOR::OnEvent( wxPropertyGrid* aGrid, wxPGProperty* aProperty, wxW
                 }
             }
         }
-        return true;
+
+        // Returning true would commit the text control, which is stale or blank for a mixed selection
+        return false;
     }
 
     return wxPGTextCtrlEditor::OnEvent( aGrid, aProperty, aCtrl, aEvent );
