@@ -30,6 +30,10 @@ DIALOG_PNS_SETTINGS::DIALOG_PNS_SETTINGS( wxWindow* aParent, PNS::ROUTING_SETTIN
         DIALOG_PNS_SETTINGS_BASE( aParent ),
         m_settings( aSettings )
 {
+    // The router settings can also change outside of this dialog, so a saved control state must
+    // not override them.
+    OptOut( this );
+
     // Load widgets' values from settings
     switch( m_settings.Mode() )
     {
