@@ -3770,6 +3770,10 @@ int ROUTER_TOOL::CustomTrackWidthDialog( const TOOL_EVENT& aEvent )
 
 int ROUTER_TOOL::onTrackViaSizeChanged( const TOOL_EVENT& aEvent )
 {
+    // Routing reads the sizes when it starts, and an idle router can still point at the previous board
+    if( !m_router || !m_router->RoutingInProgress() )
+        return 0;
+
     updateSizesAfterRouterEvent( m_router->GetCurrentLayer(), m_endSnapPoint );
 
     // Changing the track width can affect the placement, so call the
