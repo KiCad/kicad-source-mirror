@@ -77,13 +77,12 @@ PANEL_SETUP_CONSTRAINT_RULES::PANEL_SETUP_CONSTRAINT_RULES( wxWindow* aParent, P
                           aEvent.Skip();
                       } );
 
-    Bind(
-            wxEVT_TIMER,
-            [this]( wxTimerEvent& )
-            {
-                updateWarnings();
-            },
-            m_validationTimer.GetId() );
+    Bind( wxEVT_TIMER,
+          [this]( wxTimerEvent& )
+          {
+              updateWarnings();
+          },
+          m_validationTimer.GetId() );
 }
 
 
@@ -144,8 +143,7 @@ void PANEL_SETUP_CONSTRAINT_RULES::buildSection()
 
         if( m_section.ruleType )
         {
-            m_defaultsNoteText = _( "Used where no rule below matches. Kept with the board, not in the "
-                                    "rules file." );
+            m_defaultsNoteText = _( "Used where no rule below matches. Kept with the board, not in the rules file." );
 
             m_defaultsNote = new wxStaticText( parent, wxID_ANY, m_defaultsNoteText );
             m_defaultsNote->SetFont( KIUI::GetInfoFont( this ).Italic() );
@@ -196,8 +194,8 @@ void PANEL_SETUP_CONSTRAINT_RULES::buildSection()
         m_note->SetFont( KIUI::GetInfoFont( this ).Italic() );
         box->Add( m_note, 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, 8 );
 
-        CONSTRAINT_RULES_LIST* list =
-                new CONSTRAINT_RULES_LIST( parent, m_frame, m_document, *m_section.ruleType, m_section.title );
+        CONSTRAINT_RULES_LIST* list = new CONSTRAINT_RULES_LIST( parent, m_frame, m_document, *m_section.ruleType,
+                                                                 m_section.title );
         list->SetTitleWindow( heading );
 
         PAGED_DIALOG::ExcludeFromSearchIndex( heading );
@@ -257,8 +255,8 @@ void PANEL_SETUP_CONSTRAINT_RULES::wrapLabels()
     if( m_scrolled->GetClientSize().x - 180 < 200 )
         return;
 
-    for( const auto& [label, text] :
-         { std::pair{ m_note, m_noteText }, std::pair{ m_defaultsNote, m_defaultsNoteText } } )
+    for( const auto& [label, text] : { std::pair{ m_note, m_noteText },
+                                       std::pair{ m_defaultsNote, m_defaultsNoteText } } )
     {
         if( label )
         {
@@ -564,14 +562,15 @@ std::map<int, std::vector<wxString>> groupByValue( const std::function<std::opti
 {
     std::map<int, std::vector<wxString>> byValue;
 
-    auto collect = [&]( const std::shared_ptr<NETCLASS>& aNetclass )
-    {
-        if( !aNetclass )
-            return;
+    auto collect =
+            [&]( const std::shared_ptr<NETCLASS>& aNetclass )
+            {
+                if( !aNetclass )
+                    return;
 
-        if( std::optional<int> value = aValue( *aNetclass ) )
-            byValue[*value].push_back( aNetclass->GetName() );
-    };
+                if( std::optional<int> value = aValue( *aNetclass ) )
+                    byValue[*value].push_back( aNetclass->GetName() );
+            };
 
     collect( aNetSettings.GetDefaultNetclass() );
 
@@ -670,126 +669,133 @@ std::vector<CONSTRAINT_SECTION> PANEL_SETUP_CONSTRAINT_RULES::SectionsFor( FAMIL
 {
     using BDS = BOARD_DESIGN_SETTINGS;
 
-    auto clearance = []( const NETCLASS& aNetclass )
-    {
-        return aNetclass.GetClearanceOpt();
-    };
-    auto trackWidth = []( const NETCLASS& aNetclass )
-    {
-        return aNetclass.GetTrackWidthOpt();
-    };
-    auto viaDiameter = []( const NETCLASS& aNetclass )
-    {
-        return aNetclass.GetViaDiameterOpt();
-    };
-    auto viaDrill = []( const NETCLASS& aNetclass )
-    {
-        return aNetclass.GetViaDrillOpt();
-    };
+    auto clearance =
+            []( const NETCLASS& aNetclass )
+            {
+                return aNetclass.GetClearanceOpt();
+            };
+
+    auto trackWidth =
+            []( const NETCLASS& aNetclass )
+            {
+                return aNetclass.GetTrackWidthOpt();
+            };
+
+    auto viaDiameter =
+            []( const NETCLASS& aNetclass )
+            {
+                return aNetclass.GetViaDiameterOpt();
+            };
+
+    auto viaDrill =
+            []( const NETCLASS& aNetclass )
+            {
+                return aNetclass.GetViaDrillOpt();
+            };
 
     switch( aFamily )
     {
     case FAMILY::CLEARANCE:
-        return { { _( "Minimum clearance" ),
+        return { { _( "Minimum Clearance" ),
                    { { _( "Board default:" ), &BDS::m_MinClearance, wxS( "min_clearance" ) } },
                    MINIMUM_CLEARANCE,
                    clearance },
-                 { _( "Copper to hole clearance" ),
+                 { _( "Copper to Hole Clearance" ),
                    { { _( "Board default:" ), &BDS::m_HoleClearance, wxS( "min_hole_clearance" ) } },
                    COPPER_TO_HOLE_CLEARANCE,
                    {} },
-                 { _( "Copper to edge clearance" ),
+                 { _( "Copper to Edge Clearance" ),
                    { { _( "Board default:" ), &BDS::m_CopperEdgeClearance, wxS( "min_copper_edge_clearance" ) } },
                    COPPER_TO_EDGE_CLEARANCE,
                    {} },
-                 { _( "Physical clearance" ), {}, PHYSICAL_CLEARANCE, {} },
-                 { _( "Creepage distance" ), {}, CREEPAGE_DISTANCE, {} },
-                 { _( "Minimum thermal relief spoke count" ),
+                 { _( "Physical Clearance" ), {}, PHYSICAL_CLEARANCE, {} },
+                 { _( "Creepage Distance" ), {}, CREEPAGE_DISTANCE, {} },
+                 { _( "Minimum Thermal Relief Spoke Count" ),
                    { { _( "Board default:" ), &BDS::m_MinResolvedSpokes, wxS( "min_resolved_spokes" ),
                        CONSTRAINT_VALUE::COUNT } },
                    MINIMUM_THERMAL_RELIEF_SPOKE_COUNT,
                    {} } };
 
     case FAMILY::TRACKS_AND_VIAS:
-        return { { _( "Minimum track width" ),
+        return { { _( "Minimum Track Width" ),
                    { { _( "Board default:" ), &BDS::m_TrackMinWidth, wxS( "min_track_width" ) } },
                    ROUTING_WIDTH,
                    trackWidth,
                    wxEmptyString,
                    NETCLASS_CONSTRAINT_PART::OPTIMUM },
-                 { _( "Minimum connection width" ),
+                 { _( "Minimum Connection Width" ),
                    { { _( "Board default:" ), &BDS::m_MinConn, wxS( "min_connection" ) } },
                    MINIMUM_CONNECTION_WIDTH,
                    {} },
-                 { _( "Minimum annular width" ),
+                 { _( "Minimum Annular Width" ),
                    { { _( "Board default:" ), &BDS::m_ViasMinAnnularWidth, wxS( "min_via_annular_width" ) } },
                    MINIMUM_ANNULAR_WIDTH,
                    {} },
-                 { _( "Minimum via diameter" ),
+                 { _( "Minimum Via Diameter" ),
                    { { _( "Board default:" ), &BDS::m_ViasMinSize, wxS( "min_via_diameter" ) },
                      { _( "Microvia default:" ), &BDS::m_MicroViasMinSize, wxS( "min_microvia_diameter" ) } },
                    MINIMUM_VIA_DIAMETER,
                    viaDiameter,
                    wxEmptyString,
                    NETCLASS_CONSTRAINT_PART::OPTIMUM },
-                 { _( "Via style" ), {}, VIA_STYLE, {} },
-                 { _( "Maximum via count" ), {}, MAXIMUM_VIA_COUNT, {} } };
+                 { _( "Via Style" ), {}, VIA_STYLE, {} },
+                 { _( "Maximum Via Count" ), {}, MAXIMUM_VIA_COUNT, {} } };
 
     case FAMILY::HOLES:
-        return { { _( "Minimum drill size" ),
+        return { { _( "Minimum Drill Size" ),
                    { { _( "Board default:" ), &BDS::m_MinThroughDrill, wxS( "min_through_hole_diameter" ) },
                      { _( "Microvia default:" ), &BDS::m_MicroViasMinDrill, wxS( "min_microvia_drill" ) } },
                    MINIMUM_DRILL_SIZE,
                    viaDrill,
                    wxEmptyString,
                    NETCLASS_CONSTRAINT_PART::OPTIMUM },
-                 { _( "Hole size" ), {}, HOLE_SIZE, {} },
-                 { _( "Hole to hole clearance" ),
+                 { _( "Hole Size" ), {}, HOLE_SIZE, {} },
+                 { _( "Hole to Hole Clearance" ),
                    { { _( "Board default:" ), &BDS::m_HoleToHoleMin, wxS( "min_hole_to_hole" ) } },
                    HOLE_TO_HOLE_DISTANCE,
                    {} },
-                 { _( "Microvia stack depth" ), {}, MICROVIA_STACK_DEPTH, {} },
-                 { _( "Hole aspect ratio" ), {}, HOLE_ASPECT_RATIO, {} } };
+                 { _( "Microvia Stack Depth" ), {}, MICROVIA_STACK_DEPTH, {} },
+                 { _( "Hole Aspect Ratio" ), {}, HOLE_ASPECT_RATIO, {} } };
 
     case FAMILY::SILKSCREEN:
-        return { { _( "Silk to silk clearance" ),
+        return { { _( "Silk to Silk Clearance" ),
                    { { _( "Board default:" ), &BDS::m_SilkClearance, wxS( "min_silk_clearance" ) } },
                    SILK_TO_SILK_CLEARANCE,
                    {} },
-                 { _( "Minimum text height and thickness" ),
+                 { _( "Minimum Text Height and Thickness" ),
                    { { _( "Minimum text height:" ), &BDS::m_MinSilkTextHeight, wxS( "min_text_height" ) },
                      { _( "Minimum line width:" ), &BDS::m_MinSilkLineWidth, wxS( "min_silk_line_width" ) } },
                    MINIMUM_TEXT_HEIGHT_AND_THICKNESS,
                    {} },
-                 { _( "Silk to solder mask clearance" ), {}, SILK_TO_SOLDERMASK_CLEARANCE, {} } };
+                 { _( "Silk to Solder Mask Clearance" ), {}, SILK_TO_SOLDERMASK_CLEARANCE, {} } };
 
     case FAMILY::HIGH_SPEED:
-        return { { _( "Matched length for differential pairs" ), {}, MATCHED_LENGTH_DIFF_PAIR, {} },
-                 { _( "Absolute length" ), {}, ABSOLUTE_LENGTH, {} },
-                 { _( "Differential pair routing" ), {}, ROUTING_DIFF_PAIR, {} } };
+        return { { _( "Matched Length for Differential Pairs" ), {}, MATCHED_LENGTH_DIFF_PAIR, {} },
+                 { _( "Absolute Length" ), {}, ABSOLUTE_LENGTH, {} },
+                 { _( "Differential Pair Routing" ), {}, ROUTING_DIFF_PAIR, {} } };
 
     case FAMILY::SOLDER_MASK:
-        return { { _( "Solder mask expansion" ),
+        return { { _( "Solder Mask Expansion" ),
                    { { _( "Board default:" ), &BDS::m_SolderMaskExpansion, wxS( "solder_mask_expansion" ) } },
                    SOLDERMASK_EXPANSION,
                    {},
                    _( "Solder Mask/Paste" ) },
-                 { _( "Minimum solder mask sliver" ),
+                 { _( "Minimum Solder Mask Sliver" ),
                    { { _( "Board default:" ), &BDS::m_SolderMaskMinWidth, wxS( "solder_mask_min_width" ) } },
                    MINIMUM_SOLDERMASK_SLIVER,
                    {},
                    _( "Solder Mask/Paste" ) },
-                 { _( "Solder paste expansion" ),
+                 { _( "Solder Paste Expansion" ),
                    { { _( "Board default:" ), &BDS::m_SolderPasteMargin, wxS( "solder_paste_margin" ) } },
                    SOLDERPASTE_EXPANSION,
                    {},
                    _( "Solder Mask/Paste" ) } };
 
     case FAMILY::FOOTPRINT_RULES:
-        return { { _( "Permitted layers" ), {}, PERMITTED_LAYERS, {} },
-                 { _( "Allowed orientation" ), {}, ALLOWED_ORIENTATION, {} },
-                 { _( "Vias under SMD pads" ), {}, VIAS_UNDER_SMD, {} },
-                 { _( "Courtyard clearance" ), {}, COURTYARD_CLEARANCE, {} } };
+        return { { _( "Permitted Layers" ), {}, PERMITTED_LAYERS, {} },
+                 { _( "Allowed Orientation" ), {}, ALLOWED_ORIENTATION, {} },
+                 { _( "Vias Under SMD Pads" ), {}, VIAS_UNDER_SMD, {} },
+                 { _( "Courtyard Clearance" ), {}, COURTYARD_CLEARANCE, {} } };
     }
 
     return {};
