@@ -415,6 +415,9 @@ void SCH_EDIT_FRAME::PutDataInPreviousState( PICKED_ITEMS_LIST* aList )
                 rebuildHierarchyNavigator |= hierarchyChanged;
                 refreshHierarchy |= hierarchyChanged;
 
+                // Net names can hold the page number
+                dirtyConnectivity |= hierarchyChanged && ADVANCED_CFG::GetCfg().m_ConnectivityEngine;
+
                 // The restored copy's screens are the ones the hierarchy keeps
                 if( hierarchyChanged && originalSheet->HasRefSuffixChanges( *modifiedSheet ) )
                 {
@@ -610,6 +613,13 @@ void SCH_EDIT_FRAME::RollbackSchematicFromUndo()
     }
 
     GetCanvas()->Refresh();
+}
+
+
+void SCH_EDIT_FRAME::ForgetRemovedSheet( const SCH_SHEET* aSheet )
+{
+    m_undoList.ForgetItems( { aSheet } );
+    m_redoList.ForgetItems( { aSheet } );
 }
 
 

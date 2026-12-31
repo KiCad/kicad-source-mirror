@@ -3921,33 +3921,10 @@ int SCH_EDIT_TOOL::EditPageNumber( const TOOL_EVENT& aEvent )
 
     SCH_SHEET_PATH instance = m_frame->GetCurrentSheet();
 
-    SCH_SCREEN* screen;
-
     if( sheet )
-    {
-        // When changing the page number of a selected sheet, the current screen owns the sheet.
-        screen = m_frame->GetScreen();
-
         instance.push_back( sheet );
-    }
-    else
-    {
-        SCH_SHEET_PATH prevInstance = instance;
 
-        // When change the page number in the screen, the previous screen owns the sheet.
-        if( prevInstance.size() )
-        {
-            prevInstance.pop_back();
-            screen = prevInstance.LastScreen();
-        }
-        else
-        {
-            // The root sheet and root screen are effectively the same thing.
-            screen = m_frame->GetScreen();
-        }
-
-        sheet = m_frame->GetCurrentSheet().Last();
-    }
+    SCH_SHEET* parent = instance.size() > 1 ? instance.at( instance.size() - 2 ) : &m_frame->Schematic().Root();
 
     wxString msg;
     wxString sheetPath = instance.PathHumanReadable( false );
@@ -3965,7 +3942,7 @@ int SCH_EDIT_TOOL::EditPageNumber( const TOOL_EVENT& aEvent )
 
     SCH_COMMIT commit( m_frame );
 
-    commit.Modify( sheet, screen );
+    commit.Modify( instance.Last(), parent->GetScreen() );
 
     instance.SetPageNumber( dlg.GetValue() );
 

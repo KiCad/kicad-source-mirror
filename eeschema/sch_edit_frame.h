@@ -816,6 +816,11 @@ public:
     void ClearUndoORRedoList( UNDO_REDO_LIST whichList, int aItemCount = -1 ) override;
 
     /**
+     * Drop the undo and redo entries of a top-level sheet that was removed from the schematic.
+     */
+    void ForgetRemovedSheet( const SCH_SHEET* aSheet );
+
+    /**
      * Clone \a aItem and owns that clone in this container.
      */
     void SaveCopyForRepeatItem( const SCH_ITEM* aItem );

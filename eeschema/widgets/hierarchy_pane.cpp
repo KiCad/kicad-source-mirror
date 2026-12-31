@@ -322,6 +322,8 @@ void HIERARCHY_PANE::UpdateHierarchyTree( bool aClear )
         }
     }
 
+    m_tree->SortChildren( projectRoot );
+
     UpdateHierarchySelection();
 
     m_tree->ExpandAll();
@@ -644,7 +646,11 @@ void HIERARCHY_PANE::onRightClick( wxTreeItemId aItem )
 
                 // Remove from schematic
                 if( m_frame->Schematic().RemoveTopLevelSheet( sheet ) )
+                {
+                    // Undoing an older change would put the sheet back on the root screen
+                    m_frame->ForgetRemovedSheet( sheet );
                     resyncAfterTopLevelSheetChange( previousSheet );
+                }
             }
         }
         break;

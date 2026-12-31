@@ -329,10 +329,14 @@ void SCH_COMMIT::pushSchEdit( const wxString& aMessage, int aCommitFlags )
         wxCHECK2( schItem, continue );
         wxCHECK2( screen, continue );
 
-        touchedScreens.insert( screen );
-
         if( !schematic )
             schematic = schItem->Schematic();
+
+        // A top-level sheet is saved in its own file, as the virtual root has none
+        SCH_SHEET* sheet = dynamic_cast<SCH_SHEET*>( schItem );
+        bool       topLevel = sheet && schematic && schematic->IsTopLevelSheet( sheet );
+
+        touchedScreens.insert( topLevel ? sheet->GetScreen() : screen );
 
         // Staging invalidates captured sources even when the final connectivity is unchanged
         if( ADVANCED_CFG::GetCfg().m_ConnectivityEngine && SCH_SCREEN::IsConnectivitySource( schItem ) )
@@ -645,8 +649,12 @@ EDA_ITEM* SCH_COMMIT::undoLevelItem( EDA_ITEM* aItem ) const
         return aItem;
     }
 
-    if( parent && parent->IsType( { SCH_SYMBOL_T, SCH_TABLE_T, SCH_SHEET_T, SCH_LABEL_LOCATE_ANY_T } ) )
+    // A top-level sheet has the virtual root for a parent, whose copy does not hold the sheet's data
+    if( aItem->Type() != SCH_SHEET_T && parent
+        && parent->IsType( { SCH_SYMBOL_T, SCH_TABLE_T, SCH_SHEET_T, SCH_LABEL_LOCATE_ANY_T } ) )
+    {
         return parent;
+    }
 
     return aItem;
 }

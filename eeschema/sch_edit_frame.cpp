@@ -61,6 +61,7 @@
 #include <project/project_file.h>
 #include <project/net_settings.h>
 #include <sch_edit_frame.h>
+#include <schematic_text_var_adapter.h>
 #include <eeschema_helpers.h>
 #include <symbol_chooser_frame.h>
 #include <sch_painter.h>
@@ -1545,6 +1546,17 @@ void SCH_EDIT_FRAME::UpdateHierarchyNavigator( bool aRefreshNetNavigator, bool a
     m_netNavigatorStale = true;
     m_toolManager->GetTool<SCH_NAVIGATE_TOOL>()->CleanHistory();
     m_hierarchy->UpdateHierarchyTree( aClear );
+
+    // Page numbers may have changed, also through undo
+    if( GetScreen() )
+    {
+        SetSheetNumberAndCount();
+        GetCanvas()->GetView()->RefreshDrawingSheetPageInfo();
+        Schematic().GetTextVarAdapter()->Tracker().InvalidateKey( TEXT_VAR_REF_KEY::FromToken( wxS( "#" ) ) );
+
+        if( Schematic().Settings().m_IntersheetRefsShow )
+            RecomputeIntersheetRefs();
+    }
 
     if( aRefreshNetNavigator )
         RefreshNetNavigator();
