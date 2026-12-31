@@ -201,6 +201,10 @@ BOOST_AUTO_TEST_CASE( UnicodeDegree )
 
     // Does original text still match?
     BOOST_CHECK_EQUAL( m_eval.OriginalText(), degreeInput );
+
+    // An unscaled field also looks for infix notation next to the symbol
+    m_eval.SetDefaultUnits( EDA_UNITS::UNSCALED );
+    BOOST_CHECK( m_eval.Process( degreeInput ) );
 }
 
 

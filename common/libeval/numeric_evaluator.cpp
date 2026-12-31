@@ -306,7 +306,7 @@ NUMERIC_EVALUATOR::Token NUMERIC_EVALUATOR::getToken()
                         [&]( char c ) -> bool
                         {
                             // Infix only between digits so 4k7 scales while 5mm and 100ps keep their units
-                            bool allowInfix = allowInfixNotation && haveDigit && sizeLeft >= 1 && wxIsdigit( cptr[1] );
+                            bool allowInfix = allowInfixNotation && haveDigit && sizeLeft >= 1 && IsDigit( cptr[1] );
 
                             return NUMERIC_EVALUATOR::IsDecimalSeparator( c, m_localeDecimalSeparator, allowInfix );
                         };
