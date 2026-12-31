@@ -475,8 +475,11 @@ public:
      * present number obeying the current annotation style.
      *
      * Multi-unit symbols are reannotated together.
+     *
+     * @param aHierarchy Optional sheet list used to update the sheet number of each reference.
      */
-    void ReannotateDuplicates( const SCH_REFERENCE_LIST& aAdditionalReferences, ANNOTATE_ALGO_T aAlgoOption );
+    void ReannotateDuplicates( const SCH_REFERENCE_LIST& aAdditionalReferences, ANNOTATE_ALGO_T aAlgoOption,
+                               SCH_SHEET_LIST* aHierarchy = nullptr );
 
     /**
      * Annotate the references by the provided options.

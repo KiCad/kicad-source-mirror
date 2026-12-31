@@ -469,4 +469,23 @@ BOOST_AUTO_TEST_CASE( ReannotateSameValueMultiUnitPreservesGrouping )
 }
 
 
+// Issue 20083: pasted symbols were numbered for a sheet other than the one they landed on
+BOOST_AUTO_TEST_CASE( ReannotateDuplicatesUsesSheetNumberFromHierarchy )
+{
+    const std::vector<REANNOTATED_REFERENCE> expected = {
+        { "cf058f25-2bad-4c49-a0c4-f059825c427f", "U2A", "U101A", true },
+    };
+
+    loadTestCase( "test_multiunit_reannotate_5", expected );
+    m_refsToReannotate[0].SetSheetNumber( 5 );
+
+    SCH_SHEET_LIST hierarchy = m_schematic->Hierarchy();
+    m_refsToReannotate.SetRefDesTracker( m_schematic->Settings().m_refDesTracker );
+    m_refsToReannotate.ReannotateDuplicates( getAdditionalRefs(), SHEET_NUMBER_X_100, &hierarchy );
+    m_refsToReannotate.UpdateAnnotation();
+
+    checkAnnotation( expected );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

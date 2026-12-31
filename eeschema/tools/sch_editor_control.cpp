@@ -3042,9 +3042,6 @@ int SCH_EDITOR_CONTROL::Paste( const TOOL_EVENT& aEvent )
 
     if( sheetsPasted )
     {
-        // The full schematic hierarchy need to be update before assigning new annotation and page numbers.
-        m_frame->Schematic().RefreshHierarchy();
-
         // Update sheet instance page and virtual page numbers to ensure annotation works correctly.
         for( SCH_SHEET_PATH& sheetPath : sheetPathsForScreen )
         {
@@ -3110,6 +3107,8 @@ int SCH_EDITOR_CONTROL::Paste( const TOOL_EVENT& aEvent )
             }
         }
 
+        // The full schematic hierarchy needs the new page numbers before assigning new annotation
+        m_frame->Schematic().RefreshHierarchy();
         m_frame->SetSheetNumberAndCount();
 
         // Get a version with correct sheet numbers since we've pasted sheets,
@@ -3150,7 +3149,7 @@ int SCH_EDITOR_CONTROL::Paste( const TOOL_EVENT& aEvent )
 
             if( pasteMode == PASTE_MODE::UNIQUE_ANNOTATIONS )
             {
-                annotatedSymbols[path].ReannotateDuplicates( existingRefs, annotateAlgo );
+                annotatedSymbols[path].ReannotateDuplicates( existingRefs, annotateAlgo, &hierarchy );
             }
             else
             {
@@ -3171,7 +3170,7 @@ int SCH_EDITOR_CONTROL::Paste( const TOOL_EVENT& aEvent )
 
                 if( pasteMode == PASTE_MODE::UNIQUE_ANNOTATIONS )
                 {
-                    annotatedSymbols[pastedSheetPath].ReannotateDuplicates( existingRefs, annotateAlgo );
+                    annotatedSymbols[pastedSheetPath].ReannotateDuplicates( existingRefs, annotateAlgo, &hierarchy );
                 }
                 else
                 {

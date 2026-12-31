@@ -688,9 +688,10 @@ void SCH_REFERENCE_LIST::ReannotateByOptions( ANNOTATE_ORDER_T             aSort
 }
 
 
-void SCH_REFERENCE_LIST::ReannotateDuplicates( const SCH_REFERENCE_LIST& aAdditionalReferences, ANNOTATE_ALGO_T aAlgoOption )
+void SCH_REFERENCE_LIST::ReannotateDuplicates( const SCH_REFERENCE_LIST& aAdditionalReferences,
+                                               ANNOTATE_ALGO_T aAlgoOption, SCH_SHEET_LIST* aHierarchy )
 {
-    ReannotateByOptions( UNSORTED, aAlgoOption, 0, aAdditionalReferences, true, nullptr );
+    ReannotateByOptions( UNSORTED, aAlgoOption, 0, aAdditionalReferences, true, aHierarchy );
 }
 
 
