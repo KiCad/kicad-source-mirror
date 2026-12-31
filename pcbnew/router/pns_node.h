@@ -604,12 +604,11 @@ private:
     }
 
     SEGMENT* findRedundantSegment( const VECTOR2I& A, const VECTOR2I& B, const PNS_LAYER_RANGE& lr,
-                                   NET_HANDLE aNet );
+                                   NET_HANDLE aNet, int aWidth );
     SEGMENT* findRedundantSegment( SEGMENT* aSeg );
 
     ARC* findRedundantArc( const VECTOR2I& A, const VECTOR2I& B, const PNS_LAYER_RANGE& lr,
-                           NET_HANDLE aNet );
-    ARC* findRedundantArc( ARC* aSeg );
+                           NET_HANDLE aNet, int aWidth );
 
     /// Scan the joint map, forming a line starting from segment (current).
     void followLine( LINKED_ITEM* aCurrent, bool aScanDirection, int& aPos, int aLimit,

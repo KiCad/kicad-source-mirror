@@ -710,7 +710,7 @@ void NODE::Add( LINE& aLine, bool aAllowRedundant )
         ARC* rarc;
 
         if( !aAllowRedundant && ( rarc = findRedundantArc( s.GetP0(), s.GetP1(), aLine.Layers(),
-                                                           aLine.Net() ) ) )
+                                                           aLine.Net(), aLine.Width() ) ) )
         {
             aLine.Link( rarc );
         }
@@ -734,7 +734,7 @@ void NODE::Add( LINE& aLine, bool aAllowRedundant )
             SEGMENT* rseg;
 
             if( !aAllowRedundant && ( rseg = findRedundantSegment( s.A, s.B, aLine.Layers(),
-                                                                   aLine.Net() ) ) )
+                                                                   aLine.Net(), aLine.Width() ) ) )
             {
                 // another line could be referencing this segment too :(
                 if( !aLine.ContainsLink( rseg ) )
@@ -796,7 +796,7 @@ bool NODE::Add( std::unique_ptr< ARC > aArc, bool aAllowRedundant )
     const SHAPE_ARC& arc = aArc->CArc();
 
     if( !aAllowRedundant && findRedundantArc( arc.GetP0(), arc.GetP1(), aArc->Layers(),
-                                              aArc->Net() ) )
+                                              aArc->Net(), aArc->Width() ) )
     {
         return false;
     }
@@ -1724,7 +1724,7 @@ void NODE::RemoveByMarker( int aMarker )
 
 
 SEGMENT* NODE::findRedundantSegment( const VECTOR2I& A, const VECTOR2I& B, const PNS_LAYER_RANGE& lr,
-                                     NET_HANDLE aNet )
+                                     NET_HANDLE aNet, int aWidth )
 {
     const JOINT* jtStart = FindJoint( A, lr.Start(), aNet );
 
@@ -1741,6 +1741,7 @@ SEGMENT* NODE::findRedundantSegment( const VECTOR2I& A, const VECTOR2I& B, const
             const VECTOR2I b2( seg2->Seg().B );
 
             if( seg2->Layers().Start() == lr.Start()
+                    && seg2->Width() == aWidth
                     && ( ( A == a2 && B == b2 ) || ( A == b2 && B == a2 ) ) )
             {
                 return seg2;
@@ -1754,12 +1755,12 @@ SEGMENT* NODE::findRedundantSegment( const VECTOR2I& A, const VECTOR2I& B, const
 
 SEGMENT* NODE::findRedundantSegment( SEGMENT* aSeg )
 {
-    return findRedundantSegment( aSeg->Seg().A, aSeg->Seg().B, aSeg->Layers(), aSeg->Net() );
+    return findRedundantSegment( aSeg->Seg().A, aSeg->Seg().B, aSeg->Layers(), aSeg->Net(), aSeg->Width() );
 }
 
 
 ARC* NODE::findRedundantArc( const VECTOR2I& A, const VECTOR2I& B, const PNS_LAYER_RANGE& lr,
-                             NET_HANDLE aNet )
+                             NET_HANDLE aNet, int aWidth )
 {
     const JOINT* jtStart = FindJoint( A, lr.Start(), aNet );
 
@@ -1776,6 +1777,7 @@ ARC* NODE::findRedundantArc( const VECTOR2I& A, const VECTOR2I& B, const PNS_LAY
             const VECTOR2I b2( seg2->Anchor( 1 ) );
 
             if( seg2->Layers().Start() == lr.Start()
+                    && seg2->Width() == aWidth
                     && ( ( A == a2 && B == b2 ) || ( A == b2 && B == a2 ) ) )
             {
                 return seg2;
@@ -1784,12 +1786,6 @@ ARC* NODE::findRedundantArc( const VECTOR2I& A, const VECTOR2I& B, const PNS_LAY
     }
 
     return nullptr;
-}
-
-
-ARC* NODE::findRedundantArc( ARC* aArc )
-{
-    return findRedundantArc( aArc->Anchor( 0 ), aArc->Anchor( 1 ), aArc->Layers(), aArc->Net() );
 }
 
 
