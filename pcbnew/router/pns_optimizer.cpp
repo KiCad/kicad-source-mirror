@@ -630,10 +630,13 @@ bool OPTIMIZER::mergeFull( LINE* aLine )
 
     SHAPE_LINE_CHAIN current_path( line );
 
+    // Replacing all of a track that ends where it starts would leave nothing of it
+    const bool closed = line.CPoint( 0 ) == line.CLastPoint();
+
     while( true )
     {
         int n_segs = current_path.SegmentCount();
-        int max_step = n_segs - 2;
+        int max_step = closed ? n_segs - 2 : n_segs - 1;
 
         if( step > max_step )
             step = max_step;
