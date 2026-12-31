@@ -99,8 +99,10 @@ namespace SPICE_GRAMMAR
                             star<not_one<']'>>,
                             one<']'>> {};
 
+    // Expressions may nest, as in "{a*{b}}"
     struct bracedExpr : seq<one<'{'>,
-                            star<not_one<'}'>>,
+                            star<sor<bracedExpr,
+                                     not_one<'{', '}'>>>,
                             one<'}'>> {};
 
     // Ngspice has some heuristic logic to allow + and - in tokens. We replicate that here.
