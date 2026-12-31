@@ -20,6 +20,7 @@
 #include <board.h>
 #include <footprint.h>
 #include <pad.h>
+#include <pcb_track.h>
 #include <drc/drc_engine.h>
 #include <drc/drc_item.h>
 #include <drc/drc_rule.h>
@@ -93,12 +94,17 @@ void DRC_PROVIDER_SCHEMATIC_PARITY::testNetlist( NETLIST& aNetlist )
         }
     }
 
+    std::set<wxString> knownNets;
+
     // Search for component footprints in the netlist but not on the board.
     for( unsigned ii = 0; ii < aNetlist.GetCount(); ii++ )
     {
         COMPONENT*   component = aNetlist.GetComponent( ii );
         FOOTPRINT*   footprint = nullptr;
         const LIB_ID componentFpid = component->GetFPID( variant );
+
+        for( unsigned jj = 0; jj < component->GetNetCount(); ++jj )
+            knownNets.insert( component->GetNet( jj ).GetNetName() );
 
         // A footprint-swapping variant leaves one board footprint per FPID under the same reference
         for( FOOTPRINT* candidate : board->Footprints() )
@@ -400,6 +406,37 @@ void DRC_PROVIDER_SCHEMATIC_PARITY::testNetlist( NETLIST& aNetlist )
                 }
             }
         }
+    }
+
+    // Updating the PCB renames the net of a matched pad and moves its vias along, so that net counts as known
+    for( FOOTPRINT* footprint : board->Footprints() )
+    {
+        const COMPONENT* component = aNetlist.GetComponentByPath( footprint->GetPath() );
+
+        if( !component || footprint->IsBoardOnly() )
+            continue;
+
+        for( PAD* pad : footprint->Pads() )
+        {
+            if( !component->GetNet( pad->GetNumber() ).GetNetName().IsEmpty() )
+                knownNets.insert( pad->GetNetname() );
+        }
+    }
+
+    // Search for vias whose net is not in the netlist.
+    for( PCB_TRACK* track : board->Tracks() )
+    {
+        if( m_drcEngine->IsErrorLimitExceeded( DRCE_NET_CONFLICT ) )
+            break;
+
+        if( track->Type() != PCB_VIA_T || ( track->GetNetCode() > 0 && knownNets.contains( track->GetNetname() ) ) )
+            continue;
+
+        std::shared_ptr<DRC_ITEM> drcItem = DRC_ITEM::Create( DRCE_NET_CONFLICT );
+        drcItem->SetErrorMessage( wxString::Format( _( "Via connected to unknown net %s" ),
+                                                    track->GetNetnameMsg() ) );
+        drcItem->SetItems( track );
+        reportViolation( drcItem, track->GetPosition(), UNDEFINED_LAYER );
     }
 
     // Search for component footprints found on board but not in netlist.

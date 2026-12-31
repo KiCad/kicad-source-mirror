@@ -32,6 +32,7 @@
 #include <drc/drc_engine.h>
 #include <drc/drc_item.h>
 #include <drc/drc_rule_parser.h>
+#include <netlist_reader/pcb_netlist.h>
 #include <settings/settings_manager.h>
 #include <widgets/report_severity.h>
 #include <qa_utils/file_utils.h>
@@ -830,4 +831,36 @@ BOOST_FIXTURE_TEST_CASE( DRCPadstackRulesOnEveryCopperLayer, DRC_REGRESSION_TEST
     runDrc( "issue22010/issue22010", "(rule inner (layer inner) (constraint via_diameter (min 1mm)))" );
 
     BOOST_CHECK_EQUAL( diameterViolations, 25 );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( DRCViaOnUnknownNet, DRC_REGRESSION_TEST_FIXTURE )
+{
+    // A via whose net is missing from the schematic was reported by Update PCB but not by DRC
+    // See https://gitlab.com/kicad/code/kicad/-/issues/26082
+
+    KI_TEST::LoadBoard( m_settingsManager, "issue9870", m_board );
+
+    BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
+    NETLIST                netlist;
+    COMPONENT*             component = new COMPONENT( LIB_ID(), wxS( "D1" ), wxEmptyString, KIID_PATH(), {} );
+    int                    violations = 0;
+
+    component->AddNet( wxS( "2" ), wxS( "Net-(D1-Pad2)" ), wxEmptyString, wxEmptyString );
+    netlist.AddComponent( component );
+
+    bds.m_DRCEngine->SetViolationHandler(
+            [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I&, int,
+                 const std::function<void( PCB_MARKER* )>& )
+            {
+                if( aItem->GetErrorCode() == DRCE_NET_CONFLICT )
+                    violations++;
+            } );
+
+    bds.m_DRCEngine->SetSchematicNetlist( &netlist );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, CHECK_PARITY, nullptr );
+    bds.m_DRCEngine->SetSchematicNetlist( nullptr );
+
+    // Two of the four vias have no net
+    BOOST_CHECK_EQUAL( violations, 2 );
 }

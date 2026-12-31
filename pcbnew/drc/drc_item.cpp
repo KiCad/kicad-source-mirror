@@ -260,7 +260,7 @@ DRC_ITEM DRC_ITEM::extraFootprint( DRCE_EXTRA_FOOTPRINT,
         wxT( "extra_footprint" ) );
 
 DRC_ITEM DRC_ITEM::netConflict( DRCE_NET_CONFLICT,
-        _HKI( "Pad net doesn't match schematic" ),
+        _HKI( "Net doesn't match schematic" ),
         wxT( "net_conflict" ) );
 
 DRC_ITEM DRC_ITEM::schematicParity( DRCE_SCHEMATIC_PARITY,
