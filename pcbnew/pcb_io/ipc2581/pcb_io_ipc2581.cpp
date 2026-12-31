@@ -3493,8 +3493,7 @@ wxXmlNode* PCB_IO_IPC2581::addPackage( wxXmlNode* aContentNode, FOOTPRINT* aFp )
         {
             PCB_SHAPE* shape = static_cast<PCB_SHAPE*>( item );
 
-            // Circles and Rectanges only have size information so we need to place them in
-            // a separate node that has a location
+            // Circles and rectangles are written inline, each in its own marking node
             if( shape->GetShape() == SHAPE_T::CIRCLE || shape->GetShape() == SHAPE_T::RECTANGLE )
                 is_abs = false;
         }
@@ -3619,9 +3618,6 @@ wxXmlNode* PCB_IO_IPC2581::addPackage( wxXmlNode* aContentNode, FOOTPRINT* aFp )
 
                 case PCB_SHAPE_T:
                 {
-                    if( !is_abs )
-                        addLocationNode( output_node, *static_cast<PCB_SHAPE*>( item ) );
-
                     // When in Marking context (!is_abs), use inline geometry to avoid
                     // unresolved UserPrimitiveRef errors in validators like Vu2581
                     addShape( output_node, *static_cast<PCB_SHAPE*>( item ), !is_abs );
