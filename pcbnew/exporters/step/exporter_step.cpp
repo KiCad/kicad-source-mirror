@@ -1320,7 +1320,39 @@ bool EXPORTER_STEP::buildBoard3DShapes()
     m_pcbModel->SetCopperColor( m_copperColor.r, m_copperColor.g, m_copperColor.b );
     m_pcbModel->SetPadColor( m_padColor.r, m_padColor.g, m_padColor.b );
 
-    m_pcbModel->SetStackup( m_board->GetStackupOrDefault() );
+    BOARD_STACKUP stackup = m_board->GetStackupOrDefault();
+    int           skin = 0;
+
+    // Outer copper and mask that get no geometry of their own are part of the board body
+    if( !m_params.m_ExportTracksVias && !m_params.m_ExportPads && !m_params.m_ExportZones )
+    {
+        BOARD_STACKUP_ITEM* dielectric = nullptr;
+
+        for( BOARD_STACKUP_ITEM* item : stackup.GetList() )
+        {
+            if( !item->IsEnabled() )
+                continue;
+
+            if( item->GetType() == BS_ITEM_TYPE_DIELECTRIC )
+            {
+                dielectric = item;
+                dielectric->SetThickness( dielectric->GetThickness() + skin );
+                skin = 0;
+            }
+            else if( IsExternalCopperLayer( item->GetBrdLayerId() )
+                     || ( item->GetType() == BS_ITEM_TYPE_SOLDERMASK && !m_params.m_ExportSoldermask ) )
+            {
+                skin += item->GetThickness();
+                item->SetThickness( 0 );
+            }
+        }
+
+        if( dielectric )
+            dielectric->SetThickness( dielectric->GetThickness() + skin );
+    }
+
+    // The bottom skin goes below zero, so separate exports of a board still line up
+    m_pcbModel->SetStackup( stackup, -skin );
     m_pcbModel->SetEnabledLayers( m_layersToExport );
     m_pcbModel->SetFuseShapes( m_params.m_FuseShapes );
     m_pcbModel->SetNetFilter( m_params.m_NetFilter );

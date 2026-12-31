@@ -228,7 +228,8 @@ public:
     void SetEnabledLayers( const LSET& aLayers );
     void SetFuseShapes( bool aValue );
     void SetSimplifyShapes( bool aValue );
-    void SetStackup( const BOARD_STACKUP& aStackup );
+    /// @param aBodyBottom is the Z position in IU of the underside of the board body.
+    void SetStackup( const BOARD_STACKUP& aStackup, int aBodyBottom );
     void SetNetFilter( const wxString& aFilter );
     void SetExtraPadThickness( bool aValue );
 
@@ -420,6 +421,7 @@ private:
     double                          m_copperColor[3];   // copper, RGB values
     double                          m_padColor[3];      // pads, RGB values
     BOARD_STACKUP                   m_stackup;          // board stackup
+    int                             m_bodyBottom = 0;   // underside of the board body, in IU
     LSET                            m_enabledLayers;    // a set of layers enabled for export
     wxString                        m_netFilter;        // remove nets not matching this wildcard
 

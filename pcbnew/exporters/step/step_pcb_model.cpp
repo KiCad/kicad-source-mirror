@@ -1664,7 +1664,7 @@ void STEP_PCB_MODEL::getLayerZPlacement( const PCB_LAYER_ID aLayer, double& aZPo
 void STEP_PCB_MODEL::getCopperLayerZPlacement( const PCB_LAYER_ID aLayer, double& aZPos,
                                                double& aThickness )
 {
-    int  z = 0;
+    int  z = m_bodyBottom;
     int  thickness = 0;
     bool wasPrepreg = false;
 
@@ -1766,7 +1766,7 @@ void STEP_PCB_MODEL::getBoardBodyZPlacement( double& aZPos, double& aThickness )
         if( aThickness < BOARD_THICKNESS_MIN_MM )
             aThickness = BOARD_THICKNESS_DEFAULT_MM;
 
-        aZPos = 0.0;
+        aZPos = pcbIUScale.IUTomm( m_bodyBottom );
 
         m_reporter->Report( wxString::Format( _( "Board stackup does not define a board thickness; "
                                                  "exporting a %.3f mm board body." ),
@@ -1774,7 +1774,7 @@ void STEP_PCB_MODEL::getBoardBodyZPlacement( double& aZPos, double& aThickness )
                             RPT_SEVERITY_WARNING );
     }
 
-    wxASSERT( aZPos == 0.0 );
+    wxASSERT( aZPos == pcbIUScale.IUTomm( m_bodyBottom ) );
 }
 
 
@@ -1999,9 +1999,10 @@ void STEP_PCB_MODEL::SetSimplifyShapes( bool aValue )
 }
 
 
-void STEP_PCB_MODEL::SetStackup( const BOARD_STACKUP& aStackup )
+void STEP_PCB_MODEL::SetStackup( const BOARD_STACKUP& aStackup, int aBodyBottom )
 {
     m_stackup = aStackup;
+    m_bodyBottom = aBodyBottom;
 }
 
 
