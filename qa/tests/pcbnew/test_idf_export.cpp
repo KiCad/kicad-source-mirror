@@ -314,4 +314,33 @@ BOOST_AUTO_TEST_CASE( FallbackOutlineIsOnTheBoard )
 }
 
 
+BOOST_AUTO_TEST_CASE( FootprintOutlineIsBoardOutline )
+{
+    BOARD          board;
+    const VECTOR2I start( 10000000, 10000000 );
+    const VECTOR2I end( 50000000, 40000000 );
+    FOOTPRINT*     footprint = new FOOTPRINT( &board );
+    PCB_SHAPE*     outline = new PCB_SHAPE( footprint, SHAPE_T::RECTANGLE );
+    board.Add( footprint );
+    footprint->Add( outline );
+    outline->SetLayer( Edge_Cuts );
+    outline->SetStart( start );
+    outline->SetEnd( end );
+
+    KI_TEST::SCOPED_TEMP_DIR    outDir( wxS( "kicad_idf_footprint_outline_test" ) );
+    const std::filesystem::path emnPath = outDir.Path() / "outline.emn";
+
+    JOB_EXPORT_PCB_IDF job;
+    job.m_originMode = IDF_SETTINGS::COORD_ORIGIN::USER;
+    FILENAME_RESOLVER resolver;
+
+    BOOST_REQUIRE( IDF_EXPORTER( &board, &resolver, &job, nullptr ).Export( FromFsPath( emnPath ) ) );
+
+    const std::map<int, std::vector<VECTOR2D>> loops = ReadBoardOutlineLoops( emnPath );
+
+    BOOST_REQUIRE_EQUAL( loops.size(), 1 );
+    CheckLoopContainsPoints( loops.at( 0 ), { start, { end.x, start.y }, end, { start.x, end.y } } );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
