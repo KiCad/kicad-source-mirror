@@ -235,7 +235,17 @@ bool DRC_PROVIDER_COPPER_CLEARANCE::testItemOnLayerAgainstItem( BOARD_ITEM* aIte
         otherNet = static_cast<BOARD_CONNECTED_ITEM*>( aOther )->GetNet();
 
     if( itemNet == otherNet )
+    {
         testClearance = testShorting = false;
+
+        // No hole testing for tracks/vias of the same net
+        if( dynamic_cast<PCB_TRACK*>( aItem ) && dynamic_cast<PCB_TRACK*>( aOther ) )
+            testHoles = false;
+
+        // No hole testing for pads/vias of the same defined net
+        if( itemNet && itemNet->GetNetCode() > 0 )
+            testHoles = false;
+    }
 
     std::shared_ptr<SHAPE> otherShape_shared_ptr;
 
@@ -701,14 +711,6 @@ void DRC_PROVIDER_COPPER_CLEARANCE::testTrackClearances()
                             // Filter:
                             [&]( BOARD_ITEM* other ) -> bool
                             {
-                                if( other->IsConnected() )
-                                {
-                                    BOARD_CONNECTED_ITEM* other_bci = static_cast<BOARD_CONNECTED_ITEM*>( other );
-
-                                    if( other_bci->GetNetCode() == track->GetNetCode() )
-                                        return false;
-                                }
-
                                 // For a track:track test, initiate only from the item with the lower UUID.  This
                                 // keeps us from running both A:B and B:A, without requiring shared mutable state
                                 // between DRC worker threads.
