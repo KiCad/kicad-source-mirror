@@ -87,6 +87,10 @@ BOOST_FIXTURE_TEST_CASE( DiffPairTuningStopsAtTrackWidthChanges, DIFF_PAIR_TUNIN
 
     checkLineUsesOnlyTrackWidth( pair.PLine() );
     checkLineUsesOnlyTrackWidth( pair.NLine() );
+
+    // A via at the end of a coupled track is no start for a pair
+    PNS::VVIA via( startItem->Anchor( 0 ), startItem->Layer(), startTrack.GetWidth(), startItem->Net() );
+    BOOST_CHECK( !topology.AssembleDiffPair( &via, pair ) );
 }
 
 

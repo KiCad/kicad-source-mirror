@@ -1047,21 +1047,16 @@ bool TOPOLOGY::AssembleDiffPair( ITEM* aStart, DIFF_PAIR& aPair )
 {
     NET_HANDLE   refNet = aStart->Net();
     NET_HANDLE   coupledNet = m_world->GetRuleResolver()->DpCoupledNet( refNet );
-    LINKED_ITEM* startItem = dynamic_cast<LINKED_ITEM*>( aStart );
 
-    if( !coupledNet || !startItem )
+    // A via is a linked item too, but no line can be assembled from it
+    if( !coupledNet || !aStart->OfKind( ITEM::SEGMENT_T | ITEM::ARC_T ) )
         return false;
+
+    LINKED_ITEM* startItem = static_cast<LINKED_ITEM*>( aStart );
 
     LINE lp = m_world->AssembleLine( startItem, nullptr, false, false, false );
 
-    std::vector<ITEM*> pItems;
     std::vector<ITEM*> nItems;
-
-    for( ITEM* item : lp.Links() )
-    {
-        if( item->OfKind( ITEM::SEGMENT_T | ITEM::ARC_T ) && item->Layers() == startItem->Layers() )
-            pItems.push_back( item );
-    }
 
     std::set<ITEM*> coupledItems;
     m_world->AllItemsInNet( coupledNet, coupledItems );
