@@ -1624,7 +1624,7 @@ void PCB_IO_IPC2581::addShape( wxXmlNode* aContentNode, const PCB_SHAPE& aShape,
 
         SHAPE_LINE_CHAIN chain = e.ConvertToPolyline( aShape.GetMaxError() );
 
-        if( aInline )
+        if( aInline || isArc )
         {
             int        stroke_width = aShape.GetStroke().GetWidth();
             LINE_STYLE dash = aShape.GetStroke().GetLineStyle();
@@ -1669,7 +1669,7 @@ void PCB_IO_IPC2581::addShape( wxXmlNode* aContentNode, const PCB_SHAPE& aShape,
         for( const VECTOR2I& pt : chain.CPoints() )
             poly_set.Append( pt );
 
-        if( aShape.GetFillMode() != FILL_T::NO_FILL && !isArc )
+        if( aShape.GetFillMode() != FILL_T::NO_FILL )
         {
             // IPC2581 does not allow strokes on filled elements
             addContourNode( special_node, poly_set, 0, FILL_T::FILLED_SHAPE, 0, LINE_STYLE::SOLID );
