@@ -410,7 +410,8 @@ static bool isCourtyardOverlap( PCB_MARKER* aMarker )
 
 
 BOOST_DATA_TEST_CASE_F( DRC_EXCLUSION_REGRESSION_FIXTURE, DRCExclusionsSurviveProjectRoundTrip,
-                        boost::unit_test::data::make( { "issue25101", "complex_hierarchy" } ), boardName )
+                        boost::unit_test::data::make( { "issue25101", "complex_hierarchy",
+                                                        "soldermask_bridge_all_tracks" } ), boardName )
 {
     // Exclude every violation on the board, write the exclusions to the project file, then load
     // the project back and run DRC again.  Nothing may be reported the second time round.  The
@@ -446,7 +447,8 @@ BOOST_DATA_TEST_CASE_F( DRC_EXCLUSION_REGRESSION_FIXTURE, DRCExclusionsSurvivePr
 
     // A violation found on several layers can be reported once per layer but serializes to a
     // single key, so one stored exclusion has to cover every marker that shares it
-    BOOST_REQUIRE_GT( m_board->Markers().size(), boardName == std::string( "issue25101" ) ? 0 : keyCounts.size() );
+    BOOST_REQUIRE_GT( m_board->Markers().size(),
+                      boardName == std::string( "complex_hierarchy" ) ? keyCounts.size() : 0 );
     BOOST_TEST_MESSAGE( "Markers: " << m_board->Markers().size() << "  distinct keys: " << keyCounts.size() );
 
     m_board->RecordDRCExclusions();

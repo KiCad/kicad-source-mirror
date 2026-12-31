@@ -244,7 +244,6 @@ void DRC_PROVIDER_MISC::testOutline()
         {
             std::shared_ptr<DRC_ITEM> drcItem = DRC_ITEM::Create( DRCE_INVALID_OUTLINE );
             drcItem->SetErrorDetail( _( "(Suspicious items found on Edge.Cuts layer)" ) );
-            drcItem->SetItems( m_board );
 
             reportViolation( drcItem, m_board->GetBoundingBox().Centre(), Edge_Cuts );
         }
@@ -268,7 +267,6 @@ void DRC_PROVIDER_MISC::testOutline()
         {
             std::shared_ptr<DRC_ITEM> drcItem = DRC_ITEM::Create( DRCE_INVALID_OUTLINE );
             drcItem->SetErrorDetail( _( "(no edges found on Edge.Cuts layer)" ) );
-            drcItem->SetItems( m_board );
 
             reportViolation( drcItem, m_board->GetBoundingBox().Centre(), Edge_Cuts );
         }
