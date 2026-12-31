@@ -973,7 +973,8 @@ int CONVERT_TOOL::CreateLines( const TOOL_EVENT& aEvent )
                         case SHAPE_T::ARC:
                         case SHAPE_T::POLY:
                         case SHAPE_T::RECTANGLE:
-                            break;
+                        case SHAPE_T::ELLIPSE:
+                        case SHAPE_T::ELLIPSE_ARC: break;
 
                         default:
                             aCollector.Remove( item );
@@ -1231,10 +1232,7 @@ int CONVERT_TOOL::CreateLines( const TOOL_EVENT& aEvent )
                                 : SHAPE_ELLIPSE( graphic->GetEllipseCenter(), graphic->GetEllipseMajorRadius(),
                                                  graphic->GetEllipseMinorRadius(), graphic->GetEllipseRotation() );
 
-                SHAPE_LINE_CHAIN chain = e.ConvertToPolyline( graphic->GetMaxError() );
-                SHAPE_POLY_SET   poly;
-                poly.AddOutline( chain );
-                processPolySet( poly, itemWidth, sourceNet );
+                processChain( e.ConvertToPolyline( graphic->GetMaxError() ), itemWidth, sourceNet );
                 break;
             }
 
