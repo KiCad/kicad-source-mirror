@@ -199,6 +199,36 @@ static void idf_append_shape( PCB_SHAPE* aGraphic, double aScale, double aOffX, 
         break;
     }
 
+    case SHAPE_T::ELLIPSE:
+    case SHAPE_T::ELLIPSE_ARC:
+    {
+        SHAPE_ELLIPSE ellipse =
+                aGraphic->GetShape() == SHAPE_T::ELLIPSE_ARC
+                        ? SHAPE_ELLIPSE( aGraphic->GetEllipseCenter(), aGraphic->GetEllipseMajorRadius(),
+                                         aGraphic->GetEllipseMinorRadius(), aGraphic->GetEllipseRotation(),
+                                         aGraphic->GetEllipseStartAngle(), aGraphic->GetEllipseEndAngle() )
+                        : SHAPE_ELLIPSE( aGraphic->GetEllipseCenter(), aGraphic->GetEllipseMajorRadius(),
+                                         aGraphic->GetEllipseMinorRadius(), aGraphic->GetEllipseRotation() );
+
+        const SHAPE_LINE_CHAIN chain = ellipse.ConvertToPolyline( aGraphic->GetMaxError() );
+
+        for( int ii = 0; ii < chain.SegmentCount(); ++ii )
+        {
+            const SEG seg = chain.CSegment( ii );
+
+            if( seg.A == seg.B )
+                continue;
+
+            sp.x = seg.A.x * aScale + aOffX;
+            sp.y = -seg.A.y * aScale + aOffY;
+            ep.x = seg.B.x * aScale + aOffX;
+            ep.y = -seg.B.y * aScale + aOffY;
+            aLines.push_back( new IDF_SEGMENT( sp, ep ) );
+        }
+
+        break;
+    }
+
     default:
         break;
     }
