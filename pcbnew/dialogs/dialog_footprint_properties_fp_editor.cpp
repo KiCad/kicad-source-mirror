@@ -546,6 +546,8 @@ bool DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR::checkFootprintName( const wxString& 
             doOverwrite->SetLibItemName( aFootprintName );
             return true;
         }
+
+        return false;
     }
 
     return true;
@@ -585,7 +587,8 @@ bool DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR::Validate()
         return false;
 
     // First, test for invalid chars in footprint name
-    wxString footprintName = m_FootprintNameCtrl->GetValue();
+    wxString footprintName = m_FootprintNameCtrl->GetValue().Trim( true );
+    m_FootprintNameCtrl->ChangeValue( footprintName );
     LIB_ID   overwrite;
 
     if( !checkFootprintName( footprintName, &overwrite ) )
