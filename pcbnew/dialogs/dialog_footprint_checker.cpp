@@ -110,6 +110,8 @@ void DIALOG_FOOTPRINT_CHECKER::runChecks()
                 m_frame->GetCanvas()->GetView()->Add( marker );
             };
 
+    bool malformedCourtyard = false;
+
     OUTLINE_ERROR_HANDLER outlineErrorHandler =
             [&]( const wxString& aMsg, BOARD_ITEM* aItemA, BOARD_ITEM* aItemB, const VECTOR2I& aPt )
             {
@@ -117,11 +119,13 @@ void DIALOG_FOOTPRINT_CHECKER::runChecks()
                     std::swap( aItemA, aItemB );
 
                 errorHandler( aItemA, aItemB, nullptr, DRCE_MALFORMED_COURTYARD, aMsg, aPt );
+                malformedCourtyard = true;
             };
 
     footprint->BuildCourtyardCaches( &outlineErrorHandler );
 
-    if( !footprint->AllowMissingCourtyard()
+    if( !malformedCourtyard
+            && !footprint->AllowMissingCourtyard()
             && footprint->GetCourtyard( F_CrtYd ).OutlineCount() == 0
             && footprint->GetCourtyard( B_CrtYd ).OutlineCount() == 0 )
     {

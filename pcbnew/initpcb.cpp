@@ -28,11 +28,9 @@
 
 #include <board.h>
 #include <board_design_settings.h>
-#include <footprint_editor_settings.h>
 
 #include <footprint_edit_frame.h>
 #include <widgets/appearance_controls.h>
-#include <drc/drc_item.h>
 
 
 bool PCB_EDIT_FRAME::Clear_Pcb( bool doAskAboutUnsavedChanges, bool aFinal )
@@ -121,35 +119,8 @@ void FOOTPRINT_EDIT_FRAME::Clear_Pcb()
 
     if( !m_isClosing )
     {
-        BOARD* newBoard = new BOARD;
-
-        if( FOOTPRINT_EDITOR_SETTINGS* cfg = GetSettings() )
-            newBoard->GetDesignSettings() = cfg->m_DesignSettings;
-
-        newBoard->SynchronizeNetsAndNetClasses( true );
-
-        // This board will only be used to hold a footprint for editing
-        newBoard->SetBoardUse( BOARD_USE::FPHOLDER );
-
-        // Setup our own severities for the Footprint Checker.
-        // These are not (at present) user-editable.
-        std::map<int, SEVERITY>& drcSeverities = newBoard->GetDesignSettings().m_DRCSeverities;
-
-        for( int errorCode = DRCE_FIRST; errorCode <= DRCE_LAST; ++errorCode )
-            drcSeverities[ errorCode ] = RPT_SEVERITY_ERROR;
-
-        drcSeverities[ DRCE_DRILLED_HOLES_COLOCATED ] = RPT_SEVERITY_WARNING;
-        drcSeverities[ DRCE_DRILLED_HOLES_TOO_CLOSE ] = RPT_SEVERITY_WARNING;
-
-        drcSeverities[ DRCE_PADSTACK ] = RPT_SEVERITY_WARNING;
-
-        drcSeverities[ DRCE_FOOTPRINT_TYPE_MISMATCH ] = RPT_SEVERITY_WARNING;
-
-        // clear filename, to avoid overwriting an old file
-        newBoard->SetFileName( wxEmptyString );
-
-        // Install newBoard before freeing the tab-owned boards so nothing aliased is deleted.
-        detachTabsForFullClear( newBoard );
+        // Install the new board before freeing the tab-owned boards so nothing aliased is deleted.
+        detachTabsForFullClear( makeFpHolderBoard( GetSettings() ).release() );
 
         GetScreen()->InitDataPoints( GetPageSizeIU() );
     }

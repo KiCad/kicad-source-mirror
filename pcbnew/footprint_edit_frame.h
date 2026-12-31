@@ -580,6 +580,9 @@ private:
      */
     void activateFootprintTab( FOOTPRINT_EDITOR_TAB_CONTEXT* aCtx );
 
+    /// Return an empty board set up to hold a footprint for editing.
+    static std::unique_ptr<BOARD> makeFpHolderBoard( FOOTPRINT_EDITOR_SETTINGS* aCfg );
+
     /**
      * Install aBoard as the active document non-destructively, wiring the tool environment and
      * resetting the tools before the caller frees any outgoing context.

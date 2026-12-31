@@ -1611,7 +1611,7 @@ void FOOTPRINT_EDIT_FRAME::installFootprintTabBoard( FOOTPRINT_EDITOR_TAB_CONTEX
 }
 
 
-static std::unique_ptr<BOARD> makeFpHolderBoard( FOOTPRINT_EDITOR_SETTINGS* aCfg )
+std::unique_ptr<BOARD> FOOTPRINT_EDIT_FRAME::makeFpHolderBoard( FOOTPRINT_EDITOR_SETTINGS* aCfg )
 {
     auto board = std::make_unique<BOARD>();
     board->SetBoardUse( BOARD_USE::FPHOLDER );
@@ -1634,6 +1634,20 @@ static std::unique_ptr<BOARD> makeFpHolderBoard( FOOTPRINT_EDITOR_SETTINGS* aCfg
                 board->SetLayerName( layer, dest_name );
         }
     }
+
+    // Setup our own severities for the Footprint Checker.
+    // These are not (at present) user-editable.
+    std::map<int, SEVERITY>& drcSeverities = board->GetDesignSettings().m_DRCSeverities;
+
+    for( int errorCode = DRCE_FIRST; errorCode <= DRCE_LAST; ++errorCode )
+        drcSeverities[ errorCode ] = RPT_SEVERITY_ERROR;
+
+    drcSeverities[ DRCE_DRILLED_HOLES_COLOCATED ] = RPT_SEVERITY_WARNING;
+    drcSeverities[ DRCE_DRILLED_HOLES_TOO_CLOSE ] = RPT_SEVERITY_WARNING;
+
+    drcSeverities[ DRCE_PADSTACK ] = RPT_SEVERITY_WARNING;
+
+    drcSeverities[ DRCE_FOOTPRINT_TYPE_MISMATCH ] = RPT_SEVERITY_WARNING;
 
     return board;
 }
@@ -3096,7 +3110,12 @@ void FOOTPRINT_EDIT_FRAME::CommonSettingsChanged( int aFlags )
         cfg->m_Window.grid.axes_enabled = true;
         GetGalDisplayOptions().ReadWindowSettings( cfg->m_Window );
 
-        GetBoard()->GetDesignSettings() = cfg->m_DesignSettings;
+        // The checker severities belong to the board, and the settings may hold those of another one
+        BOARD_DESIGN_SETTINGS&  bds = GetBoard()->GetDesignSettings();
+        std::map<int, SEVERITY> drcSeverities = bds.m_DRCSeverities;
+
+        bds = cfg->m_DesignSettings;
+        bds.m_DRCSeverities = drcSeverities;
         updateEnabledLayers();
     }
 
