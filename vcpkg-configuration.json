@@ -3,13 +3,13 @@
   "default-registry": {
     "kind": "git",
     "repository": "https://github.com/microsoft/vcpkg",
-    "baseline": "15b12b99a227d51e21c86dffd40385439eac87a0"
+    "baseline": "87d96081cf6a59f04956d05f7f19ee39cdb5765f"
   },
   "registries": [
     {
       "kind": "git",
       "repository": "https://gitlab.com/kicad/packaging/kicad-vcpkg-registry.git",
-      "baseline": "f486d2957fa7dd138c8e0c3f2fbbd513f7c3f3ec",
+      "baseline": "218a8b4490e0cfadf90474a72090223eb275109d",
       "packages": [
         "opencascade",
         "wxwidgets-34",
