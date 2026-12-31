@@ -186,7 +186,12 @@ void CONSTRAINT_EDIT_TOOL::updateConstraintMsgPanel( PCB_CONSTRAINT* aConstraint
         // Restore the default board readout (Pads/Vias/Tracks), unless a board selection owns the
         // panel now.
         if( board() && m_selectionTool && m_selectionTool->GetSelection().Empty() )
-            frame()->SetMsgPanel( board() );
+        {
+            if( board()->IsFootprintHolder() )
+                frame()->SetMsgPanel( board()->GetFirstFootprint() );
+            else
+                frame()->SetMsgPanel( board() );
+        }
 
         return;
     }
