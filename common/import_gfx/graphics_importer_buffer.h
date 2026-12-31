@@ -454,6 +454,13 @@ public:
         m_majorRadius = majorVec.EuclideanNorm();
         m_minorRadius = minorVec.EuclideanNorm();
         m_rotation = EDA_ANGLE( majorVec );
+
+        if( majorVec.Cross( minorVec ) < 0 )
+        {
+            std::swap( m_startAngle, m_endAngle );
+            m_startAngle = -m_startAngle;
+            m_endAngle = -m_endAngle;
+        }
     }
 
     BOX2D GetBoundingBox() const override

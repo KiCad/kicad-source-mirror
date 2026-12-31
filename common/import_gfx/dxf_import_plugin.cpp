@@ -672,7 +672,7 @@ void DXF_IMPORT_PLUGIN::addEllipse( const DL_EllipseData& aData )
     }
     else
     {
-        bufferToUse->AddEllipseArc( center, majorRadius, minorRadius, rotation, startAngle, endAngle, lineWidth );
+        bufferToUse->AddEllipseArc( center, majorRadius, minorRadius, rotation, -endAngle, -startAngle, lineWidth );
     }
 
     // Naive bounding

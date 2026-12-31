@@ -21,6 +21,7 @@
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
 #include <eda_item.h>
+#include <geometry/ellipse.h>
 #include <import_gfx/dxf_import_plugin.h>
 #include <import_gfx/graphics_importer_buffer.h>
 #include <base_units.h>
@@ -85,8 +86,10 @@ public:
                         const EDA_ANGLE& aStartAngle, const EDA_ANGLE& aEndAngle,
                         const IMPORTED_STROKE& aStroke ) override
     {
+        m_ellipseArcs.emplace_back( aCenter, aMajorRadius, aMinorRadius, aRotation, aStartAngle, aEndAngle );
     }
 
+    std::vector<ELLIPSE<double>>               m_ellipseArcs;
     std::vector<std::pair<VECTOR2D, VECTOR2D>> m_lines;
     std::vector<wxString>                      m_lineSourceLayers;
     std::vector<wxString>                      m_enabledSourceLayers;
@@ -202,83 +205,100 @@ BOOST_AUTO_TEST_CASE( SourceLayersAreReportedAndCanBeSkipped )
 
 BOOST_AUTO_TEST_CASE( DxfSourceLayersArePreserved )
 {
-    const char* dxf =
-        "0\n"
-        "SECTION\n"
-        "2\n"
-        "HEADER\n"
-        "9\n"
-        "$INSUNITS\n"
-        "70\n"
-        "4\n"
-        "0\n"
-        "ENDSEC\n"
-        "0\n"
-        "SECTION\n"
-        "2\n"
-        "TABLES\n"
-        "0\n"
-        "TABLE\n"
-        "2\n"
-        "LAYER\n"
-        "70\n"
-        "2\n"
-        "0\n"
-        "LAYER\n"
-        "2\n"
-        "Outline\n"
-        "70\n"
-        "0\n"
-        "62\n"
-        "7\n"
-        "6\n"
-        "Continuous\n"
-        "0\n"
-        "LAYER\n"
-        "2\n"
-        "Guide\n"
-        "70\n"
-        "0\n"
-        "62\n"
-        "7\n"
-        "6\n"
-        "Continuous\n"
-        "0\n"
-        "ENDTAB\n"
-        "0\n"
-        "ENDSEC\n"
-        "0\n"
-        "SECTION\n"
-        "2\n"
-        "ENTITIES\n"
-        "0\n"
-        "LINE\n"
-        "8\n"
-        "Outline\n"
-        "10\n"
-        "0\n"
-        "20\n"
-        "0\n"
-        "11\n"
-        "10\n"
-        "21\n"
-        "0\n"
-        "0\n"
-        "LINE\n"
-        "8\n"
-        "Guide\n"
-        "10\n"
-        "0\n"
-        "20\n"
-        "1\n"
-        "11\n"
-        "10\n"
-        "21\n"
-        "1\n"
-        "0\n"
-        "ENDSEC\n"
-        "0\n"
-        "EOF\n";
+    const char* dxf = "0\n"
+                      "SECTION\n"
+                      "2\n"
+                      "HEADER\n"
+                      "9\n"
+                      "$INSUNITS\n"
+                      "70\n"
+                      "4\n"
+                      "0\n"
+                      "ENDSEC\n"
+                      "0\n"
+                      "SECTION\n"
+                      "2\n"
+                      "TABLES\n"
+                      "0\n"
+                      "TABLE\n"
+                      "2\n"
+                      "LAYER\n"
+                      "70\n"
+                      "2\n"
+                      "0\n"
+                      "LAYER\n"
+                      "2\n"
+                      "Outline\n"
+                      "70\n"
+                      "0\n"
+                      "62\n"
+                      "7\n"
+                      "6\n"
+                      "Continuous\n"
+                      "0\n"
+                      "LAYER\n"
+                      "2\n"
+                      "Guide\n"
+                      "70\n"
+                      "0\n"
+                      "62\n"
+                      "7\n"
+                      "6\n"
+                      "Continuous\n"
+                      "0\n"
+                      "ENDTAB\n"
+                      "0\n"
+                      "ENDSEC\n"
+                      "0\n"
+                      "SECTION\n"
+                      "2\n"
+                      "ENTITIES\n"
+                      "0\n"
+                      "LINE\n"
+                      "8\n"
+                      "Outline\n"
+                      "10\n"
+                      "0\n"
+                      "20\n"
+                      "0\n"
+                      "11\n"
+                      "10\n"
+                      "21\n"
+                      "0\n"
+                      "0\n"
+                      "LINE\n"
+                      "8\n"
+                      "Guide\n"
+                      "10\n"
+                      "0\n"
+                      "20\n"
+                      "1\n"
+                      "11\n"
+                      "10\n"
+                      "21\n"
+                      "1\n"
+                      "0\n"
+                      "ELLIPSE\n"
+                      "8\n"
+                      "Outline\n"
+                      "10\n"
+                      "0\n"
+                      "20\n"
+                      "0\n"
+                      "11\n"
+                      "10\n"
+                      "21\n"
+                      "0\n"
+                      "40\n"
+                      "0.5\n"
+                      "41\n"
+                      "0\n"
+                      "42\n"
+                      "1.5707963267948966\n"
+                      "0\n"
+                      "ENDSEC\n"
+                      "0\n"
+                      "EOF\n";
 
     KI_TEST::SCOPED_TEMP_DIR tempDir( "kicad_dxf_layers" );
     const wxString           dxfPath = tempDir.CreateChildFileStr( "layers.dxf" );
@@ -311,6 +331,20 @@ BOOST_AUTO_TEST_CASE( DxfSourceLayersArePreserved )
     BOOST_REQUIRE_EQUAL( importer.m_lines.size(), 1 );
     BOOST_REQUIRE_EQUAL( importer.m_lineSourceLayers.size(), 1 );
     BOOST_CHECK_EQUAL( importer.m_lineSourceLayers[0], wxS( "Outline" ) );
+
+    IMPORTED_ELLIPSE_ARC mirrored( { 0, 0 }, 10, 5, ANGLE_0, -ANGLE_90, ANGLE_0, IMPORTED_STROKE( 0.1 ) );
+    MATRIX3x3D           mirrorX;
+    mirrorX.SetScale( VECTOR2D( -1, 1 ) );
+    mirrored.Transform( mirrorX, { 0, 0 } );
+    mirrored.ImportTo( importer );
+
+    BOOST_REQUIRE_EQUAL( importer.m_ellipseArcs.size(), 2 );
+    const ELLIPSE<double>& arc = importer.m_ellipseArcs[0];
+    const ELLIPSE<double>& mirroredArc = importer.m_ellipseArcs[1];
+    BOOST_CHECK_SMALL( arc.GetPointAtAngle( arc.StartAngle ).Distance( { 0, -5 } ), 1e-6 );
+    BOOST_CHECK_SMALL( arc.GetPointAtAngle( arc.EndAngle ).Distance( { 10, 0 } ), 1e-6 );
+    BOOST_CHECK_SMALL( mirroredArc.GetPointAtAngle( mirroredArc.StartAngle ).Distance( { -10, 0 } ), 1e-6 );
+    BOOST_CHECK_SMALL( mirroredArc.GetPointAtAngle( mirroredArc.EndAngle ).Distance( { 0, -5 } ), 1e-6 );
 }
 
 
