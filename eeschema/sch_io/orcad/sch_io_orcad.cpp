@@ -58,6 +58,8 @@
 #include <sch_io/orcad/orcad_records.h>
 #include <sch_io/orcad/orcad_stream.h>
 
+#include "libraries/symbol_library_adapter.h"
+
 
 std::string OrcadNormalizeCfbName( const std::string& aName )
 {
@@ -1005,18 +1007,34 @@ const std::vector<std::unique_ptr<LIB_SYMBOL>>& SCH_IO_ORCAD::loadOlbSymbols( co
 
 
 void SCH_IO_ORCAD::EnumerateSymbolLib( wxArrayString& aSymbolNameList, const wxString& aLibraryPath,
-                                       const std::map<std::string, UTF8>* )
+                                       const std::map<std::string, UTF8>* aProperties )
 {
+    bool powerSymbolsOnly = ( aProperties &&
+                              aProperties->contains( SYMBOL_LIBRARY_ADAPTER::PropPowerSymsOnly ) );
+
     for( const std::unique_ptr<LIB_SYMBOL>& symbol : loadOlbSymbols( aLibraryPath ) )
+    {
+        if( powerSymbolsOnly && !symbol->IsPower() )
+            continue;
+
         aSymbolNameList.Add( symbol->GetName() );
+    }
 }
 
 
 void SCH_IO_ORCAD::EnumerateSymbolLib( std::vector<LIB_SYMBOL*>& aSymbolList, const wxString& aLibraryPath,
-                                       const std::map<std::string, UTF8>* )
+                                       const std::map<std::string, UTF8>* aProperties )
 {
+    bool powerSymbolsOnly = ( aProperties &&
+                              aProperties->contains( SYMBOL_LIBRARY_ADAPTER::PropPowerSymsOnly ) );
+
     for( const std::unique_ptr<LIB_SYMBOL>& symbol : loadOlbSymbols( aLibraryPath ) )
+    {
+        if( powerSymbolsOnly && !symbol->IsPower() )
+            continue;
+
         aSymbolList.push_back( symbol.get() );
+    }
 }
 
 
