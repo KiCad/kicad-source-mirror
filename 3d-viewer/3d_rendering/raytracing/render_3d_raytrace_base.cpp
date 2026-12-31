@@ -1650,9 +1650,11 @@ void RENDER_3D_RAYTRACE_BASE::initializeBlockPositions( bool aCoverWindow )
     // Calc block positions for fast preview mode
     m_blockPositionsFast.clear();
 
+    // Only an interactive canvas larger than one preview block shows a preview
+    aCoverWindow |= std::min( m_windowSize.x, m_windowSize.y ) <= 4 * RAYPACKET_DIM + 4;
+
     unsigned int i = 0;
 
-    // Only the interactive canvas shows a preview
     while( !aCoverWindow )
     {
         const unsigned int mX = DecodeMorton2X(i);
@@ -1678,6 +1680,7 @@ void RENDER_3D_RAYTRACE_BASE::initializeBlockPositions( bool aCoverWindow )
     if( aCoverWindow )
     {
         m_realBufferSize = ( SFVEC2UI( m_windowSize.x, m_windowSize.y ) + RAYPACKET_MASK ) & RAYPACKET_INVMASK;
+        m_xoffset = m_yoffset = 0;
     }
     else
     {

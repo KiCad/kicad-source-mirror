@@ -73,8 +73,6 @@ void RENDER_3D_RAYTRACE_GL::SetCurWindowSize( const wxSize& aSize )
     {
         m_windowSize = aSize;
         glViewport( 0, 0, m_windowSize.x, m_windowSize.y );
-
-        initPbo();
     }
 }
 
@@ -232,7 +230,8 @@ void RENDER_3D_RAYTRACE_GL::initPbo()
 
         glGenBuffers( 1, &m_pboId );
         glBindBuffer( GL_PIXEL_UNPACK_BUFFER, m_pboId );
-        glBufferData( GL_PIXEL_UNPACK_BUFFER, m_pboDataSize, 0, GL_STREAM_DRAW );
+        glBufferData( GL_PIXEL_UNPACK_BUFFER, m_pboDataSize, std::vector<GLubyte>( m_pboDataSize ).data(),
+                      GL_STREAM_DRAW );
         glBindBuffer( GL_PIXEL_UNPACK_BUFFER, 0 );
 
         wxLogTrace( m_logTrace,
