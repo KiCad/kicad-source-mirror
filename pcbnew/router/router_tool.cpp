@@ -3169,6 +3169,9 @@ int ROUTER_TOOL::InlineDrag( const TOOL_EVENT& aEvent )
     SCOPED_TOOL_PUSHER raii( frame(), aEvent );
     Activate();
 
+    // Activating restores the cursor position forced by the last route, which is not where this drag starts
+    controls()->ForceCursorPosition( false );
+
     m_startItem = nullptr;
 
     PNS::ITEM_SET itemsToDrag;
