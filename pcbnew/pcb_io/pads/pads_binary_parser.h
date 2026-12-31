@@ -291,7 +291,7 @@ private:
     void parseRouteVertices();
 
     // Section-60 phase of parseRouteVertices: decode the via-junction ring, join each junction
-    // to its net through the section-49 relationship graph, and de-duplicate by coordinate.
+    // to its net through the section-49 relationship graph, and de-duplicate by coordinate and definition.
     std::vector<VIA_LOCATION> decodeViaLocations();
 
     // Seed one ROUTE per net from the decoded vias, resolving each via's padstack and drill span

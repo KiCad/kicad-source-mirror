@@ -32,6 +32,7 @@
 #include <numeric>
 #include <optional>
 #include <set>
+#include <tuple>
 #include <unordered_set>
 
 #include <fmt/format.h>
@@ -2335,13 +2336,13 @@ std::vector<BINARY_PARSER::VIA_LOCATION> BINARY_PARSER::decodeViaLocations()
         viaLocations.push_back( std::move( via ) );
     }
 
-    // Co-located vias are one physical via serialized once per junction that touches it, so the
-    // survivor takes the strongest net evidence any of them carries.
-    std::map<std::pair<int32_t, int32_t>, VIA_LOCATION> uniqueVias;
+    // Co-located vias of one definition are one physical via serialized once per junction that
+    // touches it, so the survivor takes the strongest net evidence any of them carries.
+    std::map<std::tuple<int32_t, int32_t, int>, VIA_LOCATION> uniqueVias;
 
     for( VIA_LOCATION& via : viaLocations )
     {
-        auto [it, inserted] = uniqueVias.try_emplace( std::make_pair( via.x, via.y ) );
+        auto [it, inserted] = uniqueVias.try_emplace( std::make_tuple( via.x, via.y, via.viaIndex ) );
 
         if( inserted )
         {
@@ -2350,9 +2351,6 @@ std::vector<BINARY_PARSER::VIA_LOCATION> BINARY_PARSER::decodeViaLocations()
         }
 
         VIA_LOCATION& existing = it->second;
-
-        if( existing.viaIndex != via.viaIndex )
-            THROW_IO_ERROR( "Conflicting co-located PADS via definitions" );
 
         if( via.relationshipNet )
         {
@@ -2374,7 +2372,7 @@ std::vector<BINARY_PARSER::VIA_LOCATION> BINARY_PARSER::decodeViaLocations()
     std::vector<VIA_LOCATION> deduplicated;
     deduplicated.reserve( uniqueVias.size() );
 
-    for( auto& [coordinate, via] : uniqueVias )
+    for( auto& [key, via] : uniqueVias )
         deduplicated.push_back( std::move( via ) );
 
     return deduplicated;
