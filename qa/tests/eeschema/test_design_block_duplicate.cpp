@@ -40,6 +40,7 @@
 #include <sch_symbol.h>
 #include <lib_symbol.h>
 #include <sch_edit_frame.h>
+#include <eeschema_helpers.h>
 #include <tool/tool_manager.h>
 #include <schematic.h>
 #include <kiid.h>
@@ -615,6 +616,56 @@ BOOST_AUTO_TEST_CASE( TestSplitSharedSheetKeepsUuids )
     }
 
     BOOST_CHECK_EQUAL( count, 1 );
+}
+
+
+/**
+ * Test that neither previewing nor placing a design block brings in the variants of its source project.
+ *
+ * https://gitlab.com/kicad/code/kicad/-/issues/25915
+ */
+BOOST_AUTO_TEST_CASE( TestDesignBlockVariantsStayBehind )
+{
+    wxString source = KI_TEST::GetEeschemaTestDataDir() + "issue24217/issue24217.kicad_sch";
+
+    // The design block preview loads the block into the open project
+    std::unique_ptr<SCHEMATIC> preview( EESCHEMA_HELPERS::LoadSchematic( source, false, true, nullptr, false ) );
+    BOOST_REQUIRE( preview );
+    BOOST_REQUIRE( preview->GetVariantNames().contains( wxS( "H0" ) ) );
+    BOOST_CHECK( !preview->Settings().m_VariantDescriptions.contains( wxS( "H0" ) ) );
+
+    wxString blockDir = GetTempFileName( "test_block" ) + ".kicad_block";
+    wxString blockFile = blockDir + wxFileName::GetPathSeparator() + "block.kicad_sch";
+    wxString sheetFile = GetTempFileName( "test_placed" ) + ".kicad_sch";
+    m_tempFiles.push_back( sheetFile );
+
+    BOOST_REQUIRE( wxFileName::Mkdir( blockDir ) );
+    BOOST_REQUIRE( wxCopyFile( source, blockFile ) );
+
+    m_schematic->CreateDefaultScreens();
+
+    SCH_SHEET* root = m_schematic->GetTopLevelSheet( 0 );
+    root->GetScreen()->SetFileName( GetTempFileName( "test_root" ) + ".kicad_sch" );
+
+    SCH_SHEET_PATH rootPath;
+    rootPath.push_back( root );
+
+    TOOL_MANAGER toolManager;
+    toolManager.SetEnvironment( m_schematic.get(), nullptr, nullptr, nullptr, nullptr );
+
+    SCH_SHEET* sheet = new SCH_SHEET( root );
+    wxString   error;
+    bool       placed = ChangeSheetFile( *m_schematic, rootPath, sheet, sheetFile, nullptr, nullptr, &blockFile,
+                                         nullptr, &toolManager, &error );
+
+    root->GetScreen()->Append( sheet );
+    wxFileName::Rmdir( blockDir, wxPATH_RMDIR_RECURSIVE );
+
+    BOOST_REQUIRE_MESSAGE( placed, error );
+    BOOST_REQUIRE( sheet->GetScreen() );
+    BOOST_CHECK( sheet->GetScreen()->Items().OfType( SCH_SYMBOL_T ).begin()
+                 != sheet->GetScreen()->Items().OfType( SCH_SYMBOL_T ).end() );
+    BOOST_CHECK( sheet->GetScreen()->GetVariantNames().empty() );
 }
 
 

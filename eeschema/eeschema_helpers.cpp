@@ -315,7 +315,9 @@ SCHEMATIC* EESCHEMA_HELPERS::LoadSchematic( const wxString& aFileName,
     for( SCH_SCREEN* screen = screens.GetFirst(); screen; screen = screens.GetNext() )
         screen->MigrateSimModels();
 
-    schematic->LoadVariants();
+    // A schematic only shown inside the open project must not add its variants to that project
+    if( !aForceDefaultProject )
+        schematic->LoadVariants();
 
     wxString projectName = project->GetProjectName();
 

@@ -146,7 +146,8 @@ static void initSheet( SCHEMATIC& aSchematic, SCH_SHEET* aSheet,
 static bool loadSheetFromFile( SCHEMATIC& aSchematic, SCH_SHEET* aSheet,
                                const SCH_SHEET_PATH& aParentPath,
                                const wxString& aFileName, bool aSkipRecursionCheck,
-                               bool aSkipLibCheck, SCH_EDIT_FRAME* aFrame, wxString* aError );
+                               bool aSkipLibCheck, SCH_EDIT_FRAME* aFrame, wxString* aError,
+                               const wxString& aCopiedFrom );
 
 static bool allowCaseSensitiveFileNameClashes( SCHEMATIC& aSchematic, const wxString& aOldName,
                                                const wxString& aSchematicFileName,
@@ -410,6 +411,7 @@ bool ChangeSheetFile( SCHEMATIC& aSchematic, const SCH_SHEET_PATH& aParentPath, 
     bool        loadFromFile = false;
     bool        isExistingSheet = false;
     bool        oldScreenHeld = false;
+    wxString    copiedFrom;
     SCH_SCREEN* useScreen = nullptr;
     SCH_SCREEN* oldScreen = nullptr;
 
@@ -450,6 +452,8 @@ bool ChangeSheetFile( SCHEMATIC& aSchematic, const SCH_SHEET_PATH& aParentPath, 
                             newAbsoluteFilename );
                 return fail( msg );
             }
+
+            copiedFrom = *aSourceSheetFilename;
         }
         else
         {
@@ -596,7 +600,7 @@ bool ChangeSheetFile( SCHEMATIC& aSchematic, const SCH_SHEET_PATH& aParentPath, 
 
         wxString loadError;
         bool     loaded = loadSheetFromFile( aSchematic, aSheet, currentSheet, newAbsoluteFilename,
-                                             false, true, aFrame, &loadError );
+                                             false, true, aFrame, &loadError, copiedFrom );
         bool     recursion = loaded
                              && checkSheetForRecursion( aSchematic, aSheet, currentSheet, &loadError );
 
@@ -676,7 +680,8 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
 static bool loadSheetFromFile( SCHEMATIC& aSchematic, SCH_SHEET* aSheet,
                                const SCH_SHEET_PATH& aParentPath,
                                const wxString& aFileName, bool aSkipRecursionCheck,
-                               bool aSkipLibCheck, SCH_EDIT_FRAME* aFrame, wxString* aError )
+                               bool aSkipLibCheck, SCH_EDIT_FRAME* aFrame, wxString* aError,
+                               const wxString& aCopiedFrom )
 {
     wxASSERT( aSheet );
 
@@ -1136,6 +1141,13 @@ static bool loadSheetFromFile( SCHEMATIC& aSchematic, SCH_SHEET* aSheet,
         prjScreens.ReplaceDuplicateTimeStamps();
     }
 
+    // A design block is shared between projects, so the variants of its source project stay behind
+    if( wxFileName( aCopiedFrom ).GetPath().EndsWith( wxS( "." ) + FILEEXT::KiCadDesignBlockPathExtension ) )
+    {
+        for( const wxString& variant : newScreen->GetVariantNames() )
+            newScreen->DeleteVariant( variant );
+    }
+
     // Attempt to create new symbol instances using the instance data loaded above.
     loadedSheets.AddNewSymbolInstances( aParentPath, projectNameForInstances( aSchematic ), true );
 
@@ -1185,7 +1197,7 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
     wxString error;
 
     return loadSheetFromFile( Schematic(), aSheet, *aCurrentSheet, aFileName, aSkipRecursionCheck,
-                              aSkipLibCheck, this, &error );
+                              aSkipLibCheck, this, &error, aSheet->GetScreen() ? aFileName : wxString() );
 }
 
 
