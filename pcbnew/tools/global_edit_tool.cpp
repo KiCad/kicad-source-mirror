@@ -296,8 +296,6 @@ int GLOBAL_EDIT_TOOL::ZonesManager( const TOOL_EVENT& aEvent )
     if( TOOL_MANAGER* manager = GetManager() )
         manager->PostEvent( EVENTS::ConnectivityChangedEvent );
 
-    editFrame->GetCanvas()->RedrawRatsnest();
-
     if( dialogResult == ZONE_MANAGER_REPOUR )
     {
         if( TOOL_MANAGER* manager = GetManager() )

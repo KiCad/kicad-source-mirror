@@ -3037,7 +3037,7 @@ int BOARD_INSPECTION_TOOL::LocalRatsnestTool( const TOOL_EVENT& aEvent )
                     }
                 }
 
-                m_toolMgr->GetView()->MarkTargetDirty( KIGFX::TARGET_OVERLAY );
+                m_frame->GetCanvas()->RedrawRatsnest();
 
                 return true;
             } );
@@ -3052,6 +3052,8 @@ int BOARD_INSPECTION_TOOL::LocalRatsnestTool( const TOOL_EVENT& aEvent )
                         for( PAD* pad : fp->Pads() )
                             pad->SetLocalRatsnestVisible( displayOptions().m_ShowGlobalRatsnest );
                     }
+
+                    m_frame->GetCanvas()->RedrawRatsnest();
                 }
             } );
 

@@ -310,6 +310,8 @@ public:
      */
     void OnBoardItemsChanged( BOARD& aBoard, std::vector<BOARD_ITEM*>& aItems ) override;
 
+    void OnBoardRatsnestChanged( BOARD& aBoard ) override;
+
     /**
      * Change the currently active layer to \a aLayer and also update the #APPEARANCE_CONTROLS.
      */

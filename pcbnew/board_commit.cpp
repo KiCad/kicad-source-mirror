@@ -804,10 +804,6 @@ void BOARD_COMMIT::Push( const wxString& aMessage, int aCommitFlags )
             connectivity->RecalculateRatsnest( this );
             board->UpdateRatsnestExclusions();
             connectivity->ClearLocalRatsnest();
-
-            if( frame )
-                frame->GetCanvas()->RedrawRatsnest();
-
             board->OnRatsnestChanged();
         }
 

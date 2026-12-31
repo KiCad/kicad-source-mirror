@@ -57,8 +57,8 @@ public:
      * Run the shared post-fill refresh once a fill commit has been pushed with connectivity
      * updates skipped.
      *
-     * Rebuilds connectivity and, unless \a aHeadless, repaints the ratsnest along with the
-     * remove-unconnected vias and pads that a plain canvas refresh would leave stale.  Callers
+     * Rebuilds connectivity and, unless \a aHeadless, repaints the remove-unconnected vias and
+     * pads that a plain canvas refresh would leave stale.  Callers
      * with no frame attached (e.g. the headless IPC API handler) must pass true.
      */
     void PostFillRefresh( bool aHeadless = false );
@@ -89,7 +89,7 @@ private:
     /// Refocus on an idle event (used after the Progress Reporter messes up the focus).
     void singleShotRefocus( wxIdleEvent& );
 
-    void rebuildConnectivity( bool aHeadless = false );
+    void rebuildConnectivity();
     void refresh();
 
     /**

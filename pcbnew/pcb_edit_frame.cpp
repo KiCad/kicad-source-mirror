@@ -2534,6 +2534,13 @@ void PCB_EDIT_FRAME::OnBoardItemsChanged( BOARD& aBoard, std::vector<BOARD_ITEM*
 }
 
 
+void PCB_EDIT_FRAME::OnBoardRatsnestChanged( BOARD& aBoard )
+{
+    if( GetCanvas() )
+        GetCanvas()->RedrawRatsnest();
+}
+
+
 void PCB_EDIT_FRAME::HardRedraw()
 {
     // The libraries were read once and then cached. A refresh is where they need to be refreshed
