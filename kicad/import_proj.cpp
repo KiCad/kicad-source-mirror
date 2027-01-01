@@ -229,8 +229,8 @@ void IMPORT_PROJ_HELPER::SaveImportedFiles()
 
 void IMPORT_PROJ_HELPER::EasyEDAProProjectHandler( int aImportedSchFileType, int aImportedPcbFileType )
 {
-    const bool isV3 =
-            aImportedSchFileType == SCH_IO_MGR::SCH_EASYEDAPRO_V3 || aImportedPcbFileType == PCB_IO_MGR::EASYEDAPRO_V3;
+    const bool isV3 = aImportedSchFileType == SCH_IO_MGR::SCH_EASYEDAPRO_V3
+                        || aImportedPcbFileType == PCB_IO_MGR::EASYEDAPRO_V3;
 
     // Sch/PCB importers both assign FPIDs under ShortenLibName( archive ); advertise that
     // nickname as the source footprint lib so post-import reconciler keeps it (instead of
