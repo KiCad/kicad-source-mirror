@@ -705,7 +705,7 @@ void PANEL_SETUP_NETCLASSES::OnNetclassAssignmentSort( wxGridEvent& event )
 
 void PANEL_SETUP_NETCLASSES::OnNetclassGridMouseEvent( wxMouseEvent& aEvent )
 {
-    int col = m_netclassGrid->XToCol( aEvent.GetPosition().x );
+    int col = m_netclassGrid->XToCol( m_netclassGrid->CalcUnscrolledPosition( aEvent.GetPosition() ).x );
 
     if( aEvent.Moving() || aEvent.Entering() )
     {
