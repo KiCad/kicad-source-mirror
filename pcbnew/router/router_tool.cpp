@@ -2485,6 +2485,8 @@ int ROUTER_TOOL::SpreadTracks( const TOOL_EVENT& aEvent )
     auto loadTrackItems =
             [&]()
             {
+                // A new world leaves the last picked item stale
+                m_startItem = nullptr;
                 trackItems.Clear();
 
                 for( EDA_ITEM* item : curSelection.GetItemsSortedBySelectionOrder() )
