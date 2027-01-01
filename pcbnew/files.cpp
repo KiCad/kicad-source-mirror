@@ -715,8 +715,7 @@ bool PCB_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
             loaderOptions.plugin_configurator =
                     [&]( PCB_IO& aPlugin )
                     {
-                        if( LAYER_MAPPABLE_PLUGIN* mappable_pi =
-                                    dynamic_cast<LAYER_MAPPABLE_PLUGIN*>( &aPlugin ) )
+                        if( LAYER_MAPPABLE_PLUGIN* mappable_pi = dynamic_cast<LAYER_MAPPABLE_PLUGIN*>( &aPlugin ) )
                         {
                             if( !ADVANCED_CFG::GetCfg().m_ImportSkipLayerMapping )
                             {
@@ -730,8 +729,7 @@ bool PCB_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
                             }
                         }
 
-                        if( PROJECT_CHOOSER_PLUGIN* chooser_pi =
-                                    dynamic_cast<PROJECT_CHOOSER_PLUGIN*>( &aPlugin ) )
+                        if( PROJECT_CHOOSER_PLUGIN* chooser_pi = dynamic_cast<PROJECT_CHOOSER_PLUGIN*>( &aPlugin ) )
                         {
                             const auto chooseProjectCallback =
                                     [this]( const std::vector<IMPORT_PROJECT_DESC>& aProjects )
@@ -914,20 +912,17 @@ bool PCB_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
 
         // we should not ask PCB_IOs to do these items:
         loadedBoard->BuildListOfNets();
-        wxLogTrace( traceAllegroPerf, wxT( "Post-load BuildListOfNets: %.3f ms" ),
-                    postLoadTimer.msecs( true ) );
+        wxLogTrace( traceAllegroPerf, wxT( "Post-load BuildListOfNets: %.3f ms" ), postLoadTimer.msecs( true ) );
 
         progressReporter.KeepRefreshing();
 
         m_toolManager->RunAction( PCB_ACTIONS::repairBoard, true);
-        wxLogTrace( traceAllegroPerf, wxT( "Post-load repairBoard: %.3f ms" ),
-                    postLoadTimer.msecs( true ) );
+        wxLogTrace( traceAllegroPerf, wxT( "Post-load repairBoard: %.3f ms" ), postLoadTimer.msecs( true ) );
 
         progressReporter.KeepRefreshing();
 
         m_toolManager->RunAction( PCB_ACTIONS::rehatchShapes );
-        wxLogTrace( traceAllegroPerf, wxT( "Post-load rehatchShapes: %.3f ms" ),
-                    postLoadTimer.msecs( true ) );
+        wxLogTrace( traceAllegroPerf, wxT( "Post-load rehatchShapes: %.3f ms" ), postLoadTimer.msecs( true ) );
 
         progressReporter.KeepRefreshing();
 
@@ -1001,8 +996,7 @@ bool PCB_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
     // Rebuild list of nets (full ratsnest rebuild)
     PROF_TIMER connectivityTimer;
     GetBoard()->BuildConnectivity( &progressReporter );
-    wxLogTrace( traceAllegroPerf, wxT( "Post-load BuildConnectivity: %.3f ms" ),
-                connectivityTimer.msecs( true ) );
+    wxLogTrace( traceAllegroPerf, wxT( "Post-load BuildConnectivity: %.3f ms" ), connectivityTimer.msecs( true ) );
 
     // Load project settings after setting up board; some of them depend on the nets list
     LoadProjectSettings();
@@ -1023,10 +1017,8 @@ bool PCB_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
 
     // Syncs the UI (appearance panel, etc) with the loaded board and project
     OnBoardLoaded();
-    wxLogTrace( traceAllegroPerf, wxT( "Post-load OnBoardLoaded: %.3f ms" ),
-                connectivityTimer.msecs( true ) );
-    wxLogTrace( traceAllegroPerf, wxT( "=== Post-load pipeline total: %.3f ms ===" ),
-                connectivityTimer.msecs() );
+    wxLogTrace( traceAllegroPerf, wxT( "Post-load OnBoardLoaded: %.3f ms" ), connectivityTimer.msecs( true ) );
+    wxLogTrace( traceAllegroPerf, wxT( "=== Post-load pipeline total: %.3f ms ===" ), connectivityTimer.msecs() );
 
     // Refresh the 3D view, if any
     if( EDA_3D_VIEWER_FRAME* our3DViewer = GetOur3DViewerFrame() )
@@ -1066,8 +1058,7 @@ bool PCB_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
 }
 
 
-bool PCB_EDIT_FRAME::SavePcbFile( const wxString& aFileName, bool addToHistory,
-                                  bool aChangeProject )
+bool PCB_EDIT_FRAME::SavePcbFile( const wxString& aFileName, bool addToHistory, bool aChangeProject )
 {
     // please, keep it simple.  prompting goes elsewhere.
     wxFileName pcbFileName = aFileName;
@@ -1088,10 +1079,8 @@ bool PCB_EDIT_FRAME::SavePcbFile( const wxString& aFileName, bool addToHistory,
 
     if( !IsWritable( pcbFileName ) )
     {
-        wxString msg = wxString::Format( _( "Insufficient permissions to write file '%s'." ),
-                                         pcbFileName.GetFullPath() );
-
-        DisplayError( this, msg );
+        DisplayError( this, wxString::Format( _( "Insufficient permissions to write file '%s'." ),
+                                              pcbFileName.GetFullPath() ) );
         return false;
     }
 
@@ -1343,13 +1332,13 @@ bool PCB_EDIT_FRAME::importFile( const wxString& aFileName, int aFileType,
 }
 
 
-void PCB_EDIT_FRAME::reconcileImportedFootprintLibraries(
-        std::vector<std::unique_ptr<FOOTPRINT>> aDefinitions, const wxString& aBoardPath )
+void PCB_EDIT_FRAME::reconcileImportedFootprintLibraries( std::vector<std::unique_ptr<FOOTPRINT>> aDefinitions,
+                                                          const wxString& aBoardPath )
 {
     WX_STRING_REPORTER reporter;
 
-    ReconcileImportedFootprints( std::move( aDefinitions ), *GetBoard(), Prj(), aBoardPath,
-                                 m_importProperties, reporter );
+    ReconcileImportedFootprints( std::move( aDefinitions ), *GetBoard(), Prj(), aBoardPath, m_importProperties,
+                                 reporter );
 
     if( reporter.HasMessage() )
     {

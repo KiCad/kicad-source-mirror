@@ -47,8 +47,7 @@
 
 
 FOOTPRINT_IMPORT_RECONCILER::FOOTPRINT_IMPORT_RECONCILER( FOOTPRINT_LIBRARY_ADAPTER& aAdapter,
-                                                         const wxString& aProjectPath,
-                                                         REPORTER&       aReporter ) :
+                                                         const wxString& aProjectPath, REPORTER& aReporter ) :
         m_adapter( aAdapter ),
         m_projectPath( aProjectPath ),
         m_reporter( aReporter )
@@ -214,18 +213,19 @@ FOOTPRINT_IMPORT_RECONCILER::Reconcile( BOARD* aBoard,
 
     // definitions can carry a different nickname from the placed footprints, so a unique name still
     // matches, but an ambiguous one must not
-    auto findDef = [&]( const wxString& aNick, const wxString& aName ) -> FOOTPRINT*
-    {
-        if( auto it = defByKey.find( SOURCE_KEY( aNick, aName ) ); it != defByKey.end() )
-            return it->second;
+    auto findDef =
+            [&]( const wxString& aNick, const wxString& aName ) -> FOOTPRINT*
+            {
+                if( auto it = defByKey.find( SOURCE_KEY( aNick, aName ) ); it != defByKey.end() )
+                    return it->second;
 
-        auto byName = defsByName.find( aName );
+                auto byName = defsByName.find( aName );
 
-        if( byName == defsByName.end() || byName->second.size() != 1 )
-            return nullptr;
+                if( byName == defsByName.end() || byName->second.size() != 1 )
+                    return nullptr;
 
-        return byName->second.front();
-    };
+                return byName->second.front();
+            };
 
     // preload source libs before membership queries
     for( const wxString& nick : aSourceLibNicknames )
@@ -237,65 +237,66 @@ FOOTPRINT_IMPORT_RECONCILER::Reconcile( BOARD* aBoard,
     std::set<wxString> provenance( aSourceLibNicknames.begin(), aSourceLibNicknames.end() );
 
     // resolve one source lib, empty if none or ambiguous
-    auto resolveSource = [&]( const FOOTPRINT* aFp, const wxString& aName ) -> wxString
-    {
-        std::vector<wxString> candidates;
-        wxString              ownNick = aFp->GetFPID().GetUniStringLibNickname();
-
-        if( !ownNick.IsEmpty() )
-            candidates.push_back( ownNick );
-
-        for( const wxString& nick : aSourceLibNicknames )
-        {
-            if( nick != ownNick )
-                candidates.push_back( nick );
-        }
-
-        std::vector<wxString> matches;
-
-        for( const wxString& nick : candidates )
-        {
-            if( !m_adapter.GetRow( nick ) )
-                continue;
-
-            // A nickname the importer emitted is not provenance.  An unrelated library that
-            // happens to carry the name must not swallow the imported definition, so it takes the
-            // link only when it holds the same footprint.
-            if( provenance.count( nick ) )
+    auto resolveSource =
+            [&]( const FOOTPRINT* aFp, const wxString& aName ) -> wxString
             {
-                // some plugins throw for a footprint their library lacks
-                bool exists = false;
+                std::vector<wxString> candidates;
+                wxString              ownNick = aFp->GetFPID().GetUniStringLibNickname();
 
-                try
+                if( !ownNick.IsEmpty() )
+                    candidates.push_back( ownNick );
+
+                for( const wxString& nick : aSourceLibNicknames )
                 {
-                    exists = m_adapter.FootprintExists( nick, aName );
-                }
-                catch( const IO_ERROR& )
-                {
+                    if( nick != ownNick )
+                        candidates.push_back( nick );
                 }
 
-                if( !exists )
-                    continue;
-            }
-            else
-            {
-                FOOTPRINT* def = findDef( ownNick, aName );
+                std::vector<wxString> matches;
 
-                if( !def )
-                    continue;
+                for( const wxString& nick : candidates )
+                {
+                    if( !m_adapter.GetRow( nick ) )
+                        continue;
 
-                // one load answers both existence and equivalence, FootprintExists is itself a load
-                std::unique_ptr<FOOTPRINT> candidate( m_adapter.LoadFootprint( nick, aName, true ) );
+                    // A nickname the importer emitted is not provenance.  An unrelated library that
+                    // happens to carry the name must not swallow the imported definition, so it takes the
+                    // link only when it holds the same footprint.
+                    if( provenance.count( nick ) )
+                    {
+                        // some plugins throw for a footprint their library lacks
+                        bool exists = false;
 
-                if( !candidate || !sameInterface( *candidate, *def ) )
-                    continue;
-            }
+                        try
+                        {
+                            exists = m_adapter.FootprintExists( nick, aName );
+                        }
+                        catch( const IO_ERROR& )
+                        {
+                        }
 
-            matches.push_back( nick );
-        }
+                        if( !exists )
+                            continue;
+                    }
+                    else
+                    {
+                        FOOTPRINT* def = findDef( ownNick, aName );
 
-        return matches.size() == 1 ? matches.front() : wxString( wxEmptyString );
-    };
+                        if( !def )
+                            continue;
+
+                        // one load answers both existence and equivalence, FootprintExists is itself a load
+                        std::unique_ptr<FOOTPRINT> candidate( m_adapter.LoadFootprint( nick, aName, true ) );
+
+                        if( !candidate || !sameInterface( *candidate, *def ) )
+                            continue;
+                    }
+
+                    matches.push_back( nick );
+                }
+
+                return matches.size() == 1 ? matches.front() : wxString( wxEmptyString );
+            };
 
     // per-instance target, empty target = cache-bound
     std::map<SOURCE_KEY, wxString>                targetByKey;
@@ -327,22 +328,23 @@ FOOTPRINT_IMPORT_RECONCILER::Reconcile( BOARD* aBoard,
     // a cache moved to Windows or macOS
     std::set<wxString> takenFiles;
 
-    auto uniqueName = [&takenFiles]( const wxString& aName )
-    {
-        for( int suffix = 0; ; ++suffix )
-        {
-            wxString candidate = suffix ? wxString::Format( wxS( "%s_%d" ), aName, suffix ) : aName;
+    auto uniqueName =
+            [&takenFiles]( const wxString& aName )
+            {
+                for( int suffix = 0; ; ++suffix )
+                {
+                    wxString candidate = suffix ? wxString::Format( wxS( "%s_%d" ), aName, suffix ) : aName;
 
-            // the library indexes items by file name, so the item name must already be a legal one
-            ReplaceIllegalFileNameChars( candidate, '_' );
+                    // the library indexes items by file name, so the item name must already be a legal one
+                    ReplaceIllegalFileNameChars( candidate, '_' );
 
-            wxString fileName = candidate;
-            fileName.MakeLower();
+                    wxString fileName = candidate;
+                    fileName.MakeLower();
 
-            if( takenFiles.insert( fileName ).second )
-                return candidate;
-        }
-    };
+                    if( takenFiles.insert( fileName ).second )
+                        return candidate;
+                }
+            };
 
     // canonical def per cache key, fall back to unique placed instance if importer gave none
     std::map<wxString, FOOTPRINT*>          cacheDefs;
@@ -417,7 +419,8 @@ FOOTPRINT_IMPORT_RECONCILER::Reconcile( BOARD* aBoard,
         {
             m_reporter.Report( wxString::Format( _( "Imported footprint '%s' has %zu differing placed "
                                                     "versions; each is kept as its own library item." ),
-                                                 name, items.size() ),
+                                                 name,
+                                                 items.size() ),
                                RPT_SEVERITY_INFO );
         }
 
@@ -437,9 +440,11 @@ FOOTPRINT_IMPORT_RECONCILER::Reconcile( BOARD* aBoard,
 
         if( cacheNameByKey.count( key ) && cacheNameByKey[key] != name )
         {
-            renameReports.push_back(
-                    wxString::Format( _( "Imported footprint '%s' from '%s' was renamed to '%s' "
-                                         "in the import cache." ), name, key.first, cacheNameByKey[key] ) );
+            renameReports.push_back( wxString::Format( _( "Imported footprint '%s' from '%s' was renamed to '%s' "
+                                                          "in the import cache." ),
+                                                       name,
+                                                       key.first,
+                                                       cacheNameByKey[key] ) );
         }
     }
 
@@ -508,9 +513,9 @@ FOOTPRINT_IMPORT_RECONCILER::Reconcile( BOARD* aBoard,
 }
 
 
-void FOOTPRINT_IMPORT_RECONCILER::writeAndRegisterCache(
-        const wxString& aCacheNickname, const std::map<wxString, FOOTPRINT*>& aCacheDefs,
-        FOOTPRINT_IMPORT_RECONCILE_RESULT& aResult )
+void FOOTPRINT_IMPORT_RECONCILER::writeAndRegisterCache( const wxString& aCacheNickname,
+                                                         const std::map<wxString, FOOTPRINT*>& aCacheDefs,
+                                                         FOOTPRINT_IMPORT_RECONCILE_RESULT& aResult )
 {
     wxFileName finalFn( m_projectPath, aCacheNickname, FILEEXT::KiCadFootprintLibPathExtension );
     wxString   finalPath = finalFn.GetFullPath();
@@ -521,9 +526,8 @@ void FOOTPRINT_IMPORT_RECONCILER::writeAndRegisterCache(
 
     if( existingRow && !isManagedCache( existingRow ) )
     {
-        m_reporter.Report( wxString::Format( _( "A footprint library named '%s' is already "
-                                                "registered; leaving imported footprints "
-                                                "unresolved." ), aCacheNickname ),
+        m_reporter.Report( wxString::Format( _( "A footprint library named '%s' is already registered; leaving "
+                                                "imported footprints unresolved." ), aCacheNickname ),
                            RPT_SEVERITY_ERROR );
         return;
     }
@@ -532,22 +536,23 @@ void FOOTPRINT_IMPORT_RECONCILER::writeAndRegisterCache(
 
     if( !pi )
     {
-        m_reporter.Report( _( "Cannot reconcile imported footprints: no KiCad footprint "
-                              "writer." ), RPT_SEVERITY_ERROR );
+        m_reporter.Report( _( "Cannot reconcile imported footprints: no KiCad footprint writer." ),
+                           RPT_SEVERITY_ERROR );
         return;
     }
 
     // best-effort cleanup, must not throw
-    auto safeDelete = [&pi]( const wxString& aPath )
-    {
-        try
-        {
-            pi->DeleteLibrary( aPath );
-        }
-        catch( const IO_ERROR& )
-        {
-        }
-    };
+    auto safeDelete =
+            [&pi]( const wxString& aPath )
+            {
+                try
+                {
+                    pi->DeleteLibrary( aPath );
+                }
+                catch( const IO_ERROR& )
+                {
+                }
+            };
 
     bool wrote = false;
 
@@ -577,8 +582,9 @@ void FOOTPRINT_IMPORT_RECONCILER::writeAndRegisterCache(
     }
     catch( const IO_ERROR& ioe )
     {
-        m_reporter.Report( wxString::Format( _( "Error writing imported footprint cache "
-                                                "'%s': %s" ), aCacheNickname, ioe.What() ),
+        m_reporter.Report( wxString::Format( _( "Error writing imported footprint cache '%s': %s" ),
+                                             aCacheNickname,
+                                             ioe.What() ),
                            RPT_SEVERITY_ERROR );
     }
 
@@ -599,8 +605,8 @@ void FOOTPRINT_IMPORT_RECONCILER::writeAndRegisterCache(
         }
         else
         {
-            m_reporter.Report( wxString::Format( _( "A library already exists at '%s'; leaving "
-                                                    "imported footprints unresolved." ),
+            m_reporter.Report( wxString::Format( _( "A library already exists at '%s'; leaving imported footprints "
+                                                    "unresolved." ),
                                                  finalPath ),
                                RPT_SEVERITY_ERROR );
             safeDelete( tempPath );
@@ -610,8 +616,7 @@ void FOOTPRINT_IMPORT_RECONCILER::writeAndRegisterCache(
 
     if( !wxRenameFile( tempPath, finalPath, false ) )
     {
-        m_reporter.Report( wxString::Format( _( "Could not publish imported footprint cache to "
-                                                "'%s'." ), finalPath ),
+        m_reporter.Report( wxString::Format( _( "Could not publish imported footprint cache to '%s'." ), finalPath ),
                            RPT_SEVERITY_ERROR );
         safeDelete( tempPath );
         return;
@@ -632,8 +637,8 @@ bool FOOTPRINT_IMPORT_RECONCILER::registerCacheRow( const wxString& aCacheNickna
 
     if( !tableOpt || !*tableOpt )
     {
-        m_reporter.Report( _( "Cannot register imported footprint cache: no project library "
-                              "table." ), RPT_SEVERITY_ERROR );
+        m_reporter.Report( _( "Cannot register imported footprint cache: no project library table." ),
+                           RPT_SEVERITY_ERROR );
         return false;
     }
 
@@ -641,9 +646,8 @@ bool FOOTPRINT_IMPORT_RECONCILER::registerCacheRow( const wxString& aCacheNickna
     wxString           cacheFile = aCacheNickname + wxS( "." )
                                    + wxString( FILEEXT::KiCadFootprintLibPathExtension );
     wxString           uri = wxS( "${KIPRJMOD}/" ) + cacheFile;
-    LIBRARY_TABLE_ROW* row = table->HasRow( aCacheNickname )
-                                     ? table->Row( aCacheNickname ).value_or( nullptr )
-                                     : &table->InsertRow();
+    LIBRARY_TABLE_ROW* row = table->HasRow( aCacheNickname ) ? table->Row( aCacheNickname ).value_or( nullptr )
+                                                             : &table->InsertRow();
 
     if( !row )
         return false;
@@ -657,8 +661,8 @@ bool FOOTPRINT_IMPORT_RECONCILER::registerCacheRow( const wxString& aCacheNickna
     // an unsaved row is gone on restart, so the cache cannot be claimed
     if( !table->Save() )
     {
-        m_reporter.Report( _( "Error saving project footprint library table; imported footprints "
-                              "left unresolved." ), RPT_SEVERITY_ERROR );
+        m_reporter.Report( _( "Error saving project footprint library table; imported footprints left unresolved." ),
+                           RPT_SEVERITY_ERROR );
         return false;
     }
 
@@ -668,10 +672,11 @@ bool FOOTPRINT_IMPORT_RECONCILER::registerCacheRow( const wxString& aCacheNickna
 }
 
 
-FOOTPRINT_IMPORT_RECONCILE_RESULT
-ReconcileImportedFootprints( std::vector<std::unique_ptr<FOOTPRINT>> aDefinitions, BOARD& aBoard,
-                             PROJECT& aProject, const wxString& aBoardPath,
-                             const std::map<std::string, UTF8>* aProperties, REPORTER& aReporter )
+FOOTPRINT_IMPORT_RECONCILE_RESULT ReconcileImportedFootprints( std::vector<std::unique_ptr<FOOTPRINT>> aDefinitions,
+                                                               BOARD& aBoard, PROJECT& aProject,
+                                                               const wxString& aBoardPath,
+                                                               const std::map<std::string, UTF8>* aProperties,
+                                                               REPORTER& aReporter )
 {
     FOOTPRINT_IMPORT_RECONCILE_RESULT result;
 
@@ -698,18 +703,18 @@ ReconcileImportedFootprints( std::vector<std::unique_ptr<FOOTPRINT>> aDefinition
     }
     catch( const IO_ERROR& ioe )
     {
-        aReporter.Report( wxString::Format( _( "Could not reconcile imported footprint libraries: "
-                                               "%s" ), ioe.What() ), RPT_SEVERITY_ERROR );
+        aReporter.Report( wxString::Format( _( "Could not reconcile imported footprint libraries: %s" ), ioe.What() ),
+                          RPT_SEVERITY_ERROR );
     }
 
     return result;
 }
 
 
-FOOTPRINT_IMPORT_RECONCILE_RESULT
-ReconcileImportedFootprints( PCB_IO& aPlugin, BOARD& aBoard, PROJECT& aProject,
-                             const wxString& aBoardPath,
-                             const std::map<std::string, UTF8>* aProperties, REPORTER& aReporter )
+FOOTPRINT_IMPORT_RECONCILE_RESULT ReconcileImportedFootprints( PCB_IO& aPlugin, BOARD& aBoard, PROJECT& aProject,
+                                                               const wxString& aBoardPath,
+                                                               const std::map<std::string, UTF8>* aProperties,
+                                                               REPORTER& aReporter )
 {
     std::vector<std::unique_ptr<FOOTPRINT>> definitions;
 
@@ -723,8 +728,8 @@ ReconcileImportedFootprints( PCB_IO& aPlugin, BOARD& aBoard, PROJECT& aProject,
         // importer retains no definitions, the placed footprints are the fallback
     }
 
-    return ReconcileImportedFootprints( std::move( definitions ), aBoard, aProject, aBoardPath,
-                                        aProperties, aReporter );
+    return ReconcileImportedFootprints( std::move( definitions ), aBoard, aProject, aBoardPath, aProperties,
+                                        aReporter );
 }
 
 
