@@ -3058,14 +3058,15 @@ BOARD_CONNECTED_ITEM* PNS_KICAD_IFACE::createBoardItem( PNS::ITEM* aItem )
 
     if( newBoardItem )
     {
-        if( aItem->IsLocked() )
-            newBoardItem->SetLocked( true );
-
         BOARD_ITEM* src = aItem->GetSourceItem();
 
         // A new route may borrow its start track as source for solder mask only, which does not
         // make it a piece of that track
         const bool isReplacement = src && ( aItem->Parent() || m_removedItems.contains( src ) );
+
+        // The lock of a group stays with the group
+        if( aItem->IsLocked() && ( !isReplacement || src->IsLocallyLocked() ) )
+            newBoardItem->SetLocked( true );
 
         if( isReplacement && !m_itemGroups.contains( src ) )
         {
