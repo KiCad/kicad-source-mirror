@@ -11,6 +11,8 @@
 
 #include "pcb_netlist_utils.h"
 
+#include <algorithm>
+
 #include <board.h>
 #include <board_design_settings.h>
 #include <footprint.h>
@@ -86,14 +88,15 @@ void LoadNetlistFootprints( BOARD* aBoard, NETLIST& aNetlist, REPORTER& aReporte
 
         if( aNetlist.IsFindByTimeStamp() )
         {
-            for( const KIID& uuid : component->GetKIIDs() )
-            {
-                KIID_PATH path = component->GetPath();
-                path.push_back( uuid );
+            const FOOTPRINTS& footprints = aBoard->Footprints();
 
-                if( ( fpOnBoard = aBoard->FindFootprintByPath( path ) ) != nullptr )
-                    break;
-            }
+            auto it = std::find_if( footprints.begin(), footprints.end(),
+                                    [&]( const FOOTPRINT* aFootprint )
+                                    {
+                                        return component->MatchesPath( aFootprint->GetPath() );
+                                    } );
+
+            fpOnBoard = it == footprints.end() ? nullptr : *it;
         }
         else
         {

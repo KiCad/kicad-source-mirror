@@ -24,6 +24,7 @@
 #include <wx/tokenzr.h>
 #include <wx/log.h>
 
+#include <core/kicad_algo.h>
 #include <footprint.h>
 #include <richio.h>
 #include <string_utils.h>
@@ -96,6 +97,25 @@ void COMPONENT::SetFootprint( FOOTPRINT* aFootprint )
 COMPONENT_NET COMPONENT::m_emptyNet;
 
 
+
+
+bool COMPONENT::MatchesPath( const KIID_PATH& aPath ) const
+{
+    if( aPath.empty() )
+        return false;
+
+    if( aPath.size() == m_path.size() + 1 && aPath.IsContainedWithin( m_path )
+        && alg::contains( m_kiids, aPath.back() ) )
+    {
+        return true;
+    }
+
+    return std::any_of( m_units.begin(), m_units.end(),
+                        [&]( const UNIT_INFO& aUnit )
+                        {
+                            return aUnit.m_path == aPath;
+                        } );
+}
 
 
 const COMPONENT_NET& COMPONENT::GetNet( const wxString& aPinName ) const
@@ -473,23 +493,9 @@ COMPONENT* NETLIST::GetComponentByReference( const wxString& aReference )
 
 COMPONENT* NETLIST::GetComponentByPath( const KIID_PATH& aUuidPath )
 {
-    if( aUuidPath.empty() )
-        return nullptr;
-
-    KIID comp_uuid = aUuidPath.back();
-    KIID_PATH base = aUuidPath;
-
-    if( !base.empty() )
-        base.pop_back();
-
     for( COMPONENT& component : m_components )
     {
-        const std::vector<KIID>& kiids = component.GetKIIDs();
-
-        if( base != component.GetPath() )
-            continue;
-
-        if( std::find( kiids.begin(), kiids.end(), comp_uuid ) != kiids.end() )
+        if( component.MatchesPath( aUuidPath ) )
             return &component;
     }
 
@@ -563,21 +569,22 @@ void NETLIST::ApplyGroupMembership()
     {
         for( const KIID_PATH& member : group.members )
         {
-            COMPONENT* component = nullptr;
+            // Instance path, match the exact instance. The same symbol uuid exists once
+            // per instance of a shared sheet, only the path tells them apart.
+            COMPONENT* component = GetComponentByPath( member );
 
-            if( member.size() > 1 )
-            {
-                // Instance path, match the exact instance. The same symbol uuid exists once
-                // per instance of a shared sheet, only the path tells them apart.
-                component = GetComponentByPath( member );
-            }
-            else if( member.size() == 1 )
-            {
-                // Bare symbol uuid
+            // Bare symbol uuid
+            if( !component && member.size() == 1 )
                 component = GetComponentByUuid( member.front() );
-            }
 
-            if( component )
+            if( !component )
+                continue;
+
+            const KIID_PATH& sheet = component->GetPath();
+            bool             ownSheet = member.size() == sheet.size() + 1 && member.IsContainedWithin( sheet );
+
+            // With units in several groups the one on the component's own sheet decides
+            if( ownSheet || !component->GetGroup() )
                 component->SetGroup( &group );
         }
     }

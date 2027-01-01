@@ -203,8 +203,17 @@ protected:
     SCH_SYMBOL* findNextSymbol( EDA_ITEM* aItem, const SCH_SHEET_PATH& aSheetPath,
                                 const EXPORT_EXCLUSION& aExcluded = nullptr );
 
+    using PACKAGE_UNIT_HANDLER = std::function<void( const SCH_SYMBOL*, const SCH_SHEET_PATH& )>;
+
     /**
-     * @return true if an exported unit on the sheet whose suffix names this package owns its footprint.
+     * Call \a aHandler for each exported unit of the package \a aSymbol belongs to, on every sheet.
+     */
+    void forEachPackageUnit( const SCH_SYMBOL* aSymbol, const SCH_SHEET_PATH& aSheetPath,
+                             const EXPORT_EXCLUSION& aExcluded, const PACKAGE_UNIT_HANDLER& aHandler ) const;
+
+    /**
+     * @return true if an exported unit on another sheet owns this package's footprint.  The owner is the lowest
+     *         unit, among those on a sheet whose suffix names the package if there are any.
      */
     bool packageOwnedElsewhere( const SCH_SYMBOL* aSymbol, const SCH_SHEET_PATH& aSheetPath,
                                 const EXPORT_EXCLUSION& aExcluded ) const;

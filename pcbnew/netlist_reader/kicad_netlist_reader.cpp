@@ -554,6 +554,12 @@ void KICAD_NETLIST_PARSER::parseComponent()
                             NeedRIGHT();
                             break;
 
+                        case T_tstamps:
+                            NeedSYMBOLorNUMBER();
+                            info.m_path = KIID_PATH( From_UTF8( CurText() ) );
+                            NeedRIGHT();
+                            break;
+
                         case T_pins:
                             while( ( token = NextTok() ) != T_RIGHT )
                             {

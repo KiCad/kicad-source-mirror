@@ -266,7 +266,7 @@ SCH_SYMBOL* NETLIST_EXPORTER_BASE::findNextSymbol( EDA_ITEM* aItem, const SCH_SH
     // If symbol is a "multi parts per package" type
     if( libSymbol->GetUnitCount() > 1 )
     {
-        // A package spanning sheets belongs to the unit on its suffix's sheet, so the footprint path matches the ref
+        // A package spanning sheets belongs to one of them whatever the page order
         if( packageOwnedElsewhere( symbol, aSheetPath, aExcluded ) )
             return nullptr;
 
@@ -332,6 +332,31 @@ void NETLIST_EXPORTER_BASE::prepareBoardNetNodes( std::vector<std::pair<SCH_PIN*
 }
 
 
+void NETLIST_EXPORTER_BASE::forEachPackageUnit( const SCH_SYMBOL* aSymbol, const SCH_SHEET_PATH& aSheetPath,
+                                                const EXPORT_EXCLUSION& aExcluded,
+                                                const PACKAGE_UNIT_HANDLER& aHandler ) const
+{
+    const SCHEMATIC* schematic = aSymbol->Schematic();
+    const wxString   base = aSymbol->GetBaseRef( &aSheetPath );
+    const wxString   suffix = schematic->GetPackageRefSuffix( aSymbol, aSheetPath );
+
+    for( const SCH_SHEET_PATH& path : m_exportSheets )
+    {
+        for( SCH_ITEM* item : path.LastScreen()->Items().OfType( SCH_SYMBOL_T ) )
+        {
+            const SCH_SYMBOL* other = static_cast<const SCH_SYMBOL*>( item );
+
+            if( other->GetLibId() == aSymbol->GetLibId() && other->GetBaseRef( &path ) == base
+                && schematic->GetPackageRefSuffix( other, path ) == suffix
+                && !( aExcluded && aExcluded( other, path ) ) )
+            {
+                aHandler( other, path );
+            }
+        }
+    }
+}
+
+
 bool NETLIST_EXPORTER_BASE::packageOwnedElsewhere( const SCH_SYMBOL* aSymbol, const SCH_SHEET_PATH& aSheetPath,
                                                    const EXPORT_EXCLUSION& aExcluded ) const
 {
@@ -342,30 +367,26 @@ bool NETLIST_EXPORTER_BASE::packageOwnedElsewhere( const SCH_SYMBOL* aSymbol, co
 
     const wxString suffix = schematic->GetPackageRefSuffix( aSymbol, aSheetPath );
 
-    if( suffix == schematic->GetRefSuffix( aSheetPath ) )
-        return false;
-
-    const wxString base = aSymbol->GetBaseRef( &aSheetPath );
-
-    for( const SCH_SHEET_PATH& path : m_exportSheets )
-    {
-        if( schematic->GetRefSuffix( path ) != suffix )
-            continue;
-
-        for( SCH_ITEM* item : path.LastScreen()->Items().OfType( SCH_SYMBOL_T ) )
-        {
-            const SCH_SYMBOL* other = static_cast<const SCH_SYMBOL*>( item );
-
-            if( other->GetLibId() == aSymbol->GetLibId() && other->GetBaseRef( &path ) == base
-                    && schematic->GetPackageRefSuffix( other, path ) == suffix
-                    && !( aExcluded && aExcluded( other, path ) ) )
+    auto rank =
+            [&]( const SCH_SYMBOL* aUnit, const SCH_SHEET_PATH& aPath )
             {
-                return true;
-            }
-        }
-    }
+                return std::make_pair( schematic->GetRefSuffix( aPath ) != suffix, aUnit->GetUnitSelection( &aPath ) );
+            };
 
-    return false;
+    const SCH_SHEET_PATH* owner = &aSheetPath;
+    std::pair<bool, int>  lowest = rank( aSymbol, aSheetPath );
+
+    forEachPackageUnit( aSymbol, aSheetPath, aExcluded,
+                        [&]( const SCH_SYMBOL* aUnit, const SCH_SHEET_PATH& aPath )
+                        {
+                            if( std::pair<bool, int> unitRank = rank( aUnit, aPath ); unitRank < lowest )
+                            {
+                                lowest = unitRank;
+                                owner = &aPath;
+                            }
+                        } );
+
+    return *owner != aSheetPath;
 }
 
 

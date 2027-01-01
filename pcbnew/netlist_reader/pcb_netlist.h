@@ -195,6 +195,11 @@ public:
 
     const std::vector<KIID>& GetKIIDs() const { return m_kiids; }
 
+    /**
+     * @return true if \a aPath is the path of any unit of this component.
+     */
+    bool MatchesPath( const KIID_PATH& aPath ) const;
+
     void SetFootprintFilters( const wxArrayString& aFilters ) { m_footprintFilters = aFilters; }
     const wxArrayString& GetFootprintFilters() const { return m_footprintFilters; }
 
@@ -236,6 +241,7 @@ public:
     {
         wxString              m_unitName; // e.g. A
         std::vector<wxString> m_pins;     // pin numbers in this unit
+        KIID_PATH             m_path;     // only set if the unit is on another sheet than the component
     };
 
     void                          SetUnitInfo( const std::vector<UNIT_INFO>& aUnits ) { m_units = aUnits; }

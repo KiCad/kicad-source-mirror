@@ -244,4 +244,33 @@ BOOST_AUTO_TEST_CASE( Jumpers )
 }
 
 
+// https://gitlab.com/kicad/code/kicad/-/issues/21001
+// Unit 1 of J1 is on page 4 and other units are on pages 2 and 3
+BOOST_AUTO_TEST_CASE( MultiUnitSheetPath )
+{
+    wxFileName fn( KI_TEST::GetTestDataRootDir() );
+    fn.RemoveLastDir();
+    fn.RemoveLastDir();
+    fn.AppendDir( "demos" );
+    fn.AppendDir( "jetson-agx-thor-baseboard" );
+    fn.SetFullName( "jetson-agx-thor-baseboard.kicad_sch" );
+
+    LoadSchematic( fn );
+    WriteNetlist();
+
+    NETLIST                         netlist;
+    std::unique_ptr<NETLIST_READER> reader(
+            NETLIST_READER::GetNetlistReader( &netlist, GetNetlistPath( true ), wxEmptyString ) );
+
+    BOOST_REQUIRE( reader );
+    BOOST_REQUIRE_NO_THROW( reader->LoadNetlist() );
+
+    COMPONENT* j1 = netlist.GetComponentByReference( "J1" );
+    BOOST_REQUIRE( j1 );
+    BOOST_CHECK_EQUAL( j1->GetHumanReadablePath(), "/SoM_Power/" );
+
+    Cleanup();
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

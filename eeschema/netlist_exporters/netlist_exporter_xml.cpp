@@ -739,39 +739,33 @@ XNODE* NETLIST_EXPORTER_XML::makeSymbols( unsigned aCtl )
                 //
                 // However, the user isn't required to place all units, so keep a fallback default unit info.
                 const std::vector<LIB_SYMBOL::UNIT_PIN_INFO>& defaultUnitInfo = libSym->GetUnitPinInfo();
-                std::map<int, SCH_SYMBOL*>                    symbolByUnit;
 
-                auto addUnitSymbol =
-                        [&]( SCH_SYMBOL* aUnitSymbol )
-                        {
-                            if( !aUnitSymbol )
-                                return;
+                // Units on other sheets count too, and a footprint can still have the path of one of them
+                std::map<int, std::pair<const SCH_SYMBOL*, const SCH_SHEET_PATH*>> placedUnits;
 
-                            int unit = aUnitSymbol->GetUnitSelection( &sheet );
-
-                            if( unit > 0 )
-                                symbolByUnit.try_emplace( unit, aUnitSymbol );
-                        };
-
-                addUnitSymbol( symbol );
-
-                auto extraUnitRange = extra_units.equal_range( symbol );
-
-                // Collect the other placed units that share this reference so each unit number
-                // can be resolved back to the specific SCH_SYMBOL instance on the sheet.
-                for( auto it = extraUnitRange.first; it != extraUnitRange.second; ++it )
-                    addUnitSymbol( *it );
+                if( defaultUnitInfo.size() > 1 )
+                {
+                    forEachPackageUnit( symbol, sheet, excluded,
+                                        [&]( const SCH_SYMBOL* aUnit, const SCH_SHEET_PATH& aPath )
+                                        {
+                                            placedUnits.try_emplace( aUnit->GetUnitSelection( &aPath ), aUnit, &aPath );
+                                        } );
+                }
 
                 // Emit every unit slot from the default library symbol, but override that slot's
                 // metadata with the placed unit's resolved library symbol when one exists.
                 for( size_t unitIdx = 0; unitIdx < defaultUnitInfo.size(); ++unitIdx )
                 {
                     LIB_SYMBOL::UNIT_PIN_INFO unitInfo = defaultUnitInfo[unitIdx];
-                    auto                      symbolIt = symbolByUnit.find( unitIdx + 1 );
+                    wxString                  otherSheetPath;
 
-                    if( symbolIt != symbolByUnit.end() )
+                    if( auto it = placedUnits.find( unitIdx + 1 ); it != placedUnits.end() )
                     {
-                        const std::unique_ptr<LIB_SYMBOL>& unitLibSym = symbolIt->second->GetLibSymbolRef();
+                        const auto& [unitSymbol, unitSheet] = it->second;
+                        const std::unique_ptr<LIB_SYMBOL>& unitLibSym = unitSymbol->GetLibSymbolRef();
+
+                        if( *unitSheet != sheet )
+                            otherSheetPath = unitSheet->PathAsString() + unitSymbol->m_Uuid.AsString();
 
                         if( unitLibSym )
                         {
@@ -786,6 +780,9 @@ XNODE* NETLIST_EXPORTER_XML::makeSymbols( unsigned aCtl )
                     XNODE* xunit;
                     xunitInfo->AddChild( xunit = node( wxT( "unit" ) ) );
                     xunit->AddAttribute( wxT( "name" ), unitInfo.m_unitName );
+
+                    if( !otherSheetPath.empty() )
+                        xunit->AddAttribute( wxT( "tstamps" ), otherSheetPath );
 
                     XNODE* xpins;
                     xunit->AddChild( xpins = node( wxT( "pins" ) ) );
