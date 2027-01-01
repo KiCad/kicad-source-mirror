@@ -1337,8 +1337,12 @@ void PCB_EDIT_FRAME::reconcileImportedFootprintLibraries( std::vector<std::uniqu
 {
     WX_STRING_REPORTER reporter;
 
-    ReconcileImportedFootprints( std::move( aDefinitions ), *GetBoard(), Prj(), aBoardPath, m_importProperties,
-                                 reporter );
+    FOOTPRINT_IMPORT_RECONCILE_RESULT result = ReconcileImportedFootprints( std::move( aDefinitions ), *GetBoard(),
+                                                                            Prj(), aBoardPath, m_importProperties,
+                                                                            reporter );
+
+    if( result.m_linkedToCache || result.m_linkedToSource )
+        OnModify();
 
     if( reporter.HasMessage() )
     {
