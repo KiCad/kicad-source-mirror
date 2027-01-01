@@ -19,9 +19,11 @@
 
 #include "ref_suffix_split.h"
 
+#include <algorithm>
 #include <set>
 #include <sstream>
 
+#include <board.h>
 #include <footprint.h>
 #include <mail_type.h>
 
@@ -53,6 +55,66 @@ std::optional<SHEET_REF_SUFFIXES> ParseRefSuffixes( const std::string& aPayload 
 }
 
 
+// Array copies keep the symbol path as well, but repeat a footprint or are populated together
+static bool areVariantSiblings( const FOOTPRINT* aFirst, const FOOTPRINT* aSecond )
+{
+    if( aFirst->GetFPID() == aSecond->GetFPID() || ( !aFirst->IsDNP() && !aSecond->IsDNP() ) )
+        return false;
+
+    // Older boards have no entry on a footprint that the variant replaces, so do not fall back
+    for( const wxString& name : aFirst->GetBoard()->GetVariantNames() )
+    {
+        const FOOTPRINT_VARIANT* first = aFirst->GetVariant( name );
+        const FOOTPRINT_VARIANT* second = aSecond->GetVariant( name );
+
+        if( first && second && !first->GetDNP() && !second->GetDNP() )
+            return false;
+    }
+
+    return true;
+}
+
+
+// Maps the footprints that different variants place for one symbol to the first of them
+static std::map<KIID, KIID> findVariantRoots( const FOOTPRINTS& aFootprints )
+{
+    std::map<std::pair<KIID_PATH, wxString>, std::vector<const FOOTPRINT*>> candidates;
+    std::map<KIID, KIID>                                                    roots;
+
+    for( const FOOTPRINT* footprint : aFootprints )
+    {
+        const BOARD* board = footprint->GetBoard();
+
+        if( board && !board->GetVariantNames().empty() && !footprint->GetPath().empty() && !footprint->IsBoardOnly() )
+            candidates[{ footprint->GetPath(), footprint->GetReference() }].push_back( footprint );
+    }
+
+    for( const auto& candidate : candidates )
+    {
+        const std::vector<const FOOTPRINT*>& footprints = candidate.second;
+        bool                                 siblings = true;
+
+        for( size_t i = 1; i < footprints.size() && siblings; ++i )
+        {
+            siblings = std::all_of( footprints.begin(), footprints.begin() + i,
+                                    [&]( const FOOTPRINT* aOther )
+                                    {
+                                        return areVariantSiblings( aOther, footprints[i] );
+                                    } );
+        }
+
+        // With a copy among them nothing tells which footprints belong together
+        if( !siblings )
+            continue;
+
+        for( const FOOTPRINT* footprint : footprints )
+            roots[footprint->m_Uuid] = footprints.front()->m_Uuid;
+    }
+
+    return roots;
+}
+
+
 std::map<KIID, FOOTPRINT_REF_SPLIT> SplitRefSuffixes( const FOOTPRINTS&         aFootprints,
                                                       const SHEET_REF_SUFFIXES* aSuffixes, bool aSuffixMode )
 {
@@ -66,6 +128,7 @@ std::map<KIID, FOOTPRINT_REF_SPLIT> SplitRefSuffixes( const FOOTPRINTS&         
     std::map<KIID, FOOTPRINT_REF_SPLIT>        splits;
     std::map<std::pair<KIID, wxString>, GROUP> groups;
     std::set<KIID>                             grouped;
+    const std::map<KIID, KIID>                 variantRoots = findVariantRoots( aFootprints );
 
     auto groupKey =
             []( const FOOTPRINT* aFootprint, const FOOTPRINT_REF_SPLIT& aSplit )
@@ -82,6 +145,10 @@ std::map<KIID, FOOTPRINT_REF_SPLIT> SplitRefSuffixes( const FOOTPRINTS&         
 
         split.Base = ref;
         split.Representative = footprint->m_Uuid;
+        split.VariantRoot = footprint->m_Uuid;
+
+        if( auto it = variantRoots.find( footprint->m_Uuid ); it != variantRoots.end() )
+            split.VariantRoot = it->second;
 
         if( aSuffixes && !sheet.empty() )
         {
@@ -126,6 +193,13 @@ std::map<KIID, FOOTPRINT_REF_SPLIT> SplitRefSuffixes( const FOOTPRINTS&         
         {
             split.Unknown = true;
             continue;
+        }
+
+        if( split.VariantRoot != footprint->m_Uuid )
+        {
+            split.Representative = split.VariantRoot;
+            split.Shared = true;
+            splits[split.VariantRoot].Shared = true;
         }
 
         if( !entry )

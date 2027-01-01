@@ -51,8 +51,9 @@ struct FOOTPRINT_REF_SPLIT
     wxString Base;            ///< Reference without its sheet suffix
     wxString Suffix;          ///< Composed suffix of the footprint's sheet path
     KIID     Representative;  ///< Copy whose placement numbers the base this footprint shares
+    KIID     VariantRoot;     ///< First of the footprints that different variants place for its symbol
     bool     Unknown = false; ///< Text follows the number and no known suffix accounts for it
-    bool     Shared = false;  ///< One of the copies on reused sheets that share a base
+    bool     Shared = false;  ///< One of the copies on reused sheets or in variants that share a base
 };
 
 /**

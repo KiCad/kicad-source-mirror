@@ -694,6 +694,12 @@ bool DIALOG_BOARD_REANNOTATE::BuildFootprintList( std::vector<REFDES_INFO>& aBad
             {
                 if( m_changeArray[i].NewRefDes == m_changeArray[j].NewRefDes )
                 {
+                    if( splits.at( m_changeArray[i].Uuid ).VariantRoot
+                        == splits.at( m_changeArray[j].Uuid ).VariantRoot )
+                    {
+                        continue;
+                    }
+
                     ShowReport( wxString::Format( _( "Duplicate instances of %s" ), m_changeArray[j].NewRefDes ),
                                 RPT_SEVERITY_ERROR );
 

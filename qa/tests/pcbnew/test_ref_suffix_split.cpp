@@ -22,6 +22,7 @@
 #include <board.h>
 #include <footprint.h>
 #include <mail_type.h>
+#include <pcbnew_utils/board_file_utils.h>
 #include <ref_suffix_split.h>
 
 
@@ -96,6 +97,56 @@ BOOST_AUTO_TEST_CASE( NumericSuffixNeedsTheSchematic )
     BOOST_CHECK( !split.Unknown );
     BOOST_CHECK_EQUAL( split.Base, wxS( "R7" ) );
     BOOST_CHECK_EQUAL( split.Suffix, wxS( "2" ) );
+}
+
+
+BOOST_AUTO_TEST_CASE( VariantFootprintsShareOneBase )
+{
+    std::unique_ptr<BOARD> board = KI_TEST::RequireBoardFromPcbnewQAData( "variant_test/variant_test.kicad_pcb" );
+
+    // An array copy keeps the path and reference, and stays a component of its own after a footprint change
+    FOOTPRINT* original = board->FindFootprintByReference( wxS( "R4" ) );
+    FOOTPRINT* copy = static_cast<FOOTPRINT*>( original->Duplicate( IGNORE_PARENT_GROUP ) );
+    copy->SetFPID( board->FindFootprintByReference( wxS( "R2" ) )->GetFPID() );
+    board->Add( copy );
+
+    std::map<KIID, FOOTPRINT_REF_SPLIT> splits = SplitRefSuffixes( board->Footprints(), nullptr, false );
+    std::map<wxString, std::set<KIID>>  representatives;
+
+    for( const FOOTPRINT* footprint : board->Footprints() )
+    {
+        const FOOTPRINT_REF_SPLIT& split = splits[footprint->m_Uuid];
+
+        BOOST_CHECK_EQUAL( split.Shared, footprint->GetReference() == wxS( "R2" ) );
+        representatives[footprint->GetReference()].insert( split.Representative );
+    }
+
+    BOOST_CHECK_EQUAL( representatives[wxS( "R2" )].size(), 1 );
+
+    // Both populated in the same variant
+    for( FOOTPRINT* footprint : { original, copy } )
+    {
+        footprint->SetDNP();
+        footprint->AddVariant( wxS( "Variant A" ) )->SetDNP( false );
+    }
+
+    splits = SplitRefSuffixes( board->Footprints(), nullptr, false );
+    BOOST_CHECK( !splits[copy->m_Uuid].Shared );
+
+    original->SetDNP( false );
+    splits = SplitRefSuffixes( board->Footprints(), nullptr, false );
+    BOOST_CHECK( !splits[copy->m_Uuid].Shared );
+
+    // A copy of one sibling must not take the place of the original
+    FOOTPRINT* sibling = board->FindFootprintByReference( wxS( "R2" ) );
+    board->Add( sibling->Duplicate( IGNORE_PARENT_GROUP ), ADD_MODE::APPEND );
+    splits = SplitRefSuffixes( board->Footprints(), nullptr, false );
+    BOOST_CHECK( !splits[sibling->m_Uuid].Shared );
+
+    // Nothing can be a variant sibling once the board has no variants
+    board->DeleteVariant( wxS( "Variant A" ) );
+    splits = SplitRefSuffixes( board->Footprints(), nullptr, false );
+    BOOST_CHECK( !splits[copy->m_Uuid].Shared );
 }
 
 
