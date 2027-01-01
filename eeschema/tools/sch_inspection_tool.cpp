@@ -322,7 +322,12 @@ int SCH_INSPECTION_TOOL::DiffSymbol( const TOOL_EVENT& aEvent )
         return 0;
     }
 
-    DiffSymbol( static_cast<SCH_SYMBOL*>( selection.Front() ) );
+    SCH_SYMBOL* symbol = dynamic_cast<SCH_SYMBOL*>( selection.Front() );
+
+    if( !symbol )
+        return 0;
+
+    DiffSymbol( symbol );
     return 0;
 }
 
@@ -1277,8 +1282,12 @@ int SCH_INSPECTION_TOOL::ShowDatasheet( const TOOL_EVENT& aEvent )
         if( selection.Empty() )
             return 0;
 
-        SCH_SYMBOL* symbol = (SCH_SYMBOL*) selection.Front();
-        SCH_FIELD*  field = symbol->GetField( FIELD_T::DATASHEET );
+        SCH_SYMBOL* symbol = dynamic_cast<SCH_SYMBOL*>( selection.Front() );
+
+        if( !symbol )
+            return 0;
+
+        SCH_FIELD* field = symbol->GetField( FIELD_T::DATASHEET );
 
         // Use GetShownText() to resolve any text variables
         datasheet = field->GetShownText( &symbol->Schematic()->CurrentSheet(), FOR_GUI );

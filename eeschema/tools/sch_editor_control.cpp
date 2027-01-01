@@ -3406,7 +3406,7 @@ int SCH_EDITOR_CONTROL::EditWithSymbolEditor( const TOOL_EVENT& aEvent )
     SYMBOL_EDIT_FRAME*  symbolEditor;
 
     if( selection.GetSize() >= 1 )
-        symbol = (SCH_SYMBOL*) selection.Front();
+        symbol = dynamic_cast<SCH_SYMBOL*>( selection.Front() );
 
     if( selection.IsHover() )
         m_toolMgr->RunAction( ACTIONS::selectionClear );

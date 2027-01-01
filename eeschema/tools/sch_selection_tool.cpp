@@ -1177,7 +1177,10 @@ int SCH_SELECTION_TOOL::Main( const TOOL_EVENT& aEvent )
                         std::vector<SCH_PIN*> pins;
 
                         for( EDA_ITEM* item : m_selection )
-                            pins.push_back( static_cast<SCH_PIN*>( item ) );
+                        {
+                            if( item->Type() == SCH_PIN_T )
+                                pins.push_back( static_cast<SCH_PIN*>( item ) );
+                        }
 
                         for( SCH_PIN* pin : pins )
                         {

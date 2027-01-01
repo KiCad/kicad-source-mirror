@@ -514,7 +514,7 @@ int SCH_LINE_WIRE_BUS_TOOL::UnfoldBus( const TOOL_EVENT& aEvent )
 SCH_LINE* SCH_LINE_WIRE_BUS_TOOL::getBusForUnfolding()
 {
     SCH_SELECTION& selection = m_selectionTool->RequestSelection( { SCH_ITEM_LOCATE_BUS_T } );
-    return static_cast<SCH_LINE*>( selection.Front() );
+    return dynamic_cast<SCH_LINE*>( selection.Front() );
 }
 
 

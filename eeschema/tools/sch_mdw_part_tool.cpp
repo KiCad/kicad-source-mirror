@@ -105,10 +105,14 @@ int SCH_MDW_PART_TOOL::AssignPart( const TOOL_EVENT& aEvent )
 {
     SCH_SELECTION& selection = m_selectionTool->RequestSelection( { SCH_SYMBOL_T } );
 
-    if( selection.Size() != 1 )
+    if( selection.Empty() || selection.Size() != 1 )
         return 0;
 
-    SCH_SYMBOL*                     symbol = static_cast<SCH_SYMBOL*>( selection.Front() );
+    SCH_SYMBOL* symbol = dynamic_cast<SCH_SYMBOL*>( selection.Front() );
+
+    if( !symbol )
+        return 0;
+
     std::optional<MDW_TEAM_LIBRARY> binding = partBinding( *symbol );
 
     if( !binding )

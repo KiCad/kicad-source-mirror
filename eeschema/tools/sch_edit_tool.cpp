@@ -1969,9 +1969,16 @@ int SCH_EDIT_TOOL::SwapPins( const TOOL_EVENT& aEvent )
     if( !m_frame->eeconfig()->m_Input.allow_unconstrained_pin_swaps )
         return 0;
 
-    SCH_SELECTION&         selection = m_selectionTool->RequestSelection( { SCH_PIN_T } );
+    SCH_SELECTION&        selection = m_selectionTool->RequestSelection( { SCH_PIN_T } );
+    std::vector<SCH_PIN*> sortedPins;
+
     m_selectionTool->FilterSelectionForLockedItems();
-    std::vector<EDA_ITEM*> sorted = selection.GetItemsSortedBySelectionOrder();
+
+    for( EDA_ITEM* item : selection.GetItemsSortedBySelectionOrder() )
+    {
+        if( item->Type() == SCH_PIN_T )
+            sortedPins.push_back( static_cast<SCH_PIN*>( item ) );
+    }
 
     if( selection.Size() < 2 )
         return 0;
@@ -2014,25 +2021,25 @@ int SCH_EDIT_TOOL::SwapPins( const TOOL_EVENT& aEvent )
             }
             else
             {
-                m_frame->ShowInfoBarError(
-                        wxString::Format( _( "Pin swaps are disabled for symbols shared across other projects (%s). "
-                                             "Duplicate the sheet to edit pins independently." ),
-                                          projects ) );
+                m_frame->ShowInfoBarError( wxString::Format( _( "Pin swaps are disabled for symbols shared across "
+                                                                "other projects (%s). Duplicate the sheet to edit "
+                                                                "pins independently." ),
+                                                             projects ) );
             }
         }
         else if( !friendlySheets.empty() )
         {
             wxString sheets = AccumulateDescriptions( friendlySheets );
 
-            m_frame->ShowInfoBarError(
-                    wxString::Format( _( "Pin swaps are disabled for symbols used by multiple sheet instances (%s). "
-                                         "Duplicate the sheet to edit pins independently." ),
-                                      sheets ) );
+            m_frame->ShowInfoBarError( wxString::Format( _( "Pin swaps are disabled for symbols used by multiple "
+                                                            "sheet instances (%s). Duplicate the sheet to edit "
+                                                            "pins independently." ),
+                                                         sheets ) );
         }
         else
         {
-            m_frame->ShowInfoBarError(
-                    _( "Pin swaps are disabled for shared symbols. Duplicate the sheet to edit pins independently." ) );
+            m_frame->ShowInfoBarError( _( "Pin swaps are disabled for shared symbols. Duplicate the sheet to edit "
+                                          "pins independently." ) );
         }
 
         return 0;
@@ -2052,10 +2059,10 @@ int SCH_EDIT_TOOL::SwapPins( const TOOL_EVENT& aEvent )
 
     bool swappedLibPins = false;
 
-    for( size_t i = 0; i < sorted.size() - 1; i++ )
+    for( size_t i = 0; i < sortedPins.size() - 1; i++ )
     {
-        SCH_PIN* aPin = static_cast<SCH_PIN*>( sorted[i] );
-        SCH_PIN* bPin = static_cast<SCH_PIN*>( sorted[( i + 1 ) % sorted.size()] );
+        SCH_PIN* aPin = sortedPins[i];
+        SCH_PIN* bPin = sortedPins[( i + 1 ) % sortedPins.size()];
 
         // Record both pins in the commit and swap their geometry.  SwapPinGeometry returns true if
         // it had to operate on the shared library pins (meaning the schematic instance still
@@ -2179,8 +2186,14 @@ static SCH_LABEL_BASE* findSingleNetLabelForPin( SCH_PIN* aPin, SCHEMATIC& aSche
 
 int SCH_EDIT_TOOL::SwapPinLabels( const TOOL_EVENT& aEvent )
 {
-    SCH_SELECTION&         selection = m_selectionTool->RequestSelection( { SCH_PIN_T } );
-    std::vector<EDA_ITEM*> orderedPins = selection.GetItemsSortedBySelectionOrder();
+    SCH_SELECTION&        selection = m_selectionTool->RequestSelection( { SCH_PIN_T } );
+    std::vector<SCH_PIN*> orderedPins;
+
+    for( EDA_ITEM* item : selection.GetItemsSortedBySelectionOrder() )
+    {
+        if( item->Type() == SCH_PIN_T )
+            orderedPins.push_back( static_cast<SCH_PIN*>( item ) );
+    }
 
     if( orderedPins.size() < 2 )
         return 0;
@@ -2189,15 +2202,14 @@ int SCH_EDIT_TOOL::SwapPinLabels( const TOOL_EVENT& aEvent )
 
     std::vector<SCH_LABEL_BASE*> labels;
 
-    for( EDA_ITEM* item : orderedPins )
+    for( SCH_PIN* pin : orderedPins )
     {
-        SCH_PIN*        pin = static_cast<SCH_PIN*>( item );
         SCH_LABEL_BASE* label = findSingleNetLabelForPin( pin, m_frame->Schematic(), sheetPath );
 
         if( !label )
         {
-            m_frame->ShowInfoBarError(
-                    _( "Each selected pin must have exactly one attached net label and no other pin connections." ) );
+            m_frame->ShowInfoBarError( _( "Each selected pin must have exactly one attached net label and no other "
+                                          "pin connections." ) );
             return 0;
         }
 
@@ -2746,11 +2758,15 @@ int SCH_EDIT_TOOL::AutoplaceFields( const TOOL_EVENT& aEvent )
 
 int SCH_EDIT_TOOL::ChangeSymbols( const TOOL_EVENT& aEvent )
 {
-    SCH_SYMBOL*    selectedSymbol = nullptr;
     SCH_SELECTION& selection = m_selectionTool->RequestSelection( { SCH_SYMBOL_T } );
 
-    if( !selection.Empty() )
-        selectedSymbol = dynamic_cast<SCH_SYMBOL*>( selection.Front() );
+    if( selection.Empty() )
+        return 0;
+
+    SCH_SYMBOL* selectedSymbol = dynamic_cast<SCH_SYMBOL*>( selection.Front() );
+
+    if( !selectedSymbol )
+        return 0;
 
     DIALOG_CHANGE_SYMBOLS::MODE mode = DIALOG_CHANGE_SYMBOLS::MODE::UPDATE;
 
@@ -2760,9 +2776,8 @@ int SCH_EDIT_TOOL::ChangeSymbols( const TOOL_EVENT& aEvent )
         // while the canvas shows variant-resolved values, so require the default variant.
         if( !m_frame->Schematic().GetCurrentVariant().IsEmpty() )
         {
-            DisplayInfoMessage( m_frame,
-                    _( "Change Symbol is not available when a design variant is active. "
-                       "Use Set Variant Symbol or switch to the default variant first." ) );
+            DisplayInfoMessage( m_frame, _( "Change Symbol is not available when a design variant is active. "
+                                            "Use Set Variant Symbol or switch to the default variant first." ) );
             return 0;
         }
 
@@ -2952,8 +2967,12 @@ int SCH_EDIT_TOOL::CycleBodyStyle( const TOOL_EVENT& aEvent )
     if( selection.Empty() )
         return 0;
 
-    SCH_SYMBOL* symbol = (SCH_SYMBOL*) selection.Front();
-    int         nextBodyStyle = symbol->GetBodyStyle() + 1;
+    SCH_SYMBOL* symbol = dynamic_cast<SCH_SYMBOL*>( selection.Front() );
+
+    if( !symbol )
+        return 0;
+
+    int nextBodyStyle = symbol->GetBodyStyle() + 1;
 
     if( nextBodyStyle > symbol->GetBodyStyleCount() )
         nextBodyStyle = 1;
@@ -3879,14 +3898,19 @@ int SCH_EDIT_TOOL::JustifyText( const TOOL_EVENT& aEvent )
 int SCH_EDIT_TOOL::CleanupSheetPins( const TOOL_EVENT& aEvent )
 {
     SCH_SELECTION& selection = m_selectionTool->RequestSelection( { SCH_SHEET_T } );
-    SCH_SHEET*     sheet = (SCH_SHEET*) selection.Front();
-    SCH_COMMIT     commit( m_toolMgr );
+
+    if( selection.Empty() )
+        return 0;
+
+    SCH_SHEET* sheet = dynamic_cast<SCH_SHEET*>( selection.Front() );
 
     if( !sheet || !sheet->HasUndefinedPins() )
         return 0;
 
     if( !IsOK( m_frame, _( "Do you wish to delete the unreferenced pins from this sheet?" ) ) )
         return 0;
+
+    SCH_COMMIT commit( m_toolMgr );
 
     commit.Modify( sheet, m_frame->GetScreen() );
 
@@ -3907,15 +3931,15 @@ int SCH_EDIT_TOOL::EditPageNumber( const TOOL_EVENT& aEvent )
 {
     SCH_SELECTION& selection = m_selectionTool->RequestSelection( { SCH_SHEET_T } );
 
-    if( selection.GetSize() > 1 )
+    if( selection.Empty() || selection.GetSize() > 1 )
         return 0;
 
-    SCH_SHEET* sheet = (SCH_SHEET*) selection.Front();
+    SCH_SHEET* sheet = dynamic_cast<SCH_SHEET*>( selection.Front() );
 
     if( sheet && !sheet->HasSchematicFile() )
     {
-        m_frame->ShowInfoBarMsg( _( "This sheet has no schematic file. Set a file name before "
-                                    "setting its page number." ) );
+        m_frame->ShowInfoBarMsg( _( "This sheet has no schematic file. Set a file name before setting its page "
+                                    "number." ) );
         return 0;
     }
 

@@ -249,22 +249,24 @@ int SCH_NAVIGATE_TOOL::EnterSheet( const TOOL_EVENT& aEvent )
     SCH_SELECTION_TOOL*  selTool = m_toolMgr->GetTool<SCH_SELECTION_TOOL>();
     const SCH_SELECTION& selection = selTool->RequestSelection( { SCH_SHEET_T } );
 
-    if( selection.GetSize() == 1 )
+    if( selection.Empty() || selection.GetSize() > 1 )
+        return 0;
+
+    SCH_SHEET* sheet = dynamic_cast<SCH_SHEET*>( selection.Front() );
+
+    if( !sheet )
+        return 0;
+
+    if( !sheet->HasSchematicFile() )
     {
-        SCH_SHEET* sheet = static_cast<SCH_SHEET*>( selection.Front() );
-
-        if( !sheet->HasSchematicFile() )
-        {
-            m_frame->ShowInfoBarMsg( _( "This sheet has no schematic file. Set a file name before entering it." ) );
-            return 0;
-        }
-
-        SCH_SHEET_PATH pushed = m_frame->GetCurrentSheet();
-        pushed.push_back( sheet );
-
-        changeSheet( pushed );
+        m_frame->ShowInfoBarMsg( _( "This sheet has no schematic file. Set a file name before entering it." ) );
+        return 0;
     }
 
+    SCH_SHEET_PATH pushed = m_frame->GetCurrentSheet();
+    pushed.push_back( sheet );
+
+    changeSheet( pushed );
     return 0;
 }
 
