@@ -1482,7 +1482,9 @@ void LINE::ClipVertexRange( int aStart, int aEnd )
         if( i <= aStart )
             firstLink = linkIdx;
 
-        if( i < 0 || i >= aEnd - 1 || linkIdx >= lastLink )
+        const int next = m_line.NextShape( i );
+
+        if( next < 0 || next >= aEnd || linkIdx >= lastLink )
         {
             lastLink = linkIdx;
             break;
