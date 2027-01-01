@@ -1142,7 +1142,7 @@ static bool loadSheetFromFile( SCHEMATIC& aSchematic, SCH_SHEET* aSheet,
     }
 
     // A design block is shared between projects, so the variants of its source project stay behind
-    if( wxFileName( aCopiedFrom ).GetPath().EndsWith( wxS( "." ) + FILEEXT::KiCadDesignBlockPathExtension ) )
+    if( wxFileName( aCopiedFrom ).GetPath().EndsWith( wxString( "." ) + FILEEXT::KiCadDesignBlockPathExtension ) )
     {
         for( const wxString& variant : newScreen->GetVariantNames() )
             newScreen->DeleteVariant( variant );
