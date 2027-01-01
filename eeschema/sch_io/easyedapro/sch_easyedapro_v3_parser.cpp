@@ -986,11 +986,11 @@ static void ApplyV3AttrToField( SCH_FIELD* aField, const EASYEDAPRO::SCH_ATTR& a
 }
 
 
-void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
-        SCHEMATIC* aSchematic, SCH_SHEET* aRootSheet, const nlohmann::json& aProject,
-        std::map<wxString, EASYEDAPRO::SYM_INFO>&   aSymbolMap,
-        const std::map<wxString, EASYEDAPRO::BLOB>& aBlobMap,
-        const EASYEDAPRO::V3_DOC_RAW&               aDoc, const wxString& aLibName )
+void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic( SCHEMATIC* aSchematic, SCH_SHEET* aRootSheet,
+                                               const nlohmann::json& aProject,
+                                               std::map<wxString, EASYEDAPRO::SYM_INFO>& aSymbolMap,
+                                               const std::map<wxString, EASYEDAPRO::BLOB>& aBlobMap,
+                                               const EASYEDAPRO::V3_DOC_RAW& aDoc, const wxString& aLibName )
 {
     std::vector<std::unique_ptr<SCH_ITEM>> createdItems;
 
@@ -1050,8 +1050,7 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
 
             std::unique_ptr<SCH_SHAPE> circle = std::make_unique<SCH_SHAPE>( SHAPE_T::CIRCLE );
             circle->SetCenter( V3ScalePos( VECTOR2D( centerX, centerY ) ) );
-            circle->SetEnd( circle->GetCenter()
-                            + VECTOR2I( SCH_EASYEDAPRO_PARSER::ScaleSize( radius ), 0 ) );
+            circle->SetEnd( circle->GetCenter() + VECTOR2I( SCH_EASYEDAPRO_PARSER::ScaleSize( radius ), 0 ) );
 
             SCH_SHAPE* circlePtr = circle.get();
             ApplyV3LineStyle( circlePtr, row.inner );
@@ -1078,8 +1077,7 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
             if( EASYEDAPRO::V3IsNullOrMissing( row.inner, "points" ) )
                 continue;
 
-            nlohmann::json flatPts = FlattenPoints(
-                    row.inner.value( "points", nlohmann::json::array() ) );
+            nlohmann::json flatPts = FlattenPoints( row.inner.value( "points", nlohmann::json::array() ) );
             std::vector<double> pointsData = flatPts;
 
             if( pointsData.size() < 4 )
@@ -1101,9 +1099,7 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
             double angle = EASYEDAPRO::V3GetDouble( row.inner, "rotation", 0.0 );
             wxString text = EASYEDAPRO::V3GetString( row.inner, "value" );
 
-            std::unique_ptr<SCH_TEXT> schText = std::make_unique<SCH_TEXT>(
-                    V3ScalePos( VECTOR2D( x, y ) ),
-                    UnescapeHTML( text ) );
+            auto schText = std::make_unique<SCH_TEXT>( V3ScalePos( VECTOR2D( x, y ) ), UnescapeHTML( text ) );
 
             schText->SetHorizJustify( GR_TEXT_H_ALIGN_LEFT );
             schText->SetVertJustify( GR_TEXT_V_ALIGN_TOP );
@@ -1139,8 +1135,7 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
 
             if( content.BeforeFirst( ':' ) == wxS( "data" ) )
             {
-                wxArrayString paramsArr =
-                        wxSplit( content.AfterFirst( ':' ).BeforeFirst( ',' ), ';', '\0' );
+                wxArrayString paramsArr = wxSplit( content.AfterFirst( ':' ).BeforeFirst( ',' ), ';', '\0' );
 
                 if( paramsArr.size() > 0 )
                     mimeType = paramsArr[0];
@@ -1157,8 +1152,7 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
 
                     if( blobUrl.BeforeFirst( ':' ) == wxS( "data" ) )
                     {
-                        wxArrayString paramsArr =
-                                wxSplit( blobUrl.AfterFirst( ':' ).BeforeFirst( ',' ), ';', '\0' );
+                        wxArrayString paramsArr = wxSplit( blobUrl.AfterFirst( ':' ).BeforeFirst( ',' ), ';', '\0' );
 
                         if( paramsArr.size() > 0 )
                             mimeType = paramsArr[0];
@@ -1184,10 +1178,8 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
                 VECTOR2D imSize( svgImportPlugin.GetImageWidth(),
                                  svgImportPlugin.GetImageHeight() );
 
-                VECTOR2D pixelScale( schIUScale.IUTomm( SCH_EASYEDAPRO_PARSER::ScaleSize( size.x ) )
-                                             / imSize.x,
-                                     schIUScale.IUTomm( SCH_EASYEDAPRO_PARSER::ScaleSize( size.y ) )
-                                             / imSize.y );
+                VECTOR2D pixelScale( schIUScale.IUTomm( SCH_EASYEDAPRO_PARSER::ScaleSize( size.x ) ) / imSize.x,
+                                     schIUScale.IUTomm( SCH_EASYEDAPRO_PARSER::ScaleSize( size.y ) ) / imSize.y );
 
                 schImporter.SetScale( pixelScale );
 
@@ -1245,8 +1237,7 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
                 {
                     VECTOR2D kcenter = kstart + ksize / 2;
 
-                    double scaleFactor = SCH_EASYEDAPRO_PARSER::ScaleSize( size.x )
-                                         / refImage.GetSize().x;
+                    double scaleFactor = SCH_EASYEDAPRO_PARSER::ScaleSize( size.x ) / refImage.GetSize().x;
                     refImage.SetImageScale( scaleFactor );
                     bitmap->SetPosition( kcenter );
 
@@ -1295,8 +1286,7 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
                 firstPointSet = true;
             }
 
-            std::unique_ptr<SCH_LINE> line = std::make_unique<SCH_LINE>(
-                    V3ScalePos( start ), LAYER_WIRE );
+            std::unique_ptr<SCH_LINE> line = std::make_unique<SCH_LINE>( V3ScalePos( start ), LAYER_WIRE );
 
             line->SetEndPoint( V3ScalePos( end ) );
             createdItems.push_back( std::move( line ) );
@@ -1340,8 +1330,7 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
         {
             VECTOR2D labelPos = netPosSet ? netPos : firstPoint;
 
-            std::unique_ptr<SCH_LABEL> label = std::make_unique<SCH_LABEL>(
-                    V3ScalePos( labelPos ), netName );
+            std::unique_ptr<SCH_LABEL> label = std::make_unique<SCH_LABEL>( V3ScalePos( labelPos ), netName );
 
             SPIN_STYLE spinStyle = SPIN_STYLE::RIGHT;
 
@@ -1413,7 +1402,7 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
         if( symbolId.IsEmpty() )
         {
             wxLogTrace( traceEasyEdaIo, wxT( "EasyEDA Pro v3 component '%s': missing Symbol attribute, skipping." ),
-                    parentId );
+                        parentId );
             continue;
         }
 
@@ -1437,10 +1426,8 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
                 unitId = *unitOpt;
             else
             {
-                wxLogTrace( traceEasyEdaIo,
-                            wxT( "EasyEDA Pro v3 component '%s': partId '%s' not found in "
-                                 "symbol '%s', using unit 1." ),
-                        parentId, unitName, symbolId );
+                wxLogTrace( traceEasyEdaIo, wxT( "EasyEDA Pro v3 component '%s': partId '%s' not found in "
+                                                 "symbol '%s', using unit 1." ), parentId, unitName, symbolId );
             }
         }
 
@@ -1457,9 +1444,7 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
 
         LIB_ID libId = EASYEDAPRO::ToKiCadLibID( aLibName, libItemName );
 
-        auto schSym = std::make_unique<SCH_SYMBOL>( newLibSymbol, libId,
-                                                     &aSchematic->CurrentSheet(),
-                                                     unitId );
+        auto schSym = std::make_unique<SCH_SYMBOL>( newLibSymbol, libId, &aSchematic->CurrentSheet(), unitId );
 
         schSym->SetFootprintFieldText( newLibSymbol.GetFootprint() );
 
@@ -1468,11 +1453,14 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
         wxString resolvedFootprint;
 
         if( footprintAttrIt != attributes.end() && !footprintAttrIt->second.first.value.IsEmpty() )
-            resolvedFootprint = ResolveV3FootprintText( footprintAttrIt->second.first.value,
-                                                        aProject, aLibName );
+        {
+            resolvedFootprint = ResolveV3FootprintText( footprintAttrIt->second.first.value, aProject, aLibName );
+        }
         else
+        {
             resolvedFootprint = ResolveV3FootprintText( get_def( compAttrs, wxS( "Footprint" ), wxEmptyString ),
                                                         aProject, aLibName );
+        }
 
         if( !resolvedFootprint.IsEmpty() )
             schSym->SetFootprintFieldText( resolvedFootprint );
@@ -1561,13 +1549,11 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
             {
                 const EASYEDAPRO::V3_ROW* attrRow = nameAttrIt->second.second;
 
-                labelVisible =
-                        EASYEDAPRO::V3GetBool( attrRow->inner, "valueVisible", true )
-                        && !netName.IsEmpty();
+                labelVisible = EASYEDAPRO::V3GetBool( attrRow->inner, "valueVisible", true )
+                                   && !netName.IsEmpty();
 
                 wxString color = V3GetString( attrRow->inner, "color", wxEmptyString );
-                wxString fontFamily =
-                        V3GetString( attrRow->inner, "fontFamily", wxS( "default" ) );
+                wxString fontFamily = V3GetString( attrRow->inner, "fontFamily", wxS( "default" ) );
 
                 if( !color.empty() && color.StartsWith( wxS( "#" ) ) )
                     label->SetTextColor( COLOR4D( color ) );
@@ -1593,8 +1579,7 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
 
             auto globalNetNameAttrIt = attributes.find( "Global Net Name" );
             auto nameAttrIt = attributes.find( "Name" );
-            wxString globalNetNameFromProject =
-                    get_def( compAttrs, "Global Net Name", wxEmptyString );
+            wxString globalNetNameFromProject = get_def( compAttrs, "Global Net Name", wxEmptyString );
             wxString nameFromProject = get_def( compAttrs, "Name", wxEmptyString );
 
             const std::pair<EASYEDAPRO::SCH_ATTR, const EASYEDAPRO::V3_ROW*>* valueSource = nullptr;
@@ -1640,10 +1625,8 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
             {
                 EASYEDAPRO::SCH_ATTR attr = valueSource->first;
                 const EASYEDAPRO::V3_ROW* attrRow = valueSource->second;
-                bool valueVisibleMissing = EASYEDAPRO::V3IsNullOrMissing( attrRow->inner,
-                                                                          "valueVisible" );
-                bool valueFromNameAttr = ( nameAttrIt != attributes.end()
-                                           && valueSource == &nameAttrIt->second );
+                bool valueVisibleMissing = EASYEDAPRO::V3IsNullOrMissing( attrRow->inner, "valueVisible" );
+                bool valueFromNameAttr = ( nameAttrIt != attributes.end() && valueSource == &nameAttrIt->second );
 
                 int attrRotation = EASYEDAPRO::V3GetInt( attrRow->inner, "rotation", 0 ) % 360;
 
@@ -1677,8 +1660,8 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
                 }
                 else
                 {
-                    ApplyV3AttrToField( schSym->GetField( FIELD_T::VALUE ), attr, false, true,
-                                        compAttrs, schSym.get(), attrRow->inner );
+                    ApplyV3AttrToField( schSym->GetField( FIELD_T::VALUE ), attr, false, true, compAttrs,
+                                        schSym.get(), attrRow->inner );
 
                     if( !globalNetName.IsEmpty() )
                         valueField->SetVisible( true );
@@ -1708,8 +1691,7 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
                 const EASYEDAPRO::SCH_ATTR& attr = designatorAttrIt->second.first;
                 const EASYEDAPRO::V3_ROW*   attrRow = designatorAttrIt->second.second;
 
-                ApplyV3AttrToField( refField, attr, false, true, compAttrs,
-                                    schSym.get(), attrRow->inner );
+                ApplyV3AttrToField( refField, attr, false, true, compAttrs, schSym.get(), attrRow->inner );
 
                 if( !attr.value.IsEmpty() )
                 {
@@ -1781,8 +1763,8 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
                     EASYEDAPRO::SCH_ATTR attr = valueSource->first;
                     attr.value = valueText;
 
-                    ApplyV3AttrToField( valueField, attr, false, true, compAttrs,
-                                        schSym.get(), valueSource->second->inner );
+                    ApplyV3AttrToField( valueField, attr, false, true, compAttrs, schSym.get(),
+                                        valueSource->second->inner );
                 }
                 else
                 {
@@ -1825,16 +1807,14 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
                     if( key == wxS( "Footprint" ) )
                     {
                         EASYEDAPRO::SCH_ATTR footprintAttr = attr;
-                        footprintAttr.value = ResolveV3FootprintText( attr.value, aProject,
-                                                                      aLibName );
+                        footprintAttr.value = ResolveV3FootprintText( attr.value, aProject, aLibName );
 
-                        ApplyV3AttrToField( field, footprintAttr, false, true,
-                                            compAttrs, schSym.get(), attrRow->inner );
+                        ApplyV3AttrToField( field, footprintAttr, false, true, compAttrs, schSym.get(),
+                                            attrRow->inner );
                     }
                     else
                     {
-                        ApplyV3AttrToField( field, attr, false, true, compAttrs,
-                                            schSym.get(), attrRow->inner );
+                        ApplyV3AttrToField( field, attr, false, true, compAttrs, schSym.get(), attrRow->inner );
                     }
                 }
             }
@@ -1877,8 +1857,8 @@ void SCH_EASYEDAPRO_V3_PARSER::ParseSchematic(
 
         int alignGrid = schIUScale.MilsToIU( 50 );
 
-        offset.x = KiROUND( offset.x / alignGrid ) * alignGrid;
-        offset.y = KiROUND( offset.y / alignGrid ) * alignGrid;
+        offset.x = KiROUND( (double) offset.x / alignGrid ) * alignGrid;
+        offset.y = KiROUND( (double) offset.y / alignGrid ) * alignGrid;
 
         PAGE_INFO pageInfo = screen->GetPageSettings();
         pageInfo.SetWidthMils( schIUScale.IUToMils( sheetBBox.GetWidth() + 2 * margin ) );
