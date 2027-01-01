@@ -1654,7 +1654,7 @@ void NODE::Commit( NODE* aNode )
         }
 
         item->SetRank( -1 );
-        item->Unmark();
+        item->Unmark( ~MK_LOCKED );
         add( item );
     }
 
