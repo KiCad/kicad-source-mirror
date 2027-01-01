@@ -254,11 +254,10 @@ public:
                 {
                     if ( item->Net() == aCurrent->Net() && item->Layers().Overlaps( aCurrent->Layers() ) )
                     {
-                        if( otherItem )
+                        if( otherItem || ( !aAllowLockedSegs && ( aCurrent->IsLocked() || item->IsLocked() ) ) )
                             return nullptr;
 
-                        if( !item->IsLocked() || aAllowLockedSegs )
-                            otherItem = static_cast<LINKED_ITEM*>( item );
+                        otherItem = static_cast<LINKED_ITEM*>( item );
                     }
                 }
                 else if ( item->OfKind( ITEM::SOLID_T | ITEM::VIA_T ) )
