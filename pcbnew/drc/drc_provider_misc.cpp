@@ -568,6 +568,9 @@ void DRC_PROVIDER_MISC::testTextVars()
             if( testAssertion( nullptr, text->GetText(), text->GetPosition(), LAYER_DRAWINGSHEET ) )
             {
                 // Don't run unresolved test
+                // Yes, the assertion message could have an unresolved variable in it, but it's
+                // going to end up in the DRC window anyway, so there's not much sense in double-
+                // reporting it.
             }
             else if( varRefRegEx.Matches( text->GetShownText( FOR_ERC_DRC ) ) )
             {
