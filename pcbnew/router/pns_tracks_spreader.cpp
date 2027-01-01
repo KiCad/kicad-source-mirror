@@ -122,7 +122,7 @@ bool TRACKS_SPREADER::Move( const VECTOR2I& aP, ITEM* aEndItem )
     if( m_currentNode )
     {
         delete m_currentNode;
-        m_currentNode = m_preSpreadNode;
+        m_currentNode = nullptr;
     }
 
     NODE* spreadNode = m_preSpreadNode->Branch();
@@ -133,7 +133,6 @@ bool TRACKS_SPREADER::Move( const VECTOR2I& aP, ITEM* aEndItem )
     if( !clippedHead )
     {
         delete spreadNode;
-        m_currentNode = nullptr;
         return false;
     }
 
@@ -271,7 +270,8 @@ bool TRACKS_SPREADER::Move( const VECTOR2I& aP, ITEM* aEndItem )
         if( !success )
         {
             PNS_DBG( Dbg(), AddItem, &entry.originLine, WHITE, 100000, wxString::Format( "failing-line" ) );
-            break;
+            delete spreadNode;
+            return false;
         }
     }
 
@@ -323,7 +323,8 @@ bool TRACKS_SPREADER::Move( const VECTOR2I& aP, ITEM* aEndItem )
         if( !success )
         {
             PNS_DBG( Dbg(), AddItem, &entry.originLine, WHITE, 100000, wxString::Format( "failing-line-back" ) );
-            break;
+            delete spreadNode;
+            return false;
         }
     }
 
@@ -353,6 +354,7 @@ bool TRACKS_SPREADER::Move( const VECTOR2I& aP, ITEM* aEndItem )
 
         spreadNode->Remove( entry.backwardLine );
         optimizer.Optimize( &entry.backwardLine, &entry.optimizedLine );
+        entry.optimizedLine.Mark( entry.spreadableLine.Marker() );
         spreadNode->Add( entry.optimizedLine );
     }
 
@@ -598,12 +600,12 @@ void TRACKS_SPREADER::determineWalkOrder()
 std::optional<LINE> TRACKS_SPREADER::breakAndReassemble( NODE* aNode, LINE* aOrigLine, const VECTOR2I& aP1,
                                                          const VECTOR2I& aP2 )
 {
-    LINE current( *aOrigLine );
-    aNode->Remove( aOrigLine );
-    SHAPE_LINE_CHAIN newShape( aOrigLine->CLine() );
-    newShape.Split( aP1 );
-    newShape.Split( aP2 );
-    LINE newLine( *aOrigLine, newShape );
+    // Removing the copy clears its links and leaves those of the original for the next move
+    LINE newLine( *aOrigLine );
+    aNode->Remove( newLine );
+    newLine.Mark( aOrigLine->Marker() );
+    newLine.Line().Split( aP1 );
+    newLine.Line().Split( aP2 );
     aNode->Add( newLine );
 
     auto jtA = aNode->FindJoint( aP1, &newLine );
