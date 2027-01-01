@@ -4449,7 +4449,7 @@ void PCB_PAINTER::drawPostMachiningIndicator( const BOARD_ITEM* aItem, const VEC
     double lineWidth = std::max( pmRadius / 16.0, m_pcbSettings.m_outlineWidth * 2.0 );
 
     // Inset so entire graphic is within post machining extent
-    pmRadius = std::max( pmRadius, pmRadius - lineWidth / 2 );
+    pmRadius = std::max( pmRadius - lineWidth / 2, lineWidth );
 
     COLOR4D layerColor = m_pcbSettings.GetColor( aItem, aLayer );
     COLOR4D toward;
