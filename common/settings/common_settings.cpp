@@ -182,8 +182,8 @@ COMMON_SETTINGS::COMMON_SETTINGS() :
 
                     wxASSERT( entry.first == var.GetKey() );
 
-                    // Default values are never persisted
-                    if( var.IsDefault() )
+                    // Default values are never persisted, but an external one may hide a saved value
+                    if( var.IsDefault() && !var.GetDefinedExternally() )
                     {
                         wxLogTrace( traceEnvVars,
                                     wxS( "COMMON_SETTINGS: Env var %s skipping save (default)" ),
@@ -999,8 +999,10 @@ void COMMON_SETTINGS::InitializeEnvironment()
 
                 wxString envValue;
 
-                if( wxGetEnv( aKey, &envValue ) == true && !envValue.IsEmpty() )
+                if( wxGetEnv( aKey, &envValue ) && !envValue.Trim( true ).Trim( false ).IsEmpty() )
                 {
+                    // Path expansion reads the process copy, and Windows rejects stray whitespace in a path
+                    wxSetEnv( aKey, envValue );
                     m_Env.vars[aKey].SetValue( envValue );
                     m_Env.vars[aKey].SetDefinedExternally();
                     wxLogTrace( traceEnvVars, wxS( "InitializeEnvironment: Entry %s defined externally as %s" ),
@@ -1008,6 +1010,8 @@ void COMMON_SETTINGS::InitializeEnvironment()
                 }
                 else
                 {
+                    // A blank variable left in place would hide the default from path expansion
+                    wxUnsetEnv( aKey );
                     wxLogTrace( traceEnvVars, wxS( "InitializeEnvironment: Setting entry %s to default %s" ),
                                 aKey, aDefault );
                 }

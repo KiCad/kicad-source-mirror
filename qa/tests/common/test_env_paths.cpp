@@ -17,9 +17,12 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <qa_utils/env_var_utils.h>
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
 #include <env_paths.h>
+#include <env_vars.h>
+#include <settings/common_settings.h>
 #include <wx_filename.h>
 
 #include <wx/filename.h>
@@ -69,6 +72,22 @@ BOOST_AUTO_TEST_CASE( NormalizePathForProjectPrecedence )
                        wxS( "${SHARED}/sheets/a4.kicad_wks" ) );
     BOOST_CHECK_EQUAL( NormalizePathForProject( sheet, nullptr, project, false ), sheet );
     BOOST_CHECK_EQUAL( NormalizePathForProject( sheet, nullptr, project, true ), wxS( "../sheets/a4.kicad_wks" ) );
+}
+
+
+// https://gitlab.com/kicad/code/kicad/-/issues/22810
+BOOST_AUTO_TEST_CASE( ExternalValueIsTrimmed )
+{
+    const wxString name = ENV_VAR::GetVersionedEnvVarName( wxS( "3RD_PARTY" ) );
+    const wxString path = wxS( "C:\\Users\\wburc\\Documents\\KiCad\\9.0\\3rdparty\\" );
+
+    KI_TEST::SCOPED_PROCESS_ENV_VAR envGuard( name, path + wxS( "\t" ) );
+
+    COMMON_SETTINGS settings;
+    settings.InitializeEnvironment();
+
+    BOOST_CHECK_EQUAL( settings.m_Env.vars.at( name ).GetValue(), path );
+    BOOST_CHECK_EQUAL( envGuard.GetValue().value_or( wxEmptyString ), path );
 }
 
 

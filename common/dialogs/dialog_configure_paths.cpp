@@ -227,8 +227,12 @@ bool DIALOG_CONFIGURE_PATHS::TransferDataFromWindow()
     for( int row = 0; row < m_EnvVars->GetNumberRows(); ++row )
     {
         wxString name     = m_EnvVars->GetCellValue( row, TV_NAME_COL );
-        wxString path     = m_EnvVars->GetCellValue( row, TV_VALUE_COL );
+        wxString rawPath  = m_EnvVars->GetCellValue( row, TV_VALUE_COL );
+        wxString path     = rawPath;
         bool     external = !m_EnvVars->GetCellValue( row, TV_FLAG_COL ).IsEmpty();
+
+        // The cell editor writes its own value after OnGridCellChanging trims it
+        path.Trim( true ).Trim( false );
 
         if( external )
         {
@@ -260,7 +264,7 @@ bool DIALOG_CONFIGURE_PATHS::TransferDataFromWindow()
         auto*             shown = static_cast<wxStringClientData*>( attr->GetClientObject() );
 
         // Saving an untouched library table variable would pin it to the path it resolves to now
-        if( shown && shown->GetData() == name + wxS( "=" ) + path )
+        if( shown && shown->GetData() == name + wxS( "=" ) + rawPath )
             continue;
 
         if( envVarMap.count( name ) )
