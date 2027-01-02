@@ -115,7 +115,7 @@ BOOST_FIXTURE_TEST_CASE( DRCSkew, DRC_REGRESSION_TEST_FIXTURE )
 
 
 static size_t runInlineSkewRule( SETTINGS_MANAGER& aSettingsManager, std::unique_ptr<BOARD>& aBoard,
-                                 const wxString& aMin, const wxString& aMax, const std::string& aTmpSubdir )
+                                 const wxString& aRange, const std::string& aTmpSubdir, int aCode )
 {
     namespace fs = std::filesystem;
 
@@ -127,10 +127,10 @@ static size_t runInlineSkewRule( SETTINGS_MANAGER& aSettingsManager, std::unique
         std::ofstream druOut( druPath );
         druOut << wxString::Format( "(version 1)\n"
                                     "(rule \"skew\"\n"
-                                    "    (constraint skew (min %smm) (max %smm) (within_diff_pairs))\n"
+                                    "    (constraint skew %s (within_diff_pairs))\n"
                                     "    (condition \"A.inDiffPair('*')\")\n"
                                     ")\n",
-                                    aMin, aMax )
+                                    aRange )
                           .ToStdString();
     }
 
@@ -149,7 +149,7 @@ static size_t runInlineSkewRule( SETTINGS_MANAGER& aSettingsManager, std::unique
     bds.m_DRCSeverities[DRCE_LIB_FOOTPRINT_MISMATCH] = SEVERITY::RPT_SEVERITY_IGNORE;
     bds.m_DRCSeverities[DRCE_DANGLING_VIA] = SEVERITY::RPT_SEVERITY_IGNORE;
     bds.m_DRCSeverities[DRCE_DRILL_OUT_OF_RANGE] = SEVERITY::RPT_SEVERITY_IGNORE;
-    bds.m_DRCSeverities[DRCE_SKEW_OUT_OF_RANGE] = SEVERITY::RPT_SEVERITY_ERROR;
+    bds.m_DRCSeverities[aCode] = SEVERITY::RPT_SEVERITY_ERROR;
 
     size_t violations = 0;
 
@@ -157,7 +157,7 @@ static size_t runInlineSkewRule( SETTINGS_MANAGER& aSettingsManager, std::unique
             [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I&, int,
                  const std::function<void( PCB_MARKER* )>& )
             {
-                if( aItem->GetErrorCode() == DRCE_SKEW_OUT_OF_RANGE )
+                if( aItem->GetErrorCode() == aCode )
                     ++violations;
             } );
 
@@ -174,8 +174,8 @@ static size_t runInlineSkewRule( SETTINGS_MANAGER& aSettingsManager, std::unique
 // and reads exactly zero. The pair is skewed 0.0961 mm, which clears a 0.05 mm minimum.
 BOOST_FIXTURE_TEST_CASE( SkewMinimumNotTestedAgainstReferenceNet, DRC_REGRESSION_TEST_FIXTURE )
 {
-    size_t violations = runInlineSkewRule( m_settingsManager, m_board, wxS( "0.05" ), wxS( "0.55" ),
-                                           "kicad_drc_skew_min_ref" );
+    size_t violations = runInlineSkewRule( m_settingsManager, m_board, wxS( "(min 0.05mm) (max 0.55mm)" ),
+                                           "kicad_drc_skew_min_ref", DRCE_SKEW_OUT_OF_RANGE );
 
     BOOST_CHECK_MESSAGE( violations == 0, "Expected no violation, got " << violations );
 }
@@ -185,8 +185,18 @@ BOOST_FIXTURE_TEST_CASE( SkewMinimumNotTestedAgainstReferenceNet, DRC_REGRESSION
 // cannot be given a lower bound at all.
 BOOST_FIXTURE_TEST_CASE( SkewMinimumStillCatchesUnderSkewedPair, DRC_REGRESSION_TEST_FIXTURE )
 {
-    size_t violations = runInlineSkewRule( m_settingsManager, m_board, wxS( "0.45" ), wxS( "0.55" ),
-                                           "kicad_drc_skew_min_under" );
+    size_t violations = runInlineSkewRule( m_settingsManager, m_board, wxS( "(min 0.45mm) (max 0.55mm)" ),
+                                           "kicad_drc_skew_min_under", DRCE_SKEW_OUT_OF_RANGE );
 
     BOOST_CHECK_MESSAGE( violations == 1, "Expected one violation, got " << violations );
+}
+
+
+// No tuning profile, so a time-domain skew would compare 0 ps with 0 ps
+BOOST_FIXTURE_TEST_CASE( TimeDomainSkewWithoutDelayIsReported, DRC_REGRESSION_TEST_FIXTURE )
+{
+    size_t violations = runInlineSkewRule( m_settingsManager, m_board, wxS( "(max 10ps)" ),
+                                           "kicad_drc_skew_no_delay", DRCE_MISSING_TUNING_PROFILE );
+
+    BOOST_CHECK_MESSAGE( violations == 2, "Expected one warning per net of the pair, got " << violations );
 }

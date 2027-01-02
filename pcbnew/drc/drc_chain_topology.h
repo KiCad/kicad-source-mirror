@@ -82,6 +82,8 @@ public:
     double TrunkLength() const { return m_trunkLength; }
     double TrunkDelay() const { return m_trunkDelay; }
 
+    const std::vector<BOARD_CONNECTED_ITEM*>& TrunkItems() const { return m_trunkItems; }
+
     const std::vector<STUB>& Stubs() const { return m_stubs; }
 
     const wxString& GetChainName() const { return m_chainName; }
@@ -92,6 +94,8 @@ private:
     double            m_trunkLength = 0.0;
     double            m_trunkDelay = 0.0;
     std::vector<STUB> m_stubs;
+
+    std::vector<BOARD_CONNECTED_ITEM*> m_trunkItems;
 };
 
 #endif // PCBNEW_DRC_CHAIN_TOPOLOGY_H

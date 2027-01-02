@@ -24,6 +24,9 @@
 #include <footprint.h>
 #include <pad.h>
 #include <pcb_track.h>
+#include <project.h>
+#include <project/project_file.h>
+#include <project/tuning_profiles.h>
 #include <zone.h>
 #include <drc/drc_item.h>
 #include <drc/drc_provider.h>
@@ -45,6 +48,7 @@
     - DRCE_LENGTH_OUT_OF_RANGE
     - DRCE_SKEW_OUT_OF_RANGE
     - DRCE_TOO_MANY_VIAS
+    - DRCE_MISSING_TUNING_PROFILE (time-domain rule on a net without propagation delay)
     Todo: arc support
 */
 
@@ -76,6 +80,11 @@ private:
 
     using CONNECTION = DRC_LENGTH_REPORT::ENTRY;
 
+    // Copper without a time-domain profile reads 0 ps, which a time-domain rule would silently accept
+    template <typename ITEMS>
+    void checkDelayAvailable( const DRC_CONSTRAINT& aConstraint, const ITEMS& aMeasured );
+    void reportNoDelayNets();
+
     void checkLengths( const DRC_CONSTRAINT& aConstraint, const std::vector<CONNECTION>& aMatchedConnections );
     void checkSkews( const DRC_CONSTRAINT& aConstraint, const std::vector<CONNECTION>& aMatchedConnections );
     void checkViaCounts( const DRC_CONSTRAINT& aConstraint, const std::vector<CONNECTION>& aMatchedConnections );
@@ -101,7 +110,71 @@ private:
     DRC_LENGTH_REPORT                                       m_report;
     std::map<wxString, std::shared_ptr<CHAIN_TOPOLOGY>>     m_chainTopoCache;
     std::map<std::pair<PCB_LAYER_ID, wxString>, SHAPE_POLY_SET> m_refUnionCache;
+
+    // Ordered so that a marker, and any exclusion of it, is the same on every run
+    std::map<int, std::set<BOARD_CONNECTED_ITEM*, CompareByUuid>> m_noDelayNets;
 };
+
+template <typename ITEMS>
+void DRC_PROVIDER_MATCHED_LENGTH::checkDelayAvailable( const DRC_CONSTRAINT& aConstraint, const ITEMS& aMeasured )
+{
+    if( !aConstraint.GetOption( DRC_CONSTRAINT::OPTIONS::TIME_DOMAIN ) || !m_board->GetProject() )
+        return;
+
+    const LENGTH_DELAY_CALCULATION* calc = m_board->GetLengthCalculation();
+    TUNING_PROFILES&                profiles = *m_board->GetProject()->GetProjectFile().TuningProfileParameters();
+
+    for( BOARD_CONNECTED_ITEM* item : aMeasured )
+    {
+        const NETCLASS* netclass = item->GetEffectiveNetClass();
+        const wxString  name = netclass->GetTuningProfile();
+        bool            hasDelay = false;
+
+        if( item->Type() == PCB_TRACE_T || item->Type() == PCB_ARC_T )
+        {
+            hasDelay = calc->CanCalculateLengthForDelay(
+                    { netclass, item->GetLayer(), static_cast<PCB_TRACK*>( item )->GetWidth() } );
+        }
+        else if( item->Type() == PCB_VIA_T && !m_board->GetDesignSettings().m_UseHeightForLengthCalcs )
+        {
+            continue;
+        }
+        else if( item->Type() == PCB_PAD_T && static_cast<PAD*>( item )->GetPadToDieLength() == 0
+                 && static_cast<PAD*>( item )->GetPadToDieDelay() == 0 )
+        {
+            continue;
+        }
+        else
+        {
+            // Vias and pads may have no delay of their own, so only a missing or disabled profile counts
+            const TUNING_PROFILE& profile = profiles.GetTuningProfile( name );
+            hasDelay = !name.IsEmpty() && profile.m_ProfileName == name && profile.m_EnableTimeDomainTuning;
+        }
+
+        if( !hasDelay )
+            m_noDelayNets[item->GetNetCode()].insert( item );
+    }
+}
+
+
+void DRC_PROVIDER_MATCHED_LENGTH::reportNoDelayNets()
+{
+    m_noDelayNets.erase( NETINFO_LIST::UNCONNECTED );
+
+    for( const auto& [netCode, items] : m_noDelayNets )
+    {
+        BOARD_CONNECTED_ITEM*     first = *items.begin();
+        std::shared_ptr<DRC_ITEM> drcItem = DRC_ITEM::Create( DRCE_MISSING_TUNING_PROFILE );
+        drcItem->SetErrorDetail( wxString::Format( _( "(time-domain rule on net '%s' measures copper with no delay)" ),
+                                                   first->GetNetname() ) );
+
+        for( BOARD_CONNECTED_ITEM* item : items )
+            drcItem->AddItem( item );
+
+        reportViolation( drcItem, first->GetPosition(), first->GetLayer() );
+    }
+}
+
 
 void DRC_PROVIDER_MATCHED_LENGTH::checkLengths( const DRC_CONSTRAINT& aConstraint,
                                                 const std::vector<CONNECTION>& aMatchedConnections )
@@ -131,6 +204,10 @@ void DRC_PROVIDER_MATCHED_LENGTH::checkLengths( const DRC_CONSTRAINT& aConstrain
         }
         else
         {
+            // Chains are checked over their trunk instead
+            if( aConstraint.m_Type == LENGTH_CONSTRAINT )
+                checkDelayAvailable( aConstraint, ent.items );
+
             if( aConstraint.GetValue().HasMin() && ent.totalDelay < aConstraint.GetValue().Min() )
             {
                 minViolation = true;
@@ -221,6 +298,8 @@ void DRC_PROVIDER_MATCHED_LENGTH::checkSkews( const DRC_CONSTRAINT& aConstraint,
 
         for( const DRC_LENGTH_REPORT::ENTRY& ent : connections )
         {
+            checkDelayAvailable( aConstraint, ent.items );
+
             int skew = isTimeDomain ? KiROUND( ent.totalDelay - maxLength )
                                     : KiROUND( ent.total - maxLength );
 
@@ -369,6 +448,7 @@ bool DRC_PROVIDER_MATCHED_LENGTH::runInternal( bool aDelayReportMode )
     m_report.Clear();
     m_chainTopoCache.clear();
     m_refUnionCache.clear();
+    m_noDelayNets.clear();
 
     if( !aDelayReportMode )
     {
@@ -603,6 +683,8 @@ bool DRC_PROVIDER_MATCHED_LENGTH::runInternal( bool aDelayReportMode )
                         constraintInput.totalDelay = topo->TrunkDelay();
                         constraintInput.totalRoute = topo->TrunkLength();
                         constraintInput.totalRouteDelay = topo->TrunkDelay();
+
+                        checkDelayAvailable( *netChainLengthConstraint, topo->TrunkItems() );
                     }
                     else
                     {
@@ -615,6 +697,8 @@ bool DRC_PROVIDER_MATCHED_LENGTH::runInternal( bool aDelayReportMode )
                         constraintInput.totalRoute += bridging;
                         constraintInput.totalDelay += bridgingDelay;
                         constraintInput.totalRouteDelay += bridgingDelay;
+
+                        checkDelayAvailable( *netChainLengthConstraint, agg.items );
                     }
 
                     chainConnections.push_back( std::move( constraintInput ) );
@@ -648,6 +732,8 @@ bool DRC_PROVIDER_MATCHED_LENGTH::runInternal( bool aDelayReportMode )
             if( stubConstraint && stubConstraint->GetSeverity() != RPT_SEVERITY_IGNORE )
                 checkStubLengths( *stubConstraint, rule, matchedConnections );
         }
+
+        reportNoDelayNets();
     }
 
     return !m_drcEngine->IsCancelled();
@@ -769,6 +855,8 @@ void DRC_PROVIDER_MATCHED_LENGTH::checkStubLengths( const DRC_CONSTRAINT& aConst
 
         for( const CHAIN_TOPOLOGY::STUB& stub : topoPtr->Stubs() )
         {
+            checkDelayAvailable( aConstraint, stub.items );
+
             const double measured = isTimeDomain ? stub.delay : stub.length;
 
             if( !outOfRange( measured ) )
@@ -806,6 +894,8 @@ void DRC_PROVIDER_MATCHED_LENGTH::checkStubLengths( const DRC_CONSTRAINT& aConst
 
         if( onTrunk )
             continue;
+
+        checkDelayAvailable( aConstraint, conn.items );
 
         const double measured = isTimeDomain ? conn.totalDelay
                                              : static_cast<double>( conn.total );

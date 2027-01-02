@@ -712,6 +712,9 @@ CHAIN_TOPOLOGY::CHAIN_TOPOLOGY( BOARD* aBoard, const wxString& aChainName,
     {
         m_trunkLength += graph.edges[eIdx].length;
         m_trunkDelay += graph.edges[eIdx].delay;
+
+        if( graph.edges[eIdx].sourceItem )
+            m_trunkItems.push_back( graph.edges[eIdx].sourceItem );
     }
 
     // Stub identification: BFS from each non-trunk node not yet on a stub
